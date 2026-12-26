@@ -4112,6 +4112,8 @@
     dessiner();
   });
   // ---- L'avis des testeurs : il part par la messagerie de leur choix, l'app n'envoie rien toute seule
+  // Masqué pour le moment : mettre true pour revoir le bouton dans Mon compte
+  const AVIS_VU = false;
   const av = feuilleD('avis', 'Your opinion', croix('aFin', '<div id="aCorps"></div>'));
   $('aFin').onclick = () => av.close();
   function donnerAvis() {
@@ -4295,10 +4297,20 @@
           ouvrirGouts();
         },
       ),
-      carteB('<path d="M4 5h16v11.500H10.500L6 20v-3.500H4z"/>', 'Give my opinion', 'One minute, and it really helps us.', 'gB', () => {
-        mc.close();
-        donnerAvis();
-      }),
+      ...(AVIS_VU
+        ? [
+            carteB(
+              '<path d="M4 5h16v11.500H10.500L6 20v-3.500H4z"/>',
+              'Give my opinion',
+              'One minute, and it really helps us.',
+              'gB',
+              () => {
+                mc.close();
+                donnerAvis();
+              },
+            ),
+          ]
+        : []),
       el('h3', { textContent: 'My details' }),
       el(
         'div',
@@ -6258,11 +6270,12 @@
                   .flat()
                   .find((v) => v[0] === code)?.[3] && v[0] !== 'resto',
           )?.[0],
+      cuis = VOC.cuisine.some((v) => F('cuisine', v[0]) > 0.15),
       bon = (d, c, x) =>
         code
           ? c === seul
           : d === 'categorie'
-            ? (c !== 'resto' || (x.src === 'sel' && !x.t.cuisine)) &&
+            ? (c !== 'resto' || (x.src === 'sel' && (!x.t.cuisine || !cuis))) &&
               F(d, c) > 0.15 &&
               (g.corr[d + ':' + c] === 1 || !fins.has(voc(d, c)[3]))
             : F(d, c) > 0.15,
@@ -6297,7 +6310,7 @@
             (x.oh ? 0.12 : 0) +
             (x.sur ? 0.15 : 0) +
             ((x.par || '').length > 1 ? 0.12 : 0) +
-            (x.src === 'sel' && EN_VUE(x) ? 0.3 : 0) +
+            (x.src === 'sel' && EN_VUE(x) && r[1] !== 'bar' ? 0.3 : 0) +
             (j < 8 ? 0.25 : 0) +
             (x.p !== undefined && x.p !== null ? 0.12 : 0) +
             Math.min(x.n || 0, 16) / 40 +
@@ -6556,6 +6569,7 @@
     ['calme', 'Phone off, all is well'],
     ['insolite', 'The stranger, the better'],
     ['dehors', 'More grass than carpet'],
+    ['resto', 'The real question tonight: where are we eating?'],
     ['bar', 'One bar stool, and the night begins'],
     ['cafe', 'Always one terrace ahead'],
     ['club', 'Monday can wait'],
@@ -6567,6 +6581,7 @@
     ['atelier', 'Makes things by hand'],
   ];
   const COURT = {
+      resto: 'Restaurants',
       japonais: 'Japanese',
       italien: 'Italian',
       francais: 'Bistros',
@@ -6614,11 +6629,11 @@
       enigme: '#c4e6e1',
     };
   const ENTREE = [
-    ['ambiance:cocktails', 'bar', 'Have a drink'],
-    ['cuisine:partage', 'table', 'Eat well'],
-    ['ambiance:techno', 'club', 'Dance'],
+    ['categorie:bar,ambiance:cocktails', 'bar', 'Have a drink'],
+    ['categorie:resto', 'table', 'Eat well'],
+    ['ambiance:festif,categorie:club', 'club', 'Dance'],
     ['ambiance:dehors', 'nature', 'Get outside'],
-    ['ambiance:classique', 'scene', 'See a show'],
+    ['categorie:scene', 'scene', 'See a show'],
     ['ambiance:calme', 'detente', 'Do nothing'],
     ['categorie:atelier', 'creer', 'Make something'],
     ['categorie:jeu', 'plateau', 'Play'],
@@ -6651,9 +6666,11 @@
         )
           (S[v[3]] ??= []).push({ d, c: v[0], v, s: m, o, fin: d !== 'categorie' });
       }
-    return Object.values(S)
+    // “Les restos” ne se montre que si on n'a pas dit quelle cuisine
+    const L = Object.values(S)
       .map((l) => l.sort((a, b) => b.fin - a.fin || b.s - a.s)[0])
       .sort((a, b) => b.s - a.s);
+    return L.some((x) => x.d === 'cuisine') ? L.filter((x) => x.c !== 'resto') : L;
   }
   // Les autres : la personne avec qui on est à deux, l'ami qui a envoyé sa carte, ou tout le groupe où l'on est
   function autreG() {
@@ -6810,21 +6827,51 @@
       A = goutsG(P),
       g = G();
     if ((!A.length || gTri) && !deux) {
-      const n = ENTREE.filter(([k]) => g.corr[k] === 1).length;
+      const on = (k) => k.split(',').every((q) => g.corr[q] === 1),
+        n = ENTREE.filter(([k]) => on(k)).length,
+        maj1 = (f) => {
+          gTri = true;
+          f();
+          const y = gD.scrollTop;
+          majG();
+          gD.scrollTop = y;
+        },
+        mange = on('categorie:resto');
       return [
         h2G('Where do we start?'),
         el('p', { className: 'gSous', textContent: 'Tap anything you fancy.' }),
         tuilesG(
-          (k) => {
-            gTri = true;
-            if (g.corr[k] === 1) delete g.corr[k];
-            else g.corr[k] = 1;
-            const y = gD.scrollTop;
-            majG();
-            gD.scrollTop = y;
-          },
-          (k) => g.corr[k] === 1,
+          (k) =>
+            maj1(() => {
+              const v = on(k);
+              for (const q of k.split(','))
+                if (v) delete g.corr[q];
+                else g.corr[q] = 1;
+              if (v && k === 'categorie:resto') for (const c of VOC.cuisine) delete g.corr['cuisine:' + c[0]];
+            }),
+          on,
         ),
+        // “Bien manger” suffit ; ceux qui veulent peuvent préciser
+        ...(mange
+          ? [
+              el('p', { className: 'gSous gPl', textContent: 'Any favourites? Only if you have one.' }),
+              el(
+                'div',
+                { className: 'gM gM2' },
+                ...VOC.cuisine.map(([c]) => {
+                  const k = 'cuisine:' + c,
+                    b = bouton({ oriental: 'Middle Eastern', partage: 'Sharing plates' }[c] || COURT[c], () =>
+                      maj1(() => {
+                        if (g.corr[k] === 1) delete g.corr[k];
+                        else g.corr[k] = 1;
+                      }),
+                    );
+                  b.setAttribute('aria-pressed', g.corr[k] === 1);
+                  return b;
+                }),
+              ),
+            ]
+          : []),
         el(
           'div',
           { className: 'acts' },
@@ -7478,7 +7525,7 @@
           boutonsQui();
         }
         Object.assign((compte.gouts ||= g0), { oui: compte.gouts?.oui || Date.now(), ami: { n, l } });
-        for (const k of pris) compte.gouts.corr[k] = 1;
+        for (const k of pris) for (const q of k.split(',')) compte.gouts.corr[q] = 1;
         garderC();
         gQui = 'moi';
         gPile = [];
