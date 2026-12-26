@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Et si on…</title>
+<meta name="description" content="Une petite app pour choisir quoi faire à deux.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#271020">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+</head><body>
+
+<div id="v-avenir">
+<svg id="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un parapente à deux au-dessus d'un volcan et de la mer">
+<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f08a92"/><stop offset="1" stop-color="#ffd9b8"/></linearGradient><linearGradient id="mer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f767b"/><stop offset="1" stop-color="#1f767b"/></linearGradient></defs>
+<rect width="800" height="420" fill="url(#ciel)"/><circle cx="530" cy="212" r="62" fill="#fff0cf"/>
+<path d="M0 262Q90 226 170 250T360 238L800 268V330H0Z" fill="#dd7f8d"/>
+<path d="M110 312C220 280 292 206 340 138Q352 126 366 134Q378 142 392 132Q404 128 412 140C462 216 560 286 690 312Z" fill="#8a3a62"/>
+<path d="M392 132Q404 128 412 140C462 216 560 286 690 312H436C430 250 398 200 392 132Z" fill="#6a2350"/>
+<path d="M340 138Q352 126 366 134Q378 142 392 132Q404 128 412 140L426 162 408 156 398 172 384 154 368 170 354 156 326 160Z" fill="#ffe9e0"/>
+<path d="M0 300Q120 268 230 300T470 306T800 290V340H0Z" fill="#4b1840"/>
+<rect y="318" width="800" height="102" fill="url(#mer)"/>
+<g fill="#ffe2bd" opacity=".75"><rect x="500" y="330" width="120" height="4" rx="2"/><rect x="528" y="344" width="70" height="4" rx="2"/><rect x="476" y="358" width="96" height="4" rx="2"/></g>
+<g transform="translate(-48 0)"><g id="voile"><path d="M470 96Q530 34 612 72Q636 84 644 108Q556 74 470 96Z" fill="#ffc83a"/><path d="M560 60Q590 60 612 72Q636 84 644 108Q612 94 580 89Z" fill="#f09a2a"/>
+<path d="M472 96L556 178M520 87L556 178M580 89L560 178M642 107L560 178" stroke="#4b1840" stroke-width="1.6" fill="none"/>
+<g fill="#4b1840"><circle cx="551" cy="180" r="6"/><circle cx="566" cy="178" r="6"/><path d="M544 187q14-5 28 0l3 17-9 3 12 13-5 4-16-15-2 0 4 16-6 2-10-22Z"/></g></g></g>
+</svg>
+<main style="padding-top:0">
+<div class="pile"><section id="mot" hidden><p class="doux" id="mTitre"></p><p id="mTexte"></p><button id="mOk"></button></section>
+
+
+
+<section id="neuves" class="rose" hidden></section>
+<section id="suite" aria-live="polite"></section></div><div id="passe"></div>
+<button id="aRevoir" class="demo">Démo : comment ça marche</button>
+<div class="rang entre" style="margin-top:22px"><h2>À venir</h2><button class="plusr" data-ajout="sorties" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div id="aPrevu"></div><div id="aDecider" class="feuille rose"></div>
+<button id="ecrire" hidden>Laisser un petit mot</button>
+</main></div>
+
+<main id="v-envies" hidden><div class="humeurs seg" role="group" aria-label="Envies"></div>
+<section id="pv" hidden style="margin-top:22px;background:none;padding:0"><h2>Pour vous</h2><p class="doux" id="pvMot" style="margin-top:6px"></p><div class="pvs" id="pvListe"></div></section>
+<section class="feuille rose"><div class="rang entre"><h2>À faire</h2><button class="plusr" data-ajout="envies" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<section id="neuf" hidden><div class="rang entre"><div><h3>Envie de nouveauté ?</h3><p class="doux" id="nEtat">Claude cherche trois idées nouvelles, selon le filtre choisi en haut.</p></div><button class="fort" id="nLancer">Trouver du neuf</button></div><div class="liste" id="nListe"></div></section>
+
+<div class="rang filtres" role="group" aria-label="Filtrer"></div><section id="tirage" class="pioche" aria-live="polite" hidden><div><p id="amorce">On fait quoi ?</p><h3 id="idee"></h3></div><button id="autre">Choisis pour nous</button></section>
+<div class="liste" id="lEnvies"></div></section></main>
+
+<main id="v-restos" hidden><div class="humeurs seg" role="group" aria-label="Envies"></div><section class="feuille rose"><div class="rang entre"><h2>Lieux</h2><button class="plusr" data-ajout="restos" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="humeurs" id="rEtat" role="group" aria-label="Lieux à tester, déjà faits ou favoris" style="grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);margin:16px 0 0"></div>
+<section id="rTirage" class="pioche" aria-live="polite" hidden><div><p id="rAmorce">On mange où ?</p><h3 id="rNom"></h3></div><button id="rAutre">Choisis pour nous</button></section>
+<button id="cap" class="cap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M3.5 16.5l5-5 4.2 4.2 2.6-2.6 5.2 5"/><circle cx="15.8" cy="9" r="1.3"/></svg><span><strong>Depuis une capture</strong><span id="capEtat" role="status">Une photo d'Insta ou TikTok</span></span></button><input type="file" id="capFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="liste" id="lRestos"></div></section></main>
+
+<main id="v-partage" hidden><div class="humeurs seg" role="group" aria-label="Envies"></div><div class="rang entre"><h2>À partager</h2><button class="plusr" data-ajout="partages" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<p class="doux" style="margin-top:6px">Ce que vous vous conseillez, et ce que chacun en a pensé.</p>
+<div class="rang filtres" id="pFiltres" role="group" aria-label="Filtrer"></div><div id="lPartage"></div></main>
+
+<main id="v-voyages" hidden><div class="rang entre" id="vTete"><h2>Voyages</h2><button class="plusr" data-ajout="voyages" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="lVoyages"></div></main>
+
+<main id="v-souvenirs" hidden>
+<div id="sListe"><div class="rang entre"><h2>Souvenirs</h2><button class="plusr" data-ajout="souvenirs" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><p class="doux" id="sBilan" style="margin-top:6px"></p><div id="recaps" class="pvs" role="group" aria-label="Vos récaps"></div><div class="feuille rose"><div class="rang filtres" id="sFiltres" role="group" aria-label="Trier les souvenirs" style="margin-top:0"></div><div id="lSouvenirs"></div></div></div>
+<div id="album" hidden></div><input type="file" id="aPhotos" accept="image/jpeg,image/png,image/webp" multiple hidden></main>
+
+<nav aria-label="Rubriques"></nav>
+<dialog id="dlg" class="rose bas"><form id="form" method="dialog" novalidate><h3 id="fTitre"></h3><div id="champs"></div><p id="fErr" class="doux" role="alert"></p><div class="rang entre" style="margin-top:20px"><button type="button" id="fSuppr" style="background:none;padding:9px 0;color:var(--doux)">Supprimer</button><span class="rang"><button type="button" id="fAnnul" style="background:var(--bg)">Annuler</button><button class="fort" id="fOk">Enregistrer</button></span></div></form></dialog>
+<dialog id="fiche" class="rose bas"><div class="prise" aria-hidden="true"></div><button id="iFin" class="croix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><p class="doux" id="iHaut"></p><h2 id="iNom"></h2><div id="iCorps"></div><div class="acts" id="iActs"></div><button id="iModif">Modifier</button></dialog>
+<dialog id="billet" class="rose bas" aria-label="Nos billets"><div class="prise" aria-hidden="true"></div><button id="bFin" class="croix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><p class="doux" id="bHaut"></p><h2 id="bNom"></h2><div id="bCorps"></div><p class="doux" id="bInfo" role="status"></p><div class="acts" id="bActs"></div><input type="file" id="bFile" accept="image/jpeg,image/png,image/webp" multiple hidden></dialog>
+<dialog id="recap" aria-label="Récap"><div class="barres" aria-hidden="true"></div><button class="croix" id="rcFin" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="zone g" id="rcPrec" aria-label="Précédent"></button><button class="zone d" id="rcSuiv" aria-label="Suivant"></button><div id="rcCorps" aria-live="polite"></div></dialog>
+<dialog id="vis" aria-label="Photos"><div class="bande"></div><div class="rang haut"><span id="vCompte"></span><button id="vCouv">Mettre en couverture</button></div><div class="rang bas"><button id="vPrec">Précédente</button><button id="vFin">Fermer</button><button id="vSuiv">Suivante</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
+
+<dialog id="accueil" class="rose bas" aria-labelledby="aTitre"><h2 id="aTitre">Et si on…</h2><p style="margin-top:10px">Une petite app pour choisir quoi faire à deux : les idées, les lieux, les voyages, puis les souvenirs.</p><p class="doux" style="margin-top:10px">C'est une démo : Léo et Jade, leurs sorties et leurs adresses sont inventés. Touche à tout : tes changements restent sur ton téléphone. La lecture des captures Insta, la recherche d'adresses et l'ajout de photos marchent seulement dans la vraie app.</p><div class="acts"><button class="fort" id="aGo">C'est parti</button><button id="aZero">Remettre la démo à zéro</button></div></dialog>
+<script src="demo.js"></script>
+<script src="app.js"></script></body></html>
