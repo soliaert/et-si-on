@@ -932,7 +932,7 @@
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
 
   const SCENES = Object.fromEntries(
-    'club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne glace phare tram cite valise'
+    'club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
       .split(' ')
       .map((n) => [n, `<image href="img/${n}.svg" width="400" height="300"/>`]),
   );
@@ -944,6 +944,7 @@
   };
   const PAYS = [
     [/tenerife|canar|volcan|teide|corse|sicil|grece|greece|\bile\b/i, SCENES.ile],
+    [/annecy|thoune|montreux|\blac\b|\blake\b/i, SCENES.lac],
     [/suisse|alpes|annecy|thoune|montreux|\blac\b|\bski\b|chamonix|pyrenees|patagon|argentin|boliv/i, SCENES.montagne],
     [/norv|fjord|island|aurore/i, SCENES.glace],
     [/finland|laponie|lapland|suede|sweden/i, SCENES.glace],
@@ -2059,13 +2060,6 @@
       peindre(c, image(o.d).firstChild);
       c.restore();
     }
-    if (HH) {
-      c.strokeStyle = '#3a1230';
-      c.lineWidth = 7;
-      c.beginPath();
-      c.roundRect(-10, -100, L + 20, HH + 100, 80);
-      c.stroke();
-    }
     O.forEach((f) => f(c));
     c.fillStyle = '#3a1230';
     c.font = `700 42px ${G}`;
@@ -2997,6 +2991,27 @@
     }));
   }
 
+  const cleD = (h) => (/img\/([a-z]+)\.svg/.exec(h) || [])[1],
+    VOYAGES = 'ile montagne lac glace phare tram cite'.split(' ');
+  const couvAn = (a) => {
+    const { S, R } = bilan(a),
+      u = (l) => [...new Set(l.filter(Boolean))],
+      t = S.map((s) => cleD(vueS(s))),
+      V = u([...t.filter((k) => VOYAGES.includes(k)), 'montagne', 'ile']),
+      M = u([...t.filter((k) => !VOYAGES.includes(k) && k !== 'valise'), ...R.map(sceneL), 'table', 'club', 'nature', 'expo']);
+    const im = (k, x, y, l) =>
+      `<ellipse cx="${x + l / 2}" cy="${y + l * 0.93}" rx="${l * 0.42}" ry="${l * 0.06}" fill="#5a1236" opacity=".22"/><image href="img/o-${k}.svg" x="${x}" y="${y}" width="${l}" height="${l}"/>`;
+    return (
+      '<svg viewBox="0 0 296 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="img/couverture.svg" width="296" height="420"/>' +
+      im(V[0], 6, 126, 78) +
+      im(V[1], 214, 128, 76) +
+      im(M[1], 214, 238, 68) +
+      im(M[0], 14, 238, 88) +
+      im(M[2], 214, 328, 76) +
+      '<image href="img/nous.svg" x="88" y="306" width="104" height="112.700"/></svg>'
+    );
+  };
+  const illAn = (a) => Object.assign(el('div', { className: 'ill' }), { innerHTML: couvAn(a) });
   const dessAn = (a) => {
     const s = estG() && bilan(a).S.find((q) => dure(q) > 1 && ailleurs(q));
     return s ? vueS(s) : PAYS[0][1];
@@ -3174,6 +3189,7 @@
       img: ph.includes(cv) ? cv : null,
       scv,
       d: an ? dessAn(cle) : vueS(L.s),
+      belle: an && cle,
       ch: 'Couverture',
     };
     return [c, ...P, { k: 'dos', f: c.f }];
@@ -3211,9 +3227,15 @@
       teinte(x, p.f);
       x.classList.add('co');
     }
+    const nue = p.belle && !p.img;
+    if (nue) x.classList.add('belle');
     const F = {
       couv: () => [
-        p.img ? el('div', { className: 'ill' }, el('img', { src: IMG(p.img), alt: '', crossOrigin: 'anonymous' })) : dess(p.d),
+        nue
+          ? illAn(p.belle)
+          : p.img
+            ? el('div', { className: 'ill' }, el('img', { src: IMG(p.img), alt: '', crossOrigin: 'anonymous' }))
+            : dess(p.d),
         el('div', { className: 'tx' }, gros(p.t), T('t3', p.s)),
         T('sig', noms()),
       ],
@@ -3543,7 +3565,7 @@
     z.hidden = !l.length;
     if (!l.length || z.dataset.c === QUI + l[0].cle) return;
     z.dataset.c = QUI + l[0].cle;
-    const d = el('span', { className: 'lvMini' }, dess(dessAn(l[0].cle)), el('b', { textContent: l[0].nom }));
+    const d = el('span', { className: 'lvMini belle' }, illAn(l[0].cle), el('b', { textContent: l[0].nom }));
     z.replaceChildren(
       d,
       el(
@@ -3691,14 +3713,14 @@
   ];
   const pxP = ([a, b]) => [((a - 2.243) / 0.184) * 400, ((48.9045 - b) / 0.658 / 0.184) * 400];
   const TEINTE = {
-    resto: '#ee7583',
+    resto: '#ff8068',
     bar: '#ffc93f',
-    cafe: '#f39a4a',
-    club: '#7cc3c4',
-    detente: '#fbf1e3',
+    cafe: '#f7a452',
+    club: '#5cc4bb',
+    detente: '#ffd9c4',
     culture: '#ffc93f',
-    nature: '#7cc3c4',
-    autre: '#fbf1e3',
+    nature: '#5cc4bb',
+    autre: '#ffd9c4',
   };
   function plan(l) {
     const z = $('plan'),
@@ -3819,11 +3841,7 @@
           : [el('p', { className: 'doux vide', textContent: 'Rien trouvé.' })]),
     );
   }
-  const paysageV = (n) => {
-    const v = paysage(n);
-    v.setAttribute('class', 'vue');
-    return v;
-  };
+  const paysageV = (n) => icone(cleD((PAYS.find(([q]) => q.test(simple(n)) || q.test(n)) || PAYS.at(-1))[1]));
   $('chQ').oninput = trouver;
   // ---- Bienvenue, puis créer un compte en deux gestes
   const bv = el('dialog', { id: 'bienvenue', ariaLabel: 'Bienvenue' });

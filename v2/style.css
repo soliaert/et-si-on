@@ -2990,7 +2990,7 @@ nav button[aria-current='page'] {
   color: #6f5165;
 }
 
-/* ==== Deuxième démo : tout à l'encre. Trois encres, un trait, du papier ==== */
+/* ==== Deuxième démo : style Lumière. Pas de contour, des dessins qui éclairent, une interface qui s'efface ==== */
 :root {
   --ti: Gabarito, Figtree, system-ui, sans-serif;
   --bg: #fff9f6;
@@ -3000,7 +3000,7 @@ nav button[aria-current='page'] {
   --trait: #eedfd8;
   --prune: #3a1230;
   --surprune: #fff;
-  --fil: inset 0 0 0 2px #3a1230;
+  --fil: inset 0 0 0 1px #3a12301c, 0 2px 10px #3a12300f;
 }
 .rose {
   --carte: #fff;
@@ -3025,24 +3025,6 @@ button.fort,
   background: #ffc93f;
   color: #3a1230;
   box-shadow: var(--fil);
-}
-/* un trait autour de chaque dessin */
-.pv svg.vue,
-.vc svg,
-.vp > svg,
-.rc,
-.lieuT svg.vue,
-.lieuT img.vue,
-.souv > img,
-.souv svg.vue,
-.res .vue,
-.recuI svg,
-#album > svg.vue,
-.envI,
-.bv .persos,
-.inv .persos {
-  outline: 2px solid #3a1230;
-  outline-offset: -2px;
 }
 /* le haut : avec qui, et mon compte */
 #haut {
@@ -3099,7 +3081,7 @@ button.fort,
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #ee7583 center/cover;
+  background: #ff6d55 center/cover;
   color: #3a1230;
   font: 700 20px/1 var(--ti);
   box-shadow: var(--fil);
@@ -3157,7 +3139,6 @@ body[data-vue='avenir'] #qui {
   height: 14px;
   border-radius: 50%;
   background: var(--g);
-  box-shadow: 0 0 0 2px #3a1230;
 }
 #qui button[aria-pressed='true'] {
   background: #ffe9b0;
@@ -3179,15 +3160,14 @@ body[data-vue='avenir'] #qui {
 #scene,
 #v-avenir #scene {
   position: relative;
-  height: min(46dvh, 400px);
-  background: #fbf1e3;
+  height: min(46dvh, 392px);
+  background: none;
   overflow: hidden;
-  border-bottom: 2px solid #3a1230;
 }
 #scene img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: calc(100% - 38px);
   object-fit: cover;
 }
 #v-avenir main {
@@ -3245,6 +3225,7 @@ body[data-vue='avenir'] #qui {
     height: 440px;
   }
   #scene img {
+    height: calc(100% - 26px);
     object-position: 50% 45%;
   }
 }
@@ -3348,7 +3329,7 @@ body[data-qui='tout'] .envie.resto.deux .doux {
 }
 .coeur.moi svg,
 .deux .coeur.moi svg {
-  fill: #ee7583;
+  fill: #ff6d55;
   stroke: #3a1230;
 }
 .deux .coeur svg {
@@ -3382,7 +3363,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
 }
 .pv .coeur {
   top: 136px;
-  box-shadow: 0 0 0 2px #3a1230;
+  box-shadow: 0 2px 10px #3a123030;
 }
 .vc.une svg {
   aspect-ratio: 4/3;
@@ -3402,7 +3383,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
 #album > .rang button,
 .vp > .rang button:not(.fort) {
   background: #fff;
-  box-shadow: inset 0 0 0 1.8px #3a1230;
+  box-shadow: var(--fil);
 }
 .vp .acts > :not(.fort),
 .acts > :not(.fort) {
@@ -3495,7 +3476,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
   margin: -14px 0 22px;
   border-radius: 26px;
   overflow: hidden;
-  background: #fbf1e3;
+  background: #ffe9d2;
 }
 #plan::after {
   content: '';
@@ -3535,8 +3516,8 @@ body[data-qui='tout'] .deux .txt span.past.past {
   border-radius: 50%;
   background: var(--t);
   box-shadow:
-    0 0 0 2px #3a1230,
-    0 0 0 4.5px #fff;
+    0 0 0 2.5px #fff,
+    0 3px 9px #3a123050;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
@@ -3626,6 +3607,47 @@ body[data-qui='tout'] .deux .txt span.past.past {
     width: 58px;
     height: 64px;
   }
+}
+/* la couverture du livre : l'année dessinée, le titre dans le soleil */
+.k-couv.belle .ill {
+  inset: 0;
+  height: 100%;
+}
+.k-couv.belle .tx {
+  inset: calc(33 * var(--u)) 0 auto;
+  text-align: center;
+  color: #3a1230;
+}
+.k-couv.belle .t3 {
+  opacity: 1;
+  font-weight: 600;
+  margin-top: calc(1.5 * var(--u));
+}
+.k-couv.belle .sig {
+  color: #fffaf0;
+}
+.lvMini.belle {
+  width: 66px;
+  height: 94px;
+  flex: none;
+  border-radius: 5px 9px 9px 5px;
+  box-shadow: 0 5px 14px #3a123040;
+}
+.lvMini.belle .ill {
+  position: static;
+  height: 100%;
+}
+.lvMini.belle b {
+  position: absolute;
+  inset: 14px 0 auto;
+  padding: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #3a1230;
+}
+.lvMini.belle {
+  position: relative;
+  overflow: hidden;
 }
 /* pages vides : les deux personnages */
 #lEnvies > p.doux:only-child,
@@ -3760,14 +3782,14 @@ body[data-qui='tout'] .deux .txt span.past.past {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #ee7583;
+  background: #ff6d55;
   box-shadow: var(--fil);
 }
 .arg:nth-of-type(2) i {
   background: #ffc93f;
 }
 .arg:nth-of-type(3) i {
-  background: #7cc3c4;
+  background: #5cc4bb;
 }
 .arg svg {
   width: 23px;
