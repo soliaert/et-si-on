@@ -9,6 +9,9 @@ Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des
 - les trois idées de la semaine, cherchées sur le web
 - le partage entre deux téléphones
 
+## À deux, ou entre amis
+Le sélecteur en haut filtre toute l'app. Côté amis, chaque voyage ou sortie a ses comptes : qui a payé, et le moins de remboursements possible. Aucun paiement ne passe par l'app.
+
 ## Le livre photo
 Dans Souvenirs, l'app compose un livre A5 (148 × 210 mm) à partir des souvenirs : une année, ou un voyage. Le tri des photos se fait sur l'appareil. On peut l'enregistrer en PDF ; la commande imprimée n'est pas ouverte.
 

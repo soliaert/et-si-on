@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const NOMS=['Léo','Jade'],IMG=id=>window.DEMO_IMG?.[id]||'';
 const HUM={tranquille:'Tranquille',sortie:'Sortie',aventure:'Aventure'};
-const COL=['pourvous','vus','partages','avis','phrases','mots','restos','envies','coeurs','voyages','etapes','souvenirs'],D={},pret={};COL.forEach(c=>D[c]=[]);
+const COL=['depenses','pourvous','vus','partages','avis','phrases','mots','restos','envies','coeurs','voyages','etapes','souvenirs'],D={},TOUS={},pret={},BANDE={a:'Léo',b:'Jade',c:'Malo',d:'Inès',e:'Sacha',f:'Zoé'};let QUI='deux';const grp=x=>x?.avec==='amis',triQui=c=>(TOUS[c]||[]).filter(x=>c==='pourvous'?grp(x)===(QUI==='amis'):!['envies','restos','voyages','souvenirs'].includes(c)||QUI==='tout'||grp(x)===(QUI==='amis')),av=x=>QUI==='tout'&&grp(x)?'Amis':'',ens=()=>({deux:' à deux',amis:' entre amis',tout:''})[QUI],noms=()=>({deux:'Léo et Jade',amis:'Léo, Jade, Malo, Inès, Sacha et Zoé',tout:'Léo, Jade et les amis'})[QUI],oui=(x,c)=>grp(x)?c.size>3:c.size>1,chauds=(c,f)=>c.size?`${c.size} sur 6 ${f?(c.size>1?'y retourneraient':'y retournerait'):c.size>1?'sont chauds':'est chaud'}`:'';COL.forEach(c=>D[c]=[]);
 let voyOuv=null,prepOuv=false,pFiltre='tout',sousEnvie='envies',album=null,sFiltre='tout',sCle='',proprio=false,monNom='',autre="L'autre",sample=null,cherche=false,enCours=new Set(),rEtat='envie',rId=null;let db=null,assets=null,moi=null,peut=true,vue='avenir',humeur='sortie',filtre='tout',idee=null,forme=null;
 try{humeur=localStorage.humeur in HUM?localStorage.humeur:humeur}catch{}
 const jour=s=>{const [a,m,j]=String(s||'').split('-').map(Number);return a&&m&&j?new Date(a,m-1,j):null};
@@ -24,7 +24,7 @@ const sans=({id,...d})=>d;
 // ---- Tirage
 // Une envie datée vit dans « À venir ». Si la date passe sans avoir été confirmée, elle revient dans Envies.
 const datee=e=>!!jour(e.date)&&(reste(e.date)>=0||!!e.reserve),libre=e=>!e.faite&&!datee(e);
-const libres=()=>D.envies.filter(e=>libre(e)&&(filtre==='tout'||(filtre==='deux'?coeurs(e.id).size>1:e.humeur===filtre)));
+const libres=()=>D.envies.filter(e=>libre(e)&&(filtre==='tout'||(filtre==='deux'?oui(e,coeurs(e.id)):e.humeur===filtre)));
 const IMP={faisait:'faire',allait:'aller',partait:'partir',repartait:'repartir',voyait:'voir',prenait:'prendre',apprenait:'apprendre',buvait:'boire',dormait:'dormir',sortait:'sortir',découvrait:'découvrir',lisait:'lire',mettait:'mettre',venait:'venir',revenait:'revenir',courait:'courir',écrivait:'écrire',suivait:'suivre'};
 const infinitif=t=>t.replace(/^(se |s'|y |en )?(\S+?ait)(?=\s|$)/i,(m,p,v)=>(p||'')+(IMP[v.toLowerCase()]||v.slice(0,-3).replace(/ge$/,'g').replace(/ç$/,'c')+'er'));
 const nomE=e=>e.court||maj(infinitif(e.titre||'')),titreE=e=>e.titre||'faisait : '+(e.court||'');
@@ -37,7 +37,7 @@ const dans=n=>n===0?"Aujourd'hui":n===1?'Demain':`Dans ${n} jours`;
 // ---- Quoi de neuf depuis la dernière fois
 let vuPose=false;
 const monVu=()=>D.vus.find(v=>v.id===moi)?.quand;
-function neuves(){const z=$('neuves'),t=monVu();z.hidden=true;if(!moi||!t)return;
+function neuves(){const z=$('neuves'),t=monVu();z.hidden=true;if(!moi||!t||QUI!=='deux')return;
   const cible=id=>{const re=/-retour$/.test(id),b=id.replace(/-retour$/,''),e=D.envies.find(x=>x.id===b&&!x.faite),q=D.restos.find(x=>x.id===b);return e?{nom:nomE(e),date:e.date,v:datee(e)?'avenir':'envies'}:q?{nom:q.nom,date:q.etat!=='fait'?q.date:'',v:'restos',re}:null};
   const par={};for(const c of D.coeurs)(par[c.envie]??=[]).push(c);
   const acc=[],env=[];
@@ -80,7 +80,7 @@ function billets(){const o=D.envies.find(q=>q.id===bId);if(!o)return;const L=les
   $('bHaut').textContent=jourLong({d:o.date,heure:o.heure});$('bNom').textContent=L.length||l?'Nos billets':'Ajouter nos billets';
   const z=$('bCorps'),cle=[bId,L.join(),bLien].join('|');
   if(z.dataset.cle!==cle){z.dataset.cle=cle;z.replaceChildren(...(L.length?[el('div',{className:'bImgs'},...L.map((p,k)=>el('img',{src:IMG(p),alt:`Billet ${k+1} sur ${L.length}`})))]:[]),
-    ...(L.length>1?[el('p',{className:'doux',style:'text-align:center',textContent:`${L.length} billets, fais glisser`})]:[]),...(!L.length&&!l&&!bLien?[el('p',{textContent:nomE(o)}),el('p',{className:'doux',textContent:'Une capture du QR code, ou le lien vers vos billets. Vous les verrez tous les deux ici.'})]:[]),
+    ...(L.length>1?[el('p',{className:'doux',style:'text-align:center',textContent:`${L.length} billets, fais glisser`})]:[]),...(!L.length&&!l&&!bLien?[el('p',{textContent:nomE(o)}),el('p',{className:'doux',textContent:'Une capture du QR code, ou le lien vers vos billets. '+(grp(o)?'Tout le groupe les verra ici.':'Vous les verrez tous les deux ici.')})]:[]),
     ...(bLien?[el('input',{id:'bUrl',type:'url',placeholder:'https://',value:l,ariaLabel:'Lien vers les billets'})]:[]))}
   if(bLien)A.push(el('button',{className:'fort',textContent:'Enregistrer le lien',async onclick(){const u=$('bUrl').value.trim();if(u&&!https(u)){$('bInfo').textContent='Le lien doit commencer par https://';return}if(await majSortie(bId,()=>({billetLien:u}))){bLien=false;$('bInfo').textContent='';billets()}}}));
   else{if(l)A.push(el('a',{className:L.length?'':'fort',textContent:/shotgun/.test(l)?'Ouvrir dans Shotgun':/\bra\.co/.test(l)?'Ouvrir sur RA':'Ouvrir les billets',href:l,target:'_blank',rel:'noopener'}));
@@ -114,17 +114,17 @@ function actions(x){const A=x.t==='s'&&x.ok?[el('button',{className:aBillet(x.o)
   if(x.t==='v')A.push(el('button',{style:'background:var(--bg)',textContent:'Préparer',onclick:()=>aller('voyages')}));
   if(x.t==='r')lien('Voir sur Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.o.nom,x.o.lieu].filter(Boolean).join(' ')));
   if(x.t==='s'&&/^https:\/\//.test(x.o.lien||''))lien('Voir les places',x.o.lien);
-  if(x.t==='s'&&x.ok)lien('Google Agenda',agenda(x.o));
+  if(x.t==='s'&&x.ok)lien('Google Agenda',agenda(x.o));if(x.t==='s'&&grp(x.o))A.push(el('button',{textContent:'Les comptes',onclick:()=>ouvrirCpt(x.o)}));
   A.push(lienWa(x.t==='s'?waSortie(x.o):x.t==='v'?waVoyage(x.o):waResto(x.o)));
   return A}
-function carteDate(x){const j=jour(x.d),c=x.t==='s'?coeurs(x.o.id):null,avis=c&&!x.ok?(c.size>1?'Vous en avez envie tous les deux':c.size?(c.has(moi)?'Tu en as envie':autre+' en a envie'):''):x.t==='s'&&aBillet(x.o)?'Billets prêts':'';
+function carteDate(x){const j=jour(x.d),c=x.t==='s'?coeurs(x.o.id):null,avis=c&&!x.ok?(grp(x.o)?chauds(c):c.size>1?'Vous en avez envie tous les deux':c.size?(c.has(moi)?'Tu en as envie':autre+' en a envie'):''):x.t==='s'&&aBillet(x.o)?'Billets prêts':'';
   const h=c&&el('button',{className:'coeur'+(c.has(moi)?' moi':''),innerHTML:DESSIN,onclick:()=>aimer(x.o.id)});if(h){h.setAttribute('aria-pressed',c.has(moi));h.setAttribute('aria-label',(c.has(moi)?'Retirer mon cœur : ':'Mettre un cœur : ')+x.nom)}
   return el('div',{className:'date'+(x.ok?x.t==='v'?' voy':'':' dec')},el('div',{className:'jour'},j.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.',''),el('b',{textContent:j.getDate()}),j.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')),
-    el('button',{className:'txt',onclick:()=>ficheDate(x)},el('strong',{textContent:x.nom}),el('span',{textContent:[x.heure,quandDans(x)].filter(Boolean).join(' · ')}),...(avis?[el('span',{textContent:avis,style:'font-weight:600'})]:[]),...(x.sub?[el('span',{className:'doux court',textContent:x.sub})]:[])),h||el('span'),...(c&&!x.ok&&c.size>1?[el('div',{className:'rang'},actions(x)[0])]:[]))}
+    el('button',{className:'txt',onclick:()=>ficheDate(x)},el('strong',{textContent:x.nom}),el('span',{textContent:[av(x.o),x.heure,quandDans(x)].filter(Boolean).join(' · ')}),...(avis?[el('span',{textContent:avis,style:'font-weight:600'})]:[]),...(x.sub?[el('span',{className:'doux court',textContent:x.sub})]:[]),...(c&&grp(x.o)?ronds(c):[])),h||el('span'),...(c&&!x.ok&&oui(x.o,c)?[el('div',{className:'rang'},actions(x)[0])]:[]))}
 function avenir(){const L=agendaCommun(),ok=L.filter(x=>x.ok),dec=L.filter(x=>!x.ok),x=ok[0],sec=(t,p,l)=>l.length?[el('div',{className:'sec'},el('h3',{textContent:t}),...(p?[el('p',{className:'doux',textContent:p})]:[])),...l]:[];
-  $('suite').replaceChildren(...(x?[el('p',{className:'doux',textContent:{s:'Prochaine sortie',v:'Prochain voyage',r:typeL(x.o)==='resto'?'Prochain resto':'Prochain lieu'}[x.t]}),el('h1',{textContent:x.nom}),el('p',{className:'quand',textContent:jourLong(x)}),...(x.sub?[el('p',{className:'doux',textContent:x.sub})]:[]),el('p',{className:'dans',textContent:quandDans(x)}),el('div',{className:'rang'},...(x.t==='s'&&aBillet(x.o)?[el('button',{className:'fort',textContent:'Nos billets',onclick:()=>ouvrirBillets(x.o)})]:[]),el('button',{className:x.t==='s'&&aBillet(x.o)?'':'fort',textContent:'Voir',onclick:()=>ficheDate(x)}))]
+  $('suite').replaceChildren(...(x?[el('p',{className:'doux',textContent:{s:'Prochaine sortie',v:'Prochain voyage',r:typeL(x.o)==='resto'?'Prochain resto':'Prochain lieu'}[x.t]}),el('h1',{textContent:x.nom}),el('p',{className:'quand',textContent:jourLong(x)}),...(x.sub?[el('p',{className:'doux',textContent:x.sub})]:[]),el('p',{className:'dans',textContent:quandDans(x)}),el('div',{className:'rang'},...(x.t==='s'&&aBillet(x.o)?[el('button',{className:'fort',textContent:'Nos billets',onclick:()=>ouvrirBillets(x.o)})]:[]),el('button',{className:x.t==='s'&&aBillet(x.o)?'':'fort',textContent:'Voir',onclick:()=>ficheDate(x)}),...(grp(x.o)&&x.t!=='r'?[el('button',{textContent:'Les comptes',onclick:()=>ouvrirCpt(x.o)})]:[]))]
     :pret.envies?[el('h1',{textContent:'Rien de décidé pour le moment'}),el('p',{className:'doux',textContent:dec.length?'Mettez un cœur sur ce qui vous tente.':'Ajoutez une sortie, ou piochez dans vos envies.'})]:[el('p',{className:'doux',id:'attente',textContent:'Chargement.'})]));
-  const pas=[...D.envies.filter(e=>!e.faite&&e.reserve&&jour(e.date)&&reste(e.date)<0&&!encore(e)).map(e=>[nomE(e),()=>fait(e)]),...D.voyages.filter(v=>!v.cote&&!v.fini&&jour(v.depart)&&reste(jour(v.retour)?v.retour:v.depart)<0).map(v=>[v.nom,()=>ouvrir('souvenirs',{titre:v.nom,date:v.depart,fin:v.retour||'',lieu:v.lieu||'',lien:https(v.lien),tente:true,_voyage:v.id})]),...D.restos.filter(e=>e.etat!=='fait'&&jour(e.date)&&reste(e.date)<0).map(e=>[e.nom,()=>ouvrir('restos',e,{...e,etat:'fait'})])];
+  const pas=[...D.envies.filter(e=>!e.faite&&e.reserve&&jour(e.date)&&reste(e.date)<0&&!encore(e)).map(e=>[nomE(e),()=>fait(e)]),...D.voyages.filter(v=>!v.cote&&!v.fini&&jour(v.depart)&&reste(jour(v.retour)?v.retour:v.depart)<0).map(v=>[v.nom,()=>ouvrir('souvenirs',{avec:v.avec||'',sur:v.id,titre:v.nom,date:v.depart,fin:v.retour||'',lieu:v.lieu||'',lien:https(v.lien),tente:true,_voyage:v.id})]),...D.restos.filter(e=>e.etat!=='fait'&&jour(e.date)&&reste(e.date)<0).map(e=>[e.nom,()=>ouvrir('restos',e,{...e,etat:'fait'})])];
   $('passe').replaceChildren(...pas.map(([n,f])=>el('button',{textContent:n+" : c'était comment ? Gardez-en un souvenir.",onclick:f})));
   $('aPrevu').replaceChildren(...sec(x?'Et ensuite':"C'est prévu",'',ok.slice(1).map(carteDate)));
   $('aDecider').replaceChildren(...sec('À décider ensemble','Touchez une idée pour la choisir.',dec.map(carteDate)));
@@ -163,7 +163,7 @@ $('nLancer').onclick=async()=>{if(ctl){ctl.abort();return}
   finally{ctl=null;b.textContent='Trouver du neuf'}};
 async function aimer(id){if(!moi)return toast('Connecte-toi à Claude pour mettre un cœur.');const k='coeurs/'+id+'--'+moi;
   await ecrire(()=>coeurs(id).has(moi)?db.doc(k).delete():db.doc(k).set({envie:id,qui:moi,quand:Date.now()}))}
-function fait(e){ouvrir('souvenirs',{infos:e.detail||'',lien:https(e.lien),titre:nomE(e),date:jour(e.date)&&reste(e.date)<0?e.date:auj(),_envie:e.id})}
+function fait(e){ouvrir('souvenirs',{avec:e.avec||'',sur:e.sur||e.id,infos:e.detail||'',lien:https(e.lien),titre:nomE(e),date:jour(e.date)&&reste(e.date)<0?e.date:auj(),_envie:e.id})}
 
 // ---- Listes
 function agenda(e){const j=e.date.replace(/-/g,''),m=/^(\d{1,2})\s*[h:]\s*(\d{2})?/.exec(e.heure||''),z=n=>String(n).padStart(2,'0');let dates;
@@ -171,13 +171,13 @@ function agenda(e){const j=e.date.replace(/-/g,''),m=/^(\d{1,2})\s*[h:]\s*(\d{2}
   else{const b=jour(e.date);b.setDate(b.getDate()+1);dates=j+'/'+b.getFullYear()+z(b.getMonth()+1)+z(b.getDate())}
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Europe/Paris&dates='+dates+'&text='+encodeURIComponent(nomE(e))+'&details='+encodeURIComponent([e.detail,e.lien].filter(Boolean).join('\n'))}
 function envies(){
-  const F={tout:'Toutes',deux:'Tous les deux',...HUM};if(!(filtre in F))filtre='tout';
+  const F={tout:'Toutes',deux:QUI==='amis'?'Les plus demandées':'Tous les deux',...HUM};if(!(filtre in F))filtre='tout';
   document.querySelector('#v-envies .filtres').replaceChildren(...Object.entries(F).map(([k,t])=>{const b=el('button',{textContent:t,onclick(){filtre=k;idee=null;if(k in HUM){humeur=k;try{localStorage.humeur=k}catch{}}dessinerIdee();envies()}});b.setAttribute('aria-pressed',filtre===k);return b}));
   const l=libres().sort((a,b)=>(b.id===idee)-(a.id===idee)||coeurs(b.id).size-coeurs(a.id).size||(b.cree||0)-(a.cree||0));
   $('lEnvies').replaceChildren(...l.map(e=>{const c=coeurs(e.id),n=nomE(e),h=el('button',{className:'coeur'+(c.has(moi)?' moi':''),innerHTML:DESSIN,onclick:()=>aimer(e.id)});
     h.setAttribute('aria-label',(c.has(moi)?'Retirer mon cœur : ':'Mettre un cœur : ')+n);h.setAttribute('aria-pressed',c.has(moi));
-    return el('div',{className:'envie resto'+(c.size>1?' deux':'')},el('div',{className:'haut'},el('button',{className:'txt',onclick:()=>ficheEnvie(e)},el('strong',{textContent:n}),el('span',{className:'doux court',textContent:[c.size>1?'vous deux':c.size?(c.has(moi)?'toi, pour le moment':autre+' en a envie'):'',jour(e.date)?'la date proposée est passée':'',e.detail].filter(Boolean).join(' · ')})),h))}));
-  if(!l.length)$('lEnvies').append(el('p',{className:'doux',textContent:filtre==='deux'?'Quand vous mettez un cœur tous les deux, l\'envie arrive ici.':pret.envies?'Rien ici pour le moment.':'Chargement.'}))}
+    return el('div',{className:'envie resto'+(oui(e,c)?' deux':'')},el('div',{className:'haut'},el('button',{className:'txt',onclick:()=>ficheEnvie(e)},el('strong',{textContent:n}),el('span',{className:'doux court',textContent:[av(e),grp(e)?chauds(c):c.size>1?'vous deux':c.size?(c.has(moi)?'toi, pour le moment':autre+' en a envie'):'',jour(e.date)?'la date proposée est passée':'',e.detail].filter(Boolean).join(' · ')}),...(grp(e)?ronds(c):[])),h))}));
+  if(!l.length)$('lEnvies').append(el('p',{className:'doux',textContent:filtre==='deux'&&QUI==='amis'?'Quand plus de la moitié du groupe met un cœur, l\'envie arrive ici.':filtre==='deux'?'Quand vous mettez un cœur tous les deux, l\'envie arrive ici.':pret.envies?'Rien ici pour le moment.':'Chargement.'}))}
 // Un cœur « à tester » et un cœur « on y retourne » sont deux choix différents
 const cleR=x=>x.id+(x.etat==='fait'?'-retour':'');
 // Remplit les cases vides à partir du nom. Seuls le nom et le lieu partent dans la recherche, jamais vos avis.
@@ -278,8 +278,8 @@ function restos(){
   $('cap').hidden=!lecteur||rEtat!=='envie';
   $('lRestos').replaceChildren(...ranger(l,e=>{const k=cleR(e),c=coeurs(k),f=e.etat==='fait',h=el('button',{className:'coeur'+(c.has(moi)?' moi':''),innerHTML:DESSIN,onclick:()=>aimer(k)});
     h.setAttribute('aria-pressed',c.has(moi));h.setAttribute('aria-label',(f?"J'y retournerais : ":"J'ai envie d'y aller : ")+e.nom);
-    const avis=c.size>1?(f?'à refaire, vous deux':'vous deux'):c.size?(c.has(moi)?(f?'tu y retournerais':'toi, pour le moment'):(f?autre+' y retournerait':autre+' en a envie')):'';
-    return el('div',{className:'envie resto'+(c.size>1?' deux':'')},el('div',{className:'haut'},el('button',{className:'txt lieuT',onclick:()=>ficheResto(e)},vignL(e),el('span',{},el('strong',{textContent:e.nom}),el('span',{className:'doux court',textContent:[e.cuisine,zone(e.lieu),f&&jour(e.date)&&jour(e.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}),avis].filter(Boolean).join(' · ')}),...(enCours.has(e.id)?[el('span',{textContent:'Recherche des infos…',style:'display:block'})]:[]),...(e.mot&&f?[el('span',{textContent:e.mot,style:'display:block;margin-top:4px'})]:[]))),h))}));
+    const avis=grp(e)?chauds(c,f):c.size>1?(f?'à refaire, vous deux':'vous deux'):c.size?(c.has(moi)?(f?'tu y retournerais':'toi, pour le moment'):(f?autre+' y retournerait':autre+' en a envie')):'';
+    return el('div',{className:'envie resto'+(oui(e,c)?' deux':'')},el('div',{className:'haut'},el('button',{className:'txt lieuT',onclick:()=>ficheResto(e)},vignL(e),el('span',{},el('strong',{textContent:e.nom}),el('span',{className:'doux court',textContent:[av(e),e.cuisine,zone(e.lieu),f&&jour(e.date)&&jour(e.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}),avis].filter(Boolean).join(' · ')}),...(enCours.has(e.id)?[el('span',{textContent:'Recherche des infos…',style:'display:block'})]:[]),...(e.mot&&f?[el('span',{textContent:e.mot,style:'display:block;margin-top:4px'})]:[]),...(grp(e)?ronds(c):[]))),h))}));
   if(!l.length)$('lRestos').append(el('p',{className:'doux',textContent:pret.restos?(rEtat==='fav'?'Mettez un cœur sur un lieu déjà fait : il arrive ici.':rEtat==='fait'?'Ajoutez les endroits où vous êtes déjà allés.':'Ajoutez les endroits qui vous font envie.'):'Chargement.'}))}
 $('rAutre').onclick=choisir;
 // Petits paysages dessinés, choisis d'après le nom du voyage
@@ -292,6 +292,7 @@ const PAYS=[
 [/argentin|boliv|patagon|chili|pérou/i,R('#ffb877')+O(86,54,22,'#fff0cf')+P('M90 120L150 74 172 84 196 24 212 58 226 34 246 78 276 62 340 120Z','#8a3a62')+P('M196 24L212 58 206 120H250L246 78 226 34 226 70Z','#6a2350')+P('M196 24L204 42 194 52 186 48Z','#fff')+P('M0 120Q100 100 200 116T400 108V150H0Z','#c9743d')+P('M0 134Q140 118 400 136V150H0Z','#a8562f')],
 [/finland|lapon|ruka/i,R('#ffd27a')+O(210,92,40,'#fff6d6')+P('M0 112Q110 74 220 104T400 88V150H0Z','#4f8a76')+P('M0 130Q160 104 400 126V150H0Z','#2b625a')+pin(48,134,44)+pin(78,138,32)+pin(330,132,50)+pin(362,136,34)+pin(300,136,28)],
 [/barcelon/i,R('#ffc58a')+O(252,46,22,'#fff0cf')+P('M0 122V92H40V80H84V98H116V86H142V122ZM232 122V90H262V78H300V96H340V84H400V122Z','#dd7f8d')+P('M146 122V74Q149 48 153 40Q157 48 160 74V122ZM166 122V58Q170 26 175 16Q180 26 184 58V122ZM190 122V58Q194 26 199 16Q204 26 208 58V122ZM214 122V74Q217 48 221 40Q225 48 228 74V122Z','#8a3a62')+P('M174 8H176V18H174ZM198 8H200V18H198ZM171 11H179V13H171ZM195 11H203V13H195Z','#ffc83a')+P('M140 122V96Q187 66 234 96V122Z','#6a2350')+P('M178 122V108Q187 96 196 108V122Z','#ffc58a')+R('#1f767b',120,30)],
+[/lisbon/i,R('#ffd9b8')+O(258,40,20,'#fff6d6')+P('M0 122V70H34V52H70V76H104V60H132V122ZM262 122V74H290V56H326V78H356V62H400V122Z','#dd7f8d')+P('M44 66H54V80H44ZM112 74H122V88H112ZM300 70H310V84H300ZM336 90H346V104H336ZM16 84H26V98H16Z','#8a3a62')+P('M0 30H400V31.6H0ZM196 31L204 31 210 50H190Z','#6a2350')+P('M150 56Q150 48 158 48H242Q250 48 250 56V62H150Z','#6a2350')+P('M153 62H247V116Q247 120 243 120H157Q153 120 153 116Z','#ffc83a')+P('M161 68H184V90H161ZM189 68H211V90H189ZM216 68H239V90H216Z','#4b1840')+P('M153 96H247V100H153Z','#fff0e6')+O(200,108,5,'#fff6d6')+R('#6a2350',120,14)+P('M0 127H400V129H0Z','#dd7f8d')+R('#1f767b',134,16)],
 [/berlin/i,R('#ffc58a')+O(98,62,24,'#fff0cf')+P('M0 122V84H44V98H82V74H128V122ZM250 122V92H292V70H334V88H372V78H400V122Z','#8a3a62')+P('M197 0H203L205 34H195ZM194 62H206L212 122H188Z','#3a1230')+O(200,48,17,'#e8476a')+P('M183 46H217V51H183Z','#3a1230')+R('#6a2350',116,12)+R('#1f767b',128,22)],
 [/techno|essen/i,R('#3a1230')+O(306,46,20,'#ffc83a')+P('M0 116H400V150H0Z','#1e0a19')+P('M40 116V84H120V96H160V116ZM250 116V88H372V116Z','#6a2350')+P('M168 116L196 34H212L240 116H230L204 44 178 116ZM182 82H226V88H182ZM174 104H234V110H174Z','#e8476a')+O(196,36,11,'#e8476a')+O(214,36,11,'#e8476a')+O(196,36,6,'#3a1230')+O(214,36,6,'#3a1230')],
 [/./,R('#f7a99b')+O(286,60,26,'#fff0cf')+P('M0 104Q100 64 200 96T400 78V150H0Z','#dd7f8d')+P('M0 126Q140 90 270 118T400 112V150H0Z','#8a3a62')+R('#1f7a7e',134,16)]];
@@ -323,7 +324,7 @@ const sansAn=d=>jour(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})
 const pvQuand=i=>jour(i.date)?jourLong({d:i.date,heure:i.heure}):jour(i.fin)?"Jusqu'au "+sansAn(i.fin):i.genre==='resto'?'Nouveau resto':'Quand vous voulez';
 let pvEnCours=false,pvEssaye=false;
 async function garder(w,k){if(!moi)return toast('Connecte-toi à Claude pour mettre un cœur.');
-  const i=w.idees[k],re=i.genre==='resto',id=`pv-${w.id}-${k}`,c=re?'restos':'envies',base={lien:https(i.lien),cree:Date.now(),par:monNom};
+  const i=w.idees[k],re=i.genre==='resto',id=`pv-${w.id}-${k}`,c=re?'restos':'envies',base={avec:w.avec||'',lien:https(i.lien),cree:Date.now(),par:monNom};
   const x=re?{...base,nom:i.nom,cuisine:i.cuisine||'',lieu:i.lieu||'',infos:i.detail||'',type:'resto',etat:'envie',date:'',mot:'',tente:true}:{...base,titre:i.titre||'découvrait '+i.nom,court:i.nom,humeur:'sortie',date:i.date||'',heure:i.heure||'',detail:[i.lieu,jour(i.date)||!jour(i.fin)?'':"Jusqu'au "+sansAn(i.fin),i.detail].filter(Boolean).map(t=>t.replace(/\.$/,'')).join('. ')+'.',reserve:''};
   if(!await sauver(c,id,x))return;
   const marque=v=>{const a=D.pourvous.find(q=>q.id===w.id)||w;return sauver('pourvous',w.id,{...sans(a),idees:a.idees.map((q,n)=>n===k?{...q,pris:v}:q)})},co='coeurs/'+id+'--'+moi;
@@ -365,7 +366,7 @@ function voyages(){
   const l=D.voyages.filter(q=>!q.fini).sort((a,b)=>(a.cote?1:0)-(b.cote?1:0)||(a.depart?0:1)-(b.depart?0:1)||(a.depart<b.depart?-1:a.depart>b.depart?1:0)||(a.ordre||99)-(b.ordre||99)),v=l.find(q=>q.id===voyOuv);
   $('vTete').hidden=!!v;if(v)return $('lVoyages').replaceChildren(pageVoyage(v));
   const vus=l.filter(q=>!q.cote),cotes=l.filter(q=>q.cote),une=vus[0],qd=q=>enCours.has(q.id)?'Recherche des infos…':jour(q.depart)?quandV(q)+(reste(q.depart)>0?', '+dans(reste(q.depart)).toLowerCase():''):'';
-  const carte=(q,g)=>el('button',{className:'vc'+(g?' une':''),onclick:()=>voirVoyage(q.id)},paysage(q.nom),el('span',{},el('strong',{textContent:q.nom}),qd(q)||(g?'Un jour':'')));
+  const carte=(q,g)=>el('button',{className:'vc'+(g?' une':''),onclick:()=>voirVoyage(q.id)},paysage(q.nom),el('span',{},el('strong',{textContent:q.nom}),[av(q),qd(q)||(g?'Un jour':'')].filter(Boolean).join(' · ')));
   const grille=(t,p,a)=>a.length?[el('div',{className:'sec'},el('h3',{textContent:t}),...(p?[el('p',{className:'doux',textContent:p})]:[])),el('div',{className:'duo'},...a.map(q=>carte(q)))]:[];
   $('lVoyages').replaceChildren(...(une?[carte(une,true)]:[]),...(vus.length>1||cotes.length?[el('div',{className:'feuille rose'},...grille('Et aussi','',vus.slice(1)),...grille('De côté',autre+" ne les voit pas dans l'app.",cotes))]:[]));
   if(!l.length)$('lVoyages').append(el('p',{className:'doux',style:'margin-top:18px',textContent:pret.voyages?'Aucun voyage prévu. Ajoutez le premier.':'Chargement.'}))}
@@ -373,13 +374,13 @@ function pageVoyage(v){const et=D.etapes.filter(x=>x.voyage===v.id).sort((a,b)=>
   if(https(v.lien))A.push(el('a',{textContent:'Voir le site',href:v.lien,target:'_blank',rel:'noopener'}));
   if(cherche&&!v.infos)A.push(el('button',{textContent:enCours.has(v.id)?'Recherche…':'Trouver les infos',disabled:enCours.has(v.id),onclick:()=>completerVoyage(v.id,v)}));
   A.push(lienWa(waVoyage(v)));
-  if(monNom)A.push(el('button',{className:v.cote?'fort':'',textContent:v.cote?'Montrer à '+autre:'Mettre de côté',async onclick(){if(await sauver('voyages',v.id,{...sans(v),cote:v.cote?'':monNom,...(v.cote?{montre:Date.now(),par:monNom}:{})}))toast(v.cote?autre+' peut maintenant voir ce voyage.':"Mis de côté. Toi seul le vois dans l'app.",()=>sauver('voyages',v.id,sans(v)))}}));
+  if(monNom&&!grp(v))A.push(el('button',{className:v.cote?'fort':'',textContent:v.cote?'Montrer à '+autre:'Mettre de côté',async onclick(){if(await sauver('voyages',v.id,{...sans(v),cote:v.cote?'':monNom,...(v.cote?{montre:Date.now(),par:monNom}:{})}))toast(v.cote?autre+' peut maintenant voir ce voyage.':"Mis de côté. Toi seul le vois dans l'app.",()=>sauver('voyages',v.id,sans(v)))}}));
   const coche=x=>{const i=el('input',{type:'checkbox',checked:!!x.ok,async onchange(){if(!await sauver('etapes',x.id,{...sans(x),ok:this.checked}))this.checked=!this.checked}});i.setAttribute('aria-label',x.texte);return el('div',{className:'pas'+(x.ok?' ok':'')},i,el('button',{onclick:()=>ouvrir('etapes',x)},x.texte,...(x.detail?[el('span',{className:'doux',textContent:x.detail})]:[])))};
   const plus=(t,q)=>el('button',{className:'petit',textContent:t,onclick:()=>ouvrir('etapes',{voyage:v.id,type:q})}),prep=el('details',{open:prepOuv,ontoggle(){prepOuv=this.open}},el('summary',{textContent:'Préparatifs'}),el('h4',{textContent:'À réserver'}),...de('resa').map(coche),plus('Ajouter','resa'),el('h4',{textContent:'Dans la valise'}),...de('valise').map(coche),plus('Ajouter','valise'));
   return el('div',{className:'vp'},el('div',{className:'rang entre'},el('button',{textContent:'Retour',onclick(){voyOuv=null;voyages();scrollTo(0,0)}}),el('button',{textContent:'Modifier',onclick:()=>ouvrir('voyages',v)})),paysage(v.nom),
     el('h2',{textContent:v.nom}),el('p',{style:'margin-top:6px;font-weight:600',textContent:jour(v.depart)?quandV(v)+(reste(v.depart)>0?', '+dans(reste(v.depart)).toLowerCase():''):'Un jour'}),
     ...[v.lieu,v.mot,v.infos].filter(Boolean).map(t=>el('p',{className:t===v.mot?'':'doux',textContent:t,style:'margin-top:8px;white-space:pre-wrap'})),...(jour(v.depart)?[]:[el('div',{className:'rang',style:'margin-top:14px'},el('button',{className:'fort',textContent:'Choisir une date',onclick:()=>ouvrir('voyages',v)}))]),
-    el('div',{className:'feuille rose'},el('h3',{textContent:'Nos idées là-bas'}),...de('faire').map(x=>el('button',{className:'idee',onclick:()=>ouvrir('etapes',x)},x.texte,...(x.detail?[el('span',{className:'doux',textContent:x.detail})]:[]))),el('button',{textContent:'Ajouter une idée',onclick:()=>ouvrir('etapes',{voyage:v.id,type:'faire'})}),
+    ...(grp(v)?[carteComptes(v)]:[]),el('div',{className:'feuille rose'},el('h3',{textContent:'Nos idées là-bas'}),...de('faire').map(x=>el('button',{className:'idee',onclick:()=>ouvrir('etapes',x)},x.texte,...(x.detail?[el('span',{className:'doux',textContent:x.detail})]:[]))),el('button',{textContent:'Ajouter une idée',onclick:()=>ouvrir('etapes',{voyage:v.id,type:'faire'})}),
     prep,el('div',{className:'acts'},...A)))}
 const photos=s=>(Array.isArray(s.photos)?s.photos:s.photo?[s.photo]:[]).filter(p=>/^[\w-]+$/.test(p));
 const bande=()=>document.querySelector('#vis .bande');
@@ -399,7 +400,7 @@ const vignette=(p,alt,f)=>el('button',{onclick:f},el('img',{src:IMG(p),alt,loadi
 function souvenirs(){
   const faits=D.restos.filter(x=>x.etat==='fait'),lus=MOTS?D.mots.filter(m=>m.lu):[];
   // On ne redessine que si quelque chose a changé, pour que les photos ne clignotent pas
-  const cle=JSON.stringify([D.souvenirs,D.phrases,faits,lus,album,sFiltre,autre,moi,!!assets,pret.souvenirs]);if(cle===sCle)return;sCle=cle;cartesRecap();carteLivre();
+  const cle=JSON.stringify([D.souvenirs,D.phrases,faits,lus,album,sFiltre,autre,moi,!!assets,pret.souvenirs,QUI,D.depenses]);if(cle===sCle)return;sCle=cle;cartesRecap();carteLivre();
   const x=album&&D.souvenirs.find(q=>q.id===album);if(album&&!x&&pret.souvenirs)album=null;
   $('album').hidden=!x;$('sListe').hidden=!!x;if(x)return pageAlbum(x);
   const tot=D.souvenirs.reduce((n,q)=>n+photos(q).length,0);
@@ -412,11 +413,11 @@ function souvenirs(){
   L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);let mois=null;
   $('lSouvenirs').replaceChildren(...L.flatMap(({d,q,resto,m})=>{const j=jour(d),t=j?maj(j.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})):'Sans date',h=t!==mois?[el('h3',{className:'mois',textContent:t})]:[];mois=t;
     if(m)return [...h,el('div',{className:'phrase'},el('b',{textContent:(m.de===moi?'De toi':'De '+autre)+', le '+j.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}),m.texte)];
-    if(resto)return [...h,el('button',{className:'souv',onclick(){rEtat='fait';restos();aller('restos')}},vignL(resto),el('span',{},el('strong',{textContent:resto.nom}),el('span',{className:'doux',textContent:[dit(d),resto.cuisine].filter(Boolean).join(' · ')}),...(resto.mot?[el('span',{className:'deb',textContent:resto.mot})]:[])))];
+    if(resto)return [...h,el('button',{className:'souv',onclick(){rEtat='fait';restos();aller('restos')}},vignL(resto),el('span',{},el('strong',{textContent:resto.nom}),el('span',{className:'doux',textContent:[av(resto),dit(d),resto.cuisine].filter(Boolean).join(' · ')}),...(resto.mot?[el('span',{className:'deb',textContent:resto.mot})]:[])))];
     const p=photos(q);
     if(sFiltre==='photos')return [...h,el('p',{className:'doux',textContent:q.titre+', '+nb(p.length,'photo'),style:'margin:0 0 8px'}),el('div',{className:'grille',style:'margin-bottom:16px'},...p.map((f,k)=>vignette(mini(q,f),`${q.titre}, photo ${k+1}`,()=>voir(p,k,q.id))))];
     const n=D.phrases.filter(f=>f.souv===q.id).length;
-    return [...h,el('button',{className:'souv',onclick(){album=q.id;souvenirs();scrollTo(0,0)}},p.length?el('img',{src:IMG(mini(q,couv(q))),alt:'',loading:'lazy',decoding:'async'}):dessinSouv(q),el('span',{},el('strong',{textContent:q.titre}),el('span',{className:'doux',textContent:periode(q)}),el('span',{className:'doux',textContent:[p.length&&nb(p.length,'photo'),n&&nb(n,'phrase')].filter(Boolean).join(', ')}),...(q.mot?[el('span',{className:'deb',textContent:q.mot})]:[])))]}));
+    return [...h,el('button',{className:'souv',onclick(){album=q.id;souvenirs();scrollTo(0,0)}},p.length?el('img',{src:IMG(mini(q,couv(q))),alt:'',loading:'lazy',decoding:'async'}):dessinSouv(q),el('span',{},el('strong',{textContent:q.titre}),el('span',{className:'doux',textContent:[av(q),periode(q)].filter(Boolean).join(' · ')}),el('span',{className:'doux',textContent:[p.length&&nb(p.length,'photo'),n&&nb(n,'phrase')].filter(Boolean).join(', ')}),...(q.mot?[el('span',{className:'deb',textContent:q.mot})]:[])))]}));
   if(sFiltre==='photos'&&assets&&pret.souvenirs)$('lSouvenirs').prepend(el('button',{className:'ajph',id:'gPlus',textContent:'Ajouter des photos',onclick:()=>$('aPhotos').click()}));
   if(!L.length)$('lSouvenirs').append(el('p',{className:'doux',style:'margin-top:18px',textContent:!pret.souvenirs?'Chargement.':{tout:'Vos sorties passées arriveront ici.',photos:'Pas encore de photo.',restos:'Vos lieux déjà faits arriveront ici.',mots:'Vos petits mots arriveront ici une fois lus.'}[sFiltre]}))}
 // ---- Récap du mois et de l'année : rien à remplir, tout vient des souvenirs et des restos déjà faits
@@ -435,22 +436,22 @@ const nomP=p=>p.length===4?p:maj(new Date(+p.slice(0,4),+p.slice(5)-1,1).toLocal
 function cartesRecap(){const dates=[...D.souvenirs,...D.restos.filter(x=>x.etat==='fait')].filter(x=>jour(x.date)&&reste(x.date)<=0).map(x=>x.date),compte=n=>{const m={};for(const d of dates){const k=d.slice(0,n);m[k]=(m[k]||0)+1}return m},an=compte(4),mo=compte(7);
   const L=[...Object.keys(an).filter(k=>an[k]>2).sort().reverse().slice(0,2),...Object.keys(mo).filter(k=>mo[k]>1).sort().reverse().slice(0,12)],T=['prune','rose','jaune','mer'];let i=0;
   $('recaps').replaceChildren(...L.map(p=>{const a=p.length===4,b=bilan(p),q=[...b.S].reverse().find(x=>ailleurs(x))||b.S.at(-1),n=b.S.length+b.R.length,c=teinte(el('button',{className:'rc'+(a?' an':''),onclick:()=>ouvrirRecap(p)}),a?'mer':T[i++%4]);
-    const im=a?image(PAYS[0][1]).firstChild:q?dessinSouv(q):image(SCENES.table).firstChild;c.append(el('span',{},el('strong',{textContent:nomP(p)}),a?`Votre année à deux, ${nb(n,'moment')}`:nb(n,'moment')),im);c.setAttribute('aria-label','Récap '+nomP(p));return c}))}
+    const im=a?image(PAYS[0][1]).firstChild:q?dessinSouv(q):image(SCENES.table).firstChild;c.append(el('span',{},el('strong',{textContent:nomP(p)}),a?`Votre année${ens()}, ${nb(n,'moment')}`:nb(n,'moment')),im);c.setAttribute('aria-label','Récap '+nomP(p));return c}))}
 let rcL=[],rcI=0,rcRaf=0;
 function pagesRecap(p){const {S,R}=bilan(p),V=S.map(q=>({q,d:ailleurs(q)})).filter(x=>x.d),reste1=S.filter(q=>!V.some(v=>v.q===q)),g=q=>genreDe(q.titre)||genreDe([q.lieu,q.infos].join(' ')),de=(...k)=>reste1.filter(q=>k.includes(g(q)));
   const clubs=R.filter(q=>typeL(q)==='club'),danse=[...de('club'),...clubs.map(q=>({titre:q.nom}))],tables=R.filter(q=>['resto','bar','cafe'].includes(typeL(q))),vu=[...de('scene','expo'),...R.filter(q=>!tables.includes(q)&&!clubs.includes(q)).map(q=>({titre:q.nom}))],air=de('nature','detente'),ph=S.flatMap(photos),km=Math.round(V.reduce((n,x)=>n+2*Math.max(...x.d.map(kmParis)),0)/10)*10,pays=[...new Set(V.flatMap(x=>x.d.map(y=>y.pays)))],cont=[...new Set(V.flatMap(x=>x.d.map(y=>y.cont)))],jv=V.reduce((n,x)=>n+dure(x.q),0),N=S.length+R.length;
-  const noms=l=>l.slice(0,4).join(', ')+(l.length>4?` et ${nb(l.length-4,'autre')}`:''),pl=(n,a,b)=>n>1?b:a,L=[],an=p.length===4,som=[];
+  const noms1=l=>l.slice(0,4).join(', ')+(l.length>4?` et ${nb(l.length-4,'autre')}`:''),pl=(n,a,b)=>n>1?b:a,L=[],an=p.length===4,som=[];
   const page=(f,n,t,l,d)=>{L.push({f,n,t,l,d})};
-  L.push({f:'nuit',titre:an?p:nomP(p),t:an?'Votre année à deux':'Votre mois à deux',d:PAYS[0][1]});
-  page('mer',N,pl(N,'moment à deux','moments à deux'),noms([...S.map(q=>q.titre),...R.map(q=>q.nom)]),SCENES.detente);
-  if(tables.length){page('rose',tables.length,pl(tables.length,'nouvelle table','nouvelles tables'),noms(tables.map(q=>q.nom)),SCENES.table.replace(/<g transform.*?<\/g>/g,''));som.push([tables.length,pl(tables.length,'resto','restos')])}
-  if(danse.length){page('prune',danse.length,pl(danse.length,'nuit à danser','nuits à danser'),noms(danse.map(q=>q.titre)),SCENES.club);som.push([danse.length,pl(danse.length,'nuit à danser','nuits à danser')])}
-  if(vu.length){page('jaune',vu.length,pl(vu.length,'découverte','découvertes'),noms(vu.map(q=>q.titre)),g(vu.at(-1))==='scene'?SCENES.scene:SCENES.expo);som.push([vu.length,pl(vu.length,'découverte','découvertes')])}
-  if(air.length){page('rose',air.length,pl(air.length,'échappée pour souffler','échappées pour souffler'),noms(air.map(q=>q.titre)),g(air.at(-1))==='nature'?SCENES.nature:SCENES.detente);som.push([air.length,pl(air.length,'échappée','échappées')])}
+  L.push({f:'nuit',titre:an?p:nomP(p),t:(an?'Votre année':'Votre mois')+ens(),d:PAYS[0][1]});
+  page('mer',N,pl(N,'moment','moments')+ens(),noms1([...S.map(q=>q.titre),...R.map(q=>q.nom)]),SCENES.detente);
+  if(tables.length){page('rose',tables.length,pl(tables.length,'nouvelle table','nouvelles tables'),noms1(tables.map(q=>q.nom)),SCENES.table.replace(/<g transform.*?<\/g>/g,''));som.push([tables.length,pl(tables.length,'resto','restos')])}
+  if(danse.length){page('prune',danse.length,pl(danse.length,'nuit à danser','nuits à danser'),noms1(danse.map(q=>q.titre)),SCENES.club);som.push([danse.length,pl(danse.length,'nuit à danser','nuits à danser')])}
+  if(vu.length){page('jaune',vu.length,pl(vu.length,'découverte','découvertes'),noms1(vu.map(q=>q.titre)),g(vu.at(-1))==='scene'?SCENES.scene:SCENES.expo);som.push([vu.length,pl(vu.length,'découverte','découvertes')])}
+  if(air.length){page('rose',air.length,pl(air.length,'échappée pour souffler','échappées pour souffler'),noms1(air.map(q=>q.titre)),g(air.at(-1))==='nature'?SCENES.nature:SCENES.detente);som.push([air.length,pl(air.length,'échappée','échappées')])}
   if(V.length){const loin=[...V].sort((a,b)=>Math.max(...b.d.map(kmParis))-Math.max(...a.d.map(kmParis)))[0].q;
-    page('mer',km,"km aller-retour, à vol d'oiseau",[noms(V.map(x=>x.q.titre)),[nb(pays.length,'pays').replace('payss','pays'),nb(cont.length,'continent'),nb(jv,'jour')+' ailleurs'].join(', ')].join('\n'),(PAYS.find(([q])=>q.test(loin.titre))||PAYS.at(-1))[1]);som.push([km.toLocaleString('fr-FR'),'km, '+(pays.length>1?pays.length+' pays':pays[0])])}
+    page('mer',km,"km aller-retour, à vol d'oiseau",[noms1(V.map(x=>x.q.titre)),[nb(pays.length,'pays').replace('payss','pays'),nb(cont.length,'continent'),nb(jv,'jour')+' ailleurs'].join(', ')].join('\n'),(PAYS.find(([q])=>q.test(loin.titre))||PAYS.at(-1))[1]);som.push([km.toLocaleString('fr-FR'),'km, '+(pays.length>1?pays.length+' pays':pays[0])])}
   if(ph.length){L.push({f:'nuit',n:ph.length,t:pl(ph.length,'photo gardée','photos gardées'),ph});som.push([ph.length,pl(ph.length,'photo','photos')])}
-  L.push({f:'prune',fin:true,t:an?'Votre '+p+' à deux':nomP(p)+' à deux',som:[[N,pl(N,'moment à deux','moments à deux')],...som],p,photos:[...new Set([...S.filter(q=>photos(q).length).reverse().map(couv),...ph])].slice(0,8),d:V.length?(PAYS.find(([q])=>q.test(V.at(-1).q.titre))||PAYS[0])[1]:S.length?dessinSouv(S.at(-1)).innerHTML:SCENES.table});return L}
+  L.push({f:'prune',fin:true,t:(an?'Votre '+p:nomP(p))+ens(),som:[[N,pl(N,'moment','moments')+ens()],...som],p,photos:[...new Set([...S.filter(q=>photos(q).length).reverse().map(couv),...ph])].slice(0,8),d:V.length?(PAYS.find(([q])=>q.test(V.at(-1).q.titre))||PAYS[0])[1]:S.length?dessinSouv(S.at(-1)).innerHTML:SCENES.table});return L}
 // Carte à partager : une image au format story, dessinée dans le téléphone. Rien n'est envoyé tant que tu ne partages pas.
 let telech=null,cartePh=-1;
 function peindre(c,noeud){for(const n of noeud.children){const g=k=>n.getAttribute(k),t=n.localName;c.save();
@@ -467,10 +468,10 @@ async function dessinerCarte(x,photo){const L=1080,H=1920,HH=800,v=el('canvas',{
   const T=(t,px,py,f,col,al)=>{c.font=f;c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,px,py)},tient=(t,max,px,poids,fam)=>{do{c.font=`${poids} ${px}px ${fam}`;px-=2}while(c.measureText(t).width>max&&px>24);return c.font};
   c.textBaseline='alphabetic';const G='Gabarito, sans-serif',B='Figtree, sans-serif',gr=x.p.length===4?x.p:nomP(x.p);
   T(gr,72,1010,tient(gr,936,x.p.length===4?230:170,700,G),'#fdeae5');
-  T(x.p.length===4?'Notre année à deux':'Notre mois à deux',78,1082,`600 50px ${G}`,'#f3a9b4');
+  T((x.p.length===4?'Notre année':'Notre mois')+ens(),78,1082,`600 50px ${G}`,'#f3a9b4');
   const S=x.som.slice(0,6),li=Math.ceil(S.length/2),pas=li>2?212:250;let y=1240+(li<3?30:0);
   S.forEach(([n,t],k)=>{const px=k%2?566:78,py=y+Math.floor(k/2)*pas;T(String(n),px-4,py,tient(String(n),430,128,700,G),'#ffc83a');T(t,px,py+54,tient(t,430,38,500,B),'#fdeae5')});
-  T(NOMS.join(' et '),78,1846,`600 40px ${G}`,'#fdeae5');T('Et si on…',L-78,1846,`600 40px ${G}`,'#d3a9bf','right');return v}
+  T(noms(),78,1846,`600 ${QUI==='amis'?34:40}px ${G}`,'#fdeae5');T('Et si on…',L-78,1846,`600 40px ${G}`,'#d3a9bf','right');return v}
 function pageCarte(x,z){const ph=x.photos||[],im=el('img',{className:'carteI',alt:`${x.t} : ${x.som.map(([n,t])=>n+' '+t).join(', ')}`}),info=el('p',{className:'rcInfo'}),nom='et-si-on-'+x.p+'.png';let blob=null,tour=0;
   const part=el('button',{className:'fort',textContent:'Partager',hidden:true}),enr=el('button',{textContent:"Enregistrer l'image",hidden:true}),mode=el('button',{hidden:!ph.length});
   const refaire=async()=>{const n=++tour;mode.textContent=cartePh<0?'Avec photo':cartePh+1<ph.length?'Autre photo':'Dessin';
@@ -502,8 +503,8 @@ async function situer(){if(situes||!sample||!db||!pret.souvenirs)return;situes=t
 function pageAlbum(x){const p=photos(x),a=D.phrases.filter(f=>f.souv===x.id),mienne=a.find(f=>f.qui===moi),l=[...D.souvenirs].sort((a,b)=>(a.date||'')<(b.date||'')?-1:1),k=l.findIndex(q=>q.id===x.id),va=(q,t)=>q?[el('button',{textContent:t+q.titre,onclick(){album=q.id;souvenirs();scrollTo(0,0)}})]:[];
   $('album').replaceChildren(el('div',{className:'rang entre'},el('button',{textContent:'Retour',onclick(){album=null;souvenirs();scrollTo(0,0)}}),el('button',{textContent:'Modifier',onclick:()=>ouvrir('souvenirs',x)})),
     ...(p.length?[]:[dessinSouv(x)]),el('h2',{textContent:x.titre}),el('p',{className:'doux',textContent:[periode(x),x.lieu].filter(Boolean).join(' · ')}),...(x.mot?[el('p',{textContent:x.mot,style:'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere'})]:[]),...(x.infos?[el('p',{className:'doux',textContent:x.infos,style:'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere'})]:[]),...(https(x.lien)?[el('div',{className:'rang',style:'margin-top:14px'},el('a',{className:'lien',style:'background:var(--carte)',textContent:'Voir la page',href:x.lien,target:'_blank',rel:'noopener'}))]:[]),
-    el('h3',{textContent:p.length?nb(p.length,'photo'):'Photos'}),el('div',{className:'grille'},...p.map((f,k)=>vignette(mini(x,f),`${x.titre}, photo ${k+1}`,()=>voir(p,k,x.id))),...(assets?[el('button',{className:'plus',id:'aPlus',textContent:'Ajouter des photos',onclick:()=>$('aPhotos').click()})]:[])),...(livres().some(l=>l.cle===x.id)?[el('button',{className:'fort',style:'margin-top:16px;width:100%;min-height:50px;border-radius:16px',textContent:'En faire un livre',onclick:()=>ouvrirLivre(x.id)})]:[]),
-    el('div',{className:'feuille rose'},el('h3',{textContent:"Ce qu'on en garde"}),...a.filter(f=>f.qui!==moi).map(f=>el('div',{className:'phrase'},el('b',{textContent:autre}),f.texte)),
+    el('h3',{textContent:p.length?nb(p.length,'photo'):'Photos'}),el('div',{className:'grille'},...p.map((f,k)=>vignette(mini(x,f),`${x.titre}, photo ${k+1}`,()=>voir(p,k,x.id))),...(assets?[el('button',{className:'plus',id:'aPlus',textContent:'Ajouter des photos',onclick:()=>$('aPhotos').click()})]:[])),...(grp(x)&&(depensesDe(x).length||reste(x.date)>-60)?[carteComptes(x)]:[]),...(livres().some(l=>l.cle===x.id)?[el('button',{className:'fort',style:'margin-top:16px;width:100%;min-height:50px;border-radius:16px',textContent:'En faire un livre',onclick:()=>ouvrirLivre(x.id)})]:[]),
+    el('div',{className:'feuille rose'},el('h3',{textContent:"Ce qu'on en garde"}),...a.filter(f=>f.qui!==moi).map(f=>el('div',{className:'phrase'},el('b',{textContent:BANDE[f.qui]||autre}),f.texte)),
     ...(mienne?[el('button',{className:'phrase',onclick:()=>ouvrir('phrases',mienne)},el('b',{textContent:'Toi'}),mienne.texte)]:moi?[el('button',{textContent:'Écrire ce que tu en gardes',onclick:()=>ouvrir('phrases',{souv:x.id})})]:[]),
     el('div',{className:'rang entre',style:'margin-top:30px'},...va(l[k-1],'Avant : '),...va(l[k+1],'Après : '))))}
 // Depuis un souvenir, les photos y vont tout de suite. Depuis la galerie, on demande lequel après les avoir choisies.
@@ -523,16 +524,16 @@ const F={partages:['une découverte',[{n:'titre',t:'Quoi ?',r:1,p:'Le titre suff
 avis:['ton avis',[{n:'note',t:'Alors ?',o:NOTE},{n:'texte',t:'Un mot (facultatif)',y:'zone'}]],
 phrases:['ce que tu en gardes',[{n:'texte',t:'Ton souvenir à toi',y:'zone',r:1,p:'Un détail, un fou rire, un endroit'}]],
 mots:['un petit mot',[{n:'texte',t:'Ton mot',y:'zone',r:1,p:"L'autre le découvrira en ouvrant l'app"}]],
-sorties:['une sortie',[{n:'court',t:'Quoi ?',p:'Concert, balade, expo',r:1},{n:'date',t:'Date',y:'date'},{n:'heure',t:'Heure',p:'19 h 30'},{n:'reserve',t:'C\'est décidé ?',o:{'':'Pas encore, à décider ensemble','1':'Oui, c\'est prévu'}},{n:'detail',t:'Un détail (facultatif)',p:'Où, prix, avec qui'},{n:'lien',t:'Lien (facultatif)',y:'url',p:'https://'}]],
-envies:['une envie',[{n:'titre',t:'Et si on…',p:'allait voir la mer',r:1},hum,{n:'detail',t:'Un détail (facultatif)',p:'Où, avec qui'},{n:'lien',t:'Lien (facultatif)',y:'url',p:'https://'}]],
-restos:['un lieu',[{n:'nom',t:'Nom',r:1,p:'Le nom suffit'},{n:'lieu',t:'Ville ou quartier (si le nom est courant)',p:'Paris 8e'},{n:'etat',t:'On y est déjà allés ?',o:{envie:'Pas encore, à tester',fait:'Oui'}},{n:'date',t:'Date (faite ou prévue)',y:'date'},{n:'mot',t:'Votre avis (facultatif)',y:'zone',p:'Ce qu\'on a pris, ce qu\'on a aimé'},{n:'type',t:"C'est",o:{'':"L'app trouve",resto:'Resto',bar:'Bar',cafe:'Café',club:'Club',detente:'Spa, bien-être',culture:'Expo, musée, spectacle',nature:'Parc, nature',autre:'Autre'},x:1},{n:'cuisine',t:'Cuisine ou genre',x:1},{n:'infos',t:'Infos pratiques',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]],
-voyages:['un voyage',[{n:'nom',t:'Où, ou quel festival ?',r:1,p:'Le nom suffit'},{n:'depart',t:'Départ',y:'date'},{n:'retour',t:'Retour',y:'date'},{n:'mot',t:'Un mot (facultatif)',y:'zone'},{n:'lieu',t:'Lieu',x:1},{n:'infos',t:'Infos pratiques',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]],
+sorties:['une sortie',[{n:'court',t:'Quoi ?',p:'Concert, balade, expo',r:1},{n:'date',t:'Date',y:'date'},{n:'heure',t:'Heure',p:'19 h 30'},{n:'reserve',t:'C\'est décidé ?',o:{'':'Pas encore, à décider ensemble','1':'Oui, c\'est prévu'}},{n:'avec',t:'Avec qui ?',o:{'':'À deux',amis:'Les amis'}},{n:'detail',t:'Un détail (facultatif)',p:'Où, prix, avec qui'},{n:'lien',t:'Lien (facultatif)',y:'url',p:'https://'}]],
+envies:['une envie',[{n:'titre',t:'Et si on…',p:'allait voir la mer',r:1},hum,{n:'avec',t:'Avec qui ?',o:{'':'À deux',amis:'Les amis'}},{n:'detail',t:'Un détail (facultatif)',p:'Où, avec qui'},{n:'lien',t:'Lien (facultatif)',y:'url',p:'https://'}]],
+restos:['un lieu',[{n:'nom',t:'Nom',r:1,p:'Le nom suffit'},{n:'lieu',t:'Ville ou quartier (si le nom est courant)',p:'Paris 8e'},{n:'etat',t:'On y est déjà allés ?',o:{envie:'Pas encore, à tester',fait:'Oui'}},{n:'date',t:'Date (faite ou prévue)',y:'date'},{n:'avec',t:'Avec qui ?',o:{'':'À deux',amis:'Les amis'}},{n:'mot',t:'Votre avis (facultatif)',y:'zone',p:'Ce qu\'on a pris, ce qu\'on a aimé'},{n:'type',t:"C'est",o:{'':"L'app trouve",resto:'Resto',bar:'Bar',cafe:'Café',club:'Club',detente:'Spa, bien-être',culture:'Expo, musée, spectacle',nature:'Parc, nature',autre:'Autre'},x:1},{n:'cuisine',t:'Cuisine ou genre',x:1},{n:'infos',t:'Infos pratiques',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]],
+voyages:['un voyage',[{n:'nom',t:'Où, ou quel festival ?',r:1,p:'Le nom suffit'},{n:'depart',t:'Départ',y:'date'},{n:'retour',t:'Retour',y:'date'},{n:'avec',t:'Avec qui ?',o:{'':'À deux',amis:'Les amis'}},{n:'mot',t:'Un mot (facultatif)',y:'zone'},{n:'lieu',t:'Lieu',x:1},{n:'infos',t:'Infos pratiques',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]],
 etapes:['une ligne',[{n:'texte',t:'Quoi ?',r:1},{n:'detail',t:'Un détail (facultatif)',y:'zone'}]],
-souvenirs:['un souvenir',[{n:'titre',t:'Titre',r:1},{n:'date',t:'Date',y:'date'},{n:'fin',t:"Jusqu'au (si plusieurs jours)",y:'date'},{n:'photo',t:'Photos (tu peux en choisir plusieurs)',y:'file'},{n:'mot',t:'Une phrase',y:'zone'},{n:'lieu',t:'Lieu',x:1},{n:'infos',t:'Infos',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]]};
+souvenirs:['un souvenir',[{n:'titre',t:'Titre',r:1},{n:'date',t:'Date',y:'date'},{n:'fin',t:"Jusqu'au (si plusieurs jours)",y:'date'},{n:'photo',t:'Photos (tu peux en choisir plusieurs)',y:'file'},{n:'avec',t:'Avec qui ?',o:{'':'À deux',amis:'Les amis'}},{n:'mot',t:'Une phrase',y:'zone'},{n:'lieu',t:'Lieu',x:1},{n:'infos',t:'Infos',y:'zone',x:1},{n:'lien',t:'Lien',y:'url',p:'https://',x:1}]]};
 function ouvrir(c,d={},valeurs){forme={c,d};$('fTitre').textContent=c==='phrases'?'Ce que tu en gardes':c==='avis'?'Ton avis':(d.id?'Modifier ':'Ajouter ')+F[c][0];$('fErr').textContent='';$('fSuppr').hidden=!d.id;
   $('champs').replaceChildren(...F[c][1].map(f=>{let i;const v=valeurs?.[f.n]??d[f.n];
     if(f.o)i=el('select',{},...Object.entries(f.o).map(([k,t])=>el('option',{value:k,textContent:t})));else i=f.y==='zone'?el('textarea',{rows:3}):el('input',{type:f.y||'text'});
-    i.id='f-'+f.n;if(f.p)i.placeholder=f.p;if(f.y==='file'){i.accept='image/jpeg,image/png,image/webp';i.multiple=true;i.disabled=!assets}else i.value=f.n==='reserve'?(v?'1':''):v??(f.n==='genre'?(pFiltre in GENRE?pFiltre:'film'):f.n==='note'?'adore':f.n==='humeur'?humeur:f.n==='etat'?(rEtat==='envie'?'envie':'fait'):'');
+    i.id='f-'+f.n;if(f.p)i.placeholder=f.p;if(f.y==='file'){i.accept='image/jpeg,image/png,image/webp';i.multiple=true;i.disabled=!assets}else i.value=f.n==='reserve'?(v?'1':''):v??(f.n==='genre'?(pFiltre in GENRE?pFiltre:'film'):f.n==='note'?'adore':f.n==='avec'?(QUI==='amis'?'amis':''):f.n==='humeur'?humeur:f.n==='etat'?(rEtat==='envie'?'envie':'fait'):'');
     return el('label',{},f.t,i)}));
   if(c==='souvenirs'){$('f-photo').parentElement.after(el('div',{id:'gere',className:'gere'}));gerer()}
   const plus=F[c][1].filter(f=>f.x).map(f=>$('f-'+f.n).parentElement);
@@ -552,7 +553,7 @@ $('form').onsubmit=async ev=>{ev.preventDefault();const fm=forme,{c,d}=fm,n={...
       fm.d={...d,photos:ids,minis};n.minis=minis;$('f-photo').value='';gerer();n.photos=ids;delete n.photo;
       if(rate){$('fErr').textContent=`${rate} photo${rate>1?'s ne sont pas passées':" n'est pas passée"}. Réessaie en JPEG, ou enregistre sans.`;return}}
     if(!d.id){n.cree=Date.now();if(monNom)n.par=monNom}if(c==='restos'||c==='voyages'&&!n.infos)n.tente=false;if(c==='souvenirs'&&d.id&&d.titre!==n.titre)n.tente=false;if(c==='phrases'||c==='avis')n.qui=moi;if(c==='partages'){if(!d.id)n.par=monNom;n.tente=false}if(c==='mots'&&!d.id){n.de=moi;n.lu=false}
-    const id=d.id||(c==='phrases'?n.souv+'--'+moi:c==='avis'?n.partage+'--'+moi:neuf());if(await sauver(col(c),id,n)){if(c==='restos'&&cherche&&incomplet(n))completer(id,n);if(c==='souvenirs'&&cherche&&aCompleter(n))completerSouv(id,n);if(c==='partages'&&cherche&&(!n.auteur||!n.resume))completerPartage(id,n);if(c==='voyages'&&cherche&&!d.id){D.voyages=D.voyages.some(y=>y.id===id)?D.voyages:[...D.voyages,{...n,id}];completerVoyage(id,n)}const e=envie&&D.envies.find(x=>x.id===envie);if(e)await sauver('envies',e.id,{...sans(e),faite:true});const vf=voyage&&D.voyages.find(x=>x.id===voyage);if(vf)await sauver('voyages',vf.id,{...sans(vf),fini:true});if(c==='restos'){if(rEtat==='fav'&&n.etat==='fait'){if(!d.id&&moi)await ecrire(()=>db.doc('coeurs/'+id+'-retour--'+moi).set({envie:id+'-retour',qui:moi,quand:Date.now()}))}else rEtat=n.etat;restos()}$('dlg').close();toast(e||vf?'Ajouté à vos souvenirs.':'Enregistré.')}else $('fErr').textContent="Pas enregistré. Rien n'est perdu, réessaie.";
+    const id=d.id||(c==='phrases'?n.souv+'--'+moi:c==='avis'?n.partage+'--'+moi:neuf());if(await sauver(col(c),id,n)){if(c==='restos'&&cherche&&incomplet(n))completer(id,n);if(c==='souvenirs'&&cherche&&aCompleter(n))completerSouv(id,n);if(c==='partages'&&cherche&&(!n.auteur||!n.resume))completerPartage(id,n);if(c==='voyages'&&cherche&&!d.id){D.voyages=D.voyages.some(y=>y.id===id)?D.voyages:[...D.voyages,{...n,id}];completerVoyage(id,n)}const e=envie&&D.envies.find(x=>x.id===envie);if(e)await sauver('envies',e.id,{...sans(e),faite:true});const vf=voyage&&D.voyages.find(x=>x.id===voyage);if(vf)await sauver('voyages',vf.id,{...sans(vf),fini:true});if(c==='restos'){if(rEtat==='fav'&&n.etat==='fait'){if(!d.id&&moi)await ecrire(()=>db.doc('coeurs/'+id+'-retour--'+moi).set({envie:id+'-retour',qui:moi,quand:Date.now()}))}else rEtat=n.etat;restos()}$('dlg').close();toast(QUI!=='tout'&&'avec' in n&&grp(n)!==(QUI==='amis')?(grp(n)?'Rangé dans Amis.':'Rangé dans À deux.'):e||vf?'Ajouté à vos souvenirs.':'Enregistré.')}else $('fErr').textContent="Pas enregistré. Rien n'est perdu, réessaie.";
   }finally{$('fOk').disabled=false}};
 const col=c=>c==='sorties'?'envies':c;
 $('fAnnul').onclick=()=>$('dlg').close();$('dlg').onclose=()=>forme=null;
@@ -563,7 +564,7 @@ $('fSuppr').onclick=async()=>{const {c,d}=forme;if(c==='voyages'&&D.etapes.some(
 // « À partager » est masqué par choix : mettre true pour le réafficher, rien n'a été supprimé
 const PARTAGE=false,SEG={envies:'À faire',restos:'Lieux',...(PARTAGE?{partage:'À partager'}:{})};
 const V={avenir:'À venir',envies:'Envies',restos:'Lieux',...(PARTAGE?{partage:'À partager'}:{}),voyages:'Voyages',souvenirs:'Souvenirs'};
-function aller(v){if(album){album=null;souvenirs()}if(!(v in V))v='avenir';if(vue==='avenir'&&v!=='avenir'&&db&&moi&&!$('neuves').hidden)db.doc('vus/'+moi).set({quand:Date.now()}).catch(()=>{});if(voyOuv){voyOuv=null;voyages()}vue=v;if(v in SEG)sousEnvie=v;for(const k in V)$('v-'+k).hidden=k!==v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===(v in SEG?'envies':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));peindreVue();scrollTo(0,0)}
+function aller(v){if(album){album=null;souvenirs()}if(!(v in V))v='avenir';if(vue==='avenir'&&v!=='avenir'&&db&&moi&&!$('neuves').hidden)db.doc('vus/'+moi).set({quand:Date.now()}).catch(()=>{});if(voyOuv){voyOuv=null;voyages()}vue=v;document.body.dataset.vue=v;if(v in SEG)sousEnvie=v;for(const k in V)$('v-'+k).hidden=k!==v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===(v in SEG?'envies':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));peindreVue();scrollTo(0,0)}
 document.querySelectorAll('.seg').forEach(z=>z.append(...Object.entries(SEG).map(([k,t])=>{const b=el('button',{textContent:t,onclick:()=>aller(k)});b.setAttribute('aria-pressed',z.parentElement.id==='v-'+k);return b})));
 const ICO={avenir:'<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/>',envies:'<path d="M12 20.5C5 15.6 2.8 12.4 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.5-2.2 6.7-9.2 11.6Z"/>',voyages:'<path d="M2.5 19.5L9.5 6l4.2 8 2.3-3.6 5.5 9.1Z"/><circle cx="17.6" cy="5.4" r="1.9"/>',souvenirs:'<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M3.5 16.5l5-5 4.2 4.2 2.6-2.6 5.2 5"/><circle cx="15.8" cy="9" r="1.3"/>'};
 {const g=matchMedia('(min-width:760px)'),f=()=>$('scene').setAttribute('preserveAspectRatio',g.matches?'xMidYMid slice':'xMidYMax slice');f();g.addEventListener('change',f)}
@@ -574,7 +575,7 @@ let prevu=0;
 function tout(){if(prevu)return;prevu=setTimeout(()=>{prevu=0;dessiner()},30)}
 const ECRANS={avenir(){avenir();mots();neuves()},envies(){dessinerIdee();pourVous();envies()},restos,partage,voyages,souvenirs},aFaire=new Set(Object.keys(ECRANS));
 // ---- Le livre : une maquette A5 (148 × 210 mm) composée toute seule à partir des souvenirs. Toutes les mesures sont en millimètres (--u).
-const LV={cle:null,pages:[],retir:{},chang:{},couvs:{},total:0},MESURES=new Map();
+const LV={cle:null,pages:[],retir:{},chang:{},couvs:{},total:0},MESURES=new Map(),clef=()=>(QUI==='deux'?'':QUI+':')+LV.cle;
 try{const m=JSON.parse(localStorage.getItem('et-si-on-livre')||'null');if(m){LV.retir=m.r||{};LV.chang=m.c||{};LV.couvs=m.v||{}}}catch{}
 const garderLV=()=>{try{localStorage.setItem('et-si-on-livre',JSON.stringify({r:LV.retir,c:LV.chang,v:LV.couvs}))}catch{}};
 const CX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',CH=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -588,28 +589,29 @@ function mesurer(s,id){if(!MESURES.has(id))MESURES.set(id,(async()=>{const r={ra
     const lire=(w,h)=>{const c=el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});c.drawImage(i,0,0,w,h);const d=c.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let k=0;k<g.length;k++)g[k]=d[k*4]*.3+d[k*4+1]*.59+d[k*4+2]*.11;return g};
     const w=160,h=Math.max(8,Math.round(160/r.ratio)),g=lire(w,h);let a=0,b=0,n=0,l=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const k=y*w+x,v=4*g[k]-g[k-1]-g[k+1]-g[k-w]-g[k+w];a+=v;b+=v*v;l+=g[k];n++}r.net=b/n-(a/n)**2;r.lum=l/n;
     const e=lire(9,8);r.emp=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)r.emp.push(e[y*9+x]>e[y*9+x+1])}catch{}return r})());return MESURES.get(id)}
-async function meilleures(s,max){const hors=new Set(LV.retir[LV.cle]||[]),cv=couv(s);let l=await Promise.all(photos(s).filter(id=>!hors.has(id)).map(async id=>({id,s,jour:s.quand?.[id]||'',...await mesurer(s,id)})));
+async function meilleures(s,max){const hors=new Set(LV.retir[clef()]||[]),cv=couv(s);let l=await Promise.all(photos(s).filter(id=>!hors.has(id)).map(async id=>({id,s,jour:s.quand?.[id]||'',...await mesurer(s,id)})));
   const med=[...l].sort((a,b)=>a.net-b.net)[l.length>>1]?.net||1,note=p=>(p.id===cv?1e3:0)+Math.log(p.net+1)-(p.lum<12||p.lum>243?4:0);
   if(l.length>3)l=l.filter(p=>p.id===cv||p.net>med*.06);
   l=l.filter((p,i)=>!l.some((q,j)=>j!==i&&p.emp&&q.emp&&p.emp.filter((v,k)=>v!==q.emp[k]).length<11&&(note(q)>note(p)||note(q)===note(p)&&j<i)));
   // Trop de photos : on garde la meilleure de chaque tranche, pour raconter tout le moment et pas seulement son début
   if(l.length>max){const g=[];for(let k=0;k<max;k++){const t=l.slice(Math.round(k*l.length/max),Math.round((k+1)*l.length/max));g.push(t.sort((a,b)=>note(b)-note(a))[0])}l=g}
-  const ch=LV.chang[LV.cle]||{};return Promise.all(l.map(async p=>ch[p.id]&&photos(s).includes(ch[p.id])?{...p,id:ch[p.id],dorig:p.id,...await mesurer(s,ch[p.id])}:p))}
+  const ch=LV.chang[clef()]||{};return Promise.all(l.map(async p=>ch[p.id]&&photos(s).includes(ch[p.id])?{...p,id:ch[p.id],dorig:p.id,...await mesurer(s,ch[p.id])}:p))}
 // Une photo en hauteur prend la page. Deux photos en largeur l'une sur l'autre remplissent exactement un A5.
 function enPages(l,cible){const u=l.map(p=>[p]),large=p=>p.ratio>1.1;for(let i=u.length-1;i>0&&u.length>cible;i--){if(!u[i]||u[i].length>1||!large(u[i][0]))continue;let j=i-1;while(j>=0&&(u[j].length>1||!large(u[j][0])))j--;if(j<0)continue;u[j].push(u[i][0]);u.splice(i,1)}
   let n=0;return u.map(g=>({k:g.length>1?'duo':large(g[0])?'seule':'pleine',ph:g,v:g.length>1||!large(g[0])?0:n++%2}))}
 
+const dessAn=a=>{const s=QUI==='amis'&&bilan(a).S.find(q=>dure(q)>1&&ailleurs(q));return s?vueS(s):PAYS[0][1]};
 const livres=()=>[...new Set(D.souvenirs.filter(q=>jour(q.date)&&reste(q.date)<=0).map(q=>q.date.slice(0,4)))].sort().reverse().filter(a=>bilan(a).S.length>2).map(a=>({cle:a,nom:a})).concat(D.souvenirs.filter(q=>dure(q)>1&&photos(q).length>9).sort((a,b)=>a.date<b.date?1:-1).map(q=>({cle:q.id,nom:q.titre,s:q})));
 const vueS=s=>{const v=dessinSouv(s);return v.innerHTML},km1=s=>{const d=ailleurs(s);return d?Math.round(2*Math.max(...d.map(kmParis))/10)*10:0};
 async function composer(cle){const L=livres().find(x=>x.cle===cle);if(!L)return null;const P=[],an=!L.s,ajout=(...p)=>P.push(...p),gauche=q=>{if(P.length%2===0)ajout(q)};let dispo=0;
   const faitDe=s=>[km1(s)&&km1(s).toLocaleString('fr-FR')+' km aller-retour',nb(dure(s),'jour')].filter(Boolean).join(', ');
   for(const s of an?bilan(cle).S:[L.s])for(const id of photos(s))mesurer(s,id);// toutes les photos se chargent ensemble
   if(an){const {S,R}=bilan(cle),V=S.filter(q=>dure(q)>1&&ailleurs(q)),O=S.filter(q=>!V.includes(q)),fin=pagesRecap(cle).at(-1);dispo=S.reduce((n,q)=>n+photos(q).length,0);
-    ajout({k:'titre',t:cle,s:'Notre année à deux',ch:'Début'},{k:'chiffres',t:"L'année en chiffres",som:fin.som},{k:'sommaire'});
+    ajout({k:'titre',t:cle,s:'Notre année'+ens(),ch:'Début'},{k:'chiffres',t:"L'année en chiffres",som:fin.som},{k:'sommaire'});
     for(const s of V){const l=await meilleures(s,5);gauche({k:'couleur',f:'mer',d:vueS(s)});ajout({k:'ouverture',f:'mer',e:'Voyage',s,t:s.titre,a:periode(s),b:faitDe(s),m:s.mot,d:vueS(s),ch:s.titre,gr:'Nos voyages'},...enPages(l,3))}
     let i=0;
     for(const s of O){const l=await meilleures(s,3),t=l.findIndex(p=>p.ratio>1.1),tete=t>=0?l.splice(t,1)[0]:null;gauche({k:'couleur',f:'prune',d:vueS(s)});ajout({k:'moment',s,t:s.titre,a:[periode(s),s.lieu].filter(Boolean).join(', '),m:s.mot,b:s.infos,ph:tete?[tete]:[],d:vueS(s),ch:i++?'':'Sorties',gr:'Nos sorties'},...(l.length?enPages(l,1):[{k:'couleur',f:['prune','rose','jaune'][i%3],d:vueS(s)}]))}
-    if(R.length){gauche({k:'coller'});ajout({k:'ouverture',f:'jaune',e:cle,t:'Nos adresses',a:nb(R.length,'lieu').replace('lieus','lieux')+' à deux',d:SCENES.table,ch:'Adresses',gr:'Et aussi'});for(let k=0;k<R.length;k+=5)ajout({k:'adresses',l:R.slice(k,k+5)})}
+    if(R.length){gauche({k:'coller'});ajout({k:'ouverture',f:'jaune',e:cle,t:'Nos adresses',a:nb(R.length,'lieu').replace('lieus','lieux')+ens(),d:SCENES.table,ch:'Adresses',gr:'Et aussi'});for(let k=0;k<R.length;k+=5)ajout({k:'adresses',l:R.slice(k,k+5)})}
     const F=D.phrases.filter(f=>S.some(s=>s.id===f.souv));if(F.length)ajout({k:'phrases',l:F.slice(0,3),t:"Ce qu'on en garde",ch:"Ce qu'on en garde",gr:'Et aussi'});
     const env=D.envies.filter(e=>e.titre&&(!jour(e.date)||reste(e.date)>=0)).sort((a,b)=>coeurs(b.id).size-coeurs(a.id).size).slice(0,5),voy=D.voyages.filter(v=>!v.fini);if(env.length||voy.length)ajout({k:'suite',env,voy,ch:'La suite',t:'La suite',gr:'Et aussi'})
   }else{const s=L.s,l=await meilleures(s,40),R=bilan(s.date.slice(0,4)).R.filter(r=>r.date>=s.date&&r.date<=s.fin),J=[...new Set(l.map(p=>p.jour).filter(Boolean))].sort();dispo=photos(s).length;
@@ -619,9 +621,9 @@ async function composer(cle){const L=livres().find(x=>x.cle===cle);if(!L)return 
     if(s.mot)ajout({k:'mot',m:s.mot});for(let k=0;k<R.length;k+=5)ajout({k:'adresses',l:R.slice(k,k+5)});const F=D.phrases.filter(f=>f.souv===s.id);if(F.length)ajout({k:'phrases',l:F.slice(0,3),t:"Ce qu'on en garde",ch:"Ce qu'on en garde"})}
   // Un livre a un nombre pair de pages, et au moins 24 : celles qui restent sont à remplir à la main
   let libre=0;while(P.length<23||P.length%2===0)ajout({k:'coller',v:libre++%2,ch:libre===1?'À vous':'',t:'À remplir ensemble',gr:'Et aussi'});ajout({k:'fin'});
-  P.forEach((p,i)=>p.n0=i+1);const cv=LV.couvs[cle],ph=L.s?photos(L.s).slice(0,12):bilan(cle).S.filter(q=>photos(q).length).map(couv),scv=L.s||bilan(cle).S.find(q=>photos(q).includes(cv));
+  P.forEach((p,i)=>p.n0=i+1);const cv=LV.couvs[clef()],ph=L.s?photos(L.s).slice(0,12):bilan(cle).S.filter(q=>photos(q).length).map(couv),scv=L.s||bilan(cle).S.find(q=>photos(q).includes(cv));
   const pho=new Set(P.flatMap(p=>(p.ph||[]).map(q=>q.id)));LV.choisies=pho.size;LV.dispo=dispo;LV.couvPh=ph;
-  const c={k:'couv',t:L.nom,s:an?'Notre année à deux':periode(L.s),f:an?'prune':'mer',img:ph.includes(cv)?cv:null,scv,d:an?PAYS[0][1]:vueS(L.s),ch:'Couverture'};return [c,...P,{k:'dos',f:c.f}]}
+  const c={k:'couv',t:L.nom,s:an?'Notre année'+ens():periode(L.s),f:an?(QUI==='amis'?'jaune':'prune'):'mer',img:ph.includes(cv)?cv:null,scv,d:an?dessAn(cle):vueS(L.s),ch:'Couverture'};return [c,...P,{k:'dos',f:c.f}]}
 
 // Le dessin de chaque page
 const T=(c,t,b='p')=>el(b,{className:c,textContent:t}),dess=d=>{const v=el('div',{className:'ill'});v.innerHTML='<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+d.replace(/#1f7a7e|#1f8a94/g,'#1f767b').replace(/cx="(300|286)"/,'cx="256"').replace('cy="72"','cy="42"')+'</svg>';return v},
@@ -629,8 +631,8 @@ const T=(c,t,b='p')=>el(b,{className:c,textContent:t}),dess=d=>{const v=el('div'
   gros=(t,max=30)=>{const m=Math.max(...t.split(/[\s-]+/).map(x=>x.length)),e=T('t1',t,'h2');e.style.fontSize=`calc(${Math.min(max,112/(m*.6),t.length>26?17:t.length>16?21:max).toFixed(1)}*var(--u))`;return e};
 const pho=(p,c)=>el('button',{className:'ph '+c,ariaLabel:'Changer cette photo de '+p.s.titre,onclick:()=>changer(p)},el('img',{src:IMG(p.id),alt:'',loading:'lazy',decoding:'async',crossOrigin:'anonymous'}));
 function page(p,P){const x=el('div',{className:'pg k-'+p.k+(p.v?' v1':'')});if(p.f){teinte(x,p.f);x.classList.add('co')}
-  const F={couv:()=>[p.img?el('div',{className:'ill'},el('img',{src:IMG(p.img),alt:'',crossOrigin:'anonymous'})):dess(p.d),el('div',{className:'tx'},gros(p.t),T('t3',p.s)),T('sig',NOMS.join(' et '))],
-    titre:()=>[gros(p.t),T('t3',p.s),T('sig',NOMS.join(' et '))],
+  const F={couv:()=>[p.img?el('div',{className:'ill'},el('img',{src:IMG(p.img),alt:'',crossOrigin:'anonymous'})):dess(p.d),el('div',{className:'tx'},gros(p.t),T('t3',p.s)),T('sig',noms())],
+    titre:()=>[gros(p.t),T('t3',p.s),T('sig',noms())],
     chiffres:()=>[T('t2',p.t,'h3'),el('div',{className:'chi'},...p.som.slice(0,8).map(([n,t])=>el('div',{},T('gn',typeof n==='number'?n.toLocaleString('fr-FR'):n),T('',t))))],
     sommaire:()=>{let g='';const vus=new Set();return [T('t2','Sommaire','h3'),el('div',{className:'som'},...P.filter(q=>q.gr&&q.t&&!vus.has(q.t)&&vus.add(q.t)).flatMap(q=>{const h=q.gr!==g?[T('sg',q.gr)]:[];g=q.gr;return [...h,el('p',{className:'sl'},el('span',{textContent:q.t}),el('b',{textContent:q.n0}))]}))]},
     ouverture:()=>[dess(p.d),el('div',{className:'tx'},T('et',p.e),T('t2 gd',p.t,'h3'),T('fo',p.a),...(p.b?[T('',p.b)]:[]),...(p.m?[T('mo',p.m)]:[]))],
@@ -638,10 +640,10 @@ function page(p,P){const x=el('div',{className:'pg k-'+p.k+(p.v?' v1':'')});if(p
     couleur:()=>[dess(p.d)],pleine:()=>[pho(p.ph[0],'tout')],duo:()=>p.ph.map((q,i)=>pho(q,i?'bas':'haut')),seule:()=>[pho(p.ph[0],p.v?'cadre':'grand'),el('p',{className:'leg'},el('b',{textContent:p.ph[0].s.titre}),p.ph[0].jour?maj(jour(p.ph[0].jour).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})):periode(p.ph[0].s))],
     jour:()=>[T('nj',p.n),el('div',{className:'tx'},T('t2','Jour '+p.n,'h3'),T('fo',p.a))],
     adresses:()=>p.l.map(r=>el('div',{className:'ad'},T('t4',r.nom,'h4'),T('do',[r.cuisine,dit(r.date)].filter(Boolean).join(', ')),...(r.lieu?[T('do',r.lieu)]:[]),...(r.mot?[T('mo',r.mot)]:[]))),
-    phrases:()=>[T('et',"Ce qu'on en garde"),...p.l.map(f=>el('div',{className:'ci'},T('cit',f.texte),T('do',(f.qui===moi?(proprio?NOMS[0]:NOMS[1]):autre)+', '+(D.souvenirs.find(s=>s.id===f.souv)?.titre||''))))],
+    phrases:()=>[T('et',"Ce qu'on en garde"),...p.l.map(f=>el('div',{className:'ci'},T('cit',f.texte),T('do',(BANDE[f.qui]||autre)+', '+(D.souvenirs.find(s=>s.id===f.souv)?.titre||''))))],
     mot:()=>[T('cit',p.m)],suite:()=>[T('t1 pt','Et si on…','h3'),...p.env.map(e=>T('li',e.titre.replace(/ ?\?+$/,'')+' ?')),...(p.voy.length?[T('et','Et un jour, partir'),T('li',p.voy.map(v=>v.nom).join(', '))]:[])],
     coller:()=>p.v?[T('do','Quelques lignes à écrire ensemble'),...Array.from({length:14},()=>el('i',{className:'lg'}))]:[el('div',{className:'cad'},T('do','Un billet, une photo, un ticket de caisse : cette place est à vous.'))],
-    fin:()=>[el('div',{className:'tx'},T('t4','Et si on…','h4'),T('do',`Le livre de ${NOMS.join(' et ')}, composé à partir de leurs souvenirs.`))],dos:()=>[T('t4','Et si on…','h4')]};
+    fin:()=>[el('div',{className:'tx'},T('t4','Et si on…','h4'),T('do',`Le livre de ${noms()}, composé à partir de leurs souvenirs.`))],dos:()=>[T('t4','Et si on…','h4')]};
   x.append(...F[p.k]());if(p.n0&&!['pleine','duo','titre','fin','couleur'].includes(p.k))x.append(T('fol '+(p.n0%2?'dr':'ga'),p.n0));return x}
 
 const B=()=>$('lvB'),feuilles=()=>[...B().querySelectorAll('.pg')],large=()=>innerWidth>=820,TAILLE=()=>{const w=innerWidth,h=innerHeight,u=large()?Math.min((w-150)/296,(h-296)/210):Math.min((w-72)/148,(h-372)/210);$('livre').style.setProperty('--u',Math.max(1.1,u)+'px')};
@@ -662,13 +664,13 @@ let tLV=0;B().addEventListener('scroll',()=>{cancelAnimationFrame(tLV);tLV=reque
 const pasLV=n=>{const k=ou();allerP(Math.max(0,Math.min(LV.pages.length-1,large()?(n>0?(k?k-k%2+2:1):(k<2?0:k-k%2-1)):k+n)))};
 $('lvP').onclick=()=>pasLV(-1);$('lvS').onclick=()=>pasLV(1);$('lvFin').onclick=()=>$('livre').close();$('livre').addEventListener('keydown',e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();pasLV(n)}});
 addEventListener('resize',()=>{if($('livre').open){const k=ou();TAILLE();allerP(k,false);etatLV()}});
-$('lvCouv').onclick=()=>{const l=[null,...LV.couvPh],k=l.indexOf(LV.couvs[LV.cle]??null);LV.couvs[LV.cle]=l[(k+1)%l.length];garderLV();montrerLivre(LV.cle).then(()=>allerP(0,false))};
+$('lvCouv').onclick=()=>{const l=[null,...LV.couvPh],k=l.indexOf(LV.couvs[clef()]??null);LV.couvs[clef()]=l[(k+1)%l.length];garderLV();montrerLivre(LV.cle).then(()=>allerP(0,false))};
 $('lvCom').onclick=()=>fiche('Bientôt','Votre livre, en vrai',["Un vrai livre A5, imprimé et livré chez vous. La commande n'est pas encore ouverte.","Rien n'est vendu dans cette démo. En attendant, tu peux garder le livre en PDF."],[el('button',{className:'fort',textContent:"D'accord",onclick:()=>$('fiche').close()})]);
 // Changer ou retirer une photo
 function changer(p){const z=$('lvPh'),dans=new Set(LV.pages.flatMap(q=>(q.ph||[]).map(r=>r.id))),src=p.dorig||p.id,l=photos(p.s).filter(i=>!dans.has(i)),refaire=()=>{garderLV();z.close();montrerLivre(LV.cle,true)};
   z.querySelector('p').textContent=l.length?'Les autres photos de « '+p.s.titre+' ».':'Toutes les photos de « '+p.s.titre+' » sont déjà dans le livre.';
-  z.querySelector('.grille').replaceChildren(...l.map((i,k)=>vignette(mini(p.s,i),'Choisir la photo '+(k+1),()=>{(LV.chang[LV.cle]??={})[src]=i;refaire()})));
-  $('lvOte').onclick=()=>{(LV.retir[LV.cle]??=[]).push(src);refaire();toast('Photo retirée du livre. Elle reste dans vos souvenirs.',()=>{LV.retir[LV.cle]=LV.retir[LV.cle].filter(i=>i!==src);garderLV();montrerLivre(LV.cle,true)})};z.showModal()}
+  z.querySelector('.grille').replaceChildren(...l.map((i,k)=>vignette(mini(p.s,i),'Choisir la photo '+(k+1),()=>{(LV.chang[clef()]??={})[src]=i;refaire()})));
+  $('lvOte').onclick=()=>{(LV.retir[clef()]??=[]).push(src);refaire();toast('Photo retirée du livre. Elle reste dans vos souvenirs.',()=>{LV.retir[clef()]=LV.retir[clef()].filter(i=>i!==src);garderLV();montrerLivre(LV.cle,true)})};z.showModal()}
 $('lvPh').querySelector('.croix').onclick=()=>$('lvPh').close();
 // Le PDF : les pages dans l'ordre, au vrai format, par l'impression du navigateur
 $('lvPdf').onclick=async()=>{const b=$('lvPdf');b.disabled=true;b.textContent='Préparation…';document.getElementById('impression')?.remove();const z=el('div',{id:'impression'},...LV.pages.map(p=>page(p,LV.pages)));z.querySelectorAll('img').forEach(i=>i.loading='eager');
@@ -676,10 +678,48 @@ $('lvPdf').onclick=async()=>{const b=$('lvPdf');b.disabled=true;b.textContent='P
   const titre=document.title;document.title='Et si on - '+(livres().find(l=>l.cle===LV.cle)?.nom||'livre');b.disabled=false;b.textContent='Enregistrer en PDF';
   addEventListener('afterprint',()=>{document.title=titre;st.remove();z.remove()},{once:true});window.print()};
 // Les entrées : une carte dans Souvenirs, un bouton à la fin du récap et dans la page d'un voyage
-function carteLivre(){const l=livres(),z=$('lvCarte');z.hidden=!l.length;if(!l.length||z.dataset.c===l[0].cle)return;z.dataset.c=l[0].cle;const d=el('span',{className:'lvMini'},dess(PAYS[0][1]),el('b',{textContent:l[0].nom}));z.replaceChildren(d,el('span',{},el('strong',{textContent:l[0].cle.length===4?`Votre livre ${l[0].nom}`:'Votre livre'}),'Vos plus belles photos, déjà mises en page.'))}
+function carteLivre(){const l=livres(),z=$('lvCarte');z.hidden=!l.length;if(!l.length||z.dataset.c===QUI+l[0].cle)return;z.dataset.c=QUI+l[0].cle;const d=el('span',{className:'lvMini'},dess(dessAn(l[0].cle)),el('b',{textContent:l[0].nom}));z.replaceChildren(d,el('span',{},el('strong',{textContent:l[0].cle.length===4?`Votre livre ${l[0].nom}`:'Votre livre'}),'Vos plus belles photos, déjà mises en page.'))}
 $('recaps').after(el('button',{id:'lvCarte',hidden:true,onclick:()=>ouvrirLivre()}));
+// ---- Avec qui ? Un seul sélecteur filtre toute l'app : à deux, les amis, ou tout. L'app s'ouvre toujours sur « À deux ».
+function changerQui(q){if(q===QUI)return;QUI=q;for(const c of COL)D[c]=triQui(c);album=voyOuv=idee=rId=null;filtre='tout';sFiltre='tout';sCle='';document.body.dataset.qui=q;boutonsQui();dessiner();scrollTo(0,0)}
+function boutonsQui(){$('qui').replaceChildren(...[['deux','À deux'],['amis','Amis'],['tout','Tout']].map(([k,t])=>{const b=el('button',{textContent:t,onclick:()=>changerQui(k)});b.setAttribute('aria-pressed',QUI===k);return b}))}
+document.body.prepend(el('div',{id:'qui',role:'group',ariaLabel:'Avec qui ?'}));document.body.dataset.qui=QUI;document.body.dataset.vue=vue;
+const rond=k=>{const i=el('i',{className:'rd r-'+k,textContent:BANDE[k][0]});i.title=BANDE[k];return i};
+const ronds=c=>c.size?[el('span',{className:'rds',ariaHidden:'true'},...Object.keys(BANDE).filter(k=>c.has(k)).map(rond))]:[];
+
+// ---- Les comptes : qui a payé quoi, et le moins de remboursements possible. Montants en centimes, aucun paiement dans l'app.
+const eur=c=>(c/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:c%100?2:0}),cleC=x=>x.sur||x.id,depensesDe=x=>D.depenses.filter(d=>d.sur===cleC(x)).sort((a,b)=>(b.cree||0)-(a.cree||0));
+function soldes(l){const s={};for(const k in BANDE)s[k]=0;for(const d of l){const p=d.pour.filter(k=>k in BANDE);if(!p.length)continue;s[d.par]+=d.montant;const part=Math.floor(d.montant/p.length);let r=d.montant-part*p.length;for(const k of p){s[k]-=part+(r>0?1:0);r--}}return s}
+function quittes(l){const s=soldes(l),L=[];for(let n=0;n<20;n++){const t=Object.entries(s).sort((a,b)=>a[1]-b[1]),[de,a]=t[0],[vers,b]=t.at(-1);const m=Math.min(-a,b);if(m<=0)break;s[de]+=m;s[vers]-=m;L.push({de,vers,m})}return L}
+const rend=q=>q.vers===moi?`${BANDE[q.de]} te rend ${eur(q.m)}`:q.de===moi?`Tu rends ${eur(q.m)} à ${BANDE[q.vers]}`:`${BANDE[q.de]} rend ${eur(q.m)} à ${BANDE[q.vers]}`;
+function phraseC(x){const l=depensesDe(x);if(!l.length)return 'Note les dépenses, l\'app fait les calculs.';const q=quittes(l),pr=q.filter(v=>v.vers===moi),du=q.filter(v=>v.de===moi),t=a=>a.reduce((n,v)=>n+v.m,0);
+  return pr.length===1?`${BANDE[pr[0].de]} te doit ${eur(pr[0].m)}`:pr.length?`On te doit ${eur(t(pr))}`:du.length===1?`Tu dois ${eur(du[0].m)} à ${BANDE[du[0].vers]}`:du.length?`Tu dois ${eur(t(du))}`:q.length?"Pour toi, c'est réglé":'Tout est réglé'}
+const carteComptes=x=>el('button',{className:'cptC',onclick:()=>ouvrirCpt(x)},el('span',{},el('strong',{textContent:'Les comptes'}),phraseC(x)),el('span',{className:'rds',ariaHidden:'true'},...Object.keys(BANDE).map(rond)));
+document.body.append(Object.assign(el('dialog',{id:'cpt',className:'rose bas',ariaLabel:'Les comptes'}),{innerHTML:'<div class="prise" aria-hidden="true"></div><button class="croix" id="cFin" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><p class="doux" id="cHaut"></p><h2 id="cNom"></h2><div id="cCorps"></div>'}));
+let cX=null,cF=null;function ouvrirCpt(x){cX=x;cF=null;peindreCpt();$('cpt').showModal();$('cpt').scrollTop=0}
+$('cFin').onclick=()=>$('cpt').close();$('cpt').addEventListener('click',e=>{if(e.target===$('cpt'))$('cpt').close()});
+function peindreCpt(){const z=$('cCorps');$('cHaut').textContent=cX.nom||cX.titre&&cX.date&&!cX.humeur&&cX.titre||(cX.court||cX.titre?nomE(cX):'');if(cF)return formCpt(z);$('cNom').textContent='Les comptes';
+  const l=depensesDe(cX),q=quittes(l),vrai=l.filter(d=>!d.remb),nom=k=>k===moi?'Tu':BANDE[k];
+  z.replaceChildren(el('div',{className:'cptS'},el('strong',{textContent:phraseC(cX)}),...(vrai.length?[el('span',{textContent:`${eur(vrai.reduce((n,d)=>n+d.montant,0))} dépensés en tout`})]:[])),
+    ...(q.length?[el('h3',{textContent:'Pour être quittes'}),el('div',{className:'cptG'},...[...q].sort((a,b)=>(b.vers===moi||b.de===moi)-(a.vers===moi||a.de===moi)).map(v=>el('div',{className:'cptL'},el('span',{className:'rds',ariaHidden:'true'},rond(v.de),rond(v.vers)),el('span',{textContent:rend(v)}),
+      el('button',{textContent:'Réglé',ariaLabel:'Marquer comme réglé : '+rend(v),async onclick(){const id=neuf();if(await sauver('depenses',id,{sur:cleC(cX),quoi:'',remb:true,montant:v.m,par:v.de,pour:[v.vers],cree:Date.now()}))toast('Remboursement noté.',()=>ecrire(()=>db.doc('depenses/'+id).delete()))}}))))]:[]),
+    ...(l.length?[el('h3',{textContent:'Dépenses'}),el('div',{className:'cptG'},...l.map(d=>el('button',{className:'cptL',onclick(){if(d.remb){toast('Retirer ce remboursement ?',()=>ecrire(()=>db.doc('depenses/'+d.id).delete()));$('toast').lastElementChild.textContent='Retirer';return}cF={...d,pour:new Set(d.pour)};peindreCpt()}},rond(d.par),
+      el('span',{},el('b',{textContent:d.remb?(d.par===moi?`Tu as remboursé ${BANDE[d.pour[0]]}`:`${BANDE[d.par]} ${d.pour[0]===moi?"t'a remboursé":'a remboursé '+BANDE[d.pour[0]]}`):d.quoi}),...(d.remb?[]:[el('span',{className:'doux',textContent:`${nom(d.par)} ${d.par===moi?'as':'a'} payé pour ${d.pour.length===Object.keys(BANDE).length?'tout le monde':d.pour.length===1?BANDE[d.pour[0]]:d.pour.length}`})])),el('span',{className:'mt',textContent:eur(d.montant)}))))]:[]),
+    el('div',{className:'acts'},el('button',{className:'fort',textContent:'Ajouter une dépense',onclick(){cF={quoi:'',montant:0,par:moi,pour:new Set(Object.keys(BANDE))};peindreCpt();$('cQuoi').focus()}}),
+      ...(q.length?[el('a',{textContent:'Envoyer le résumé sur WhatsApp',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent([`Les comptes, ${$('cHaut').textContent} :`,...q.map(v=>`${BANDE[v.de]} rend ${eur(v.m)} à ${BANDE[v.vers]}`)].join('\n'))})]:[])))}
+function formCpt(z){$('cNom').textContent=cF.id?'Modifier la dépense':'Une dépense';const puce=(k,on,f)=>{const b=el('button',{type:'button',className:'puce',onclick:f},rond(k),k===moi?'Moi':BANDE[k]);b.setAttribute('aria-pressed',on);return b},err=el('p',{className:'doux',role:'alert'}),part=el('p',{className:'doux'});
+  const lu=()=>Math.round(parseFloat(String($('cMt')?.value||'').replace(/\s/g,'').replace(',','.'))*100)||0,direPart=()=>{const m=lu();part.textContent=m>0&&cF.pour.size?`${eur(Math.round(m/cF.pour.size))} chacun`:''};
+  const quoi=el('input',{id:'cQuoi',value:cF.quoi,placeholder:'Courses, essence, resto',maxLength:60,oninput(){cF.quoi=this.value}}),mt=el('input',{id:'cMt',inputMode:'decimal',value:cF.montant?String(cF.montant/100).replace('.',','):cF.txt||'',placeholder:'0',oninput(){cF.txt=this.value;cF.montant=0;direPart()}});
+  const f=el('form',{noValidate:true,async onsubmit(e){e.preventDefault();const m=lu();if(!quoi.value.trim()){err.textContent='Écris ce que c\'était.';quoi.focus();return}if(m<=0){err.textContent='Il manque le montant.';mt.focus();return}if(!cF.pour.size){err.textContent='Choisis au moins une personne.';return}
+      const {id,txt:_,...r}=cF;if(await sauver('depenses',id||neuf(),{...r,sur:cleC(cX),quoi:quoi.value.trim(),montant:m,pour:[...cF.pour],cree:cF.cree||Date.now()})){cF=null;peindreCpt()}}},
+    el('label',{},'Quoi ?',quoi),el('label',{},'Combien ?',el('span',{className:'cptM'},mt,el('b',{textContent:'€'}))),
+    el('p',{className:'cptT',textContent:'Qui a payé ?'}),el('div',{className:'puces'},...Object.keys(BANDE).map(k=>puce(k,cF.par===k,()=>{cF.par=k;formCpt(z)}))),
+    el('p',{className:'cptT',textContent:'Pour qui ?'}),el('div',{className:'puces'},...Object.keys(BANDE).map(k=>puce(k,cF.pour.has(k),()=>{cF.pour.has(k)?cF.pour.delete(k):cF.pour.add(k);formCpt(z)}))),part,err,
+    el('div',{className:'acts'},el('button',{className:'fort',textContent:'Enregistrer'}),el('button',{type:'button',textContent:'Annuler',onclick(){cF=null;peindreCpt()}}),...(cF.id?[el('button',{type:'button',textContent:'Supprimer',async onclick(){const {id,pour,...r}=cF,p=[...pour];if(await ecrire(()=>db.doc('depenses/'+id).delete())){cF=null;peindreCpt();toast('Dépense supprimée.',()=>sauver('depenses',id,{...r,pour:p}))}}})]:[])));
+  z.replaceChildren(f);direPart()}
+boutonsQui();
 function peindreVue(){if(aFaire.delete(vue))ECRANS[vue]()}
-function dessiner(){for(const k in ECRANS)aFaire.add(k);if($('billet').open)billets();peindreVue()}
+function dessiner(){for(const k in ECRANS)aFaire.add(k);if($('billet').open)billets();if($('cpt').open&&!cF)peindreCpt();peindreVue()}
 function start(s={}){aller(s.vue);album=s.album||null;voyOuv=s.voyOuv||null;dessiner();if(s.c)ouvrir(s.c,s.d,s.valeurs)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue,album,voyOuv,...(forme?{c:forme.c,d:forme.d,valeurs:Object.fromEntries(F[forme.c][1].filter(f=>f.y!=='file').map(f=>[f.n,$('f-'+f.n).value]))}:{})}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
@@ -689,6 +729,6 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   use('downloads')?.then(x=>telech=x);
   const [d,u,a]=await Promise.all([use('db'),use('user'),use('assets')]);db=d;assets=a;moi=u?await u.id().catch(()=>null):null;if(u){proprio=await u.isOwner().catch(()=>false);autre=NOMS[proprio?1:0];monNom=NOMS[proprio?0:1]}
   if(!db){clearTimeout(lent);($('attente')||$('amorce')).textContent="Ouvre l'app en étant connecté à Claude pour voir vos envies.";return}
-  for(const c of COL)db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(x=>({...x.data(),id:x.id})).filter(x=>c!=='voyages'||!x.cote||x.cote===monNom);pret[c]=true;if(c==='envies')clearTimeout(lent);tout();if(s.metadata?.fromCache)return;if(c==='vus'&&moi&&!vuPose&&!s.docs.some(x=>x.id===moi)){vuPose=true;db.doc('vus/'+moi).set({quand:Date.now()}).catch(()=>{})}chercherPV();if(c==='restos')rattraper();if(c==='partages')rattraperP();if(c==='voyages'||c==='etapes')rattraperV();if(c==='souvenirs'){rattraperS();situer();setTimeout(rattraperMinis,4000)}},()=>toast('Connexion perdue. Recharge la page.'));
+  for(const c of COL)db.collection(c).onSnapshot(s=>{TOUS[c]=s.docs.map(x=>({...x.data(),id:x.id})).filter(x=>c!=='voyages'||!x.cote||x.cote===monNom);D[c]=triQui(c);pret[c]=true;if(c==='envies')clearTimeout(lent);tout();if(s.metadata?.fromCache)return;if(c==='vus'&&moi&&!vuPose&&!s.docs.some(x=>x.id===moi)){vuPose=true;db.doc('vus/'+moi).set({quand:Date.now()}).catch(()=>{})}chercherPV();if(c==='restos')rattraper();if(c==='partages')rattraperP();if(c==='voyages'||c==='etapes')rattraperV();if(c==='souvenirs'){rattraperS();situer();setTimeout(rattraperMinis,4000)}},()=>toast('Connexion perdue. Recharge la page.'));
 })();
 }

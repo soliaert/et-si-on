@@ -21,7 +21,7 @@
 <path d="M0 300Q120 268 230 300T470 306T800 290V340H0Z" fill="#4b1840"/>
 <rect y="318" width="800" height="102" fill="url(#mer)"/>
 <g fill="#ffe2bd" opacity=".75"><rect x="500" y="330" width="120" height="4" rx="2"/><rect x="528" y="344" width="70" height="4" rx="2"/><rect x="476" y="358" width="96" height="4" rx="2"/></g>
-<g transform="translate(-48 0)"><g id="voile"><path d="M470 96Q530 34 612 72Q636 84 644 108Q556 74 470 96Z" fill="#ffc83a"/><path d="M560 60Q590 60 612 72Q636 84 644 108Q612 94 580 89Z" fill="#f09a2a"/>
+<g class="voilesA"><use href="#voile" transform="translate(-70 100) scale(.42)"/><use href="#voile" transform="translate(96 92) scale(.3)"/><use href="#voile" transform="translate(498 92) scale(.36)"/></g><g transform="translate(-24 66)"><g id="voile"><path d="M470 96Q530 34 612 72Q636 84 644 108Q556 74 470 96Z" fill="#ffc83a"/><path d="M560 60Q590 60 612 72Q636 84 644 108Q612 94 580 89Z" fill="#f09a2a"/>
 <path d="M472 96L556 178M520 87L556 178M580 89L560 178M642 107L560 178" stroke="#4b1840" stroke-width="1.6" fill="none"/>
 <g fill="#4b1840"><circle cx="551" cy="180" r="6"/><circle cx="566" cy="178" r="6"/><path d="M544 187q14-5 28 0l3 17-9 3 12 13-5 4-16-15-2 0 4 16-6 2-10-22Z"/></g></g></g>
 </svg>
@@ -70,6 +70,6 @@
 <dialog id="vis" aria-label="Photos"><div class="bande"></div><div class="rang haut"><span id="vCompte"></span><button id="vCouv">Mettre en couverture</button></div><div class="rang bas"><button id="vPrec">Précédente</button><button id="vFin">Fermer</button><button id="vSuiv">Suivante</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
 
-<dialog id="accueil" class="rose bas" aria-labelledby="aTitre"><h2 id="aTitre">Et si on…</h2><p style="margin-top:10px">Une petite app pour choisir quoi faire à deux ou à plusieurs : les idées, les lieux, les voyages, puis les souvenirs, et même un livre photo déjà mis en page.</p><p class="doux" style="margin-top:10px">C'est une démo : Léo et Jade, leurs sorties et leurs adresses sont inventés. Touche à tout, ajoute même tes photos : elles restent sur ton appareil, rien n'est envoyé. La lecture des captures Insta et la recherche d'adresses marchent seulement dans la vraie app.</p><div class="acts"><button class="fort" id="aGo">C'est parti</button><button id="aZero">Remettre la démo à zéro</button></div></dialog>
+<dialog id="accueil" class="rose bas" aria-labelledby="aTitre"><h2 id="aTitre">Et si on…</h2><p style="margin-top:10px">Une petite app pour choisir quoi faire à deux ou à plusieurs : les idées, les lieux, les voyages, puis les souvenirs, et même un livre photo déjà mis en page.</p><p class="doux" style="margin-top:10px">En haut, passe de « À deux » à « Amis » : la bande a ses sorties, ses voyages et ses comptes.</p><p class="doux" style="margin-top:10px">C'est une démo : Léo, Jade, leurs amis et leurs adresses sont inventés. Touche à tout, ajoute même tes photos : elles restent sur ton appareil, rien n'est envoyé. La lecture des captures Insta et la recherche d'adresses marchent seulement dans la vraie app.</p><div class="acts"><button class="fort" id="aGo">C'est parti</button><button id="aZero">Remettre la démo à zéro</button></div></dialog>
 <script src="demo.js"></script>
 <script src="app.js"></script></body></html>
