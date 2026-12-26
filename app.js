@@ -5341,7 +5341,7 @@
     ['italien', 'pizza', ['italian', 'pizza', 'pasta']],
     ['oriental', 'tajine', ['lebanese', 'moroccan', 'persian', 'syrian', 'oriental', 'couscous', 'maghreb', 'middle_eastern']],
     ['partage', 'table', ['tapas', 'mezze', 'spanish', 'basque']],
-    ['brunch', 'cafe', ['brunch', 'breakfast', 'pancake']],
+    ['brunch', 'cafe', ['brunch', 'breakfast']],
     ['francais', 'table', ['bistro', 'brasserie', 'french', 'regional', 'traditional']],
   ];
   const litV = async (h, d, p) => {
@@ -5371,8 +5371,10 @@
       return p > 35 ? s.slice(0, p + 1) : s.slice(0, n).replace(/[\s,;:]+\S*$/, '') + '…';
     },
     nomV = (s, n) => {
-      s = courtV(s, n);
-      return s.length > 5 && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s;
+      s = courtV(s, n).replace(/^[\s|–-]+|[\s|–-]+$/g, '');
+      const M = (s.match(/\p{Lu}/gu) || []).length,
+        m = (s.match(/\p{Ll}/gu) || []).length;
+      return s.length > 5 && M > m * 1.5 ? s.toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s;
     };
   const isoV = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'),
     H24 = '24 h' === '24' + ' h',
@@ -5493,7 +5495,8 @@
       return null;
     const pub = /bibliotheque|mediatheque|paris anim|vie associative/.test(s);
     if (/karaok|\bquiz\b|blind.?test/.test(T)) return ['fete', 'bar', 'Soirée festive', { categorie: ['bar'], ambiance: ['festif'] }];
-    if (/escape game|bowling|jeux de societe|\barcade\b/.test(T)) return ['jeu', 'autre', 'Jeux', { categorie: ['jeu'] }];
+    if (/escape game|bowling|\barcade\b/.test(T) || (!pub && /jeux de societe/.test(T)))
+      return ['jeu', 'autre', 'Jeux', { categorie: ['jeu'] }];
     if (pub) return null;
     if (/\byoga\b|bain sonore|meditation|hammam|sophrolog/.test(T))
       return ['detente', 'detente', 'Bien-être', { categorie: ['detente'], ambiance: ['calme'] }];
@@ -5508,20 +5511,19 @@
         'Balade',
         { categorie: ['nature'], ambiance: /insolite|secret|souterrain|fantome|cache/.test(T) ? ['dehors', 'insolite'] : ['dehors'] },
       ];
-    const nuit = a('nuit');
+    const nuit = a('nuit'),
+      clubJ = /jazz|jass|baiser sale|duc des lombards|sunset|sunside|huchette/.test(s);
     if (
+      !clubJ &&
       (nuit || a('concert')) &&
       (/\btechno\b|\bhouse\b|\belectro\b|\brave\b|trance/.test(m) || (nuit && /le gore|rex club|badaboum|djoon|glazart/.test(s)))
     )
       return ['club', 'club', 'Techno et house', { categorie: ['club'], ambiance: ['techno'] }];
-    if (
-      a('concert', 'nuit') &&
-      (/\bjazz|manouche|be.?bop|\bswing\b/.test(m) || /jazz|jass|baiser sale|duc des lombards|sunset|sunside|huchette/.test(s))
-    )
+    if (a('concert', 'nuit') && (/\bjazz|manouche|be.?bop|\bswing\b/.test(m) || clubJ))
       return ['scene', 'culture', 'Jazz', { categorie: ['scene'], ambiance: ['jazz'] }];
     if (nuit && !a('danse', 'loisirs')) return ['club', 'club', 'Soirée', { categorie: ['club'] }];
     if (
-      (a('danse') && !/\bcours\b/.test(m)) ||
+      (a('danse') && !a('concert', 'nuit', 'loisirs') && !/\bcours\b|\bjam\b/.test(m)) ||
       (a('concert', 'spectacle musical') &&
         /\bopera\b|ballet|requiem|sonate|symphon|philharmon|quatuor|recital|chopin|mozart|vivaldi|\bbach\b|classique/.test(m))
     )
@@ -5536,7 +5538,7 @@
     if (!C || !o.nom) return null;
     const [d, type, cuisine, t] = C,
       l = isoV(new Date()) + 'T' + new Date().toTimeString().slice(0, 5),
-      q = o.dates.find(([a, b]) => (b > a ? b : a) > l && a.slice(0, 10) <= isoV(plusV(45)));
+      q = o.dates.find(([a, b]) => (d === 'expo' && b > a ? b : a) > l && a.slice(0, 10) <= isoV(plusV(45)));
     if (!q && !(d === 'expo' && o.fin && o.fin >= l.slice(0, 10))) return null;
     const p = /^75[01](\d\d)$/.exec(o.cp || '');
     return {
@@ -5573,7 +5575,7 @@
       r.id,
       classeV(String(r.qfap_tags || '').split(';'), courtV(r.title, 200), courtV(r.lead_text, 500), r.address_name || ''),
       {
-        nom: nomV(r.title, 80),
+        nom: nomV(r.title, 66),
         salle: nomV(r.address_name, 60),
         rue: courtV(r.address_street, 60),
         cp: r.address_zipcode,
@@ -5709,7 +5711,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 1 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 2 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -5723,7 +5725,7 @@
         VR.etat = L.length > 12 ? 'la' : 'rien';
         if (VR.etat === 'la')
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 1, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 2, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -5742,7 +5744,7 @@
     const dans = (d) => Math.round((jour(d) - jour(isoV(new Date()))) / 864e5);
     if (x.date) {
       const n = dans(x.date),
-        h = x.h ? ' à ' + heureV(x.h) : '',
+        h = x.h && !(n <= 0 && x.h < new Date().toTimeString().slice(0, 5)) ? ' à ' + heureV(x.h) : '',
         soir = parseInt(x.h) >= 18;
       return {
         date: x.date,
@@ -5838,10 +5840,11 @@
           c: r[1],
           f: F(...r),
           s:
-            dec(x) * 0.5 +
+            dec(x) * 0.3 +
+            (x.oh ? 0.12 : 0) +
             (j < 8 ? 0.25 : 0) +
             (x.p !== undefined && x.p !== null ? 0.12 : 0) +
-            Math.min(x.n || 0, 16) / 50 +
+            Math.min(x.n || 0, 16) / 40 +
             (F('quartier', x.t.quartier?.[0]) > 0.15 ? 0.2 : 0),
           r: [voc(...r), ...r],
         };
@@ -6261,7 +6264,7 @@
         ),
         bouton('Non merci', () => gD.close()),
       ),
-      nota('Tu peux tout corriger ou effacer quand tu veux. Dans cette démo, rien ne quitte ton appareil.'),
+      nota('Tu peux tout corriger ou effacer quand tu veux. Tes goûts ne quittent pas ton appareil.'),
     ];
   }
   // Range les bulles, la préférée d'abord : chacune prend la place libre la plus proche du centre, sans en toucher une autre.
@@ -6459,7 +6462,7 @@
       v = g.corr[k] || 0,
       L = vraiV() ? vraisG([profilG()], 8, x.c) : ideesG([profilG()], 3, x.c),
       n = [x.o?.c ? nbC(x.o.c) : '', x.o?.s ? nbS(x.o.s) : ''].filter(Boolean).join(', '),
-      ferme = !L.length && !vraiV() && CATA.some((y) => y.ans > ageG() && Object.values(y.t).flat().includes(x.c));
+      ferme = !L.length && (vraiV() ? VR.L : CATA).some((y) => (y.ans || 0) > ageG() && Object.values(y.t).flat().includes(x.c));
     return [
       el('div', { className: 'gHa', style: `--f:${FONDG[x.v[3]] || '#ffe3bd'}` }, imG('o-' + x.v[3])),
       h2G(x.v[1]),
@@ -6957,7 +6960,7 @@
         { className: 'acts' },
         el('button', { id: 'gGo', className: 'fort', textContent: 'Voir mes goûts', disabled: neuve && !pris.size, onclick: go }),
       ),
-      nota(neuve ? 'Vingt secondes, sans compte. Rien ne quitte ton appareil.' : 'Rien ne quitte ton appareil.'),
+      nota(neuve ? 'Vingt secondes, sans compte. Tes goûts restent sur ton appareil.' : 'Tes goûts restent sur ton appareil.'),
     ];
   }
   const essaiL = () => {
