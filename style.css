@@ -4440,3 +4440,347 @@ button.rouge span {
     animation: none;
   }
 }
+
+.gB > svg {
+  background: linear-gradient(160deg, #ffc04d, #ff6d55);
+}
+#gouts {
+  height: 94dvh;
+  max-height: 94dvh;
+}
+#gouts h2 {
+  padding-right: 52px;
+}
+#goC h3 {
+  font-size: 20px;
+  margin: 30px 4px 10px;
+}
+#goC .pt {
+  margin: 10px 4px 0;
+}
+.gIm {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 26px;
+  margin: 16px 0 20px;
+}
+.gOui strong {
+  font: 700 26px/1.1 var(--ti);
+  letter-spacing: -0.02em;
+}
+.gOui p {
+  margin-top: 10px;
+}
+.gOui .acts {
+  margin: 20px 0 4px;
+}
+.gP {
+  margin-top: 16px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--fil);
+}
+.gP img {
+  display: block;
+  width: 100%;
+  height: min(26dvh, 210px);
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.gP p {
+  margin: 0;
+  padding: 18px 20px 20px;
+  font: 600 21px/1.25 var(--ti);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.gS {
+  margin: 0 0 14px !important;
+}
+.gL {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -20px;
+  padding: 2px 20px 10px;
+  scroll-padding: 20px;
+  scrollbar-width: none;
+}
+.gI {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: min(74%, 280px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--fil);
+  scroll-snap-align: start;
+}
+.gI > img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.gI > div,
+.gF > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+.gI strong,
+.gF strong {
+  font: 700 20px/1.15 var(--ti);
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+}
+.gI p,
+.gF p {
+  margin: 5px 0 6px;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.gI .doux,
+.gF .doux {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.gI div > button,
+.gF button {
+  margin-top: auto;
+  min-height: 46px;
+  width: 100%;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: var(--fil);
+  font-size: 16px;
+}
+.gI div > .doux,
+.gF .doux {
+  margin-bottom: 14px;
+}
+.gR {
+  padding: 4px 11px;
+  border-radius: 13px;
+  background: #ffe9b0;
+  font: 600 14px/1.3 var(--ti);
+}
+.gR.sur {
+  background: #c9ebe7;
+}
+.gX {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px #3a123030;
+  display: grid;
+  place-items: center;
+}
+.gX svg,
+.gO svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gA {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+}
+.gA > .vue {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex: none;
+}
+.gA > span {
+  flex: 1;
+  min-width: 0;
+}
+.gA strong,
+.gA span span {
+  display: block;
+  line-height: 1.3;
+}
+.gA strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.gA span span {
+  font-size: 14.5px;
+}
+.gO {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #f7efeb;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.gO + .gO {
+  margin-left: -4px;
+}
+.gO[aria-pressed='true'] {
+  background: #24757a;
+  color: #fff;
+}
+.gN {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 4px 0;
+}
+.gN button,
+.gM button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--fil);
+  font-size: 15.5px;
+}
+.gM {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px 14px;
+}
+.gM button[aria-pressed='true'] {
+  background: #3a1230;
+  color: #fff;
+}
+.gJ {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 6px;
+  height: 128px;
+  padding: 16px 14px 12px;
+}
+.gJ span {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--doux);
+}
+.gJ i {
+  display: block;
+  width: 100%;
+  max-width: 30px;
+  border-radius: 9px;
+  background: #f3ddd6;
+}
+.gJ i.max {
+  background: #ff6d55;
+}
+.gT {
+  display: flex;
+}
+.gT div {
+  flex: 1;
+  padding: 13px 6px 15px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--doux);
+}
+.gT div + div {
+  border-left: 1px solid var(--trait);
+}
+.gT strong {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 16px/1.2 var(--ti);
+  color: var(--ink);
+}
+.lg select {
+  min-height: 44px;
+  max-width: 60%;
+  margin: 0;
+  padding: 4px 24px 4px 0;
+  border: 0;
+  background-color: transparent;
+  text-align: right;
+  text-align-last: right;
+  font-size: 17px;
+  color: var(--doux);
+  text-overflow: ellipsis;
+}
+.lg input[type='number'] {
+  max-width: 120px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.gF {
+  display: flex;
+  margin-top: 14px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--fil);
+}
+.gF > img {
+  width: 34%;
+  object-fit: cover;
+}
+@media (max-width: 350px) {
+  .gA > .vue {
+    display: none;
+  }
+  .gF {
+    flex-direction: column;
+  }
+  .gF > img {
+    width: 100%;
+    height: 130px;
+  }
+}
+#goC .gS {
+  display: flex;
+  background: #efe6e2;
+  border-radius: 18px;
+  padding: 3px;
+}
+#goC .gS button {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+.gOui .acts button {
+  justify-content: center;
+  text-align: center;
+}
+.lg:has(select) > span {
+  white-space: nowrap;
+}
+.lg select {
+  max-width: 66%;
+}
+.lg input[type='number']::-webkit-inner-spin-button {
+  display: none;
+}

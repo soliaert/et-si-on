@@ -4304,6 +4304,13 @@
             ),
           ]
         : []),
+      carteB(
+        '<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',
+        'Your tastes',
+        'What the app has understood, plus ideas for you.',
+        'gB',
+        ouvrirGouts,
+      ),
       el('h3', { textContent: 'My details' }),
       el(
         'div',
@@ -4659,6 +4666,739 @@
         ...(sauf || L.length < 2 ? [] : [el('button', { textContent: 'Draw again, just once', onclick: () => lancerSort(e.id) })]),
       ),
     );
+  }
+  // ---- Tes goûts. Le même calcul que le serveur, fait ici sur l'appareil : rien ne part, et rien ne se calcule sans un oui.
+  const VOC = {
+    categorie: [
+      ['resto', 'Restaurants', 'restaurants', 'table'],
+      ['bar', 'Bars', 'bars', 'bar'],
+      ['cafe', 'Cafés', 'cafés', 'cafe'],
+      ['club', 'Clubs', 'clubs', 'club'],
+      ['scene', 'Gigs and shows', 'shows', 'scene'],
+      ['expo', 'Exhibitions and museums', 'exhibitions', 'expo'],
+      ['nature', 'Walks and nature', 'nature', 'nature'],
+      ['detente', 'Spas and baths', 'baths', 'detente'],
+      ['jeu', 'Games', 'games', 'jeu'],
+      ['atelier', 'Workshops and classes', 'workshops', 'expo'],
+      ['voyage', 'Trips', 'trips', 'valise'],
+    ],
+    cuisine: [
+      ['japonais', 'Japanese food', 'Japanese food', 'ramen', /japon|japan|ramen|sushi/],
+      ['italien', 'Italian food', 'Italian food', 'pizza', /itali|pizz|pates|pasta/],
+      ['francais', 'Bistros', 'bistros', 'table', /bistro|marche|market/],
+      ['oriental', 'Middle Eastern food', 'Middle Eastern food', 'tajine', /persan|persian|maroc|moroc|liban|leban/],
+      ['partage', 'Sharing plates', 'sharing plates', 'table', /partager|sharing/],
+      ['brunch', 'Brunch', 'brunch', 'cafe', /brunch|brioche|crepe/],
+    ],
+    ambiance: [
+      ['techno', 'Techno and house', 'techno', 'club', /techno|house/],
+      ['jazz', 'Jazz', 'jazz', 'scene', /jazz/],
+      ['classique', 'Opera and dance', 'opera and dance', 'scene', /opera|ballet|theatre/],
+      ['cocktails', 'Cocktails', 'cocktails', 'bar', /cocktail|rhum|\brum\b/],
+      ['festif', 'Lively places', 'lively places', 'fete', /karaok|quiz|arcade/],
+      ['calme', 'Quiet places', 'quiet places', 'detente', /\bspa\b|bains|baths|telephones|phones/],
+      ['insolite', 'Unusual places', 'unusual places', 'expo', /immersi|cabane|cabin|escape/],
+      ['dehors', 'Outdoors', 'the outdoors', 'nature', /\btoit\b|rooftop|canoe|rando|hike|jardin|garden|petanque/],
+    ],
+  };
+  const CATA = [
+    {
+      id: 'kaze',
+      nom: 'Kazé Ramen',
+      type: 'resto',
+      cuisine: 'Japanese',
+      lieu: '26 rue du Vent, 75011 Paris',
+      infos: 'A broth that simmers for eighteen hours.',
+      b: 2,
+      d: 'ramen',
+      t: { categorie: ['resto'], cuisine: ['japonais'], quartier: ['11'] },
+    },
+    {
+      id: 'lucioles',
+      nom: 'La Cave aux Lucioles',
+      type: 'culture',
+      cuisine: 'Jazz',
+      lieu: '9 rue des Lampions, 75005 Paris',
+      infos: 'Two sets a night, by candlelight.',
+      b: 2,
+      d: 'scene',
+      t: { categorie: ['scene'], ambiance: ['jazz'], quartier: ['5'] },
+    },
+    {
+      id: 'cobalt',
+      nom: 'Nuit Cobalt',
+      type: 'club',
+      cuisine: 'Techno',
+      lieu: '70 quai des Grues, 75019 Paris',
+      infos: 'One room, huge sound, no photos.',
+      b: 2,
+      ans: 18,
+      d: 'club',
+      t: { categorie: ['club'], ambiance: ['techno'], quartier: ['19'] },
+    },
+    {
+      id: 'pomelo',
+      nom: 'Trattoria Pomelo',
+      type: 'resto',
+      cuisine: 'Italian',
+      lieu: '3 rue du Citronnier, 75010 Paris',
+      infos: 'Fresh pasta rolled in front of you.',
+      b: 2,
+      veg: 1,
+      d: 'pizza',
+      t: { categorie: ['resto'], cuisine: ['italien'], quartier: ['10'] },
+    },
+    {
+      id: 'renard',
+      nom: 'Théâtre du Renard Bleu',
+      type: 'culture',
+      cuisine: 'Dance',
+      lieu: '15 rue de la Rampe, 75009 Paris',
+      infos: 'A pocket-sized ballet, fifty seats.',
+      b: 3,
+      d: 'scene',
+      t: { categorie: ['scene'], ambiance: ['classique'], quartier: ['9'] },
+    },
+    {
+      id: 'ondine',
+      nom: 'Les Bains Ondine',
+      type: 'detente',
+      cuisine: 'Hot baths',
+      lieu: '8 rue des Sources, 75012 Paris',
+      infos: 'Three pools, and nobody talking loudly.',
+      b: 3,
+      d: 'detente',
+      t: { categorie: ['detente'], ambiance: ['calme'], quartier: ['12'] },
+    },
+    {
+      id: 'argile',
+      nom: "L'Atelier d'Argile",
+      type: 'autre',
+      cuisine: 'Pottery class',
+      lieu: '11 rue du Potier, 75020 Paris',
+      infos: 'Two hours, one bowl each.',
+      b: 3,
+      d: 'expo',
+      t: { categorie: ['atelier'], quartier: ['20'] },
+    },
+    {
+      id: 'serres',
+      nom: 'Le Sentier des Lanternes',
+      type: 'nature',
+      cuisine: 'Night walk',
+      lieu: 'Bois des Clairières, 75012 Paris',
+      infos: 'A three-kilometre loop, by lantern.',
+      b: 1,
+      d: 'nature',
+      t: { categorie: ['nature'], ambiance: ['dehors'], quartier: ['12'] },
+    },
+    {
+      id: 'mezcla',
+      nom: 'Bar Mirabelle',
+      type: 'bar',
+      cuisine: 'Cocktails',
+      lieu: '4 rue des Vergers, 75002 Paris',
+      infos: 'Six cocktails, not one more.',
+      b: 2,
+      d: 'bar',
+      t: { categorie: ['bar'], ambiance: ['cocktails'], quartier: ['2'] },
+    },
+  ];
+  const METIERS = [
+      ['etudes', 'Student'],
+      ['creation', 'Creative, fashion, media'],
+      ['tech', 'Tech'],
+      ['commerce', 'Retail, sales'],
+      ['resto', 'Food and hospitality'],
+      ['sante', 'Health and social care'],
+      ['education', 'Education'],
+      ['bureau', 'Office, administration'],
+      ['artisanat', 'Crafts, construction'],
+      ['droit', 'Law, finance'],
+      ['retraite', 'Retired'],
+      ['autre', 'Other'],
+    ],
+    RYTHMES = [
+      ['semaine', 'Weekdays, daytime'],
+      ['decale', 'Irregular hours'],
+      ['weekend', 'Often weekends'],
+      ['libre', 'Flexible hours'],
+    ],
+    BUDGETS = [
+      ['1', 'Under €15'],
+      ['2', 'Up to €35'],
+      ['3', 'Up to €70'],
+      ['4', 'No limit'],
+    ],
+    REGIMES = [
+      ['vegetarien', 'Vegetarian'],
+      ['vegan', 'Vegan'],
+      ['sansporc', 'No pork'],
+      ['sansgluten', 'Gluten-free'],
+    ];
+  const G = () => (compte.gouts ||= { corr: {}, non: [], reg: [] }),
+    ageG = () => (G().an ? new Date().getFullYear() - G().an - 1 : 0),
+    voc = (d, c) => VOC[d]?.find((v) => v[0] === c);
+  const TYPC = { resto: 'resto', bar: 'bar', cafe: 'cafe', club: 'club', detente: 'detente', culture: 'expo', nature: 'nature' },
+    GENC = { club: 'club', scene: 'scene', expo: 'expo', nature: 'nature', detente: 'detente', jeu: 'jeu', table: 'resto' };
+  function traitsG(k, x) {
+    const t = simple([x.nom, x.titre, x.court, x.detail, x.infos, x.cuisine].filter(Boolean).join(' ')),
+      o = {
+        categorie: [
+          k === 'voyages'
+            ? 'voyage'
+            : k === 'restos'
+              ? TYPC[typeL(x)]
+              : /ceramique|pottery|\bcours\b|\bclass\b/.test(t)
+                ? 'atelier'
+                : GENC[genreDe(t)],
+        ].filter(Boolean),
+      };
+    if (k === 'voyages') return o;
+    if ((k === 'restos' && typeL(x) === 'resto') || /brunch/.test(t)) o.cuisine = VOC.cuisine.filter((v) => v[4].test(t)).map((v) => v[0]);
+    o.ambiance = VOC.ambiance.filter((v) => v[4].test(t)).map((v) => v[0]);
+    const q = /\b75[01](\d\d)\b/.exec(x.lieu || ''),
+      p = /(\d+) ?€|€ ?(\d+)/.exec([x.detail, x.infos].join(' '));
+    if (q && +q[1]) o.quartier = [String(+q[1])];
+    if (p) {
+      const n = +(p[1] || p[2]);
+      o.budget = [n < 15 ? '1' : n <= 35 ? '2' : n <= 70 ? '3' : '4'];
+    }
+    return o;
+  }
+  // Une sortie faite pèse plus qu'un cœur, et tout s'estompe de moitié tous les quatre mois
+  function profilG(q = 'a') {
+    const E = [],
+      age = (d) => {
+        const n = d ? -reste(d) : 0;
+        return Math.pow(0.5, Math.max(0, n) / 120);
+      },
+      met = (k, x, w, g, d) => E.push({ t: traitsG(k, x), w: w * age(d), g, d }),
+      la = (x) => membres(x).includes(q),
+      c = (id) => coeurs(id).has(q);
+    for (const x of TOUS.restos || []) {
+      if (!la(x)) continue;
+      if (x.etat === 'fait') met('restos', x, 4, 's', x.date);
+      if (c(cleR(x))) met('restos', x, 3, 'c');
+    }
+    for (const x of TOUS.envies || []) {
+      if (!la(x)) continue;
+      if (c(x.id)) met('envies', x, 3, 'c');
+      if (!x.faite && datee(x) && x.reserve) met('envies', x, 3, 's', x.date);
+    }
+    for (const x of TOUS.souvenirs || []) if (la(x) && !x.voyage) met('envies', x, 4, 's', x.date);
+    for (const x of TOUS.voyages || []) if (la(x) && x.depart) met('voyages', x, 3, 's', x.depart);
+    const S = {},
+      jours = Array(7).fill(0),
+      nq = {},
+      nb$ = {};
+    for (const e of E) {
+      for (const [d, l] of Object.entries(e.t))
+        for (const k of l) {
+          const o = ((S[d] ??= {})[k] ??= { n: 0, a: 0, c: 0, s: 0 });
+          o.n += e.w;
+          o.a += Math.abs(e.w);
+          o[e.g]++;
+          if (e.g === 's') {
+            if (d === 'quartier') nq[k] = (nq[k] || 0) + 1;
+            if (d === 'budget') nb$[k] = (nb$[k] || 0) + 1;
+          }
+        }
+      if (e.g === 's' && e.d && jour(e.d)) jours[(jour(e.d).getDay() + 6) % 7]++;
+    }
+    if (q === 'a')
+      for (const n of G().non) {
+        const x = CATA.find((y) => y.id === n);
+        if (x)
+          for (const [d, l] of Object.entries(x.t))
+            for (const k of l) {
+              const o = ((S[d] ??= {})[k] ??= { n: 0, a: 0, c: 0, s: 0 });
+              o.n -= 4;
+              o.a += 4;
+            }
+      }
+    for (const l of Object.values(S)) for (const o of Object.values(l)) o.v = o.n / (o.a + 6);
+    if (q === 'a')
+      for (const [k, v] of Object.entries(G().corr)) {
+        const [d, c] = k.split(':');
+        Object.assign(((S[d] ??= {})[c] ??= { c: 0, s: 0 }), { v });
+      }
+    const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
+    return { S, jours, quartier: top(nq), budget: top(nb$), n: E.length };
+  }
+  const nbS = (n) => `${n} outing${n > 1 ? 's' : ''}`,
+    nbC = (n) => `${n} heart${n > 1 ? 's' : ''}`;
+  const aimesG = (p) =>
+    ['cuisine', 'ambiance', 'categorie']
+      .flatMap((d) => Object.entries(p.S[d] || {}).map(([c, o]) => ({ d, c, o, v: voc(d, c) })))
+      .filter((x) => x.v && x.o.v > 0.2 && !(x.d === 'categorie' && x.c === 'resto'))
+      .sort((a, b) => b.o.v - a.o.v);
+  const POIDS = { cuisine: 1.2, ambiance: 1.2, categorie: 1, quartier: 0.4 };
+  function ideesG(P, n) {
+    const deja = new Set((TOUS.restos || []).map((r) => r.nom)),
+      dur = G().bud && +G().bud,
+      note = (p, x) => {
+        let s = 0,
+          w = 0;
+        for (const [d, l] of Object.entries(x.t))
+          for (const c of l) {
+            s += POIDS[d] * (p.S[d]?.[c]?.v || 0);
+            w += POIDS[d];
+          }
+        return s / w;
+      };
+    let L = CATA.filter(
+      (x) =>
+        !deja.has(x.nom) &&
+        !G().non.includes(x.id) &&
+        (x.ans || 0) <= ageG() &&
+        (!dur || x.b <= dur) &&
+        !(x.type === 'resto' && G().regOk && G().reg.length && !(x.veg && G().reg.every((r) => r === 'vegetarien'))) &&
+        !Object.entries(x.t).some(([d, l]) => l.some((c) => P.some((p) => p.S[d]?.[c]?.v === -1))),
+    )
+      .map((x) => {
+        const N = P.map((p) => note(p, x)),
+          r = ['cuisine', 'ambiance', 'categorie']
+            .flatMap((d) => (x.t[d] || []).map((c) => [Math.min(...P.map((p) => p.S[d]?.[c]?.v || 0)), voc(d, c)])) // une raison précise (“le jazz”) vaut mieux qu'une générale (“les spectacles”)
+            .sort((a, b) => (b[0] > 0.15 && b[1].length > 4) - (a[0] > 0.15 && a[1].length > 4) || b[0] - a[0])[0];
+        return { x, s: (N.reduce((a, b) => a + b) / N.length + Math.min(...N)) / 2, r: r[0] > 0.15 ? r[1] : null };
+      })
+      .sort((a, b) => b.s - a.s);
+    const vu = {};
+    for (const i of L) {
+      const c = i.x.t.categorie[0];
+      vu[c] = (vu[c] || 0) + 1;
+      i.s -= 0.18 * (vu[c] - 1);
+    }
+    L.sort((a, b) => b.s - a.s);
+    const o = L.slice(0, n - 1),
+      neufs = L.slice(n - 1),
+      u = neufs.find(
+        (i) => !o.some((j) => j.x.t.categorie[0] === i.x.t.categorie[0]) && !P.some((p) => p.S.categorie?.[i.x.t.categorie[0]]),
+      );
+    if (u) o.push({ ...u, sur: 1 });
+    else if (neufs[0]) o.push(neufs[0]);
+    return o;
+  }
+  // ---- L'écran
+  const gD = feuilleD('gouts', 'Your tastes', croix('goFin', '<h2></h2><div id="goC"></div>'));
+  $('goFin').onclick = () => gD.close();
+  gD.querySelector('h2').textContent = 'Your tastes';
+  let gQui = 'moi',
+    gTout = false;
+  function ouvrirGouts() {
+    if (G().an === undefined && compte.anniv) G().an = +compte.anniv.slice(0, 4) || 0;
+    gTout = false;
+    peindreG();
+    if (!gD.open) gD.showModal();
+    gD.scrollTop = 0;
+  }
+  const etL = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1)),
+    h3G = (t) => el('h3', { textContent: t }),
+    nota = (t) => el('p', { className: 'doux pt', textContent: t });
+  function peindreG() {
+    const g = G(),
+      z = $('goC'),
+      haut = gD.scrollTop,
+      maj = () => {
+        garderC();
+        peindreG();
+      };
+    if (!g.oui) {
+      z.replaceChildren(
+        el('img', { src: 'img/parapente.svg', alt: '', className: 'gIm' }),
+        el(
+          'div',
+          { className: 'gOui' },
+          el('strong', { textContent: 'Ideas that feel like you' }),
+          el('p', {
+            textContent:
+              'The app looks at your hearts, places and outings, and suggests the right spots. Never your photos, never your words.',
+          }),
+          el(
+            'div',
+            { className: 'acts' },
+            bouton(
+              'Yes, show me',
+              () => {
+                g.oui = Date.now();
+                maj();
+                gD.scrollTop = 0;
+              },
+              'fort',
+            ),
+            bouton('No thanks', () => gD.close()),
+          ),
+          nota('You can see, correct or erase everything whenever you like. In this demo, nothing leaves your device.'),
+        ),
+      );
+      return;
+    }
+    const p = profilG(),
+      A = aimesG(p),
+      deux = gQui === 'deux',
+      P = deux ? [p, profilG('b')] : [p],
+      I = ideesG(P, 5),
+      sept = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      mx = Math.max(...p.jours),
+      fj = p.jours.indexOf(mx);
+    // Trois goûts différents : pas “les bars et les cocktails”
+    const trois = [];
+    for (const x of A) {
+      const m = trois.findIndex((y) => y.v[3] === x.v[3]);
+      if (m < 0) trois.push(x);
+      else if (trois[m].d === 'categorie' && x.d !== 'categorie') trois[m] = x;
+    }
+    trois.length = Math.min(3, trois.length);
+    const vide = !A.length,
+      corr = (x, v) => () => {
+        const k = x.d + ':' + x.c;
+        if (g.corr[k] === v) delete g.corr[k];
+        else g.corr[k] = v;
+        maj();
+      };
+    const carteI = ({ x, r, sur }) =>
+      el(
+        'div',
+        { className: 'gI' },
+        el('img', { src: `img/${x.d}.svg`, alt: '' }),
+        Object.assign(
+          el('button', {
+            className: 'gX',
+            ariaLabel: 'Not for me: ' + x.nom,
+            onclick() {
+              g.non.push(x.id);
+              maj();
+              toast("Got it, we'll avoid places like that.", () => {
+                g.non = g.non.filter((n) => n !== x.id);
+                maj();
+              });
+            },
+          }),
+          { innerHTML: SVG('<path d="M7 7l10 10M17 7L7 17"/>') },
+        ),
+        el(
+          'div',
+          {},
+          el('span', {
+            className: 'gR' + (sur ? ' sur' : ''),
+            textContent: sur ? 'For a change' : r ? (deux ? 'You both like ' : 'You like ') + r[2] : 'Worth a try',
+          }),
+          el('strong', { textContent: x.nom }),
+          el('p', { textContent: x.infos }),
+          el('span', { className: 'doux', textContent: x.cuisine + ' · ' + zone(x.lieu) }),
+          bouton('Add to our places', async function () {
+            this.disabled = true;
+            const id = neuf();
+            if (
+              !(await sauver('restos', id, {
+                nom: x.nom,
+                type: x.type,
+                cuisine: x.cuisine,
+                lieu: x.lieu,
+                infos: x.infos,
+                etat: 'envie',
+                mot: '',
+                lien: '',
+                date: '',
+                tente: true,
+                cree: Date.now(),
+              }))
+            ) {
+              this.disabled = false;
+              return;
+            }
+            peindreG();
+            toast(x.nom + ' is in your places.');
+          }),
+        ),
+      );
+    const choix = (k, L) =>
+        el(
+          'select',
+          {
+            onchange() {
+              g[k] = this.value;
+              maj();
+            },
+          },
+          el('option', { value: '', textContent: 'Choose' }),
+          ...L.map(([v, t]) => el('option', { value: v, textContent: t, selected: g[k] === v })),
+        ),
+      rang = (t, i) => el('label', { className: 'lg' }, el('span', { textContent: t }), i);
+    const sw = (t, on, f) => {
+        const i = el('input', {
+          type: 'checkbox',
+          className: 'sw',
+          checked: on,
+          onchange() {
+            f(this.checked, this);
+          },
+        });
+        i.setAttribute('role', 'switch');
+        return el('label', { className: 'lg' }, el('span', { textContent: t }), i);
+      },
+      adulte = ageG() >= 18;
+    z.replaceChildren(
+      el(
+        'div',
+        { className: 'gP' },
+        el('img', { src: `img/${vide ? 'banc' : trois[0].v[3]}.svg`, alt: '' }),
+        el('p', {
+          textContent: vide
+            ? "We don't know you yet. Tap a few hearts and this page will fill itself in."
+            : `You like ${etL(trois.map((x) => x.v[2]))}.` +
+              (mx > 2 && mx * 7 > 1.7 * p.jours.reduce((a, b) => a + b) ? ` You mostly go out on ${sept[fj]}.` : ''),
+        }),
+      ),
+      h3G('Ideas for you'),
+      el(
+        'div',
+        { className: 'seg gS' },
+        ...[
+          ['moi', 'For me'],
+          ['deux', `With ${BANDE.b}`],
+        ].map(([k, t]) => {
+          const b = bouton(t, () => {
+            gQui = k;
+            peindreG();
+          });
+          b.setAttribute('aria-pressed', gQui === k);
+          return b;
+        }),
+      ),
+      I.length ? el('div', { className: 'gL' }, ...I.map(carteI)) : nota("You've seen everything for now."),
+      ...(adulte ? [] : [nota('Clubs only show up once you add your year of birth, below.')]),
+      ...(vide
+        ? []
+        : [
+            h3G('What you like'),
+            el(
+              'div',
+              { className: 'grp' },
+              ...A.slice(0, gTout ? 30 : 5).map((x) => {
+                const k = g.corr[x.d + ':' + x.c],
+                  n = [x.o.c ? nbC(x.o.c) : '', x.o.s ? nbS(x.o.s) : ''].filter(Boolean).join(', ');
+                return el(
+                  'div',
+                  { className: 'gA' },
+                  icone(x.v[3]),
+                  el(
+                    'span',
+                    {},
+                    el('strong', { textContent: x.v[1] }),
+                    el('span', { className: 'doux', textContent: k === 1 ? 'You said so' : n || 'A little' }),
+                  ),
+                  Object.assign(
+                    el('button', {
+                      className: 'gO',
+                      ariaLabel: "That's right: " + x.v[1],
+                      ariaPressed: String(k === 1),
+                      onclick: corr(x, 1),
+                    }),
+                    { innerHTML: SVG('<path d="M5 12.500l4.500 4.500L19 7.500"/>') },
+                  ),
+                  Object.assign(el('button', { className: 'gO', ariaLabel: 'Not for me: ' + x.v[1], onclick: corr(x, -1) }), {
+                    innerHTML: SVG('<path d="M7 7l10 10M17 7L7 17"/>'),
+                  }),
+                );
+              }),
+              ...(A.length > 5 && !gTout
+                ? [
+                    el(
+                      'button',
+                      {
+                        className: 'lg',
+                        onclick() {
+                          gTout = true;
+                          peindreG();
+                        },
+                      },
+                      el('span', { textContent: 'Show all' }),
+                    ),
+                  ]
+                : []),
+            ),
+          ]),
+      ...(Object.values(g.corr).includes(-1)
+        ? [
+            el(
+              'div',
+              { className: 'gN' },
+              el('span', { className: 'doux', textContent: 'Left out' }),
+              ...Object.entries(g.corr)
+                .filter(([, v]) => v === -1)
+                .map(([k]) => {
+                  const [d, c] = k.split(':'),
+                    v = voc(d, c);
+                  return (
+                    v &&
+                    el('button', {
+                      textContent: v[1] + ' ×',
+                      ariaLabel: 'Put back: ' + v[1],
+                      onclick() {
+                        delete g.corr[k];
+                        maj();
+                      },
+                    })
+                  );
+                })
+                .filter(Boolean),
+            ),
+          ]
+        : []),
+      ...(mx
+        ? [
+            h3G('Your habits'),
+            el(
+              'div',
+              { className: 'grp gH' },
+              el(
+                'div',
+                { className: 'gJ', role: 'img', ariaLabel: 'Your outings by day of the week' },
+                ...p.jours.map((n, i) =>
+                  el(
+                    'span',
+                    {},
+                    el('i', { className: n === mx ? 'max' : '', style: `height:${n ? 14 + (n / mx) * 62 : 5}px` }),
+                    sept[i].slice(0, 3),
+                  ),
+                ),
+              ),
+              el(
+                'div',
+                { className: 'gT' },
+                ...[
+                  [p.budget && BUDGETS[p.budget - 1][1], 'Usual budget'],
+                  [p.quartier && zone('750' + p.quartier.padStart(2, '0') + ' Paris'), 'Favourite area'],
+                  [nbS(p.jours.reduce((a, b) => a + b)), 'Taken into account'],
+                ]
+                  .filter(([v]) => v)
+                  .map(([v, t]) => el('div', {}, el('strong', { textContent: v }), t)),
+              ),
+            ),
+          ]
+        : []),
+      h3G('A little more about you'),
+      el(
+        'div',
+        { className: 'grp' },
+        rang(
+          'Year of birth',
+          el('input', {
+            type: 'number',
+            inputMode: 'numeric',
+            min: 1920,
+            max: new Date().getFullYear() - 16,
+            value: g.an || '',
+            placeholder: 'Optional',
+            onchange() {
+              const v = +this.value,
+                mxA = new Date().getFullYear() - 16;
+              if (this.value && (v < 1920 || v > mxA)) {
+                toast('The app is for people aged 15 and over.');
+                this.value = g.an || '';
+                return;
+              }
+              g.an = v || 0;
+              if (ageG() < 18) g.offres = 0;
+              maj();
+            },
+          }),
+        ),
+        rang('Job', choix('met', METIERS)),
+        rang('Working hours', choix('ryt', RYTHMES)),
+        rang('Budget per outing', choix('bud', BUDGETS)),
+      ),
+      nota(
+        "It's all optional, and nothing is guessed. Age unlocks adults-only places, budget avoids anything too pricey, and hours and job fine-tune the offers.",
+      ),
+      el(
+        'div',
+        { className: 'grp', style: 'margin-top:14px' },
+        sw('Consider what I eat', !!g.regOk, (v) => {
+          g.regOk = v;
+          if (!v) g.reg = [];
+          maj();
+        }),
+        ...(g.regOk
+          ? [
+              el(
+                'div',
+                { className: 'gM' },
+                ...REGIMES.map(([k, t]) => {
+                  const b = bouton(t, () => {
+                    g.reg = g.reg.includes(k) ? g.reg.filter((r) => r !== k) : [...g.reg, k];
+                    maj();
+                  });
+                  b.setAttribute('aria-pressed', g.reg.includes(k));
+                  return b;
+                }),
+              ),
+            ]
+          : []),
+      ),
+      nota('Only used to pick restaurants. Never for offers.'),
+      h3G('Partner offers'),
+      el(
+        'div',
+        { className: 'grp' },
+        sw('Show me offers', !!g.offres, (v, i) => {
+          if (v && !adulte) {
+            i.checked = false;
+            toast('Add your year of birth first: offers are for adults.');
+            return;
+          }
+          g.offres = v ? Date.now() : 0;
+          g.offM = 0;
+          maj();
+        }),
+      ),
+      nota('Two a week at most. Partners get totals: never your name or your tastes.'),
+      ...(g.offres && !g.offM && (p.S.ambiance?.techno?.v || 0) >= 0.3
+        ? [
+            el(
+              'div',
+              { className: 'gF' },
+              el('img', { src: 'img/club.svg', alt: '' }),
+              el(
+                'div',
+                {},
+                el('span', { className: 'gR', textContent: 'Partner offer' }),
+                el('strong', { textContent: 'Nuit Cobalt' }),
+                el('p', { textContent: 'Early ticket for €12 instead of €18.' }),
+                el('span', { className: 'doux', textContent: "Why you: you like techno, and you're over 18. Made-up example." }),
+                bouton('Hide this offer', () => {
+                  g.offM = 1;
+                  maj();
+                }),
+              ),
+            ),
+          ]
+        : []),
+      el(
+        'div',
+        { className: 'grp', style: 'margin-top:28px' },
+        el(
+          'button',
+          {
+            className: 'lg rouge',
+            onclick() {
+              const v = compte.gouts;
+              compte.gouts = undefined;
+              garderC();
+              gD.close();
+              toast('Your tastes are erased.', () => {
+                compte.gouts = v;
+                garderC();
+              });
+            },
+          },
+          el('span', { textContent: 'Erase my tastes and stop everything' }),
+        ),
+      ),
+    );
+    gD.scrollTop = haut;
   }
   // ---- Avec qui ? Un seul sélecteur filtre toute l'app. Elle s'ouvre toujours sur “À deux”.
   function changerQui(q) {
