@@ -935,7 +935,7 @@
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
 
   const SCENES = Object.fromEntries(
-    'club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
+    'atelier club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
       .split(' ')
       .map((n) => [n, `<image href="img/${n}.svg" width="400" height="300"/>`]),
   );
@@ -969,6 +969,7 @@
   // ---- Pour vous : trois idées par semaine, trouvées sur le web d'après vos goûts
   // Dessin d'un souvenir sans photo, choisi d'après son titre et ses infos
   const GENRES = [
+    ['atelier', /ceramique|pottery|poterie|\bcours de\b|\bclass\b/],
     ['jeu', /bowling|petanque|soiree jeux|escape|billard|board game/],
     ['fete', /anniversaire|birthday|\bans de\b|gateau/],
     ['scene', /karaok|marionnet|puppet|jazz|musique|\bmusic/],
@@ -4245,7 +4246,7 @@
         }),
         Object.assign(el('div'), { innerHTML: '<a class="lg lg2" href="en.html" lang="en"><span>English version</span></a>' }).firstChild,
       ),
-      el('h3', { textContent: 'Tu as un resto, un bar, une salle ?' }),
+      el('h3', { textContent: 'Tu as un resto, un bar, une expérience à proposer ?' }),
       el(
         'div',
         { className: 'grp' },
@@ -4594,7 +4595,7 @@
       ['nature', 'Balades et nature', 'la nature', 'nature'],
       ['detente', 'Spas et bains', 'les bains', 'detente'],
       ['jeu', 'Jeux', 'les jeux', 'jeu'],
-      ['atelier', 'Ateliers et cours', 'les ateliers', 'expo'],
+      ['atelier', 'Ateliers et cours', 'les ateliers', 'atelier'],
       ['voyage', 'Voyages', 'les voyages', 'valise'],
     ],
     cuisine: [
@@ -5097,8 +5098,21 @@
       p: 39,
       j: 7,
       h: '15 h',
-      d: 'expo',
+      d: 'atelier',
       t: { categorie: ['atelier'], quartier: ['20'] },
+    },
+    {
+      id: 'mains',
+      nom: 'Cuisine à quatre mains',
+      type: 'autre',
+      cuisine: 'Cours de cuisine',
+      lieu: '9 rue du Fouet, 75011 Paris',
+      infos: 'On cuisine à deux, puis on mange tout.',
+      p: 45,
+      j: 3,
+      h: '19 h',
+      d: 'atelier',
+      t: { categorie: ['atelier'], quartier: ['11'] },
     },
   ];
   const METIERS = [
@@ -5142,7 +5156,16 @@
     ageG = () => ageDe(compte.anniv),
     voc = (d, c) => VOC[d]?.find((v) => v[0] === c);
   const TYPC = { resto: 'resto', bar: 'bar', cafe: 'cafe', club: 'club', detente: 'detente', culture: 'expo', nature: 'nature' },
-    GENC = { club: 'club', scene: 'scene', expo: 'expo', nature: 'nature', detente: 'detente', jeu: 'jeu', table: 'resto' };
+    GENC = {
+      club: 'club',
+      scene: 'scene',
+      expo: 'expo',
+      nature: 'nature',
+      detente: 'detente',
+      jeu: 'jeu',
+      table: 'resto',
+      atelier: 'atelier',
+    };
   function traitsG(k, x) {
     const t = simple([x.nom, x.titre, x.court, x.detail, x.infos, x.cuisine].filter(Boolean).join(' ')),
       o = {
@@ -5354,6 +5377,7 @@
     },
     FONDG = {
       ramen: '#ffd9bd',
+      atelier: '#ffe3bd',
       bar: '#c4e6e1',
       scene: '#ffcdc2',
       nature: '#ffe49a',
@@ -5791,10 +5815,18 @@
       partage: ['cuisine', 'table', 'resto'],
       cocktails: ['ambiance', 'bar', 'bar'],
       festif: ['ambiance', 'fete', 'bar'],
-      techno: ['ambiance', 'club', 'club'],
-      jazz: ['ambiance', 'scene', 'culture'],
+      techno: ['ambiance', 'club', 'club', 0, '23 h'],
+      concert: ['categorie', 'scene', 'culture', 'scene'],
       classique: ['ambiance', 'scene', 'culture'],
-    };
+      expo: ['categorie', 'expo', 'culture', 0, '15 h'],
+      atelier: ['categorie', 'atelier', 'autre', 0, '15 h'],
+      gout: ['categorie', 'table', 'autre', 'atelier', '19 h'],
+      jeux: ['categorie', 'jeu', 'autre', 'jeu'],
+      calme: ['ambiance', 'detente', 'detente', 0, '18 h'],
+      dehors: ['ambiance', 'nature', 'nature', 0, '10 h'],
+      insolite: ['ambiance', 'ville', 'autre', 0, '15 h'],
+    },
+    CATL = { culture: 'scene', autre: 'atelier' };
   const lireL = () => {
       try {
         return JSON.parse(localStorage.getItem(CLEL));
@@ -5812,14 +5844,14 @@
           id: 'lieu',
           nom: s.nom.slice(0, 40),
           type: L[2],
-          cuisine: voc(L[0], s.cui)[1],
+          cuisine: voc(L[0], L[3] || s.cui)[1],
           lieu: s.rue.slice(0, 80),
           infos: 'Une adresse qui vient de nous rejoindre.',
           p: +s.prix || 20,
           j: (+s.jours[0] || 0) + 1,
-          h: L[2] === 'club' ? '23 h' : '20 h',
+          h: L[4] || '20 h',
           d: L[1],
-          t: { categorie: [{ culture: 'scene' }[L[2]] || L[2]], [L[0]]: [s.cui] },
+          t: L[0] === 'categorie' ? { categorie: [L[3] || s.cui] } : { categorie: [CATL[L[2]] || L[2]], [L[0]]: [s.cui] },
           lieuP: true,
         },
         actif: !s.pause && (v < 10 || (s.paye && v - 10 < s.paye)),
@@ -6281,7 +6313,7 @@
       po =
         g.offres && !g.offM && ageG() >= 18
           ? [...(lp?.actif ? [lp.x] : []), CATA.find((x) => x.id === 'cobalt')].find((x) =>
-              gcts(x).some(([d, c]) => d !== 'categorie' && (me.S[d]?.[c]?.v || 0) >= 0.3),
+              gcts(x).some(([d, c], i, l) => (d !== 'categorie' || l.length === 1) && (me.S[d]?.[c]?.v || 0) >= 0.3),
             )
           : null,
       of = !!po,
