@@ -330,6 +330,8 @@
     inviter: (e) => rpc('inviter', { e }),
     passage: () => rpc('passage'),
     secours: puis(() => rpc('cle_secours')),
+    // L'aide en ligne : comprendre une phrase, ou chercher une sortie sur le web. Seulement ce qu'on vient de taper.
+    aide: async (mode, texte = '') => reseau('/functions/v1/aide', { method: 'POST', headers: await entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify({ mode, texte, langue: document.documentElement.lang }), long: true }),
     async partir() {
       await rpc('deconnecter').catch(() => {});
       oublier();
@@ -345,6 +347,11 @@
       await rpc('effacer_compte');
       oublier();
     },
+  });
+  // Android propose d'installer l'app : on garde sa proposition pour le bouton de Mon compte
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.APP.installer = e;
   });
   // Deux onglets ouverts : si on se déconnecte dans l'un, l'autre suit
   addEventListener('storage', (e) => {

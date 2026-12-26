@@ -931,10 +931,17 @@
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
 
   const SCENES = Object.fromEntries(
-    'atelier club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
+    'atelier club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise gourmet bistrot sushi partage brunch vin cuisiner bougies parfum peindre couture fleurs karaoke petanque pingpong arcade flechettes bateau balade hammam magie photomaton jazz opera concert plateau creer enigme danse platine guinguette'
       .split(' ')
       .map((n) => [n, `<image href="../img/${n}.svg" width="400" height="300"/>`]),
   );
+  // Ce qui revient souvent a trois versions : d'autres gens, une autre lumière. Chaque adresse garde la sienne.
+  const VARIE = new Set('table pizza tajine bar cafe danse gourmet bistrot sushi partage brunch vin plateau creer'.split(' ')),
+    desG = (d, id) => {
+      const n = VARIE.has(d) ? [...String(id || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 3 : 0;
+      return n ? d + '-' + (n + 1) : d;
+    },
+    sceneV = (d, id) => (SCENES[d] || '').replace(d + '.svg', desG(d, id) + '.svg');
   // Le même objet en petit, avec un trait plus épais : pour les listes
   const icone = (n) => {
     const v = el('div');
@@ -965,15 +972,40 @@
   // ---- Pour vous : trois idées par semaine, trouvées sur le web d'après vos goûts
   // Dessin d'un souvenir sans photo, choisi d'après son titre et ses infos
   const GENRES = [
+    ['karaoke', /karaok/],
+    ['petanque', /petanque/],
+    ['pingpong', /ping.?pong/],
+    ['arcade', /arcade|jeux? video|video games?/],
+    ['flechettes', /flechette|\bdarts\b/],
+    ['bateau', /bateau|\bboat\b|peniche/],
+    ['hammam', /hammam/],
+    ['magie', /\bmagie\b|magicien|\bmagic\b/],
+    ['photomaton', /photomaton|photo booth/],
+    ['jazz', /\bjazz\b/],
+    ['opera', /opera|ballet/],
+    ['parfum', /parfum|perfume/],
+    ['bougies', /bougie|candle/],
+    ['couture', /couture|broder|tufting|sewing/],
+    ['peindre', /\bpeindre\b|\bpeinture\b|painting/],
+    ['fleurs', /\bfleurs?\b|bouquet/],
+    ['cuisiner', /cours de cuisine|cooking class/],
+    ['vin', /degustation|wine tasting|bar a vins?/],
+    ['brunch', /brunch/],
+    ['sushi', /sushi/],
+    ['plateau', /jeux? de societe|soirees? jeux/],
+    ['enigme', /escape/],
+    ['concert', /concert|guitare/],
+    ['balade', /\bbalade\b|se promen|\bpromenade\b/],
     ['atelier', /ceramique|pottery|poterie|\bcours de\b|\bclass\b/],
-    ['jeu', /bowling|petanque|soiree jeux|escape|billard|board game/],
+    ['jeu', /bowling|billard/],
+    ['plateau', /board game/],
     ['fete', /anniversaire|birthday|\bans de\b|gateau/],
-    ['scene', /karaok|marionnet|puppet|jazz|musique|\bmusic/],
+    ['scene', /marionnet|puppet|musique|\bmusic/],
     ['jeu', /games night/],
     ['table', /cuisin|gratin|recette|recipe|cooked|cook a/],
     ['nature', /rafting|riviere/],
     ['table', /noel|reveillon|famille/],
-    ['club', /techno|\bclub|rave|\bdj|clubbing|house|berghain|spectrum/],
+    ['club', /techno|\bclub|rave|\bdj|clubbing|house/],
     ['scene', /opera|theatre|concert|spectacle|ballet|cabaret|cirque|tango|festival|piece/],
     ['expo', /expo|musee|louvre|galerie|atelier des lumieres|peinture|\bart\b|poterie/],
     ['detente', /\bspa\b|hammam|piscine|massage|thermes|sauna|yoga/],
@@ -994,7 +1026,7 @@
     const v = el('div');
     v.innerHTML =
       '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      (k ? SCENES[k] : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
+      (k ? sceneV(k, x.id) : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
       '</svg>';
     return v.firstChild;
   }
@@ -1015,16 +1047,26 @@
     if (t !== 'resto') return TYPE[t][1];
     const c = simple([x.cuisine, x.nom].join(' '));
     return /ramen|japon|sushi|nouille|noodle|coree|korean|chinois|chinese|vietnam|thai/.test(c)
-      ? 'ramen'
+      ? /ramen|soba|udon|nouille|noodle|pho|coree|korean|chinois|chinese|vietnam|thai/.test(c)
+        ? 'ramen'
+        : 'sushi'
       : /pizz/.test(c)
         ? 'pizza'
         : /burger|americain|american|smash/.test(c)
           ? 'burger'
           : /persan|persian|maroc|moroc|liban|leban|orient|tajine|tagine|couscous|indien|indian|turc/.test(c)
             ? 'tajine'
-            : /brunch|crepe|patisserie|brioche/.test(c)
-              ? 'cafe'
-              : 'table';
+            : /brunch|crepe|pancake/.test(c)
+              ? 'brunch'
+              : /patisserie|brioche/.test(c)
+                ? 'cafe'
+                : /bistro|brasserie|francais|french|steak/.test(c)
+                  ? 'bistrot'
+                  : /tapas|partager|sharing|mezze|epicerie|charcuterie/.test(c)
+                    ? 'partage'
+                    : /gastro|etoile|michelin|potager/.test(c)
+                      ? 'gourmet'
+                      : 'table';
   };
   const vignL = (x) => {
     if (photos(x).length) return el('img', { className: 'vue', src: IMG(mini(x, couv(x))), alt: '' });
@@ -2536,17 +2578,625 @@
         ),
       );
     }
-
+    if ((c === 'sorties' || c === 'restos') && !d.id) dire();
     if (!$('dlg').open) $('dlg').showModal();
     if (d.id || c === 'sorties') {
       $('fTitre').tabIndex = -1;
       $('fTitre').focus();
     }
   }
-  // ---- Dis-le ou écris-le. Dans cette démo c'est une simulation : trois phrases toutes prêtes, rien n'est écouté ni envoyé.
-
-  // Le prochain vendredi, dimanche… à partir de demain
-
+  // ---- Dis-le ou écris-le. La phrase remplit les cases ici, sur le téléphone. Si l'aide en ligne est branchée, elle prend le relais pour ce qui n'est pas clair.
+  const MIC =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  const SRD = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Un mot entier : les lettres accentuées comptent, donc pas de \b
+  const motD = (p) => new RegExp('([\\s,.;:!?(])(?:' + p + ')(?=[\\s,.;:!?)])', 'iu');
+  const JOURSD = [
+      'dimanche|sunday',
+      'lundi|monday',
+      'mardi|tuesday',
+      'mercredi|wednesday',
+      'jeudi|thursday',
+      'vendredi|friday',
+      'samedi|saturday',
+    ],
+    MOISD = [
+      'janvier|january|jan',
+      'f[ée]vrier|february|feb',
+      'mars|march',
+      'avril|april',
+      'mai|may',
+      'juin|june',
+      'juillet|july',
+      'ao[uû]t|august',
+      'septembre|september|sept',
+      'octobre|october|oct',
+      'novembre|november|nov',
+      'd[ée]cembre|december|dec',
+    ];
+  const COMMUNSD = new Set([
+    'maison',
+    'blanc',
+    'occasion',
+    'table',
+    'paris',
+    'mantra',
+    'toit',
+    'plage',
+    'cinema',
+    'musee',
+    'parc',
+    'expo',
+    'concert',
+    'diner',
+    'soir',
+    'miel',
+    'bonheur',
+    'peche',
+    'fugue',
+    'pierre',
+    'rouge',
+    'jour',
+    'otto',
+    'yen',
+  ]);
+  function comprendreD(s) {
+    let t = ' ' + s.replace(/[’]/g, "'").replace(/\s+/g, ' ').trim() + ' ';
+    const r = {},
+      an = new Date().getFullYear(),
+      auj = isoV(new Date());
+    const ote = (p, f) => {
+        const m = motD(p).exec(t);
+        if (!m) return false;
+        if (f(m) === false) return false;
+        t = t.slice(0, m.index + 1) + ' ' + t.slice(m.index + m[0].length);
+        return true;
+      },
+      iso = (a, m, j) => {
+        const d = new Date(a, m, j, 12);
+        return d.getDate() === j ? isoV(d) : '';
+      },
+      futur = (m, j, a) => {
+        if (a) return iso(a, m, j);
+        const d = iso(an, m, j);
+        return d && d < auj ? iso(an + 1, m, j) : d;
+      };
+    // la date
+    const M = MOISD.join('|'),
+      num = (x) => MOISD.findIndex((p) => new RegExp('^(?:' + p + ')$', 'iu').test(x)),
+      J = '(?:(?:' + JOURSD.join('|') + ') )?';
+    ote('(?:le |on )?' + J + '(?:le )?(\\d{1,2}|1er)(?:st|nd|rd|th)?(?: of)? (' + M + ')(?: (20\\d\\d))?', (m) => {
+      const d = futur(num(m[3]), parseInt(m[2]), +m[4] || 0);
+      if (!d) return false;
+      r.date = d;
+    }) ||
+      ote('(?:on )?' + J + '(' + M + ') (\\d{1,2})(?:st|nd|rd|th)?(?: (20\\d\\d))?', (m) => {
+        const d = futur(num(m[2]), +m[3], +m[4] || 0);
+        if (!d) return false;
+        r.date = d;
+      }) ||
+      ote('(?:le |on )?(\\d{1,2})/(\\d{1,2})(?:/(20\\d\\d|\\d\\d))?', (m) => {
+        const d = +m[3] > 12 ? '' : futur(+m[3] - 1, +m[2], m[4] ? (+m[4] % 100) + 2000 : 0);
+        if (!d) return false;
+        r.date = d;
+      }) ||
+      ote('apr[èe]s-? ?demain|(?:the )?day after tomorrow', () => {
+        r.date = isoV(plusV(2));
+      }) ||
+      ote('demain(?: soir| matin| midi)?|tomorrow(?: night| evening| morning)?', () => {
+        r.date = isoV(plusV(1));
+      }) ||
+      ote("aujourd'hui|ce soir|cet apr[èe]s-midi|ce midi|today|tonight|this (?:evening|afternoon)", () => {
+        r.date = auj;
+      }) ||
+      ote('(?:dans|in) (\\d{1,2}) (?:jours|days)', (m) => {
+        r.date = isoV(plusV(+m[2]));
+      }) ||
+      ote('(?:dans|in) (?:une|a|1) (?:semaine|week)', () => {
+        r.date = isoV(plusV(7));
+      }) ||
+      ote('(?:le |ce |this |at the |the )?(?:week-?end|week end)(?: prochain)?', () => {
+        const j = new Date().getDay();
+        r.date = isoV(plusV((6 - j + 7) % 7 || (j === 6 ? 0 : 7)));
+      }) ||
+      JOURSD.some((p, j) =>
+        ote(
+          '(?:le |ce |on |this |next )?(?:' + p + ')(?: prochain)?(?: (?:soir|matin|apr[èe]s-midi|midi|night|evening|morning|afternoon))?',
+          () => {
+            r.date = isoV(plusV(((j - new Date().getDay() + 6) % 7) + 1));
+          },
+        ),
+      ) ||
+      ote('le (\\d{1,2})', (m) => {
+        const j = +m[2],
+          d = new Date(),
+          x = iso(an, d.getMonth(), j);
+        if (!j || j > 31) return false;
+        r.date = x && x >= auj ? x : iso(an, d.getMonth() + 1, j);
+      });
+    // l'heure
+    const H = (h, m) => {
+        h = +h;
+        m = +(m || 0);
+        if (h > 23 || m > 59) return false;
+        r.h = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      },
+      deb = '(?:[àa] |vers |d[èe]s |at |around |from )?';
+    ote(deb + '(\\d{1,2})(?::(\\d\\d))? ?(am|pm|a\\.m|p\\.m)', (m) => H((+m[2] % 12) + (/^p/i.test(m[4]) ? 12 : 0), m[3])) ||
+      ote(deb + '(\\d{1,2}) ?(?:h|heures?) du soir', (m) => H(+m[2] < 12 ? +m[2] + 12 : m[2])) ||
+      ote(deb + '(\\d{1,2}) ?(?:h|heures?|:) ?(\\d\\d)?', (m) => (m[0].includes(':') && !m[3] ? false : H(m[2], m[3]))) ||
+      ote(deb + 'midi|at noon', () => H(12)) ||
+      ote(deb + 'minuit|at midnight', () => H(0));
+    // les billets, le prix, avec qui
+    if (
+      ote(
+        "(?:et |and )?(?:j'ai |on a |nous avons |i've |we've |i |we )?(?:d[ée]j[àa] |already )?(?:tout )?(?:r[ée]serv[ée]e?s?|pris (?:les |nos |des |mes |deux )?(?:places|billets)|achet[ée] (?:les |nos |des |mes |deux )?(?:places|billets)|booked(?: it)?|got (?:the |our )?tickets|have (?:the |our )?tickets)",
+        () => {
+          r.reserve = '1';
+        },
+      ) ||
+      ote("c'est (?:r[ée]serv[ée]|pr[ée]vu|d[ée]cid[ée])|it's booked", () => {
+        r.reserve = '1';
+      })
+    );
+    let prix = '',
+      avec = '';
+    ote('(?:for )?€ ?(\\d{1,3})(?:[.,]\\d\\d)?', (m) => {
+      prix = '€' + m[2];
+    }) ||
+      ote(
+        "(?:pour |[àa] |for )?(\\d{1,3})(?:[.,]\\d\\d)? ?(?:€|euros?)(?: la place| l'entr[ée]e| par personne| chacun| each| per person)?",
+        (m) => {
+          prix = m[2] + ' €';
+        },
+      );
+    {
+      const m = /[ ,](?:avec|with) ([^,.;!?]{2,40})/iu.exec(t);
+      if (m) {
+        avec = (H24 ? 'avec ' : 'with ') + m[1].trim();
+        t = t.slice(0, m.index) + ' ' + t.slice(m.index + m[0].length);
+      }
+    }
+    // un lieu ou un spectacle qu'on connaît déjà
+    const n =
+        ' ' +
+        simple(t)
+          .replace(/['’]/g, ' ')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim() +
+        ' ',
+      mots = n.trim().split(' ').length;
+    let x = null,
+      cx = '';
+    for (const y of VR.L) {
+      const c = nuV(y.nom);
+      if (c.length < 4 || c.length <= cx.length || !n.includes(' ' + c + ' ')) continue;
+      if (
+        !c.includes(' ') &&
+        mots > 2 &&
+        (COMMUNSD.has(c) || y.src !== 'sel' || !t.includes(' ' + y.nom.split(' ').at(-1))) &&
+        !new RegExp(' (chez|resto|restaurant|bar|au|at|cafe|club) (le |la |l |the )?' + c + ' ').test(n)
+      )
+        continue;
+      x = y;
+      cx = c;
+    }
+    // ce qui reste, c'est la sortie elle-même
+    t = t
+      .replace(/\s+/g, ' ')
+      .replace(/(\s*[,;.!?]\s*)+/g, ', ')
+      .replace(/^[\s,]+|[\s,]+$/g, '');
+    for (let a = ''; a !== t;) {
+      a = t;
+      t = t
+        .replace(
+          /^(?:et si on|what if we|si on|on va|on irait|on pourrait|on ira|on|we could|we're|we|i'm|i|je vais|je|j'ai|il y a|y a|there's|there is|let's|faut|fait une?|faire une?|fait du|faire du|[àa] (?:deux|2|trois|3|quatre|4)|allait|aller|allez|va|irait|voir|voyait|regarder|going to|go to|go|going|see|saw|went to|et|and)(?: |$)/iu,
+          '',
+        )
+        .replace(/(?:,? (?:[àa]|le|la|les|au|aux|de|du|et|avec|pour|at|the|on|and|for|to|with|vers))$/iu, '')
+        .replace(/^[\s,]+|[\s,]+$/g, '');
+    }
+    let lieu = '';
+    if (!x) {
+      const m = /^(.{3,}?),? (?:c'est |it's )?(?:(au|aux|chez|at the|at) |([àa] la |[àa] l'))(.{3,})$/iu.exec(t);
+      if (m) {
+        t = m[1];
+        lieu =
+          (/chez/i.test(m[2] || '') ? 'Chez ' : / la /.test(m[3] || '') && /^\p{Lu}/u.test(m[4]) ? 'La ' : '') + m[4].replace(/, .*$/, '');
+      }
+    }
+    const maj = (s) => s && s[0].toUpperCase() + s.slice(1);
+    r.x = x;
+    r.court = x ? x.nom : maj(t).slice(0, 80);
+    r.detail = [x ? [x.salle, x.lieu].filter(Boolean).join(', ') : maj(lieu), prix, avec].filter(Boolean).join(', ').slice(0, 200);
+    r.lien = x?.url || '';
+    if (x?.date && !r.date) {
+      r.date = x.date;
+      r.h ||= x.h;
+    }
+    r.heure = r.h ? heureV(r.h) : '';
+    return r;
+  }
+  // Chercher : nos adresses, puis les agendas ouverts de Paris. Gratuit, et sans compte.
+  async function chercherD(q) {
+    const s = q.replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80),
+      n = nuV(s),
+      vus = new Set(),
+      R = [];
+    if (n.length < 2) return R;
+    const met = (x) => {
+        const k = nuV(x.nom);
+        if (!x.nom || vus.has(k)) return;
+        vus.add(k);
+        R.push(x);
+      },
+      auj = isoV(new Date());
+    const nous = (ici) => {
+      for (const x of VR.L)
+        if (
+          (x.src === 'sel') === ici &&
+          (nuV(x.nom).includes(n) || (n.length > 5 && nuV(x.nom).length > 4 && (' ' + n + ' ').includes(' ' + nuV(x.nom) + ' ')))
+        )
+          met({
+            nom: x.nom,
+            ou: [x.salle, x.lieu].filter(Boolean).join(', '),
+            url: x.url,
+            D: x.date ? [[x.date, x.h]] : [],
+            d: x.d,
+            type: x.type,
+            cuisine: x.cuisine,
+          });
+    };
+    nous(true);
+    const D = (L) => {
+        const o = [];
+        for (const t of L.sort()) {
+          const d = t.slice(0, 10),
+            h = t.slice(11, 16);
+          if (d >= auj && !o.some((y) => y[0] === d && y[1] === h)) o.push([d, h === '00:00' ? '' : h]);
+        }
+        return o.slice(0, 6);
+      },
+      P = (w) =>
+        litV('opendata.paris.fr', 'que-faire-a-paris-', {
+          select: 'title,occurrences,date_end,address_name,address_street,address_zipcode,url,qfap_tags',
+          where: `date_end>=now() and ${w}`,
+          order_by: 'date_end',
+          limit: 8,
+        }),
+      A = (w) =>
+        litV('public.opendatasoft.com', 'evenements-publics-openagenda', {
+          select: 'title_fr,timings,location_name,location_address,canonicalurl',
+          where: `location_city="Paris" and lastdate_end>=now() and ${w}`,
+          order_by: 'lastdate_end',
+          limit: 8,
+        });
+    const [a, b] = await Promise.all([P(`search(title,"${s}")`), A(`search(title_fr,"${s}")`)]);
+    for (const r of a)
+      met({
+        nom: nomV(r.title, 80),
+        ou: [nomV(r.address_name, 60), courtV(r.address_street, 60), r.address_zipcode].filter(Boolean).join(', '),
+        url: https(r.url),
+        D: D(
+          String(r.occurrences || '')
+            .split(';')
+            .map((o) => o.split('_')[0])
+            .filter(Boolean),
+        ),
+        fin: String(r.date_end || '').slice(0, 10),
+        d: /expo/i.test(r.qfap_tags) ? 'expo' : 'scene',
+      });
+    for (const r of b) {
+      let T = [];
+      try {
+        T = JSON.parse(r.timings).map((t) => String(t.begin));
+      } catch {}
+      met({
+        nom: nomV(r.title_fr, 80),
+        ou: [nomV(r.location_name, 60), courtV(r.location_address, 90)].filter(Boolean).join(', '),
+        url: https(r.canonicalurl),
+        D: D(T),
+        d: 'scene',
+      });
+    }
+    nous(false);
+    return R.slice(0, 5);
+  }
+  let aideD = null;
+  function dire() {
+    chargerV();
+    A.aide('etat')
+      .then((r) => {
+        aideD = !!r?.actif;
+        note();
+      })
+      .catch(() => {});
+    const fm = forme,
+      R = fm.c === 'restos',
+      ici = () => forme === fm && $('dlg').open,
+      touche = new Set(),
+      z = el('textarea', {
+        rows: 2,
+        id: 'dT',
+        maxLength: 300,
+        placeholder: R ? "Le nom d'un resto, d'un bar, d'un musée" : 'Vendredi 20 h, concert de jazz au New Morning, 25 €',
+      }),
+      info = el('p', { id: 'dI', className: 'doux', role: 'status' }),
+      suite = el('div', { id: 'dS' }),
+      choix = el('div', { className: 'rang', id: 'dC' });
+    let rec = null,
+      ecoute = false,
+      tour = 0,
+      deja = '',
+      T1,
+      T2;
+    const note = () => {
+      if (ici() && !z.value)
+        info.textContent = ecoute ? "Je t'écoute…" : R ? "Je trouve l'adresse pour toi." : 'Je range tout dans les bonnes cases.';
+    };
+    const mets = (n, v) => {
+      const i = $('f-' + n);
+      if (!i || touche.has(n) || v == null || i.value === v || (v === '' && !i.dataset.auto)) return;
+      i.value = v;
+      i.dataset.auto = '1';
+      const l = i.parentElement;
+      l.classList.remove('neuf');
+      void l.offsetWidth;
+      if (v) l.classList.add('neuf');
+    };
+    $('champs').addEventListener('input', (e) => {
+      if (e.isTrusted && e.target.id?.startsWith('f-')) touche.add(e.target.id.slice(2));
+    });
+    const verser = (r) => {
+      if (R) {
+        mets('nom', r.court);
+        mets('lieu', r.x ? r.x.lieu : r.lieu || r.detail);
+        mets('lien', r.lien);
+        const x = r.x;
+        if (x) {
+          mets('type', $('f-type').querySelector(`[value="${x.type}"]`) ? x.type : 'autre');
+          mets('cuisine', x.cuisine || '');
+        }
+        if (r.date) mets('date', r.date);
+      } else for (const n of ['court', 'date', 'heure', 'detail', 'lien', 'reserve']) mets(n, r[n] || '');
+    };
+    const vide = () => {
+        suite.replaceChildren();
+      },
+      dates = (L) =>
+        L.map(([d, h]) =>
+          el('button', {
+            type: 'button',
+            textContent:
+              jour(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) + (h ? ', ' + heureV(h) : ''),
+            onclick() {
+              touche.delete('date');
+              touche.delete('heure');
+              mets('date', d);
+              if (h) mets('heure', heureV(h));
+              vide();
+              info.textContent = "C'est rempli. Vérifie, puis enregistre.";
+            },
+          }),
+        );
+    const prendre = (x) => {
+      for (const n of ['court', 'nom', 'detail', 'lieu', 'lien']) touche.delete(n);
+      verser({
+        court: x.nom,
+        detail: x.ou,
+        lieu: x.ou,
+        lien: x.url,
+        x: R ? { type: x.type || 'autre', cuisine: x.cuisine || '', lieu: x.ou } : null,
+        date: x.D.length === 1 ? x.D[0][0] : $('f-date').value,
+        heure: x.D.length === 1 && x.D[0][1] ? heureV(x.D[0][1]) : $('f-heure')?.value || '',
+        reserve: $('f-reserve')?.value || '',
+      });
+      vide();
+      if (!R && x.D.length > 1) {
+        info.textContent = 'Quelle date ?';
+        suite.replaceChildren(el('div', { className: 'rang' }, ...dates(x.D)));
+      } else info.textContent = "C'est rempli. Vérifie, puis enregistre.";
+    };
+    const ligneR = (x) =>
+      el(
+        'button',
+        { type: 'button', className: 'dR', onclick: () => prendre(x) },
+        imG('i-' + (x.d || 'scene')),
+        el(
+          'span',
+          {},
+          el('strong', { textContent: x.nom }),
+          el('span', {
+            className: 'doux',
+            textContent: [
+              x.D.length ? jour(x.D[0][0]).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : '',
+              x.ou,
+            ]
+              .filter(Boolean)
+              .join(', '),
+          }),
+        ),
+      );
+    const google = (q) => lienV('Regarder sur Google', 'https://www.google.com/search?q=' + encodeURIComponent(q + ' Paris'), 'dG');
+    async function web(q) {
+      const n = ++tour;
+      vide();
+      info.textContent = 'Je cherche sur le web…';
+      try {
+        const r = await A.aide('chercher', q);
+        if (n !== tour || !ici()) return;
+        if (!r?.trouve) throw 0;
+        const x = {
+          nom: String(r.court || q).slice(0, 80),
+          ou: [r.lieu, r.adresse, r.prix].filter(Boolean).join(', ').slice(0, 200),
+          url: https(r.lien),
+          D: (r.seances || [])
+            .filter((s) => /^20\d\d-\d\d-\d\d$/.test(s.date))
+            .map((s) => [s.date, /^\d\d:\d\d$/.test(s.heure) ? s.heure : ''])
+            .slice(0, 6),
+          d: R ? 'table' : 'scene',
+          type: R ? r.type : '',
+        };
+        prendre(x);
+        if (x.url) suite.append(lienV('Vu sur ' + new URL(x.url).hostname.replace(/^www\./, ''), x.url, 'dG'));
+      } catch (e) {
+        if (n !== tour || !ici()) return;
+        info.textContent =
+          e?.message === 'trop_vite' ? "Tu as beaucoup cherché aujourd'hui. Réessaie demain." : "Je n'ai rien trouvé de sûr.";
+        suite.replaceChildren(google(q));
+      }
+    }
+    async function chercher() {
+      clearTimeout(T1);
+      clearTimeout(T2);
+      const q = ($('f-' + (R ? 'nom' : 'court')).value || z.value).trim();
+      if (q.length < 2) {
+        info.textContent = R ? "Écris d'abord un nom." : "Écris d'abord ce que tu cherches.";
+        z.focus();
+        return;
+      }
+      const n = ++tour;
+      vide();
+      info.textContent = 'Je cherche…';
+      const L = await chercherD(q);
+      if (n !== tour || !ici()) return;
+      info.textContent = L.length ? 'Touche le bon.' : 'Rien dans les agendas de Paris.';
+      suite.replaceChildren(
+        ...L.map(ligneR),
+        el(
+          'div',
+          { className: 'rang' },
+          ...(aideD ? [el('button', { type: 'button', textContent: 'Chercher sur tout le web', onclick: () => web(q) })] : [google(q)]),
+        ),
+      );
+    }
+    // À chaque pause, on relit la phrase
+    function relire(fini) {
+      const s = z.value.trim();
+      if (!s) {
+        note();
+        vide();
+        if (!R) for (const n of ['court', 'date', 'heure', 'detail', 'lien', 'reserve']) mets(n, '');
+        return;
+      }
+      const r = comprendreD(s);
+      verser(r);
+      tour++;
+      vide();
+      const m = R ? !r.x && ["l'adresse"] : [!r.date && 'la date', !r.x && !r.detail && 'le lieu'].filter(Boolean);
+      info.textContent = m && m.length && r.court ? 'Il me manque ' + liste(m) + '.' : "C'est rempli. Vérifie, puis enregistre.";
+      if (fini) precise();
+    }
+    function precise() {
+      const s = z.value.trim();
+      if (aideD && !R && s.split(' ').length > 3 && s !== deja && !comprendreD(s).x) {
+        deja = s;
+        affiner(s);
+      }
+    }
+    async function affiner(s) {
+      const n = ++tour;
+      try {
+        const r = await A.aide('remplir', s);
+        if (n !== tour || !ici() || z.value.trim() !== s || !r) return;
+        const g = comprendreD(s);
+        verser({
+          court: String(r.court || g.court).slice(0, 80),
+          date: /^20\d\d-\d\d-\d\d$/.test(r.date) ? r.date : g.date,
+          heure: /^\d\d:\d\d$/.test(r.heure) ? heureV(r.heure) : g.heure,
+          detail: String(r.detail || g.detail).slice(0, 200),
+          lien: g.lien,
+          reserve: r.reserve ? '1' : g.reserve,
+        });
+      } catch {}
+    }
+    z.oninput = () => {
+      clearTimeout(T1);
+      clearTimeout(T2);
+      T1 = setTimeout(() => ici() && relire(), 350);
+      T2 = setTimeout(() => ici() && precise(), 1600);
+    };
+    const mic =
+      SRD &&
+      Object.assign(
+        el('button', {
+          type: 'button',
+          id: 'dM',
+          ariaLabel: 'Parler',
+          onclick() {
+            if (ecoute) return rec.stop();
+            rec = new SRD();
+            rec.lang = H24 ? 'fr-FR' : 'en-GB';
+            rec.interimResults = true;
+            const avant = z.value.trim();
+            rec.onresult = (e) => {
+              z.value =
+                (avant ? avant + ', ' : '') +
+                [...e.results]
+                  .map((r) => r[0].transcript)
+                  .join(' ')
+                  .replace(/\s+/g, ' ')
+                  .trim();
+              z.scrollTop = z.scrollHeight;
+              if (ici()) relire();
+            };
+            rec.onerror = (e) => {
+              const m = {
+                'not-allowed': 'Le micro est bloqué. Celui de ton clavier marche aussi.',
+                'service-not-allowed': 'Le micro ne marche pas ici. Utilise celui de ton clavier.',
+                'audio-capture': 'Je ne trouve pas de micro.',
+                'no-speech': "Je n'ai rien entendu. Réessaie.",
+                network: "Pas de connexion pour t'écouter.",
+              }[e.error];
+              if (m)
+                setTimeout(() => {
+                  info.textContent = m;
+                });
+            };
+            rec.onend = () => {
+              ecoute = false;
+              mic.classList.remove('on');
+              mic.ariaLabel = 'Parler';
+              if (ici() && z.value.trim()) relire(true);
+            };
+            try {
+              rec.start();
+              ecoute = true;
+              mic.classList.add('on');
+              mic.ariaLabel = 'Arrêter';
+              info.textContent = "Je t'écoute…";
+            } catch {
+              info.textContent = 'Le micro ne marche pas ici. Utilise celui de ton clavier.';
+            }
+          },
+        }),
+        { innerHTML: MIC },
+      );
+    $('dlg').addEventListener(
+      'close',
+      () => {
+        clearTimeout(T1);
+        clearTimeout(T2);
+        try {
+          rec?.abort();
+        } catch {}
+      },
+      { once: true },
+    );
+    choix.append(
+      ...(mic ? [mic] : []),
+      el('button', {
+        type: 'button',
+        className: 'dB',
+        textContent: R ? "Trouver l'adresse" : 'Trouver la date et le lieu',
+        onclick: chercher,
+      }),
+    );
+    $('champs').prepend(
+      el('div', { id: 'dire' }, el('label', {}, mic ? 'Dis-le ou écris-le' : "Écris-le d'un trait", z), choix, info, suite),
+    );
+    note();
+  }
   // ---- fin de Dis-le
   async function reduire(f, max = 1600) {
     const b = await createImageBitmap(f),
@@ -3600,7 +4250,7 @@
         : x.t === 'v'
           ? (PAYS.find(([q]) => q.test(simple(x.nom)) || q.test(x.nom)) || PAYS.at(-1))[1]
           : x.t === 'r'
-            ? SCENES[sceneL(x.o)]
+            ? sceneV(sceneL(x.o), x.o.id)
             : SCENES[genreDe([x.nom, x.o.detail].join(' ')) || 'ville'];
     const src = d ? /href="([^"]+)"/.exec(d)[1] : '../img/banc.svg';
     if (z.dataset.s === src) return;
@@ -4281,6 +4931,19 @@
       el(
         'div',
         { className: 'grp' },
+        ...(installeeC()
+          ? []
+          : [
+              ligneC("Installer l'app", "Son icône sur ton écran d'accueil", async () => {
+                const p = A.installer;
+                if (!p) return allerC(pageInst)();
+                A.installer = null;
+                p.prompt();
+                const r = await p.userChoice.catch(() => null);
+                if (r?.outcome === 'accepted') toast("C'est installé.");
+                peindreC();
+              }),
+            ]),
         ligneC('Mes infos', 'Prénom, âge, budget', allerC(pageInfos)),
         ligneC(
           'Mes idées',
@@ -4457,6 +5120,123 @@
       z,
     ];
   }
+  const installeeC = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function pageInst() {
+    const u = navigator.userAgent,
+      ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1),
+      and = /Android/.test(u),
+      E = ios
+        ? [
+            "Ouvre l'app dans Safari.",
+            'Touche le bouton Partager, le carré avec une flèche.',
+            "Choisis « Sur l'écran d'accueil », puis « Ajouter ».",
+          ]
+        : and
+          ? [
+              "Ouvre l'app dans Chrome.",
+              'Touche les trois points, en haut à droite.',
+              "Choisis « Ajouter à l'écran d'accueil », puis « Installer ».",
+            ]
+          : [
+              "Ouvre l'app sur ton téléphone : c'est là qu'elle est le mieux.",
+              "Sur ordinateur, Chrome et Edge ont un bouton pour l'installer, au bout de la barre d'adresse.",
+            ];
+    return [
+      h2G("Installer l'app"),
+      el('p', { className: 'gSous', textContent: "Elle s'ouvre en plein écran, comme les autres." }),
+      el('ol', { className: 'etapesI' }, ...E.map((t) => el('li', { textContent: t }))),
+      ...(ios
+        ? [
+            nota(
+              "Sur iPhone, l'app installée ne reconnaît pas ton compte la première fois. Prends d'abord un code dans « Un autre téléphone », puis touche « J'ai déjà un compte ».",
+            ),
+            el('div', { className: 'acts' }, bouton('Prendre un code', allerC(pageTel), 'fort')),
+          ]
+        : []),
+    ];
+  }
+  // Reprendre ses données depuis un fichier : ce qui est déjà là n'est jamais écrasé
+  const COLI = ['envies', 'restos', 'voyages', 'souvenirs', 'etapes', 'coeurs'];
+  async function importerC(f, dit) {
+    let T;
+    try {
+      T = JSON.parse(await f.text());
+    } catch {
+      throw new Error('fichier');
+    }
+    if (!T || !COLI.some((c) => Array.isArray(T[c]))) throw new Error('fichier');
+    const la = ([c, x]) => (TOUS[c] || []).some((y) => (c === 'coeurs' ? y.envie === x.envie && y.qui === 'a' : y.id === x.id)),
+      idOk = (i) => typeof i === 'string' && /^[\w-]{1,120}$/.test(i),
+      L = COLI.flatMap((c) => (Array.isArray(T[c]) ? T[c] : []).filter((x) => x && idOk(x.id) && !la([c, x])).map((x) => [c, x]));
+    let n = 0;
+    const P = {};
+    for (const [c, x0] of L) {
+      const { id, ...x } = x0;
+      if (typeof x.avec === 'string' && x.avec && !GR[x.avec]) delete x.avec;
+      if (photos(x).length) {
+        const ids = [],
+          minis = {};
+        for (const p of photos(x)) {
+          const u = P[p] ?? T.photos?.[p];
+          if (!u) continue;
+          if (Array.isArray(u)) {
+            ids.push(u[0]);
+            minis[u[0]] = u[1];
+            continue;
+          }
+          const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(u);
+          if (!m) continue;
+          dit(`Photo ${Object.keys(P).length + 1} sur ${Object.keys(T.photos).length}…`);
+          const o = atob(m[2]),
+            b = new Uint8Array(o.length);
+          for (let i = 0; i < o.length; i++) b[i] = o.charCodeAt(i);
+          const r = await envoyer(new Blob([b], { type: m[1] }));
+          P[p] = r;
+          ids.push(r[0]);
+          if (r[1]) minis[r[0]] = r[1];
+        }
+        delete x.photo;
+        x.photos = ids;
+        x.minis = minis;
+      }
+      if (c === 'coeurs') x.qui = 'a';
+      if (c === 'voyages' && x.cote) x.cote = compte.prenom;
+      dit(`${++n} sur ${L.length}…`);
+      await db.doc(c + '/' + (c === 'coeurs' ? x.envie + '--a' : id)).set(x);
+    }
+    return n;
+  }
+  function pageImp() {
+    const err = el('p', { className: 'doux', role: 'status' }),
+      i = el('input', {
+        type: 'file',
+        accept: 'application/json,.json',
+        async onchange() {
+          const f = this.files[0];
+          if (!f) return;
+          this.disabled = true;
+          try {
+            const n = await importerC(f, (t) => {
+              err.textContent = t;
+            });
+            err.textContent = n ? "C'est rangé. Tout est dans « À deux »." : 'Tout était déjà là.';
+          } catch (e) {
+            err.textContent =
+              e.message === 'fichier'
+                ? "Ce fichier ne vient pas de l'app."
+                : "Ça s'est arrêté en route. Reprends le même fichier, la suite s'ajoutera.";
+          }
+          this.disabled = false;
+          this.value = '';
+        },
+      });
+    return [
+      h2G('Importer mes données'),
+      el('p', { className: 'gSous', textContent: "Choisis le fichier d'une autre app « Et si on… ». Ce que tu as déjà ici ne bouge pas." }),
+      el('label', { className: 'fichI' }, 'Ton fichier', i),
+      err,
+    ];
+  }
   function pageConf() {
     return [
       h2G('Confidentialité'),
@@ -4472,6 +5252,7 @@
           innerHTML: '<a class="lg lg2" href="confidentialite.html"><span>Ce qu\'on garde, et ce qu\'on ne garde pas</span></a>',
         }).firstChild,
         ligneC('Télécharger mes données', '', exporterC),
+        ligneC('Importer mes données', 'Depuis un fichier', allerC(pageImp)),
         ligneC(
           'Me déconnecter de ce téléphone',
           A.S.moi.secours ? '' : "Prends d'abord ta clé de secours, sinon tu ne pourras pas revenir",
@@ -5598,7 +6379,8 @@
     )
       return null;
     const pub = /bibliotheque|mediatheque|paris anim|vie associative/.test(s);
-    if (/karaok|\bquiz\b|blind.?test/.test(T)) return ['fete', 'bar', 'Soirée festive', { categorie: ['bar'], ambiance: ['festif'] }];
+    if (/karaok|\bquiz\b|blind.?test/.test(T))
+      return [/karaok/.test(T) ? 'karaoke' : 'fete', 'bar', 'Soirée festive', { categorie: ['bar'], ambiance: ['festif'] }];
     if (/escape game|bowling|\barcade\b/.test(T) || (!pub && /jeux de societe|(soirees?|apres.midis?|cafes?) jeux/.test(T)))
       return ['jeu', 'autre', 'Jeux', { categorie: ['jeu'] }];
     if (pub) return null;
@@ -5610,7 +6392,7 @@
       return ['expo', 'culture', 'Expo', { categorie: ['expo'], ...(/immersi|insolite/.test(m) ? { ambiance: ['insolite'] } : {}) }];
     if (a('balade urbaine'))
       return [
-        'nature',
+        'balade',
         'nature',
         'Balade',
         { categorie: ['nature'], ambiance: /insolite|secret|souterrain|fantome|cache/.test(T) ? ['dehors', 'insolite'] : ['dehors'] },
@@ -5624,16 +6406,16 @@
     )
       return ['club', 'club', 'Techno et house', { categorie: ['club'], ambiance: ['techno'] }];
     if (a('concert', 'nuit') && (/\bjazz|manouche|be.?bop|\bswing\b/.test(m) || clubJ))
-      return ['scene', 'culture', 'Jazz', { categorie: ['scene'], ambiance: ['jazz'] }];
+      return ['jazz', 'culture', 'Jazz', { categorie: ['scene'], ambiance: ['jazz'] }];
     if (nuit && !a('danse', 'loisirs')) return ['club', 'club', 'Soirée', { categorie: ['club'] }];
     if (
       (a('danse') && !a('concert', 'nuit', 'loisirs') && !/\bcours\b|\bjam\b/.test(m)) ||
       (a('concert', 'spectacle musical') &&
         /\bopera\b|ballet|requiem|sonate|symphon|philharmon|quatuor|recital|chopin|mozart|vivaldi|\bbach\b|classique/.test(m))
     )
-      return ['scene', 'culture', a('danse') ? 'Danse' : 'Musique classique', { categorie: ['scene'], ambiance: ['classique'] }];
+      return ['opera', 'culture', a('danse') ? 'Danse' : 'Musique classique', { categorie: ['scene'], ambiance: ['classique'] }];
     return a('concert', 'spectacle musical')
-      ? ['scene', 'culture', 'Concert', { categorie: ['scene'] }]
+      ? ['concert', 'culture', 'Concert', { categorie: ['scene'] }]
       : a('theatre', 'humour', 'cirque')
         ? ['scene', 'culture', 'Théâtre', { categorie: ['scene'] }]
         : null;
@@ -5791,6 +6573,21 @@
       V: 'la Ville de Paris',
     },
     DECORV = {
+      ramen: [
+        'Kunitoraya',
+        'Haikara Deep Fried',
+        'Echizen Soba Togo',
+        'Menkicchi',
+        'Kodawari Tsukiji',
+        'Totto',
+        'Peco Peco',
+        'Kodawari Ramen',
+        'Hakata Choten',
+        'Ramen Wang',
+        'Ryukishin',
+        'Ukiyo Ramen',
+        'Sanjo',
+      ],
       platine: ['La Patate Douce', 'Bambino', 'Fréquence', 'Harmony', 'Montezuma Café', 'Noa Hi-fi'],
       guinguette: ['Rosa Bonheur', 'À la Folie'],
     },
@@ -5798,17 +6595,17 @@
     NEUFV = ['Bus Palladium', 'Cartilage'],
     EN_VUE = (x) => ((x.code === 'danse' || x.type === 'club') && x.par.replace('J', '').length > 1) || NEUFV.includes(x.nom);
   const GENV = {
-    resto: ['resto', 'Restaurant', 'table'],
+    resto: ['resto', 'Restaurant', 'gourmet'],
     pizza: ['resto', 'Pizzeria', 'pizza', 'italien'],
     italien: ['resto', 'Cuisine italienne', 'table', 'italien'],
-    japonais: ['resto', 'Cuisine japonaise', 'ramen', 'japonais'],
-    francais: ['resto', 'Bistrots', 'table', 'francais'],
+    japonais: ['resto', 'Cuisine japonaise', 'sushi', 'japonais'],
+    francais: ['resto', 'Bistrots', 'bistrot', 'francais'],
     oriental: ['resto', 'Cuisine orientale', 'tajine', 'oriental'],
-    partage: ['resto', 'Plats à partager', 'table', 'partage'],
-    brunch: ['cafe', 'Brunchs', 'cafe', 'brunch'],
+    partage: ['resto', 'Plats à partager', 'partage', 'partage'],
+    brunch: ['cafe', 'Brunchs', 'brunch', 'brunch'],
     cocktails: ['bar', 'Cocktails', 'bar', 0, 'cocktails'],
     bar: ['bar', 'Bar', 'bar'],
-    vin: ['bar', 'Bar à vin', 'bar'],
+    vin: ['bar', 'Bar à vin', 'vin'],
     danse: ['bar', 'Bar dansant', 'danse', 0, 'festif'],
     techno: ['club', 'Techno et house', 'club', 0, 'techno'],
     club: ['club', 'Club', 'club'],
@@ -5816,7 +6613,7 @@
     jeu: ['autre', 'Jeux', 'plateau', 0, 0, 'jeu'],
     enigme: ['autre', 'Escape game', 'enigme', 0, 'insolite', 'jeu'],
     bains: ['detente', 'Spa', 'detente', 0, 'calme', 'detente'],
-    dehors: ['nature', 'Balade', 'ville', 0, 'dehors', 'nature'],
+    dehors: ['nature', 'Balade', 'balade', 0, 'dehors', 'nature'],
     insolite: ['culture', 'Insolite', 'expo', 0, 'insolite', 'expo'],
   };
   // Ce qu'on y fait, avec un dessin plus juste si besoin ; en dernier, l'âge minimum
@@ -5825,31 +6622,31 @@
       pein: ['Peinture sur céramique', 'atelier'],
       brod: ['Broderie et tufting'],
       diy: ['Ateliers créatifs'],
-      cuir: ['Maroquinerie'],
+      cuir: ['Maroquinerie', 'couture'],
       reli: ['Reliure'],
-      vet: ['Customisation de vêtements'],
-      cou: ['Couture'],
-      fleu: ['Bouquets'],
-      boug: ['Bougies'],
-      toile: ['Peinture', 'expo'],
-      parf: ['Créer son parfum'],
-      cuis: ['Cours de cuisine', 'table'],
-      vins: ['Dégustation de vin', 'table', 18],
+      vet: ['Customisation de vêtements', 'couture'],
+      cou: ['Couture', 'couture'],
+      fleu: ['Bouquets', 'fleurs'],
+      boug: ['Bougies', 'bougies'],
+      toile: ['Peinture', 'peindre'],
+      parf: ['Créer son parfum', 'parfum'],
+      cuis: ['Cours de cuisine', 'cuisiner'],
+      vins: ['Dégustation de vin', 'vin', 18],
       cock: ['Cours de cocktails', 'bar', 18],
       soc: ['Jeux de société'],
-      kara: ['Jeux et karaoké', 'fete'],
-      pet: ['Pétanque', 'guinguette'],
-      pong: ['Ping-pong', 'jeu'],
-      arc: ['Jeux vidéo et arcade', 'jeu'],
-      shuf: ['Shuffleboard et fléchettes', 'jeu'],
+      kara: ['Jeux et karaoké', 'karaoke'],
+      pet: ['Pétanque', 'petanque'],
+      pong: ['Ping-pong', 'pingpong'],
+      arc: ['Jeux vidéo et arcade', 'arcade'],
+      shuf: ['Shuffleboard et fléchettes', 'flechettes'],
       act: ["Jeu d'action", 'jeu'],
       esc: ['Escape game'],
-      ham: ['Hammam'],
+      ham: ['Hammam', 'hammam'],
       spa: ['Spa'],
       bal: ['Balade'],
-      bat: ['Bateau sans permis', 'lac'],
-      mag: ['Magie de près', 'scene'],
-      pho: ['Photomaton coréen', 'fete'],
+      bat: ['Bateau sans permis', 'bateau'],
+      mag: ['Magie de près', 'magie'],
+      pho: ['Photomaton coréen', 'photomaton'],
       mus: ['Musée insolite'],
     },
     NOMV = {
@@ -6155,7 +6952,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 7 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 8 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -6169,7 +6966,7 @@
         VR.etat = 'la';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 7, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 8, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -6214,9 +7011,13 @@
     }
     const H =
         x.src === 'sel' &&
-        { atelier: x.d === 'table' || x.d === 'bar' ? '19:00' : '15:00', jeu: '20:00', detente: '15:00', nature: '15:00', expo: '15:00' }[
-          x.t.categorie[0]
-        ],
+        {
+          atelier: ['cuisiner', 'vin', 'bar'].includes(x.d) ? '19:00' : '15:00',
+          jeu: '20:00',
+          detente: '15:00',
+          nature: '15:00',
+          expo: '15:00',
+        }[x.t.categorie[0]],
       o = ouvertV(
         x.oh,
         H
@@ -6394,7 +7195,7 @@
           : ''),
       s = SOURCES[x.src];
     return [
-      el('div', { className: 'gGr' }, imG(x.d)),
+      el('div', { className: 'gGr' }, imG(desG(x.d, x.id))),
       el('span', { className: 'gTag' + (m ? '' : ' neuf'), textContent: m ? 'Tu aimes ' + voc(...m)[2] : x.cuisine }),
       h2G(x.nom),
       ...(x.par
@@ -6637,12 +7438,37 @@
       plateau: '#c4e6e1',
       creer: '#ffe3bd',
       enigme: '#c4e6e1',
+      gourmet: '#ffcdc2',
+      bistrot: '#cfeadb',
+      sushi: '#c4e6e1',
+      partage: '#ffe3bd',
+      brunch: '#ffe49a',
+      vin: '#ffe49a',
+      cuisiner: '#c4e6e1',
+      bougies: '#c4e6e1',
+      parfum: '#ffd9d0',
+      peindre: '#c4e6e1',
+      couture: '#ffe49a',
+      fleurs: '#ffe3bd',
+      karaoke: '#ffd3dc',
+      petanque: '#ffe3bd',
+      pingpong: '#c4e6e1',
+      arcade: '#c4e6e1',
+      flechettes: '#ffe49a',
+      bateau: '#ffe3bd',
+      balade: '#ffe49a',
+      hammam: '#c4e6e1',
+      magie: '#ffcdc2',
+      photomaton: '#ffd3dc',
+      jazz: '#ffcdc2',
+      opera: '#ffcdc2',
+      concert: '#ffe49a',
     };
   const ENTREE = [
     ['categorie:bar,ambiance:cocktails', 'bar', 'Boire un verre'],
-    ['categorie:resto', 'table', 'Bien manger'],
+    ['categorie:resto', 'gourmet', 'Bien manger'],
     ['ambiance:festif,categorie:club', 'club', 'Danser'],
-    ['ambiance:dehors', 'nature', "Prendre l'air"],
+    ['ambiance:dehors', 'balade', "Prendre l'air"],
     ['categorie:scene', 'scene', 'Voir un spectacle'],
     ['ambiance:calme', 'detente', 'Ne rien faire'],
     ['categorie:atelier', 'creer', 'Créer'],
@@ -6958,7 +7784,7 @@
               el(
                 'span',
                 { className: 'gHi' },
-                imG(top.x.d),
+                imG(desG(top.x.d, top.x.id)),
                 el('span', { className: 'gTag', textContent: deux ? (au.grp ? 'Pour vous tous' : 'Pour vous deux') : 'Choisi pour toi' }),
               ),
               el(
@@ -7096,7 +7922,7 @@
                 el(
                   'button',
                   { onclick: () => montreG(lieuG, y) },
-                  imG(i % 2 ? 'i-' + y.d : y.d),
+                  imG(VARIE.has(y.d) ? desG(y.d, y.id) : i % 2 ? 'i-' + y.d : y.d),
                   el(
                     'span',
                     {},
@@ -7172,7 +7998,7 @@
       prix = promo ? 12 : x.p,
       g = G();
     return [
-      el('div', { className: 'gGr' }, imG(x.d)),
+      el('div', { className: 'gGr' }, imG(desG(x.d, x.id))),
       el('span', {
         className: 'gTag' + (offre || (m && !neuf) ? '' : ' neuf'),
         textContent: offre ? 'Offre partenaire' : neuf ? 'Jamais essayé' : m ? 'Tu aimes ' + voc(...m)[2] : 'Pour changer',
@@ -7660,7 +8486,12 @@
             montreG(lieuG, x, of);
           },
         },
-        el('span', { className: 'pvI' }, imG(x.d), el('i', { className: 'gTag' + (t === 'Jamais essayé' ? ' neuf' : ''), textContent: t })),
+        el(
+          'span',
+          { className: 'pvI' },
+          imG(desG(x.d, x.id)),
+          el('i', { className: 'gTag' + (t === 'Jamais essayé' ? ' neuf' : ''), textContent: t }),
+        ),
         el(
           'span',
           { className: 'bloc' },
