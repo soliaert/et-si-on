@@ -125,7 +125,50 @@ main {
   display: grid;
   gap: 14px;
 }
-
+#neuves {
+  background: var(--carte);
+  border-radius: 28px;
+  padding: 20px;
+}
+#neuves h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+#neuves .accord {
+  background: var(--jaune);
+  color: #3a1230;
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin: 0 0 10px;
+}
+#neuves .accord strong {
+  display: block;
+  font:
+    700 21px/1.2 Gabarito,
+    sans-serif;
+}
+#neuves .accord .lien {
+  background: #3a1230;
+  color: #fff;
+  margin-top: 10px;
+}
+#neuves .ligne {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-radius: 8px;
+  padding: 9px 0;
+  font-weight: 400;
+  min-height: 40px;
+  border-bottom: 1px solid var(--trait);
+}
+#neuves .ligne b {
+  font-weight: 600;
+}
+#neuves .fort {
+  margin-top: 14px;
+}
 #suite h1 {
   font-size: clamp(30px, 7.6vw, 44px);
   margin: 2px 0 6px;
@@ -1025,7 +1068,9 @@ main:not([hidden]) {
   --prune: var(--jaune);
   --surprune: #3a1230;
 }
-
+#neuves {
+  box-shadow: 0 10px 30px #1a081540;
+}
 #suite {
   box-shadow: none;
 }
@@ -3029,6 +3074,77 @@ nav button[aria-current='page'] {
 }
 #lvI {
   color: #6f5165;
+}
+
+.supB {
+  align-self: center;
+  margin-top: 18px;
+  background: none !important;
+  box-shadow: none !important;
+  color: #b3122f;
+}
+.acts > .supB {
+  align-self: stretch;
+  margin-top: 0;
+}
+#album > .rang.entre:first-child,
+.vp > .rang.entre:first-child {
+  position: sticky;
+  top: calc(max(12px, env(safe-area-inset-top, 0px)) + 58px);
+  z-index: 3;
+  margin-bottom: 6px;
+}
+#album > .rang.entre:first-child button:first-child:before,
+.vp > .rang.entre:first-child button:first-child:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 7px 1px 2px;
+  border: solid;
+  border-width: 0 0 2.2px 2.2px;
+  transform: rotate(45deg);
+}
+#dlg {
+  overflow-y: auto;
+}
+#fFin {
+  position: sticky;
+  float: right;
+  top: 0;
+  right: 0;
+  margin: -6px -4px 0 10px;
+  z-index: 4;
+  background: #f3e6e0;
+}
+#vSup {
+  margin-left: auto;
+}
+#vis .haut {
+  gap: 8px;
+}
+.acts > .supB {
+  color: #b3122f !important;
+}
+#vis .haut {
+  flex-wrap: nowrap;
+}
+#vis .haut * {
+  padding-left: 13px;
+  padding-right: 13px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+img[src=''],
+img:not([src]) {
+  visibility: hidden;
+}
+.grille button,
+.souv {
+  --v: #f3e6e0;
+}
+.grille button {
+  background-color: #f3e6e0;
 }
 
 /* ==== Deuxième démo : style Lumière. Pas de contour, des dessins qui éclairent, une interface qui s'efface ==== */

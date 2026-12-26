@@ -200,12 +200,13 @@
   // ---- Photos : un coffre privé. L'app demande une adresse signée, valable une semaine et réutilisée jusque-là.
   const PH = /[0-9a-f]{8}-[0-9a-f-]{27}\/[a-z0-9]{8,40}/g,
     adresses = lire('-photos') || {},
+    // Rend vrai si des photos viennent de recevoir une adresse. Une photo ajoutée ici s'affiche depuis la mémoire, mais il lui en faut une aussi : la mémoire se vide au rechargement.
     signer = async () => {
       const T = JSON.stringify([...base.values()].map((v) => v.d)) + S.espaces.flatMap((e) => e.membres).map((m) => m.photo),
         L = new Set(T.match(PH)),
         bientot = Date.now() + 864e5;
       for (const k in adresses) if (!L.has(k)) delete adresses[k];
-      const M = [...L].filter((k) => !(adresses[k]?.[1] > bientot) && !images[k]?.startsWith('blob:'));
+      const M = [...L].filter((k) => !(adresses[k]?.[1] > bientot) );
       for (let i = 0; i < M.length; i += 200)
         try {
           const R = await reseau('/storage/v1/object/sign/photos', { method: 'POST', headers: await entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify({ expiresIn: 604800, paths: M.slice(i, i + 200) }) });
@@ -213,7 +214,8 @@
         } catch {}
       for (const k in adresses) images[k] ??= adresses[k][0];
       for (const k of M) if (adresses[k] && !images[k].startsWith('blob:')) images[k] = adresses[k][0];
-      noter('-photos', adresses);
+      if (M.length) noter('-photos', adresses);
+      return M.some((k) => adresses[k]);
     };
   const assets = {
     async upload(b) {
@@ -255,9 +257,9 @@
         else base.delete(k);
         C.add(k.split('/')[0]);
       }
-    if (C.size || gens) await signer();
+    const neuves = (tout || C.size || gens) && (await signer());
     if (gens) window.APP.change?.();
-    if (C.size || gens) prevenir(gens ? null : C);
+    if (C.size || gens || neuves) prevenir(gens || neuves ? null : C);
   };
   let enVol = null;
   const synchro = (tout) =>
