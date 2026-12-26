@@ -692,7 +692,6 @@
   }
   function envies() {
     boutonSort();
-    peindreEnv();
     const F = { tout: 'Toutes', deux: estG() ? 'Les plus demandées' : 'Tous les deux', ...HUM };
     if (!(filtre in F)) filtre = 'tout';
     document.querySelector('#v-envies .filtres').replaceChildren(
@@ -1036,20 +1035,8 @@
     v.setAttribute('class', 'vue');
     return v;
   };
-  const pvDernier = () => D.pourvous.filter((w) => Array.isArray(w.idees)).sort((a, b) => (b.quand || 0) - (a.quand || 0))[0];
-  const pvIdees = (w) =>
-    (w?.idees || [])
-      .map((i, k) => ({ i, k }))
-      .filter(({ i }) => i && i.nom && !i.pris && (!jour(i.date) || reste(i.date) >= 0) && (!jour(i.fin) || reste(i.fin) >= 0));
+
   const sansAn = (d) => jour(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-  const pvQuand = (i) =>
-    jour(i.date)
-      ? jourLong({ d: i.date, heure: i.heure })
-      : jour(i.fin)
-        ? "Jusqu'au " + sansAn(i.fin)
-        : i.genre === 'resto'
-          ? 'Nouveau resto'
-          : 'Quand vous voulez';
 
   async function garder(w, k) {
     if (!moi) return toast('Connecte-toi à Claude pour mettre un cœur.');
@@ -1100,86 +1087,8 @@
     });
   }
   function pourVous() {
-    const w = pvDernier(),
-      l = pvIdees(w);
-    $('pv').hidden = !l.length && true;
-    $('pvListe').hidden = !l.length;
-    $('pvMot').textContent = l.length
-      ? 'Selon ce que vous aimez. De nouvelles idées chaque semaine.'
-      : 'Je cherche trois idées qui vous ressemblent. Ça prend une minute ou deux.';
-    $('pvListe').replaceChildren(
-      ...l.map(({ i, k }) => {
-        const d = el('div');
-        d.innerHTML =
-          '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-          (Object.hasOwn(SCENES, i.dessin) ? SCENES[i.dessin] : i.genre === 'resto' ? SCENES.table : SCENES.ville) +
-          '</svg>';
-        const h = el('button', {
-          className: 'coeur',
-          innerHTML: DESSIN,
-          onclick() {
-            this.disabled = true;
-            garder(w, k).finally(() => (this.disabled = false));
-          },
-        });
-        h.setAttribute('aria-label', 'Ça me tente : ' + i.nom);
-        return el(
-          'div',
-          { className: 'pv' },
-          el(
-            'button',
-            { className: 'ouvre', onclick: () => fichePV(w, k) },
-            d.firstChild,
-            el(
-              'span',
-              { className: 'bloc' },
-              el('span', { className: 'date1', textContent: pvQuand(i) }),
-              el('strong', { textContent: i.nom }),
-              el('span', { textContent: [i.cuisine, i.lieu].filter(Boolean).join(' · ') }),
-              ...(i.raison ? [el('span', { className: 'pq', textContent: i.raison })] : []),
-            ),
-          ),
-          h,
-        );
-      }),
-    );
-  }
-  function fichePV(w, k) {
-    const i = w.idees[k],
-      A = [el('button', { className: 'fort', textContent: 'Ça me tente', onclick: () => garder(w, k) })];
-    if (https(i.lien))
-      A.push(
-        el('a', {
-          textContent: i.genre === 'soiree' ? 'Voir les places' : 'Voir la page',
-          target: '_blank',
-          rel: 'noopener',
-          href: i.lien,
-        }),
-      );
-    A.push(
-      partB(() => {
-        const q = jour(i.date) ? jourWa(i.date, i.heure) : jour(i.fin) ? pvQuand(i) : '',
-          re = i.genre === 'resto',
-          o = re
-            ? { nom: i.nom, cuisine: i.cuisine, lieu: i.lieu, infos: i.detail, lien: i.lien, etat: 'envie', type: 'resto' }
-            : {
-                court: i.nom,
-                humeur: 'sortie',
-                date: i.date || '',
-                heure: i.heure || '',
-                detail: [i.lieu, i.detail].filter(Boolean).join('. '),
-                lien: i.lien,
-              };
-        return {
-          ...(re ? carteLieu(o) : carteSortie(o)),
-          quand: q,
-          ou: i.lieu,
-          infos: i.detail,
-          msg: msg([i.nom, q, i.cuisine, i.lieu, i.detail, https(i.lien)]),
-        };
-      }),
-    );
-    fiche(pvQuand(i), i.nom, [[i.cuisine, i.lieu].filter(Boolean).join(' · '), i.detail, i.raison], A);
+    if (QUI === 'tout') $('pv').hidden = true;
+    else pourVousG();
   }
 
   // Hauteur de la liste avant d'ouvrir une fiche : « Retour » ramène au même endroit
@@ -5027,7 +4936,7 @@
       nom: 'Une nuit sous la tente',
       type: 'nature',
       cuisine: 'Camping',
-      lieu: 'Clairière des Trois Pins, à une heure de Paris',
+      lieu: 'Clairière des Trois Pins, 77300 Fontainebleau',
       infos: 'Le feu, le lac, et zéro réseau. Tout est déjà monté.',
       p: 24,
       j: 6,
@@ -5086,6 +4995,91 @@
       h: '20 h',
       d: 'jeu',
       t: { categorie: ['jeu'], quartier: ['14'] },
+    },
+    {
+      id: 'minuit',
+      nom: 'Minuit Vinyle',
+      type: 'club',
+      cuisine: 'House',
+      lieu: '9 quai des Brumes, 93500 Pantin',
+      infos: 'Une nuit de house, uniquement en vinyle.',
+      p: 15,
+      j: 4,
+      h: '23 h',
+      d: 'club',
+      ans: 18,
+      neuf: 1,
+      t: { categorie: ['club'], ambiance: ['techno'] },
+    },
+    {
+      id: 'olmo',
+      nom: 'Olmo',
+      type: 'resto',
+      cuisine: 'Italien',
+      lieu: '6 rue du Cerisier, 75003 Paris',
+      infos: 'Un feu de bois, des pâtes fraîches, ouvert ce mois-ci.',
+      p: 30,
+      j: 4,
+      h: '20 h',
+      d: 'table',
+      neuf: 1,
+      t: { categorie: ['resto'], cuisine: ['italien'], quartier: ['3'] },
+    },
+    {
+      id: 'foret',
+      nom: 'Une forêt sous verre',
+      type: 'nature',
+      cuisine: 'Balade de nuit',
+      lieu: 'Serres du Midi, 75013 Paris',
+      infos: 'Les serres la nuit, à la lampe de poche.',
+      p: 12,
+      j: 6,
+      h: '19 h',
+      d: 'nature',
+      neuf: 1,
+      t: { categorie: ['nature'], ambiance: ['dehors'], quartier: ['13'] },
+    },
+    {
+      id: 'eteinte',
+      nom: 'Lumière éteinte',
+      type: 'resto',
+      cuisine: 'Dîner dans le noir',
+      lieu: "14 rue de l'Ombre, 75003 Paris",
+      infos: 'À table sans rien voir. On rit beaucoup.',
+      p: 38,
+      j: 6,
+      h: '20 h',
+      d: 'table',
+      neuf: 1,
+      t: { categorie: ['resto'], ambiance: ['insolite'], quartier: ['3'] },
+    },
+    {
+      id: 'chaussettes',
+      nom: 'Courses en chaussettes',
+      type: 'autre',
+      cuisine: 'Glissade',
+      lieu: 'Halle des Patins, 93100 Montreuil',
+      infos: 'Une piste en parquet ciré, casque prêté.',
+      p: 9,
+      j: 7,
+      h: '15 h',
+      d: 'jeu',
+      neuf: 1,
+      t: { categorie: ['jeu'] },
+    },
+    {
+      id: 'automates',
+      nom: 'Le Musée des Automates',
+      type: 'culture',
+      cuisine: 'Musée',
+      lieu: '1 passage des Ressorts, 75005 Paris',
+      infos: 'Des oiseaux qui chantent quand on les remonte.',
+      p: 8,
+      j: 7,
+      h: '15 h',
+      d: 'expo',
+      neuf: 1,
+      t: { categorie: ['expo'], ambiance: ['insolite'], quartier: ['5'] },
     },
     {
       id: 'argile',
@@ -5231,9 +5225,21 @@
   const nbS = (n) => `${n} sortie${n > 1 ? 's' : ''}`,
     nbC = (n) => `${n} cœur${n > 1 ? 's' : ''}`;
 
+  // Le groupe où l'on est. À deux, on compte aussi le moins convaincu ; à plusieurs, il suffit qu'un tiers du groupe aime.
+  const ctxG = () => (QUI === 'tout' ? 'deux' : QUI),
+    iciG = (x) => cleG(x) === ctxG(),
+    nbG = () => GR[ctxG()].m.length,
+    avecG = () => (ctxG() === 'deux' ? {} : { avec: ctxG() }),
+    moyG = (l) => l.reduce((a, b) => a + b) / l.length,
+    assezG = (l) => l.filter((v) => v > 0.15).length >= Math.max(2, Math.ceil(l.length / 3)),
+    noteG = (l) => (l.length < 3 ? (moyG(l) + Math.min(...l)) / 2 : moyG(l)),
+    forceG = (l) => (l.length < 3 ? Math.min(...l) : assezG(l) ? Math.max(0.16, moyG(l)) : 0);
   const POIDS = { cuisine: 1.2, ambiance: 1.2, categorie: 1, quartier: 0.4 };
   function ideesG(P, n, code) {
-    const deja = new Set([...(TOUS.restos || []).map((r) => r.nom), ...(TOUS.envies || []).filter((e) => !e.faite).map((e) => e.court)]),
+    const deja = new Set([
+        ...(TOUS.restos || []).filter(iciG).map((r) => r.nom),
+        ...(TOUS.envies || []).filter((e) => iciG(e) && !e.faite).map((e) => e.court),
+      ]),
       dur = G().bud && +G().bud,
       note = (p, x) => {
         let s = 0,
@@ -5258,9 +5264,9 @@
       .map((x) => {
         const N = P.map((p) => note(p, x)),
           r = ['cuisine', 'ambiance', 'categorie']
-            .flatMap((d) => (x.t[d] || []).map((c) => [Math.min(...P.map((p) => p.S[d]?.[c]?.v || 0)), voc(d, c)])) // une raison précise (« le jazz ») vaut mieux qu'une générale (« les spectacles »)
+            .flatMap((d) => (x.t[d] || []).map((c) => [forceG(P.map((p) => p.S[d]?.[c]?.v || 0)), voc(d, c), d, c])) // une raison précise (« le jazz ») vaut mieux qu'une générale (« les spectacles »)
             .sort((a, b) => (b[0] > 0.15 && b[1].length > 4) - (a[0] > 0.15 && a[1].length > 4) || b[0] - a[0])[0];
-        return { x, s: (N.reduce((a, b) => a + b) / N.length + Math.min(...N)) / 2, r: r[0] > 0.15 ? r[1] : null };
+        return { x, s: noteG(N), r: r[0] > 0.15 ? r.slice(1) : null };
       })
       .sort((a, b) => b.s - a.s);
     if (code) return L.slice(0, n);
@@ -5380,17 +5386,30 @@
     for (const d of ['cuisine', 'ambiance', 'categorie'])
       for (const v of VOC[d]) {
         const l = P.map((p) => p.S[d]?.[v[0]]?.v || 0),
-          m = (l.reduce((a, b) => a + b) / l.length + Math.min(...l)) / 2,
+          m = noteG(l),
           o = P[0].S[d]?.[v[0]];
-        if (m > 0.12 && Math.min(...l) > 0.05 && !l.includes(-1) && COURT[v[0]] && !(d === 'categorie' && non.has(v[3])))
+        if (
+          (l.length < 3 ? m > 0.12 && Math.min(...l) > 0.05 : assezG(l)) &&
+          !l.includes(-1) &&
+          COURT[v[0]] &&
+          !(d === 'categorie' && non.has(v[3]))
+        )
           (S[v[3]] ??= []).push({ d, c: v[0], v, s: m, o, fin: d !== 'categorie' });
       }
     return Object.values(S)
       .map((l) => l.sort((a, b) => b.fin - a.fin || b.s - a.s)[0])
       .sort((a, b) => b.s - a.s);
   }
-  // L'autre : la personne avec qui on est à deux, ou l'ami qui a envoyé sa carte
+  // Les autres : la personne avec qui on est à deux, l'ami qui a envoyé sa carte, ou tout le groupe où l'on est
   function autreG() {
+    const c = ctxG();
+    if (c !== 'deux') {
+      const L = GR[c].m
+        .filter((q) => q !== 'a')
+        .map((q) => ({ ...profilG(q), q }))
+        .filter((p) => p.n);
+      return L.length ? { nom: GR[c].nom, L, grp: true } : null;
+    }
     const a = G().ami;
     if (a) {
       const S = {};
@@ -5398,10 +5417,10 @@
         const [d, c] = k.split(':');
         (S[d] ??= {})[c] = { v: 0.8, c: 0, s: 0 };
       }
-      return { nom: a.n, p: { S, n: 1 } };
+      return { nom: a.n, L: [{ S, n: 1 }] };
     }
     const p = profilG('b');
-    return p.n ? { nom: BANDE.b, p } : null;
+    return p.n ? { nom: BANDE.b, L: [p] } : null;
   }
   // Les goûts d'un lieu, du plus précis au plus général ; « jamais essayé » veut dire aucune trace, ni cœur ni sortie
   const gcts = (x) => ['cuisine', 'ambiance', 'categorie'].flatMap((d) => (x.t[d] || []).map((c) => [d, c])),
@@ -5438,7 +5457,7 @@
     gPile = [];
     sCle = '';
     dessiner();
-    peindreEnv();
+    if (QUI !== 'tout') pourVousG();
     if (!compte.la) bienvenue();
   });
   function montreG(f, ...a) {
@@ -5529,7 +5548,7 @@
       au = autreG();
     if (!au) gQui = 'moi';
     const deux = gQui === 'deux',
-      P = deux ? [moiP, au.p] : [moiP],
+      P = deux ? [moiP, ...au.L] : [moiP],
       A = goutsG(P),
       g = G();
     if (!A.length && !deux)
@@ -5550,7 +5569,7 @@
       top = (B.length && ideesG(P, 1, B[0].c)[0]) || ideesG(P, 1)[0],
       ph = B.length ? phraseG(B)[1] : 'Tout reste à inventer';
     return [
-      el('p', { className: 'gSur', textContent: deux ? `Toi et ${au.nom}` : compte.prenom || 'Léo' }),
+      el('p', { className: 'gSur', textContent: deux ? (au.grp ? au.nom : `Toi et ${au.nom}`) : compte.prenom || 'Léo' }),
       h2G(ph),
       ...(au
         ? [
@@ -5559,7 +5578,7 @@
               { className: 'seg gS' },
               ...[
                 ['moi', 'Tes goûts'],
-                ['deux', `Avec ${au.nom}`],
+                ['deux', au.grp ? au.nom : `Avec ${au.nom}`],
               ].map(([k, t]) => {
                 const b = bouton(t, () => {
                   gQui = k;
@@ -5599,7 +5618,7 @@
                 'span',
                 { className: 'gHi' },
                 imG(top.x.d),
-                el('span', { className: 'gTag', textContent: deux ? 'Pour vous deux' : 'Choisi pour toi' }),
+                el('span', { className: 'gTag', textContent: deux ? (au.grp ? 'Pour vous tous' : 'Pour vous deux') : 'Choisi pour toi' }),
               ),
               el(
                 'span',
@@ -5764,7 +5783,11 @@
       aime = (p) => t.find(([d, c]) => (p.S[d]?.[c]?.v || 0) > 0.2),
       m = aime(me),
       neuf = jamaisG(me, x),
-      a = au && aime(au.p),
+      n = nbG(),
+      qui = au
+        ? t.map((k) => [k, au.L.filter((p) => (p.S[k[0]]?.[k[1]]?.v || 0) > 0.2)]).sort((a, b) => b[1].length - a[1].length)[0]
+        : null,
+      a = qui && qui[1].length >= (au.grp ? 2 : 1) && qui,
       prix = offre ? 12 : x.p,
       g = G();
     return [
@@ -5782,8 +5805,17 @@
             el(
               'div',
               { className: 'gAm' },
-              el('span', { className: 'gAv' }, avatar(), el('span', { className: 'ava b', textContent: au.nom[0] })),
-              el('span', { textContent: `${au.nom} aime aussi ${voc(...a)[2]}` }),
+              el(
+                'span',
+                { className: 'gAv' },
+                avatar(),
+                ...(au.grp ? a[1].slice(0, 3).map((p) => BANDE[p.q]) : [au.nom]).map((t) =>
+                  el('span', { className: 'ava b', textContent: [...t][0] }),
+                ),
+              ),
+              el('span', {
+                textContent: au.grp ? `${a[1].length} autres aiment ${voc(...a[0])[2]}` : `${au.nom} aime aussi ${voc(...a[0])[2]}`,
+              }),
             ),
           ]
         : []),
@@ -5793,8 +5825,11 @@
         el(
           'div',
           {},
-          el('strong', { textContent: euros(prix * 2) }),
-          el('span', { className: 'doux', textContent: offre ? 'pour deux, au lieu de ' + euros(x.p * 2) : 'pour deux' }),
+          el('strong', { textContent: euros(prix * n) }),
+          el('span', {
+            className: 'doux',
+            textContent: (n === 2 ? 'pour deux' : `pour ${n}`) + (offre ? ', au lieu de ' + euros(x.p * n) : ''),
+          }),
         ),
         bouton(
           'Réserver',
@@ -5820,26 +5855,9 @@
               }),
             ]
           : [
-              bouton('Plus tard', async () => {
-                const id = neuf();
-                if (
-                  !(await sauver('restos', id, {
-                    nom: x.nom,
-                    type: x.type,
-                    cuisine: x.cuisine,
-                    lieu: x.lieu,
-                    infos: x.infos,
-                    etat: 'envie',
-                    mot: '',
-                    lien: '',
-                    date: '',
-                    tente: true,
-                    cree: Date.now(),
-                  }))
-                )
-                  return;
+              bouton(garde(x) ? 'Retirer' : 'Plus tard', async () => {
                 sortirG();
-                toast(x.nom + ' est dans vos lieux.', () => ecrire(() => db.doc('restos/' + id).delete()));
+                await tenterG(x);
               }),
               bouton('Pas pour moi', () => {
                 g.non.push(x.id);
@@ -5872,7 +5890,8 @@
         date,
         heure: x.h,
         reserve: '1',
-        detail: `${x.lieu}. Pour deux, ${euros(prix * 2)}.`,
+        detail: `${x.lieu}. ${nbG() === 2 ? 'Pour deux' : `Pour ${nbG()}`}, ${euros(prix * nbG())}.`,
+        ...avecG(),
         lien: '',
         cree: Date.now(),
       }))
@@ -5899,7 +5918,6 @@
           'Voir dans À venir',
           () => {
             gD.close();
-            if (QUI !== 'deux' && QUI !== 'tout') changerQui('deux');
             aller('avenir');
           },
           'fort',
@@ -6122,63 +6140,188 @@
     const pretG = () => (moi && pret.voyages ? recevoirG() : setTimeout(pretG, 60));
     pretG();
   }
-  // ---- Dans Envies : ce que vous n'avez jamais essayé
-  const envG = el('section', { id: 'gEnv', hidden: true });
-  $('pv').after(envG);
-  function peindreEnv() {
-    const g = G();
-    envG.hidden = QUI !== 'deux';
-    if (envG.hidden) return;
-    if (!g.oui) {
-      envG.replaceChildren(
-        carteB(
-          '<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',
-          'Des idées qui te ressemblent',
-          "L'app apprend ce que tu aimes, si tu veux bien.",
-          'gB',
-          ouvrirGouts,
-        ),
-      );
+  // ---- « Pour vous », dans Envies : une seule rangée. Cinq idées, chacune avec sa raison ; la liste ne bouge pas pendant qu'on met des cœurs.
+  const cleCata = (x) => ['cata', ...Object.values(avecG()), x.id].join('-'),
+    MOMENT = { deux: ['olmo', 'micro', 'foret', 'ondine'], famille: ['automates', 'foret', 'strike', 'lou'] },
+    garde = (x) => coeurs(cleCata(x)).has(moi),
+    entete = el('div', { className: 'rang entre' });
+  $('pv').querySelector('h2').replaceWith(entete);
+  let pvCle = '',
+    pvL = [];
+  async function tenterG(x) {
+    const id = cleCata(x),
+      co = 'coeurs/' + id + '--' + moi,
+      oter = async () => {
+        await ecrire(() => db.doc(co).delete());
+        await ecrire(() => db.doc('restos/' + id).delete());
+      };
+    if (garde(x)) {
+      await oter();
+      toast('Retiré de vos lieux.', () => tenterG(x));
       return;
     }
+    if (
+      !(await sauver('restos', id, {
+        nom: x.nom,
+        type: x.type,
+        cuisine: x.cuisine,
+        lieu: x.lieu,
+        infos: x.infos,
+        etat: 'envie',
+        mot: '',
+        lien: '',
+        date: '',
+        tente: true,
+        cree: Date.now(),
+        ...avecG(),
+      }))
+    )
+      return;
+    await ecrire(() => db.doc(co).set({ envie: id, qui: moi, quand: Date.now() }));
+    toast(x.nom + ' est dans vos lieux.', oter);
+  }
+  function choisirPV() {
+    const g = G();
+    if (!g.oui)
+      return (MOMENT[ctxG()] || ['chaussettes', 'eteinte', 'quizz', 'longue'])
+        .map((i) => CATA.find((x) => x.id === i))
+        .map((x) => ({ x, t: x.neuf ? 'Nouveau' : 'En ce moment' }));
     const me = profilG(),
       au = autreG(),
-      P = au ? [me, au.p] : [me],
+      P = au ? [me, ...au.L] : [me], // un petit décalage propre à chaque groupe : les surprises ne sont pas les mêmes partout
+      dec = (x) => ([...(ctxG() + x.id)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7) / 997) * 0.12,
+      nt = (i) => i.s + (i.x.neuf ? 0.08 : 0) + dec(i.x),
+      L = ideesG(P, 99).sort((a, b) => nt(b) - nt(a)),
       vus = new Set(),
-      L = ideesG(P, 99)
-        .filter(({ x }) => jamaisG(me, x) && !vus.has(x.d) && vus.add(x.d))
-        .slice(0, 5)
-        .map((i) => ({ x: i.x })),
-      of = g.offres && !g.offM && ageG() >= 18 && (me.S.ambiance?.techno?.v || 0) >= 0.3;
-    if (of) L.splice(1, 0, { x: CATA.find((x) => x.id === 'cobalt'), of });
-    envG.replaceChildren(
-      el('div', { className: 'rang entre' }, el('h2', { textContent: 'Jamais essayé' }), bouton('Tes goûts', ouvrirGouts, 'gLn')),
-      el(
-        'div',
-        { className: 'gL' },
-        ...L.map(({ x, of }) =>
+      prend = (f, n, t) => L.filter((i) => !vus.has(i.x.d) && f(i) && n-- > 0 && vus.add(i.x.d)).map((i) => ({ x: i.x, t: t(i) }));
+    const of = g.offres && !g.offM && ageG() >= 18 && (me.S.ambiance?.techno?.v || 0) >= 0.3,
+      A = [...(of ? [{ x: CATA.find((x) => x.id === 'cobalt'), t: 'Offre partenaire', of }] : [])];
+    if (of) vus.add('club');
+    const aime = prend(
+        (i) => i.r && !jamaisG(me, i.x),
+        of ? 2 : 3,
+        (i) => {
+          const [v, d, c] = i.r,
+            k = P.filter((p) => (p.S[d]?.[c]?.v || 0) > 0.15).length;
+          return P.length < 3
+            ? (au ? 'Vous aimez ' : 'Tu aimes ') + v[2]
+            : k === P.length
+              ? 'Vous aimez ' + v[2]
+              : `Vous êtes ${k} à aimer ${v[2]}`;
+        },
+      ),
+      neufs = prend(
+        (i) => jamaisG(me, i.x),
+        aime.length ? 2 : 0,
+        () => 'Jamais essayé',
+      ),
+      o = [aime[0], A[0], aime[1], neufs[0], aime[2], neufs[1]].filter(Boolean);
+    return [
+      ...o,
+      ...prend(
+        () => true,
+        5 - o.length,
+        (i) => (i.x.neuf ? 'Nouveau' : 'À découvrir'),
+      ),
+    ];
+  }
+  function pourVousG() {
+    const g = G(),
+      k = JSON.stringify([
+        ctxG(),
+        nbG(),
+        g.oui,
+        g.corr,
+        g.non,
+        g.reg,
+        g.bud,
+        g.offres,
+        g.offM,
+        g.ami,
+        compte.anniv,
+        (TOUS.envies || []).filter((e) => e.reserve).length,
+      ]);
+    const neuve = k !== pvCle;
+    if (neuve) {
+      pvCle = k;
+      pvL = choisirPV();
+    }
+    $('pv').hidden = $('pvListe').hidden = false;
+    entete.replaceChildren(el('h2', { textContent: 'Pour vous' }), ...(g.oui ? [bouton('Tes goûts', ouvrirGouts, 'gLn')] : []));
+    const au = autreG();
+    $('pvMot').textContent =
+      !g.oui || !pvL.some((i) => i.t !== 'Nouveau' && i.t !== 'À découvrir')
+        ? 'Quelques idées du moment.'
+        : au?.grp
+          ? 'Selon les goûts du groupe.'
+          : au
+            ? 'Selon vos goûts à tous les deux.'
+            : ctxG() === 'deux'
+              ? 'Selon tes goûts.'
+              : 'Selon tes goûts, en attendant les cœurs des autres.';
+    $('pvListe').replaceChildren(
+      ...pvL.map(({ x, t, of }) => {
+        const h = el('button', {
+          className: 'coeur' + (garde(x) ? ' moi' : ''),
+          innerHTML: DESSIN,
+          onclick() {
+            this.disabled = true;
+            tenterG(x).finally(() => (this.disabled = false));
+          },
+        });
+        h.setAttribute('aria-label', (garde(x) ? 'Retirer mon cœur : ' : 'Ça me tente : ') + x.nom);
+        h.setAttribute('aria-pressed', garde(x));
+        return el(
+          'div',
+          { className: 'pv' },
           el(
             'button',
             {
-              className: 'gI',
+              className: 'ouvre',
               onclick() {
                 gPile = [];
                 montreG(lieuG, x, of);
               },
             },
-            imG(x.d),
             el(
               'span',
-              {},
-              ...(of ? [el('i', { className: 'gTag', textContent: 'Offre partenaire' })] : []),
+              { className: 'pvI' },
+              imG(x.d),
+              el('i', { className: 'gTag' + (t === 'Jamais essayé' ? ' neuf' : ''), textContent: t }),
+            ),
+            el(
+              'span',
+              { className: 'bloc' },
+              el('span', { className: 'date1', textContent: jourG(x) }),
               el('strong', { textContent: x.nom }),
-              el('span', { className: 'doux', textContent: jourG(x) + ', ' + euros(of ? 12 : x.p) }),
+              el('span', { textContent: zone(x.lieu) + ' · ' + euros(of ? 12 : x.p) }),
             ),
           ),
-        ),
-      ),
+          h,
+        );
+      }),
+      ...(g.oui
+        ? []
+        : [
+            el(
+              'div',
+              { className: 'pv' },
+              el(
+                'button',
+                { className: 'gInv', onclick: ouvrirGouts },
+                imG('parapente'),
+                el(
+                  'span',
+                  {},
+                  el('strong', { textContent: 'Des idées qui te ressemblent' }),
+                  el('span', { textContent: "L'app apprend ce que tu aimes, si tu veux bien." }),
+                  el('b', { textContent: 'Voir' }),
+                ),
+              ),
+            ),
+          ]),
     );
-    envG.hidden = !L.length;
+    if (neuve) $('pvListe').scrollLeft = 0;
   }
   // ---- Les réglages, dans Mon compte
   function infosG() {

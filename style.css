@@ -479,12 +479,7 @@ main {
   font-weight: 600;
   font-size: 15px;
 }
-.pv .pq {
-  margin-top: 9px;
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--doux);
-}
+
 .pv .coeur {
   position: absolute;
   right: 12px;
@@ -5074,17 +5069,9 @@ button.rouge span {
   font-size: 17px;
   text-align: center;
 }
-
-#gEnv {
-  margin-top: 26px;
-  padding: 0;
-  background: none;
-}
-#gEnv .entre {
-  margin-bottom: 12px;
-}
-#gEnv .capB {
-  margin: 0;
+/* « Pour vous » : une seule rangée */
+#pv .entre {
+  align-items: baseline;
 }
 .gLn {
   min-height: 44px;
@@ -5095,57 +5082,63 @@ button.rouge span {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.gL {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  margin: 0 -20px;
-  padding: 2px 20px 14px;
-  scroll-padding: 20px;
-  scrollbar-width: none;
+.pvI {
+  position: relative;
+  display: block;
 }
-.gI {
-  flex: none;
+.pvI img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 26px;
+}
+.pvI .gTag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 24px);
+}
+.gInv {
   display: flex;
   flex-direction: column;
-  width: min(58%, 226px);
+  width: 100%;
   padding: 0;
   border-radius: 26px;
   overflow: hidden;
-  background: #fff;
-  box-shadow:
-    0 1px 0 #3a12300d,
-    0 8px 22px #3a123014;
-  scroll-snap-align: start;
+  background: #ffe9b0;
+  color: var(--ink);
   text-align: left;
   font-weight: 400;
 }
-.gI img {
+.gInv img {
   display: block;
   width: 100%;
-  height: 126px;
+  height: 142px;
   object-fit: cover;
 }
-.gI > span {
+.gInv > span {
   display: block;
-  padding: 12px 15px 15px;
+  padding: 14px 16px 16px;
 }
-.gI strong {
-  display: block;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.25;
+.gInv strong {
+  margin: 0 0 4px;
+  font-size: 20px;
 }
-.gI .doux {
+.gInv span span {
   display: block;
-  margin-top: 2px;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.35;
 }
-.gI .gTag {
-  margin-bottom: 8px;
-  font-size: 13px;
+.gInv b {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  background: #3a1230;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
 }
 .lg select {
   min-height: 44px;
