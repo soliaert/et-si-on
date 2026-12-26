@@ -2657,12 +2657,141 @@
         ),
       );
     }
+    if (c === 'sorties' && !d.id) dire();
     if (!$('dlg').open) $('dlg').showModal();
-    if (d.id) {
+    if (d.id || c === 'sorties') {
       $('fTitre').tabIndex = -1;
       $('fTitre').focus();
     }
   }
+  // ---- Dis-le ou écris-le. Dans cette démo c'est une simulation : trois phrases toutes prêtes, rien n'est écouté ni envoyé.
+  const MIC =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  const remplir = (n, v) => {
+    const i = $('f-' + n);
+    if (!v || !i) return;
+    i.value = v;
+    const l = i.parentElement;
+    l.classList.remove('neuf');
+    void l.offsetWidth;
+    l.classList.add('neuf');
+  };
+  // Le prochain vendredi, dimanche… à partir de demain
+  const prochain = (j, plus = 0) => {
+    const d = new Date();
+    d.setDate(d.getDate() + ((j - d.getDay() + 6) % 7) + 1 + plus);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const PHRASES = [
+    {
+      b: 'A concert',
+      t: "Friday night, jazz concert at Caveau des Brumes at 9 pm, 25 euros each, I've got the tickets.",
+      r: () => ({ court: 'Jazz concert', date: prochain(5), heure: '9 pm', detail: 'Caveau des Brumes, €25', reserve: '1' }),
+    },
+    {
+      b: 'An exhibition',
+      t: "What if we went to see the Larger Than Paper show on Sunday at 3 pm? It's at the Museum of Small Things.",
+      r: () => ({ court: 'Larger Than Paper, exhibition', date: prochain(0), heure: '3 pm', detail: 'Museum of Small Things' }),
+    },
+    {
+      b: 'Just a name',
+      t: 'The Comedy of Moons, at the theatre.',
+      r: () => ({ court: 'The Comedy of Moons' }),
+      web: () => ({
+        detail: 'Théâtre des Trois Lampions, €18 to €45, 1 hr 40',
+        lien: 'https://example.com/',
+        S: [
+          [prochain(4), '8 pm'],
+          [prochain(6), '8:30 pm'],
+          [prochain(0, 7), '4 pm'],
+        ],
+      }),
+    },
+  ];
+  function dire() {
+    const fm = forme,
+      ici = () => forme === fm && $('dlg').open,
+      pause = (t) => new Promise((r) => setTimeout(r, t));
+    const z = el('textarea', { rows: 2, id: 'dT', readOnly: true, placeholder: 'Tap an example' }),
+      info = el('p', {
+        id: 'dI',
+        className: 'doux',
+        role: 'status',
+        textContent: 'Simulation. The real app understands anything you say or type.',
+      }),
+      mic = Object.assign(el('button', { type: 'button', id: 'dM', ariaLabel: 'A concert', onclick: () => parler(PHRASES[0]) }), {
+        innerHTML: MIC,
+      }),
+      suite = el('div', { id: 'dS', className: 'rang' }),
+      choix = el(
+        'div',
+        { className: 'rang', id: 'dC' },
+        ...PHRASES.map((p) => el('button', { type: 'button', textContent: p.b, onclick: () => parler(p) })),
+      );
+    const occupe = (o) => [mic, ...choix.children].forEach((b) => (b.disabled = o));
+    async function parler(p) {
+      occupe(true);
+      suite.replaceChildren();
+      for (const n of ['court', 'date', 'heure', 'detail', 'lien', 'reserve']) $('f-' + n).value = '';
+      mic.classList.add('on');
+      info.textContent = 'Listening…';
+      const m = p.t.split(' ');
+      for (let i = 1; i <= m.length; i++) {
+        z.value = m.slice(0, i).join(' ');
+        z.scrollTop = z.scrollHeight;
+        await pause(95);
+        if (!ici()) return;
+      }
+      mic.classList.remove('on');
+      info.textContent = 'Filling in the boxes…';
+      await pause(800);
+      if (!ici()) return;
+      const r = p.r();
+      for (const n in r) remplir(n, r[n]);
+      occupe(false);
+      if (!p.web) {
+        info.textContent = 'All filled in. Check it, then save.';
+        return;
+      }
+      info.textContent = 'The date, time and place are missing.';
+      suite.replaceChildren(
+        el('button', {
+          type: 'button',
+          textContent: 'Search the web',
+          async onclick() {
+            occupe(true);
+            suite.replaceChildren();
+            info.textContent = 'Searching the web…';
+            await pause(1400);
+            if (!ici()) return;
+            occupe(false);
+            const w = p.web();
+            remplir('detail', w.detail);
+            remplir('lien', w.lien);
+            info.textContent = 'Several dates. Which one?';
+            suite.replaceChildren(
+              ...w.S.map(([d, h]) =>
+                el('button', {
+                  type: 'button',
+                  textContent: jour(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + h,
+                  onclick() {
+                    remplir('date', d);
+                    remplir('heure', h);
+                    suite.replaceChildren();
+                    info.textContent = 'Found. Check it, then save.';
+                  },
+                }),
+              ),
+            );
+          },
+        }),
+      );
+    }
+    $('champs').prepend(
+      el('div', { id: 'dire' }, el('label', {}, 'Say it or type it', z), el('div', { className: 'rang' }, mic, choix), info, suite),
+    );
+  }
+  // ---- fin de Dis-le
   async function reduire(f, max = 1600) {
     const b = await createImageBitmap(f),
       k = Math.min(1, max / Math.max(b.width, b.height)),
@@ -2776,7 +2905,9 @@
   };
   const col = (c) => (c === 'sorties' ? 'envies' : c);
   $('fAnnul').onclick = () => $('dlg').close();
-  $('dlg').onclose = () => (forme = null);
+  $('dlg').onclose = () => {
+    forme = null;
+  };
   $('fSuppr').onclick = async () => {
     const { c, d } = forme;
     if (depensesDe(d).length && ['sorties', 'envies', 'voyages', 'souvenirs'].includes(c) && grp(d)) {
