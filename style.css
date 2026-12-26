@@ -2085,7 +2085,7 @@ nav button[aria-current='page'] {
 .pg .et {
   font-weight: 600;
   font-size: calc(3.9 * var(--u));
-  opacity: 0.8;
+  opacity: 0.95;
   margin-bottom: calc(2.5 * var(--u));
 }
 .pg .tx {
@@ -2105,7 +2105,7 @@ nav button[aria-current='page'] {
   bottom: calc(8 * var(--u));
   font-size: calc(3.3 * var(--u));
   font-weight: 600;
-  opacity: 0.65;
+  opacity: 0.9;
 }
 .pg .dr {
   right: calc(12 * var(--u));
@@ -2561,7 +2561,7 @@ body[data-qui='groupe'] .voilesA {
   gap: 8px;
   padding: 6px 14px 6px 8px;
   font-size: 15px;
-  opacity: 0.55;
+  opacity: 0.82;
 }
 .puce[aria-pressed='true'] {
   opacity: 1;
@@ -2646,6 +2646,141 @@ body[data-qui='tout'] .envie.resto.deux .doux {
 #gr h3 {
   font-size: 20px;
   margin: 26px 0 10px;
+}
+#suite .rang button:not(.fort) {
+  background: #0f565b;
+  color: #fff;
+}
+/* Fond clair par défaut. Le violet sombre revient quand le téléphone est réglé en mode nuit. */
+@media not (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --bg: #fff9f6;
+    --ink: #2d0f26;
+    --doux: #6f5165;
+    --carte: #fff;
+    --trait: #f0ddd7;
+    --prune: #6a2350;
+    --surprune: #fff;
+  }
+  .rose {
+    --bg: #fff9f6;
+    --carte: #fbece7;
+    --trait: #f0ddd7;
+  }
+  .feuille.rose {
+    background: none;
+    margin-top: 6px;
+  }
+  .grille button,
+  .date .jour {
+    background: #f7e6e0;
+  }
+  .date .jour {
+    color: #2d0f26;
+  }
+  .date:not(.dec) .jour {
+    background: #6a2350;
+    color: #fff;
+  }
+  .date.voy .jour {
+    background: #14606a;
+    color: #fff;
+  }
+  #qui {
+    background: #f5e4de;
+  }
+  #qui button {
+    color: #6a2350;
+  }
+  #qui button[aria-pressed='true'] {
+    background: #6a2350;
+    color: #fff;
+  }
+  body[data-vue='avenir'] #qui {
+    background: #fff9f6eb;
+  }
+  .humeurs.seg,
+  #rEtat {
+    background: #f5e4de !important;
+  }
+  .seg button,
+  #rEtat button {
+    color: #6f5165;
+  }
+  .seg button[aria-pressed='true'],
+  #rEtat button[aria-pressed='true'] {
+    background: #fff;
+    color: #2d0f26;
+    box-shadow: 0 1px 4px #2d0f2624;
+  }
+  nav {
+    background: #fff;
+    box-shadow:
+      0 8px 28px #2d0f262b,
+      inset 0 0 0 1px #2d0f2614;
+  }
+  nav button {
+    color: #7d6073;
+  }
+  nav button[aria-current='page'] {
+    background: #fbe8e2;
+    color: #6a2350;
+  }
+  .plusr {
+    background: #6a2350;
+    color: #fff;
+  }
+  .demo {
+    border-color: #e3cac2;
+  }
+  .idee,
+  .phrase {
+    background: #fbece7;
+  }
+  #album > .rang button,
+  .vp > .rang button {
+    background: #f5e4de;
+  }
+  .vp .acts > :not(.fort) {
+    background: #fbece7 !important;
+  }
+  .souv,
+  .envie.resto {
+    border-color: #f0ddd7;
+  }
+  #livre {
+    background: #f3e5df;
+    color: #2d0f26;
+  }
+  .lvC button[aria-pressed='true'] {
+    background: #6a2350;
+    color: #fff;
+  }
+  .lvR button {
+    opacity: 1;
+    color: #6f5165;
+  }
+  .lvR button[aria-pressed='true'] {
+    background: #fff;
+    color: #2d0f26;
+  }
+  #livre .lvT .croix,
+  .lvF,
+  .lvA button {
+    background: #fff;
+    color: #2d0f26;
+  }
+  .lvA .fort {
+    background: #ffc83a;
+    color: #3a1230;
+  }
+  #lvB .pg {
+    box-shadow: 0 10px 26px #4a1a3a33;
+  }
+  #lvI {
+    color: #6f5165;
+  }
 }
 
 .demo {
