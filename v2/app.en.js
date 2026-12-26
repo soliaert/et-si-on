@@ -958,31 +958,16 @@
     P = (d, c) => `<path d="${d}" fill="${c}"/>`,
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
 
-  const OBJ = (n, f) =>
-    `<rect width="400" height="150" fill="${f}"/><circle cx="200" cy="75" r="104" fill="#ffffff55"/><circle cx="200" cy="75" r="68" fill="#ffffff66"/><image href="img/${n}.webp" x="138" y="13" width="124" height="124"/>`;
-  const SCENES = {
-    club: OBJ('disco', '#efe0fb'),
-    scene: OBJ('micro', '#ece4ff'),
-    expo: OBJ('cadre', '#dcefff'),
-    nature: OBJ('camp', '#ddf3dc'),
-    detente: OBJ('galets', '#dff1f3'),
-    table: OBJ('pates', '#ffe6d6'),
-    pizza: OBJ('pizza', '#ffe9c9'),
-    ramen: OBJ('ramen', '#ffe0d3'),
-    burger: OBJ('burger', '#fff0c4'),
-    tajine: OBJ('tajine', '#ffe8cf'),
-    bar: OBJ('cocktail', '#ffe3dc'),
-    cafe: OBJ('cafe', '#fff0c9'),
-    ville: OBJ('epingle', '#e2f0f2'),
-    fete: OBJ('gateau', '#ffe0ea'),
-    jeu: OBJ('quilles', '#d9f0ee'),
-    ile: OBJ('ile', '#ffe3d3'),
-    montagne: OBJ('montagne', '#dceaff'),
-    glace: OBJ('glace', '#d8ecff'),
-    phare: OBJ('phare', '#d8eff5'),
-    tram: OBJ('tram', '#fff0c9'),
-    cite: OBJ('ville', '#e9e4ff'),
-    valise: OBJ('valise', '#ffe3d9'),
+  const SCENES = Object.fromEntries(
+    'club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne glace phare tram cite valise'
+      .split(' ')
+      .map((n) => [n, `<image href="img/${n}.svg" width="400" height="300"/>`]),
+  );
+  // Le même objet en petit, avec un trait plus épais : pour les listes
+  const icone = (n) => {
+    const v = el('div');
+    v.innerHTML = `<svg class="vue" viewBox="0 0 100 100" aria-hidden="true"><image href="img/i-${n}.svg" width="100" height="100"/></svg>`;
+    return v.firstChild;
   };
   const PAYS = [
     [/tenerife|canar|volcan|teide|corse|sicil|grece|greece|\bile\b/i, SCENES.ile],
@@ -997,7 +982,7 @@
   const paysage = (n) => {
     const x = el('div');
     x.innerHTML =
-      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       (PAYS.find(([q]) => q.test(n || ' ')) || PAYS.at(-1))[1] +
       '</svg>';
     return x.firstChild;
@@ -1031,7 +1016,7 @@
       k = de(x.titre) || (pays ? '' : de([x.lieu, x.infos].join(' ')));
     const v = el('div');
     v.innerHTML =
-      '<svg class="vue" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       (k ? SCENES[k] : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
       '</svg>';
     return v.firstChild;
@@ -1066,7 +1051,7 @@
   };
   const vignL = (x) => {
     if (photos(x).length) return el('img', { className: 'vue', src: IMG(mini(x, couv(x))), alt: '' });
-    const v = image(SCENES[sceneL(x)]).firstChild;
+    const v = icone(sceneL(x));
     v.setAttribute('class', 'vue');
     return v;
   };
@@ -1145,7 +1130,7 @@
       ...l.map(({ i, k }) => {
         const d = el('div');
         d.innerHTML =
-          '<svg class="vue" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
           (Object.hasOwn(SCENES, i.dessin) ? SCENES[i.dessin] : i.genre === 'resto' ? SCENES.table : SCENES.ville) +
           '</svg>';
         const h = el('button', {
@@ -1688,7 +1673,7 @@
   };
   const image = (d, c) => {
     const v = el('div', { className: c || '' });
-    v.innerHTML = '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + d + '</svg>';
+    v.innerHTML = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + d + '</svg>';
     return v;
   };
   const nomP = (p) =>
@@ -1916,8 +1901,8 @@
         ok = true;
       } catch {}
     if (!ok) {
-      const k = HH / 150;
-      c.translate((L - 400 * k) / 2, 0);
+      const k = Math.max(HH / 300, L / 400);
+      c.translate((L - 400 * k) / 2, (HH - 300 * k) / 2);
       c.scale(k, k);
       peindre(c, image(x.d).firstChild);
     }
@@ -1936,8 +1921,8 @@
         return c.font;
       };
     c.textBaseline = 'alphabetic';
-    const G = 'system-ui, sans-serif',
-      B = 'system-ui, sans-serif',
+    const G = 'Gabarito, sans-serif',
+      B = 'Figtree, sans-serif',
       gr = x.p.length === 4 ? x.p : nomP(x.p);
     T(gr, 72, 1010, tient(gr, 936, x.p.length === 4 ? 230 : 170, 700, G), '#fdeae5');
     T((x.p.length === 4 ? 'Our year' : 'Our month') + ens(), 78, 1082, `600 50px ${G}`, '#f3a9b4');
@@ -1960,13 +1945,12 @@
     texteEnvoi = (o) => [o.msg, lienDe(o)].join('\n\n');
   async function dessinerEnvoi(o) {
     await precharge(o.d);
-    await precharge('href="img/persos.webp"');
     const L = 1080,
       M = 72,
-      HH = o.lignes ? 0 : 520,
+      HH = o.lignes ? 0 : 680,
       c0 = el('canvas').getContext('2d'),
-      G = 'system-ui, sans-serif',
-      B = 'system-ui, sans-serif',
+      G = 'Gabarito, sans-serif',
+      B = 'Figtree, sans-serif',
       O = [];
     let y = HH + (o.lignes ? 0 : 96);
     await Promise.all(
@@ -2077,7 +2061,7 @@
           py = y - 40,
           w = c0.measureText(t).width;
         O.push((c) => {
-          c.fillStyle = '#cf1a43';
+          c.fillStyle = '#3a1230';
           c.beginPath();
           c.roundRect(M, py, w + 72, 84, 42);
           c.fill();
@@ -2103,20 +2087,21 @@
       c.beginPath();
       c.roundRect(0, -100, L, HH + 100, 80);
       c.clip();
-      const k = Math.max(HH / 150, L / 400);
-      c.translate((L - 400 * k) / 2, (HH - 150 * k) / 2);
+      const k = Math.max(HH / 300, L / 400);
+      c.translate((L - 400 * k) / 2, (HH - 300 * k) / 2);
       c.scale(k, k);
       peindre(c, image(o.d).firstChild);
       c.restore();
     }
-    O.forEach((f) => f(c));
-    if (HH && IMGS['img/persos.webp']) {
-      const i = IMGS['img/persos.webp'],
-        w = 250,
-        h = (w * i.naturalHeight) / i.naturalWidth;
-      c.drawImage(i, L - w - 46, HH - h + 34, w, h);
+    if (HH) {
+      c.strokeStyle = '#3a1230';
+      c.lineWidth = 7;
+      c.beginPath();
+      c.roundRect(-10, -100, L + 20, HH + 100, 80);
+      c.stroke();
     }
-    c.fillStyle = '#cf1a43';
+    O.forEach((f) => f(c));
+    c.fillStyle = '#3a1230';
     c.font = `700 42px ${G}`;
     c.fillText('What if we…', M, H - 58);
     if (PIED) {
@@ -3233,7 +3218,7 @@
     dess = (d) => {
       const v = el('div', { className: 'ill' });
       v.innerHTML =
-        '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
         d
           .replace(/#1f7a7e|#1f8a94/g, '#1f767b')
           .replace(/cx="(300|286)"/, 'cx="256"')
@@ -3699,7 +3684,7 @@
       Object.assign(el('button', { id: 'chB', ariaLabel: 'Search', onclick: () => chercherTout() }), { innerHTML: SVG(SY.loupe) }),
     );
   }
-  // ---- La prochaine sortie en grand. Sans rien de prévu, les deux personnages attendent.
+  // ---- La prochaine sortie en grand. Sans rien de prévu, les deux personnages regardent le soleil.
   function grandeImage(x) {
     const z = $('scene'),
       d = !x
@@ -3709,12 +3694,10 @@
           : x.t === 'r'
             ? SCENES[sceneL(x.o)]
             : SCENES[genreDe([x.nom, x.o.detail].join(' ')) || 'ville'];
-    const src = d ? /href="([^"]+)"/.exec(d)[1] : 'img/duo.webp',
-      f = d ? /fill="([^"]+)"/.exec(d)[1] : '#cfeaf3';
+    const src = d ? /href="([^"]+)"/.exec(d)[1] : 'img/banc.svg';
     if (z.dataset.s === src) return;
     z.dataset.s = src;
-    z.style.setProperty('--f', f);
-    z.replaceChildren(el('img', { src, alt: '', className: d ? '' : 'duo' }));
+    z.replaceChildren(el('img', { src, alt: '' }));
   }
   // ---- La carte des lieux : un point par adresse à Paris, placé dans son arrondissement
   const ARR = [
@@ -3740,156 +3723,16 @@
     [2.3848, 48.8871],
     [2.4012, 48.8635],
   ];
-  const pxP = ([a, b]) => [((a - 2.243) / 0.184) * 400, ((48.9045 - b) / 0.658 / 0.184) * 400],
-    lig = (l) =>
-      'M' +
-      l
-        .map((p) =>
-          pxP(p)
-            .map((n) => n.toFixed(1))
-            .join(' '),
-        )
-        .join('L');
-  const FOND = (() => {
-    const T = (l, c, w) =>
-        `<path d="${lig(l)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
-      ov = (a, b, x, y) => {
-        const [p, q] = pxP([a, b]);
-        return `<ellipse cx="${p}" cy="${q}" rx="${x}" ry="${y}" fill="#cde8bb"/>`;
-      };
-    const tour = [
-        [2.257, 48.838],
-        [2.256, 48.8475],
-        [2.2665, 48.864],
-        [2.2745, 48.8715],
-        [2.2822, 48.878],
-        [2.2925, 48.8857],
-        [2.3135, 48.8945],
-        [2.329, 48.8985],
-        [2.3445, 48.9005],
-        [2.3705, 48.9013],
-        [2.386, 48.901],
-        [2.3985, 48.8885],
-        [2.4065, 48.877],
-        [2.413, 48.8645],
-        [2.414, 48.8535],
-        [2.415, 48.847],
-        [2.4065, 48.835],
-        [2.39, 48.8265],
-        [2.3695, 48.821],
-        [2.36, 48.8165],
-        [2.344, 48.8165],
-        [2.3255, 48.821],
-        [2.3055, 48.827],
-        [2.2875, 48.8325],
-        [2.2775, 48.833],
-        [2.257, 48.838],
-      ],
-      seine = [
-        [2.415, 48.812],
-        [2.399, 48.82],
-        [2.3865, 48.83],
-        [2.3745, 48.8395],
-        [2.3655, 48.8455],
-        [2.359, 48.851],
-        [2.35, 48.8545],
-        [2.341, 48.8575],
-        [2.33, 48.86],
-        [2.319, 48.8635],
-        [2.308, 48.8637],
-        [2.3, 48.8625],
-        [2.293, 48.86],
-        [2.287, 48.8545],
-        [2.28, 48.849],
-        [2.2745, 48.8425],
-        [2.266, 48.837],
-        [2.256, 48.831],
-        [2.24, 48.822],
-      ];
-    return (
-      `<rect width="400" height="300" fill="#f3efe5"/>${ov(2.249, 48.863, 22, 42)}${ov(2.436, 48.833, 40, 26)}<path d="${lig(tour)}Z" fill="#fbf9f3" stroke="#f2c879" stroke-width="3.5"/>${ov(2.337, 48.8465, 8, 7)}${ov(2.383, 48.8795, 8, 8)}${ov(2.3265, 48.8635, 11, 3.5)}${ov(2.3085, 48.8795, 5, 4)}` +
-      [
-        [
-          [2.282, 48.878],
-          [2.295, 48.8738],
-          [2.3215, 48.8655],
-          [2.3522, 48.8566],
-          [2.3695, 48.853],
-          [2.3958, 48.8484],
-          [2.413, 48.847],
-        ],
-        [
-          [2.344, 48.9],
-          [2.3495, 48.883],
-          [2.3565, 48.8765],
-          [2.352, 48.8655],
-          [2.3475, 48.8575],
-          [2.3435, 48.85],
-          [2.3325, 48.8338],
-          [2.3255, 48.821],
-        ],
-        [
-          [2.295, 48.8738],
-          [2.309, 48.879],
-          [2.327, 48.8836],
-          [2.3495, 48.8837],
-          [2.37, 48.8838],
-          [2.377, 48.8722],
-          [2.3895, 48.863],
-          [2.3958, 48.8484],
-        ],
-        [
-          [2.2925, 48.8555],
-          [2.303, 48.8475],
-          [2.3135, 48.8425],
-          [2.3325, 48.8338],
-          [2.3555, 48.8315],
-          [2.37, 48.8345],
-        ],
-        [
-          [2.3635, 48.8675],
-          [2.377, 48.8722],
-          [2.4065, 48.877],
-        ],
-        [
-          [2.3635, 48.8675],
-          [2.3695, 48.853],
-          [2.3655, 48.8455],
-          [2.36, 48.8165],
-        ],
-        [
-          [2.3135, 48.8945],
-          [2.327, 48.8836],
-          [2.3318, 48.871],
-          [2.3385, 48.864],
-        ],
-      ]
-        .map((l) => T(l, '#e6dfcf', 6) + T(l, '#fff', 4))
-        .join('') +
-      T(
-        [
-          [2.3685, 48.853],
-          [2.3655, 48.863],
-          [2.3635, 48.872],
-          [2.37, 48.8838],
-          [2.386, 48.8905],
-          [2.4, 48.899],
-        ],
-        '#a9d8ee',
-        3,
-      ) +
-      T(seine, '#a9d8ee', 12)
-    );
-  })();
+  const pxP = ([a, b]) => [((a - 2.243) / 0.184) * 400, ((48.9045 - b) / 0.658 / 0.184) * 400];
   const TEINTE = {
-    resto: '#e8740c',
-    bar: '#a03bd0',
-    cafe: '#96694a',
-    club: '#cf1a43',
-    detente: '#0f7a83',
-    culture: '#2f6fd6',
-    nature: '#2f8f4e',
-    autre: '#6b6b73',
+    resto: '#ee7583',
+    bar: '#ffc93f',
+    cafe: '#f39a4a',
+    club: '#7cc3c4',
+    detente: '#fbf1e3',
+    culture: '#ffc93f',
+    nature: '#7cc3c4',
+    autre: '#fbf1e3',
   };
   function plan(l) {
     const z = $('plan'),
@@ -3905,9 +3748,7 @@
     const vu = {},
       hors = l.length - P.length;
     z.replaceChildren(
-      Object.assign(el('div', { className: 'fondP' }), {
-        innerHTML: `<svg viewBox="0 18 400 262" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FOND}</svg>`,
-      }),
+      el('img', { className: 'fondP', src: 'img/plan.svg', alt: '' }),
       ...P.map(({ x, n }) => {
         const [a, b] = pxP(ARR[n]),
           k = (vu[n] = (vu[n] ?? -1) + 1),
@@ -3950,11 +3791,7 @@
         aller(v);
         f?.();
       },
-      V = (x) => {
-        const v = image(x).firstChild;
-        v.setAttribute('class', 'vue');
-        return v;
-      };
+      V = icone;
     const L =
       q.length < 2
         ? []
@@ -3962,7 +3799,7 @@
             ...D.envies
               .filter((e) => !e.faite && ok(nomE(e), e.detail || ''))
               .map((e) => [
-                V(SCENES[genreDe([nomE(e), e.detail].join(' ')) || 'ville']),
+                V(genreDe([nomE(e), e.detail].join(' ')) || 'ville'),
                 nomE(e),
                 datee(e) ? jourWa(e.date, e.heure) : 'To do',
                 datee(e) ? vers('avenir') : vers('envies', () => ficheEnvie(e)),
@@ -3981,12 +3818,7 @@
               ]),
             ...D.voyages
               .filter((x) => ok(x.nom, x.lieu || '', x.mot || ''))
-              .map((x) => [
-                V((PAYS.find(([r]) => r.test(x.nom)) || PAYS.at(-1))[1]),
-                x.nom,
-                'Trip',
-                vers('voyages', () => voirVoyage(x.id)),
-              ]),
+              .map((x) => [paysageV(x.nom), x.nom, 'Trip', vers('voyages', () => voirVoyage(x.id))]),
             ...D.souvenirs
               .filter((x) => ok(x.titre, x.lieu || '', x.mot || ''))
               .map((x) => [
@@ -4021,12 +3853,17 @@
           : [el('p', { className: 'doux vide', textContent: 'Nothing found.' })]),
     );
   }
+  const paysageV = (n) => {
+    const v = paysage(n);
+    v.setAttribute('class', 'vue');
+    return v;
+  };
   $('chQ').oninput = trouver;
   // ---- Bienvenue, puis créer un compte en deux gestes
   const bv = el('dialog', { id: 'bienvenue', ariaLabel: 'Welcome' });
   document.body.append(bv);
   bv.addEventListener('cancel', (e) => e.preventDefault());
-  const persos = (n = 'persos', c = '') => el('img', { src: `img/${n}.webp`, alt: '', className: 'persos ' + c });
+  const persos = (n = 'parapente') => el('img', { src: `img/${n}.svg`, alt: '', className: 'persos' });
   function bienvenue() {
     const ligne = (s, t, d) =>
         el(
@@ -4167,7 +4004,7 @@
       el(
         'div',
         { className: 'bv et fin' },
-        persos('duo'),
+        persos('banc'),
         el('h1', { textContent: `All set, ${compte.prenom}!` }),
         el('p', { className: 'doux', textContent: 'Want to see the app with examples, or start fresh with your own wishes?' }),
         el(

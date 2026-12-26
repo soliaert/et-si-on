@@ -25,13 +25,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.5 var(--ti);
+  font:
+    16px/1.5 Figtree,
+    system-ui,
+    sans-serif;
   overflow-x: clip;
 }
 h1,
 h2,
 h3 {
-  font-family: var(--ti);
+  font-family: Gabarito, Figtree, sans-serif;
   line-height: 1.08;
   margin: 0;
   font-weight: 700;
@@ -140,7 +143,9 @@ main {
 }
 #neuves .accord strong {
   display: block;
-  font: 700 21px/1.2 var(--ti);
+  font:
+    700 21px/1.2 Gabarito,
+    sans-serif;
 }
 #neuves .accord .lien {
   background: #3a1230;
@@ -173,7 +178,9 @@ main {
   font-weight: 600;
 }
 #suite .dans {
-  font: 700 22px/1.2 var(--ti);
+  font:
+    700 22px/1.2 Gabarito,
+    sans-serif;
   color: var(--prune);
   margin-top: 10px;
 }
@@ -221,7 +228,9 @@ main {
 }
 .jour b {
   display: block;
-  font: 700 26px/1 var(--ti);
+  font:
+    700 26px/1 Gabarito,
+    sans-serif;
 }
 .date.dec .jour {
   color: var(--ink);
@@ -240,7 +249,9 @@ main {
 }
 .date strong {
   display: block;
-  font: 600 19px/1.2 var(--ti);
+  font:
+    600 19px/1.2 Gabarito,
+    sans-serif;
   overflow-wrap: break-word;
 }
 .date .txt span {
@@ -328,7 +339,9 @@ main {
 }
 .envie strong {
   display: block;
-  font: 600 18px/1.25 var(--ti);
+  font:
+    600 18px/1.25 Gabarito,
+    sans-serif;
   overflow-wrap: break-word;
 }
 .coeur {
@@ -457,7 +470,9 @@ main {
   overflow-wrap: anywhere;
 }
 .pv strong {
-  font: 700 23px/1.12 var(--ti);
+  font:
+    700 23px/1.12 Gabarito,
+    sans-serif;
   margin: 2px 0 5px;
 }
 .pv .date1 {
@@ -503,7 +518,9 @@ main {
 }
 .vc strong {
   display: block;
-  font: 700 26px/1.1 var(--ti);
+  font:
+    700 26px/1.1 Gabarito,
+    sans-serif;
   overflow-wrap: anywhere;
 }
 .vp svg {
@@ -533,11 +550,15 @@ main {
 }
 .vp summary {
   cursor: pointer;
-  font: 600 18px var(--ti);
+  font:
+    600 18px Gabarito,
+    sans-serif;
   padding: 12px 0;
 }
 .vp h4 {
-  font: 600 16px var(--ti);
+  font:
+    600 16px Gabarito,
+    sans-serif;
   margin: 14px 0 2px;
 }
 .pas {
@@ -609,7 +630,9 @@ main {
 }
 .souv strong {
   display: block;
-  font: 600 19px/1.2 var(--ti);
+  font:
+    600 19px/1.2 Gabarito,
+    sans-serif;
   overflow-wrap: anywhere;
 }
 .souv .doux {
@@ -679,7 +702,9 @@ main {
 }
 .phrase b {
   display: block;
-  font: 600 16px var(--ti);
+  font:
+    600 16px Gabarito,
+    sans-serif;
   color: var(--prune);
 }
 .gere {
@@ -1378,7 +1403,9 @@ nav button[aria-current='page'] {
 }
 .rc strong {
   display: block;
-  font: 700 23px/1.05 var(--ti);
+  font:
+    700 23px/1.05 Gabarito,
+    sans-serif;
   margin-bottom: 4px;
 }
 .rc.an strong {
@@ -1486,7 +1513,9 @@ nav button[aria-current='page'] {
   }
 }
 .rcN {
-  font: 700 clamp(84px, 30vw, 150px)/0.88 var(--ti);
+  font:
+    700 clamp(84px, 30vw, 150px)/0.88 Gabarito,
+    sans-serif;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -1494,7 +1523,9 @@ nav button[aria-current='page'] {
   font-size: clamp(60px, 21vw, 110px);
 }
 .rcT {
-  font: 700 clamp(30px, 9vw, 42px)/1.05 var(--ti);
+  font:
+    700 clamp(30px, 9vw, 42px)/1.05 Gabarito,
+    sans-serif;
   margin-top: 12px;
   text-wrap: balance;
 }
@@ -1814,7 +1845,9 @@ nav button[aria-current='page'] {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  font: 700 13px/1 var(--ti);
+  font:
+    700 13px/1 Gabarito,
+    sans-serif;
   background: var(--b);
   color: var(--c);
 }
@@ -1833,7 +1866,9 @@ nav button[aria-current='page'] {
   border-radius: 99px;
   background: #fbdce1;
   color: #86183d;
-  font: 600 14px/1.25 var(--ti);
+  font:
+    600 14px/1.25 Figtree,
+    sans-serif;
 }
 .txt span.past .rds {
   display: inline-flex !important;
@@ -1881,7 +1916,9 @@ nav button[aria-current='page'] {
 }
 .vp .idee strong {
   display: block;
-  font: 600 18px/1.25 var(--ti);
+  font:
+    600 18px/1.25 Gabarito,
+    sans-serif;
   overflow-wrap: break-word;
 }
 .vp .idee .coeur {
@@ -2593,7 +2630,9 @@ body:not([data-vue='avenir']) main:not([hidden]) {
 }
 .cptC strong {
   display: block;
-  font: 700 20px/1.15 var(--ti);
+  font:
+    700 20px/1.15 Gabarito,
+    sans-serif;
   margin-bottom: 2px;
 }
 .cptC .rd {
@@ -2613,7 +2652,9 @@ body:not([data-vue='avenir']) main:not([hidden]) {
 }
 .cptS strong {
   display: block;
-  font: 700 26px/1.12 var(--ti);
+  font:
+    700 26px/1.12 Gabarito,
+    sans-serif;
 }
 .cptS span {
   display: block;
@@ -2676,14 +2717,18 @@ body:not([data-vue='avenir']) main:not([hidden]) {
 }
 .cptM input {
   padding-right: 40px;
-  font: 700 26px/1.2 var(--ti);
+  font:
+    700 26px/1.2 Gabarito,
+    sans-serif;
 }
 .cptM b {
   position: absolute;
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  font: 700 22px/1 var(--ti);
+  font:
+    700 22px/1 Gabarito,
+    sans-serif;
 }
 .cptT {
   font-weight: 600;
@@ -2735,7 +2780,9 @@ body:not([data-vue='avenir']) main:not([hidden]) {
   border-radius: 9px;
   background: var(--g);
   color: #fff;
-  font: 600 13px/1.2 var(--ti);
+  font:
+    600 13px/1.2 Figtree,
+    sans-serif;
   font-style: normal;
   white-space: nowrap;
 }
@@ -2943,29 +2990,25 @@ nav button[aria-current='page'] {
   color: #6f5165;
 }
 
-/* ==== Deuxième démo : la structure d'une app Apple, les objets 3D, un seul accent ==== */
+/* ==== Deuxième démo : tout à l'encre. Trois encres, un trait, du papier ==== */
 :root {
-  --ti: system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', Roboto, Inter, sans-serif;
-  --ink: #1f1520;
-  --doux: #6b606c;
-  --trait: #efe5e1;
-  --prune: #cf1a43;
-  --verre: #ffffffb3;
-  --ombre: 0 8px 30px #2d0f2624, inset 0 0 0 1px #ffffffc0;
+  --ti: Gabarito, Figtree, system-ui, sans-serif;
+  --bg: #fff9f6;
+  --ink: #3a1230;
+  --doux: #6f5165;
+  --carte: #fff;
+  --trait: #eedfd8;
+  --prune: #3a1230;
+  --surprune: #fff;
+  --fil: inset 0 0 0 2px #3a1230;
 }
 .rose {
   --carte: #fff;
-  --trait: #efe5e1;
+  --trait: #eedfd8;
 }
 dialog.rose {
-  --bg: #f7f1ee;
+  --bg: #fbf3ec;
   background: var(--bg);
-}
-h1,
-h2,
-h3 {
-  letter-spacing: -0.022em;
-  font-weight: 700;
 }
 h2 {
   font-size: 34px;
@@ -2975,13 +3018,31 @@ h2 {
 }
 button.fort,
 .acts > .fort {
-  background: var(--prune) !important;
+  background: #3a1230 !important;
   color: #fff !important;
 }
 .plusr {
-  background: #fff;
-  color: var(--prune);
-  box-shadow: 0 2px 10px #2d0f2614;
+  background: #ffc93f;
+  color: #3a1230;
+  box-shadow: var(--fil);
+}
+/* un trait autour de chaque dessin */
+.pv svg.vue,
+.vc svg,
+.vp > svg,
+.rc,
+.lieuT svg.vue,
+.lieuT img.vue,
+.souv > img,
+.souv svg.vue,
+.res .vue,
+.recuI svg,
+#album > svg.vue,
+.envI,
+.bv .persos,
+.inv .persos {
+  outline: 2px solid #3a1230;
+  outline-offset: -2px;
 }
 /* le haut : avec qui, et mon compte */
 #haut {
@@ -3000,15 +3061,6 @@ button.fort,
 #haut > * {
   pointer-events: auto;
 }
-#quiB,
-#moiB,
-#chB,
-#barre nav {
-  background: var(--verre);
-  -webkit-backdrop-filter: blur(20px) saturate(1.7);
-  backdrop-filter: blur(20px) saturate(1.7);
-  box-shadow: var(--ombre);
-}
 #quiB {
   display: flex;
   align-items: center;
@@ -3016,15 +3068,16 @@ button.fort,
   min-height: 46px;
   padding: 8px 14px 8px 18px;
   border-radius: 23px;
-  font-size: 17px;
-  font-weight: 600;
+  font: 600 18px/1.2 var(--ti);
+  background: #fff;
+  box-shadow: var(--fil);
 }
 #quiB svg {
   width: 18px;
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 0.2s;
@@ -3035,24 +3088,26 @@ button.fort,
 #moiB {
   width: 46px;
   height: 46px;
-  padding: 4px;
+  min-height: 0;
+  padding: 0;
   border-radius: 50%;
+  background: none;
 }
 .ava {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: linear-gradient(150deg, #ff8a5c, #cf1a43) center/cover;
-  color: #fff;
-  font: 700 17px/1 var(--ti);
+  background: #ee7583 center/cover;
+  color: #3a1230;
+  font: 700 20px/1 var(--ti);
+  box-shadow: var(--fil);
 }
 .ava.xl {
   width: 104px;
   height: 104px;
-  font-size: 42px;
-  box-shadow: 0 8px 24px #2d0f2622;
+  font-size: 46px;
 }
 #qui,
 body[data-vue='avenir'] #qui {
@@ -3065,24 +3120,22 @@ body[data-vue='avenir'] #qui {
   flex-direction: column;
   width: min(250px, calc(100% - 32px));
   max-width: none;
-  padding: 6px;
+  padding: 8px;
   border-radius: 24px;
   overflow: visible;
-  background: #fffffff2;
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  background: #fff;
   box-shadow:
-    0 18px 50px #2d0f2638,
-    inset 0 0 0 1px #fff;
+    var(--fil),
+    0 16px 40px #3a123030;
 }
 .menuQ #qui {
   display: flex !important;
-  animation: ouvreM 0.18s ease-out;
+  animation: ouvreM 0.16s ease-out;
 }
 @keyframes ouvreM {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.97);
+    transform: translateY(-6px);
   }
 }
 #qui button {
@@ -3092,7 +3145,7 @@ body[data-vue='avenir'] #qui {
   width: 100%;
   min-height: 48px;
   padding: 8px 14px;
-  border-radius: 18px;
+  border-radius: 17px;
   background: none;
   color: var(--ink);
   font-size: 17px;
@@ -3100,13 +3153,14 @@ body[data-vue='avenir'] #qui {
   text-align: left;
 }
 #qui button i {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--g);
+  box-shadow: 0 0 0 2px #3a1230;
 }
 #qui button[aria-pressed='true'] {
-  background: #f7ecea;
+  background: #ffe9b0;
   color: var(--ink);
   font-weight: 600;
 }
@@ -3116,112 +3170,82 @@ body[data-vue='avenir'] #qui {
   font-size: 17px;
   line-height: 1.3;
   opacity: 1;
-  color: var(--prune);
-  border-radius: 0 0 18px 18px;
-  border-top: 1px solid var(--trait);
-  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 /* la prochaine sortie en grand */
 #scene,
 #v-avenir #scene {
   position: relative;
-  height: min(50dvh, 430px);
-  background: linear-gradient(var(--f, #ffe3d3), #fff9f6);
-  display: grid;
-  place-items: end center;
+  height: min(46dvh, 400px);
+  background: #fbf1e3;
   overflow: hidden;
-}
-#scene::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  width: 560px;
-  height: 560px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, #ffffffb0, transparent);
+  border-bottom: 2px solid #3a1230;
 }
 #scene img {
-  position: relative;
-  width: min(66vw, 270px);
-  height: min(66vw, 270px);
-  object-fit: contain;
-  margin-bottom: 88px;
-  filter: drop-shadow(0 22px 20px #2d0f2630);
-  animation: flotte 6s ease-in-out infinite;
-}
-#scene img.duo {
-  width: min(104vw, 440px);
-  height: auto;
-  margin-bottom: 26px;
-  filter: none;
-  animation: none;
-}
-@keyframes flotte {
-  50% {
-    transform: translateY(-9px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #scene img {
-    animation: none;
-  }
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 #v-avenir main {
-  min-height: calc(100dvh - min(50dvh, 430px));
+  min-height: calc(100dvh - min(46dvh, 400px));
 }
 #suite {
-  --ink: #1f1520;
-  --doux: #6b606c;
-  --prune: #cf1a43;
+  --ink: #3a1230;
+  --doux: #6f5165;
+  --prune: #3a1230;
   --surprune: #fff;
-  margin: -58px -4px 0;
-  padding: 20px 20px 20px;
-  border-radius: 30px;
-  background: #ffffffdb;
-  -webkit-backdrop-filter: blur(26px) saturate(1.7);
-  backdrop-filter: blur(26px) saturate(1.7);
-  box-shadow:
-    0 14px 44px #2d0f2622,
-    inset 0 0 0 1px #fff;
+  margin: -54px -4px 0;
+  padding: 20px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--fil);
   color: var(--ink);
   clip-path: none;
+  position: relative;
 }
 #suite h1 {
-  font-size: clamp(28px, 7.4vw, 38px);
-  line-height: 1.06;
+  font-size: clamp(29px, 7.8vw, 40px);
+  line-height: 1.04;
 }
 #suite .dans {
   display: inline-block;
   margin-top: 12px;
   padding: 6px 14px;
   border-radius: 16px;
-  background: #ffc83a;
+  background: #ffc93f;
   color: #3a1230;
-  font: 700 16px/1.3 var(--ti);
+  font: 700 17px/1.3 var(--ti);
+  box-shadow: var(--fil);
 }
 #suite .rang button,
 #suite .rang button:not(.fort) {
   min-height: 48px;
   border-radius: 24px;
   padding: 10px 22px;
-  background: #f4eae6;
+  background: #fff;
   color: var(--ink);
+  box-shadow: var(--fil);
 }
 #suite .etq {
   box-shadow: none;
 }
 @media (min-width: 760px) {
   #suite {
-    margin: -58px 0 0;
+    margin: -54px 0 0;
     padding: 26px 28px;
-    box-shadow:
-      0 14px 44px #2d0f2622,
-      inset 0 0 0 1px #fff;
+    border-radius: 28px;
+    box-shadow: var(--fil);
   }
   #scene,
   #v-avenir #scene {
-    height: 460px;
+    height: 440px;
+  }
+  #scene img {
+    object-position: 50% 45%;
   }
 }
 /* listes groupées : cartes blanches, séparateurs fins */
@@ -3289,15 +3313,15 @@ body[data-qui='tout'] .envie.resto.deux .doux {
 .date .jour,
 .date.dec .jour {
   border-radius: 16px;
-  background: #fdecee;
-  color: #8f1433;
+  background: #fbe3e4;
+  color: #7d1f38;
 }
 .date:not(.dec) .jour {
-  background: var(--prune);
+  background: #3a1230;
   color: #fff;
 }
 .date.voy .jour {
-  background: #0f7a83;
+  background: #24757a;
   color: #fff;
 }
 .date .jour b {
@@ -3319,25 +3343,26 @@ body[data-qui='tout'] .envie.resto.deux .doux {
   padding: 14px 6px;
 }
 .coeur svg {
-  stroke: #c9bcc4;
+  stroke: #3a1230;
+  stroke-width: 1.9;
 }
 .coeur.moi svg,
 .deux .coeur.moi svg {
-  fill: var(--prune);
-  stroke: var(--prune);
+  fill: #ee7583;
+  stroke: #3a1230;
 }
 .deux .coeur svg {
-  stroke: var(--prune);
+  stroke: #3a1230;
 }
 .txt span.past.past,
 .deux .txt span.past.past,
 body[data-qui='tout'] .deux .txt span.past.past {
-  background: #fdecee;
-  color: #8f1433;
+  background: #fbe3e4;
+  color: #7d1f38;
 }
 .txt span.past .rd,
 .deux .txt span.past .rd {
-  box-shadow: 0 0 0 2px #fdecee;
+  box-shadow: 0 0 0 2px #fbe3e4;
 }
 .deux .txt span.past.past {
   background: #fff0c4;
@@ -3353,19 +3378,18 @@ body[data-qui='tout'] .deux .txt span.past.past {
   border-radius: 26px;
 }
 .pv svg.vue {
-  height: 190px;
+  height: 200px;
 }
 .pv .coeur {
-  top: 126px;
-}
-.pv .coeur svg {
-  stroke: var(--prune);
+  top: 136px;
+  box-shadow: 0 0 0 2px #3a1230;
 }
 .vc.une svg {
-  aspect-ratio: 16/11;
+  aspect-ratio: 4/3;
 }
 .vp > svg {
-  height: 240px;
+  height: auto;
+  aspect-ratio: 4/3;
 }
 .vp .idee {
   background: #fff;
@@ -3378,7 +3402,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
 #album > .rang button,
 .vp > .rang button:not(.fort) {
   background: #fff;
-  box-shadow: 0 2px 10px #2d0f2612;
+  box-shadow: inset 0 0 0 1.8px #3a1230;
 }
 .vp .acts > :not(.fort),
 .acts > :not(.fort) {
@@ -3422,23 +3446,77 @@ body[data-qui='tout'] .deux .txt span.past.past {
   border-radius: 22px;
 }
 
+.date .jour,
+.date.dec .jour {
+  background: #fbe3e4;
+  color: #3a1230;
+}
+.date:not(.dec) .jour {
+  background: #3a1230;
+  color: #fff;
+}
+.date.voy .jour {
+  background: #24757a;
+  color: #fff;
+}
+.txt span.past.past,
+body[data-qui='tout'] .deux .txt span.past.past {
+  background: #fbd5d9;
+  color: #3a1230;
+}
+.txt span.past .rd {
+  box-shadow: 0 0 0 2px #fbd5d9;
+}
+.deux .txt span.past.past {
+  background: #ffe08a;
+  color: #3a1230;
+}
+.deux .txt span.past .rd {
+  box-shadow: 0 0 0 2px #ffe08a;
+}
+.cptC,
+.cptS,
+#passe button {
+  background: #ffc93f;
+  box-shadow: var(--fil);
+}
+.filtres button[aria-pressed='true'],
+#sFiltres button[aria-pressed='true'] {
+  background: #3a1230;
+}
+/* la carte de Paris, en premier dans les lieux */
+#v-restos > section {
+  display: flex;
+  flex-direction: column;
+}
 #plan {
+  order: -1;
   position: relative;
-  margin: 16px 0 0;
+  margin: -14px 0 22px;
   border-radius: 26px;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px #2d0f2610;
+  background: #fbf1e3;
+}
+#plan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  box-shadow: var(--fil);
+  pointer-events: none;
 }
 #plan[hidden] {
   display: none;
 }
-.fondP svg {
+.fondP {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 400/262;
 }
 .epg {
   position: absolute;
+  z-index: 1;
   width: 44px;
   height: 44px;
   min-height: 0;
@@ -3448,17 +3526,17 @@ body[data-qui='tout'] .deux .txt span.past.past {
   background: none;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: #3a1230;
 }
 .epg svg {
-  width: 32px;
-  height: 32px;
+  width: 33px;
+  height: 33px;
   padding: 7px;
   border-radius: 50%;
   background: var(--t);
   box-shadow:
-    0 0 0 2.5px #fff,
-    0 4px 10px #0004;
+    0 0 0 2px #3a1230,
+    0 0 0 4.5px #fff;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
@@ -3469,14 +3547,15 @@ body[data-qui='tout'] .deux .txt span.past.past {
   position: absolute;
   left: 12px;
   bottom: 12px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 14px;
-  background: #ffffffd9;
+  background: #fff;
+  box-shadow: var(--fil);
   font-size: 14px;
   font-weight: 600;
-  color: var(--doux);
+  color: var(--ink);
 }
-/* les onglets en verre, et la recherche à côté */
+/* les onglets, et la recherche à côté */
 #barre {
   position: fixed;
   z-index: 5;
@@ -3492,22 +3571,26 @@ body[data-qui='tout'] .deux .txt span.past.past {
   transform: none;
   flex: 1;
   width: auto;
-  padding: 4px;
+  padding: 5px;
   border-radius: 33px;
+  background: #fff;
+  box-shadow:
+    var(--fil),
+    0 8px 24px #3a123026;
 }
 #barre nav button {
-  min-height: 56px;
-  border-radius: 29px;
+  min-height: 54px;
+  border-radius: 28px;
   color: var(--ink);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 #barre nav button[aria-current='page'] {
-  background: #2d0f260f;
-  color: var(--prune);
+  background: #ffc93f;
+  color: #3a1230;
 }
 #barre nav svg {
-  stroke-width: 1.9;
+  stroke-width: 2;
 }
 #chB {
   width: 64px;
@@ -3519,22 +3602,29 @@ body[data-qui='tout'] .deux .txt span.past.past {
   display: grid;
   place-items: center;
   color: var(--ink);
+  background: #fff;
+  box-shadow:
+    var(--fil),
+    0 8px 24px #3a123026;
 }
 #chB svg {
-  width: 25px;
-  height: 25px;
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2.4;
   stroke-linecap: round;
 }
-@supports not (backdrop-filter: blur(1px)) {
-  #quiB,
-  #moiB,
-  #chB,
-  #barre nav,
-  #suite {
-    background: #fffffff5;
+@media (max-width: 350px) {
+  #barre nav button {
+    font-size: 10px;
+  }
+  #barre {
+    gap: 6px;
+  }
+  #chB {
+    width: 58px;
+    height: 64px;
   }
 }
 /* pages vides : les deux personnages */
@@ -3543,7 +3633,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
 #lVoyages > p.doux:only-child,
 #lSouvenirs > p.doux:only-child {
   text-align: center;
-  padding: 10px 20px;
+  padding: 4px 0;
 }
 #lEnvies > p.doux:only-child::before,
 #lRestos > p.doux:only-child::before,
@@ -3551,9 +3641,11 @@ body[data-qui='tout'] .deux .txt span.past.past {
 #lSouvenirs > p.doux:only-child::before {
   content: '';
   display: block;
-  height: 190px;
-  margin-bottom: 12px;
-  background: url(img/persos.webp) center/contain no-repeat;
+  aspect-ratio: 4/3;
+  margin-bottom: 16px;
+  border-radius: 26px;
+  background: url(img/banc.svg) center/cover;
+  box-shadow: var(--fil);
 }
 
 #cherch {
@@ -3615,11 +3707,15 @@ body[data-qui='tout'] .deux .txt span.past.past {
   margin: 0;
   padding: 0;
   border-radius: 0;
-  background: linear-gradient(#ffe3e6, #fff9f6 52%);
+  background: #fff9f6;
   color: var(--ink);
 }
 #bienvenue::backdrop {
   background: #fff9f6;
+}
+#bienvenue:focus,
+#moncompte:focus {
+  outline: none;
 }
 .bv {
   position: relative;
@@ -3628,48 +3724,65 @@ body[data-qui='tout'] .deux .txt span.past.past {
   min-height: 100%;
   max-width: 460px;
   margin: auto;
-  padding: max(18px, env(safe-area-inset-top, 0px)) 26px max(18px, env(safe-area-inset-bottom, 0px));
+  padding: max(16px, env(safe-area-inset-top, 0px)) 24px max(16px, env(safe-area-inset-bottom, 0px));
 }
 .bv h1 {
-  font-size: clamp(31px, 8.8vw, 40px);
-  line-height: 1.05;
-  margin: 0 0 14px;
+  font-size: clamp(32px, 9vw, 42px);
+  line-height: 1.02;
+  margin: 16px 0 12px;
 }
 .persos {
   display: block;
-  width: min(74%, 32dvh, 280px);
-  margin: 4px auto 2px;
-  filter: drop-shadow(0 18px 18px #2d0f2622);
+  width: 100%;
+  height: min(31dvh, 300px);
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 28px;
 }
 .fin .persos {
-  width: 100%;
-  margin-top: 40px;
-  filter: none;
+  height: auto;
+  aspect-ratio: 4/3;
+  margin-top: 10px;
 }
 .arg {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 10px;
+  gap: 14px;
+  margin-bottom: 9px;
   font-size: 15.5px;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--doux);
 }
-.arg svg {
-  width: 30px;
-  height: 30px;
+.arg i {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ee7583;
+  box-shadow: var(--fil);
+}
+.arg:nth-of-type(2) i {
+  background: #ffc93f;
+}
+.arg:nth-of-type(3) i {
+  background: #7cc3c4;
+}
+.arg svg {
+  width: 23px;
+  height: 23px;
   display: block;
   fill: none;
-  stroke: var(--prune);
-  stroke-width: 1.8;
+  stroke: #3a1230;
+  stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .arg strong {
   display: block;
   color: var(--ink);
-  font-size: 17px;
+  font: 600 18px/1.2 var(--ti);
 }
 .bas2 {
   margin-top: auto;
@@ -3682,20 +3795,17 @@ body[data-qui='tout'] .deux .txt span.past.past {
   border-radius: 25px;
   font-size: 17px;
   background: #fff;
-  box-shadow: 0 1px 6px #2d0f2612;
+  box-shadow: var(--fil);
 }
 .bas2 button.fort {
-  background: #1f1520 !important;
   box-shadow: none;
-}
-.et .bas2 button.fort {
-  background: var(--prune) !important;
 }
 .bas2 .nu {
   background: none;
   box-shadow: none;
-  color: var(--prune);
-  min-height: 44px;
+  min-height: 42px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .bas2 p {
   text-align: center;
@@ -3720,6 +3830,11 @@ body[data-qui='tout'] .deux .txt span.past.past {
 .et input {
   margin: 8px 0 0;
 }
+.et input:not([type='file']),
+#sMot,
+#chQ {
+  box-shadow: var(--fil);
+}
 .ret {
   align-self: flex-start;
   width: 46px;
@@ -3727,6 +3842,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
   padding: 0;
   border-radius: 50%;
   background: #fff;
+  box-shadow: var(--fil);
   display: grid;
   place-items: center;
 }
@@ -3735,7 +3851,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
   height: 22px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -3748,8 +3864,12 @@ body[data-qui='tout'] .deux .txt span.past.past {
   width: fit-content;
   font-weight: 600;
   font-size: 15px;
-  color: var(--prune);
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.phL .ava {
+  text-decoration: none;
 }
 .phL input {
   position: absolute;
@@ -3762,11 +3882,11 @@ body[data-qui='tout'] .deux .txt span.past.past {
   cursor: pointer;
 }
 .phL:focus-within .ava {
-  outline: 3px solid #ffc83a;
+  outline: 3px solid #ffc93f;
   outline-offset: 3px;
 }
 .rouge {
-  color: #b3122f !important;
+  color: #a8152f !important;
   font-weight: 600;
 }
 .rouge:empty {
@@ -3816,13 +3936,18 @@ body[data-qui='tout'] .deux .txt span.past.past {
 }
 .inv {
   margin-top: 18px;
-  padding: 10px 20px 20px;
+  padding: 16px 16px 20px;
   border-radius: 26px;
-  background: linear-gradient(#ffe3e6, #fff);
+  background: #fff;
   text-align: center;
 }
 .inv .persos {
-  width: 190px;
+  height: 170px;
+  margin-bottom: 14px;
+}
+.inv,
+.chif div {
+  box-shadow: var(--fil);
 }
 .inv strong {
   display: block;
@@ -3905,7 +4030,7 @@ button.rouge span {
   transition: transform 0.2s;
 }
 .sw:checked {
-  background: #22863a;
+  background: #24757a;
 }
 .sw:checked::after {
   transform: translateX(20px);
@@ -3949,29 +4074,23 @@ button.rouge span {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
 .croix {
-  background: #2d0f2610;
+  background: #3a123012;
 }
 #recu .croix {
   background: #fff;
-}
-#bienvenue:focus,
-#moncompte:focus {
-  outline: none;
+  box-shadow: var(--fil);
 }
 #suppr h2,
 #cherch h2 {
   padding-right: 52px;
 }
-@media (max-width: 350px) {
-  #barre nav button {
-    font-size: 10px;
-  }
-  #barre {
-    gap: 6px;
-  }
-  #chB {
-    width: 58px;
-    height: 64px;
-  }
+#suppr .danger {
+  box-shadow: inset 0 0 0 2px #a8152f;
+}
+.recuI svg {
+  height: auto;
+  aspect-ratio: 4/3;
+  max-height: 34dvh;
 }
