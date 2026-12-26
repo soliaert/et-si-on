@@ -4111,6 +4111,61 @@
     sCle = '';
     dessiner();
   });
+  // ---- L'avis des testeurs : il part par la messagerie de leur choix, l'app n'envoie rien toute seule
+  const av = feuilleD('avis', 'Your opinion', croix('aFin', '<div id="aCorps"></div>'));
+  $('aFin').onclick = () => av.close();
+  function donnerAvis() {
+    let note = '';
+    const p = el('textarea', { id: 'aPlu', rows: 2, maxLength: 400 }),
+      q = el('textarea', { id: 'aBloq', rows: 2, maxLength: 400 }),
+      env = bouton(
+        'Send',
+        async () => {
+          const t = [
+            'My take on What if we…: ' + note,
+            p.value.trim() && 'What I liked: ' + p.value.trim(),
+            q.value.trim() && 'Where I got stuck: ' + q.value.trim(),
+          ]
+            .filter(Boolean)
+            .join('\n');
+          try {
+            if (!navigator.share) throw 0;
+            await navigator.share({ text: t });
+          } catch (e) {
+            if (e?.name === 'AbortError') return;
+            window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+          }
+          av.close();
+          toast('Thank you, it matters.');
+        },
+        'fort',
+      );
+    env.disabled = true;
+    const seg = el(
+      'div',
+      { className: 'seg gS gS3' },
+      ...['Love it', 'Not bad', 'Meh'].map((t) => {
+        const b = bouton(t, () => {
+          note = t;
+          env.disabled = false;
+          for (const x of seg.children) x.setAttribute('aria-pressed', x === b);
+        });
+        b.setAttribute('aria-pressed', false);
+        return b;
+      }),
+    );
+    $('aCorps').replaceChildren(
+      el('h2', { textContent: 'So, what do you think?', tabIndex: -1 }),
+      seg,
+      el('label', { className: 'avL' }, 'What you liked', p),
+      el('label', { className: 'avL' }, 'Where you got stuck', q),
+      el('div', { className: 'acts' }, env),
+      el('p', { className: 'doux pt', textContent: 'Send it to whoever showed you the app.' }),
+    );
+    av.showModal();
+    av.scrollTop = 0;
+    $('aCorps').querySelector('h2').focus({ preventScroll: true });
+  }
   function monCompte() {
     peindreC();
     if (!mc.open) mc.showModal();
@@ -4240,6 +4295,10 @@
           ouvrirGouts();
         },
       ),
+      carteB('<path d="M4 5h16v11.500H10.500L6 20v-3.500H4z"/>', 'Give my opinion', 'One minute, and it really helps us.', 'gB', () => {
+        mc.close();
+        donnerAvis();
+      }),
       el('h3', { textContent: 'My details' }),
       el(
         'div',
@@ -5673,6 +5732,12 @@
     danse: `Mishmish|11|TIBD|99 rue Oberkampf;La Patate Douce|3|TIC|10 rue Montgolfier;Bambino|11|TIB|25 rue Saint-Sébastien;Fréquence|11|TIB|20 rue Keller;Wax|10|TIB|98 rue d'Hauteville;Discobar|19|TI|92 rue Rébeval;Andy Wahloo|3|TI|69 rue des Gravilliers;À la Folie|19|TB|26 avenue Corentin Cariou;Rosa Bonheur|19|TB;Vice Versa|11|ID|28 rue Keller;Harmony|9|T|61 rue Claude Rodier;Panic Room|11|T|101 rue Amelot;Montezuma Café|2|T|15 rue Notre-Dame-des-Victoires;Fracas|18|T;Noa Hi-fi|11|T;Serpent à Plume|3|T;Désordre|11|T;Le 9b|19|T;Alimentation Générale|11|T;Le Bibou|9|B|1 rue Pierre Semard;Spootnik Klub|3|B|57 rue des Gravilliers;Miami Boulevard|1|B;Chipie Club|2|B;Notre Dame Music Bar|11|I|6 rue Emile Lepeu;Mira|2|I|4 bis rue Saint-Sauveur`,
     techno: `La Station - Gare des Mines|18|T;Essaim|10|TN;Fvtvr|13|TD;La Machine du Moulin Rouge|18|TJ;Mia Mao|19|TD;Rex Club|2|J;Badaboum|11|J;Glazart|19|J;Wanderlust|13|J`,
     club: `Le 211|19|T;Virage|17|T;Pamela|6|TD;Silencio|2|T;Petit Bain|13|T;Sacré|2|J;Les Étoiles|10|J;Bus Palladium|9|NO|6 rue Pierre-Fontaine;Cartilage|12|T|210 rue du Faubourg-Saint-Antoine;Maison 3|1|DN;La Nuit|9|D;Mikado Dancing|9|D;Chez Moune|9|D;Tar|10|N|10 rue Papillon`,
+    atelier: `Céramicafé Geneviève|11|BD|6 rue Saint-Bernard|pein;La Papoterie|11|BZD|13 rue Ternaux|pein;Mazette !|2|BD|7 rue d'Alexandrie|brod;Klin d'Œil|11|BD|6 rue Deguerry|diy;Inoui Studio|11|B|24 rue Titon|cer;Pigeon Coq|2|B|7 rue d'Alexandrie|cuir;Laurie et les Petites Mains|13|B|8 rue Duchefdelaville|reli;Étagère Café|11|B|51 rue Léon-Frot|diy;MiniMe Paris|2|B|73 boulevard de Sébastopol|vet;Resap|19|B|134 rue d'Aubervilliers|cou;Le Renard Fleuriste|13|B|187 ter rue de Tolbiac|fleu;Iokko|11|B|48 rue Sedaine|boug;Clay Atelier|11|Z|81 rue Saint-Maur|cer;Trois Potes|10|Z|21 avenue Claude-Vellefaux|cer;Un Jour d'Atelier|14|Z|14 rue Bardinet|cer;Grand Soleil|11|D|8 rue Édouard-Lockroy|cer;Pigments|17|D|85 rue Lemercier|toile;Big Band Poterie|6|D|57 rue Saint-André-des-Arts|cer;Musée du Parfum Fragonard|9|R||parf;Le Cordon Bleu|8|Z|2 place de la Concorde|cuis;Chefsquare|11|Z|40 rue Sedaine|cuis;L'Atelier des Chefs|9|Z|20 rue Saint-Lazare|cuis;Dégust'Émoi|11|Z|10 rue Saint-Sébastien|vins;Bar 1802|5|Z|22 rue Pascal|cock`,
+    jeu: `Le 3bis|12|BZR|41 rue des Pirogues-de-Bercy|kara;Les Mauvais Joueurs|11|B|46 rue Sedaine|soc;Jovial|19|B|21 avenue Jean-Jaurès|soc;Les Grands Gamins|2|B|19 rue de Cléry|soc;Le Dernier Bar avant la Fin du Monde|1|B|19 avenue Victoria|soc;Le Nid|3|B|227 rue Saint-Martin|soc;Meisia|10|B|84 rue René-Boulanger|soc;La Revanche|12|B|38 avenue Daumesnil|soc;Oya|13|B|25 rue de la Reine-Blanche|soc;Loufoque|5|B|57 rue Galande|soc;Bar Ourcq|19|B|68 quai de la Loire|pet;Gossima|11|B|4 rue Victor-Gelez|pong;Reset|1|B|17 rue du Cygne|arc;Extra Life Café|5|B|9 passage des Patriarches|arc;Shuffled|19|Z|30 avenue Corentin-Cariou|shuf;Active Room|12|Z|6 place Léonard-Bernstein|act`,
+    enigme: `Majestic Escape Game|1|ZS|2 rue Française|esc;Batman Escape|19|ZS|30 avenue Corentin-Cariou|esc;Gamescape|11|Z|17 rue de la Pierre-Levée|esc;Kairos|11|Z|42 rue Sedaine|esc;Pirates Expérience|10|Z|9 cité d'Hauteville|esc`,
+    bains: `Les Bains du Marais|2|R|14 rue Saint-Fiacre|ham;Maison Souquet|9|R|10 rue de Bruxelles|ham;Caudalie Le Marais|4|R|11 rue Pavée|spa;Ritz Club et Spa|1|RM|17 place Vendôme|spa;Molitor|16|TM|13 rue Nungesser-et-Coli|spa;Nolinski|1|M|16 avenue de l'Opéra|spa;Ôzenhit|4|S||ham`,
+    dehors: `canal|10|J||bal;ceinture15|15|T||bal;buttes|19|B||bal;coulee|12|V|allée Vivaldi|bal;ceinture14|14|V||bal;Akwa|19|V||bat`,
+    insolite: `Le Double Fond|4|Z|place du Marché-Sainte-Catherine|mag;Koneo Studio|19|Z|30 avenue Corentin-Cariou|pho;Musée de la Chasse et de la Nature|3|R||mus`,
   };
   const GUIDES = {
       T: 'Time Out',
@@ -5688,6 +5753,9 @@
       N: 'Numéro',
       O: "L'Officiel",
       C: 'Monocle',
+      S: 'Sortir à Paris',
+      R: 'Paris Select Book',
+      V: 'the City of Paris',
     },
     DECORV = {
       platine: ['La Patate Douce', 'Bambino', 'Fréquence', 'Harmony', 'Montezuma Café', 'Noa Hi-fi'],
@@ -5711,7 +5779,53 @@
     danse: ['bar', 'Dance bar', 'danse', 0, 'festif'],
     techno: ['club', 'Techno and house', 'club', 0, 'techno'],
     club: ['club', 'Club', 'club'],
+    atelier: ['autre', 'Workshop', 'creer', 0, 0, 'atelier'],
+    jeu: ['autre', 'Games', 'plateau', 0, 0, 'jeu'],
+    enigme: ['autre', 'Escape room', 'enigme', 0, 'insolite', 'jeu'],
+    bains: ['detente', 'Spa', 'detente', 0, 'calme', 'detente'],
+    dehors: ['nature', 'Walk', 'ville', 0, 'dehors', 'nature'],
+    insolite: ['culture', 'Unusual', 'expo', 0, 'insolite', 'expo'],
   };
+  // Ce qu'on y fait, avec un dessin plus juste si besoin ; en dernier, l'âge minimum
+  const LABV = {
+      cer: ['Ceramics', 'atelier'],
+      pein: ['Pottery painting', 'atelier'],
+      brod: ['Embroidery and tufting'],
+      diy: ['Craft workshops'],
+      cuir: ['Leatherwork'],
+      reli: ['Bookbinding'],
+      vet: ['Clothes customising'],
+      cou: ['Sewing'],
+      fleu: ['Flower arranging'],
+      boug: ['Candle making'],
+      toile: ['Painting', 'expo'],
+      parf: ['Make your own perfume'],
+      cuis: ['Cooking class', 'table'],
+      vins: ['Wine tasting', 'table', 18],
+      cock: ['Cocktail class', 'bar', 18],
+      soc: ['Board games'],
+      kara: ['Games and karaoke', 'fete'],
+      pet: ['Pétanque', 'guinguette'],
+      pong: ['Ping-pong', 'jeu'],
+      arc: ['Video games and arcade', 'jeu'],
+      shuf: ['Shuffleboard and darts', 'jeu'],
+      act: ['Action game', 'jeu'],
+      esc: ['Escape room'],
+      ham: ['Hammam'],
+      spa: ['Spa'],
+      bal: ['Walk'],
+      bat: ['Boat, no licence needed', 'lac'],
+      mag: ['Close-up magic', 'scene'],
+      pho: ['Korean photo booth', 'fete'],
+      mus: ['Unusual museum'],
+    },
+    NOMV = {
+      canal: 'Canal Saint-Martin, all the way to La Villette',
+      ceinture15: 'The Petite Ceinture in the 15th',
+      buttes: 'From Buttes-Chaumont to the Crimée bridge',
+      coulee: 'From the Coulée Verte to the Bois de Vincennes',
+      ceinture14: 'The Petite Ceinture in the 14th',
+    };
   // Les salles dont on accepte les sorties
   const SALLES = [
     ['New Morning', 'Duc des Lombards', 'Sunset', 'Sunside', 'Baiser Salé', '38Riv', 'Caveau de la Huchette', 'Bal Blomet', 'Jass Club'],
@@ -5785,6 +5899,8 @@
       'Musée des Arts Décoratifs',
       'Musée Marmottan',
       'Musée Guimet',
+      'Musée Bourdelle',
+      'Musée de la Chasse',
     ],
   ];
   const nuV = (s) =>
@@ -5795,35 +5911,42 @@
         .replace(/[^a-z0-9]+/g, ' ')
         .trim(),
     SALLEN = SALLES.flat().map(nuV);
-  const selV = () =>
-    Object.entries(SEL).flatMap(([c, l]) =>
-      l.split(';').map((x) => {
-        const [nom, arr, par, rue] = x.split('|'),
-          [type, cuisine, d, q, amb] = GENV[c];
-        return {
-          src: 'sel',
-          id: 's' + nuV(nom).replace(/ /g, '-') + (arr || ''),
-          nom,
-          code: c,
-          arr: +arr || 0,
-          par,
-          rue: rue || '',
-          lieu: (rue ? rue + ', ' : '') + (arr ? `750${arr.padStart(2, '0')} Paris` : 'Paris'),
-          type,
-          cuisine,
-          d: Object.keys(DECORV).find((k) => DECORV[k].includes(nom)) || d,
-          oh: '',
-          url: '',
-          ...(type === 'club' ? { ans: 18 } : {}),
-          t: {
-            categorie: [type],
-            ...(q ? { cuisine: [q] } : {}),
-            ...(amb ? { ambiance: [amb] } : {}),
-            ...(arr ? { quartier: [arr] } : {}),
-          },
-        };
-      }),
-    );
+  const ETEV = ['Akwa'],
+    selV = () =>
+      Object.entries(SEL).flatMap(([c, l]) =>
+        l
+          .split(';')
+          .filter((x) => !ETEV.includes(x.split('|')[0]) || [3, 4, 5, 6, 7, 8].includes(new Date().getMonth()))
+          .map((x) => {
+            const [n0, arr, par, rue, lab] = x.split('|'),
+              nom = NOMV[n0] || n0,
+              [type, cu, d0, q, amb, cat] = GENV[c],
+              [cuisine, d, ans] = [LABV[lab]?.[0] || cu, LABV[lab]?.[1] || d0, LABV[lab]?.[2] || (type === 'club' ? 18 : 0)];
+            return {
+              src: 'sel',
+              id: 's' + nuV(nom).replace(/ /g, '-') + (arr || ''),
+              nom,
+              code: c,
+              arr: +arr || 0,
+              par,
+              rue: rue || '',
+              lieu: (rue ? rue + ', ' : '') + (arr ? `750${arr.padStart(2, '0')} Paris` : 'Paris'),
+              type,
+              cuisine,
+              d: Object.keys(DECORV).find((k) => DECORV[k].includes(nom)) || d,
+              oh: '',
+              url: '',
+              ...(ans ? { ans } : {}),
+              ...(lab === 'bal' ? { p: 0 } : {}),
+              t: {
+                categorie: [cat || type],
+                ...(q ? { cuisine: [q] } : {}),
+                ...(amb ? { ambiance: [amb] } : {}),
+                ...(arr ? { quartier: [arr] } : {}),
+              },
+            };
+          }),
+      );
   const salleV = (x, clubs) => {
     const s = nuV(x.salle || '');
     return !!s && (SALLEN.some((k) => s.includes(k)) || clubs.some((k) => k.length > 4 && s.includes(k)));
@@ -5999,7 +6122,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 4 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 5 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -6013,7 +6136,7 @@
         VR.etat = L.length > 12 ? 'la' : 'rien';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 4, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 5, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -6022,10 +6145,15 @@
   }
   const vraiV = () => VR.etat === 'la';
   // Le bon moment d'une idée : la date d'une sortie, ou le prochain soir où l'adresse est ouverte
+  // Le prochain samedi ; celui d'aujourd'hui seulement s'il est encore temps
+  const samediV = (h) => {
+    const n = (6 - new Date().getDay() + 7) % 7;
+    return isoV(plusV(n || new Date().getHours() + 1 < parseInt(h) ? n : 7));
+  };
   function momentDe(x) {
     if (x.fin && !x.date)
       return {
-        date: [isoV(plusV((6 - new Date().getDay() + 7) % 7)), x.fin].sort()[0],
+        date: [samediV('15'), x.fin].sort()[0],
         h: '15:00',
         t: 'Until ' + jour(x.fin).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }).replace(/^1 /, '1 '),
       };
@@ -6051,30 +6179,35 @@
                 )) + h,
       };
     }
-    const o = ouvertV(
-      x.oh,
-      x.type === 'cafe'
-        ? [660, 600, 900]
-        : x.code === 'danse'
-          ? [1320, 1260]
-          : x.type === 'bar'
-            ? [1200, 1260]
-            : x.type === 'club'
-              ? [1410]
-              : [1200, 750],
-    );
-    if (!o)
-      return {
-        date: isoV(plusV((6 - new Date().getDay() + 7) % 7)),
-        h: x.type === 'cafe' ? '11:00' : x.type === 'club' ? '23:00' : x.code === 'danse' ? '22:00' : '20:00',
-        t: x.cuisine,
-      };
+    const H =
+        x.src === 'sel' &&
+        { atelier: x.d === 'table' || x.d === 'bar' ? '19:00' : '15:00', jeu: '20:00', detente: '15:00', nature: '15:00', expo: '15:00' }[
+          x.t.categorie[0]
+        ],
+      o = ouvertV(
+        x.oh,
+        H
+          ? [+H.slice(0, 2) * 60, 1080, 900]
+          : x.type === 'cafe'
+            ? [660, 600, 900]
+            : x.code === 'danse'
+              ? [1320, 1260]
+              : x.type === 'bar'
+                ? [1200, 1260]
+                : x.type === 'club'
+                  ? [1410]
+                  : [1200, 750],
+      );
+    if (!o) {
+      const h = H || (x.type === 'cafe' ? '11:00' : x.type === 'club' ? '23:00' : x.code === 'danse' ? '22:00' : '20:00');
+      return { date: samediV(h), h, t: x.cuisine };
+    }
     const j = o.k ? (o.k === 1 ? 'tomorrow' : jour(o.date).toLocaleDateString('en-GB', { weekday: 'long' })) : '';
     return {
       date: o.date,
       h: o.h,
       t:
-        x.type === 'cafe'
+        x.type === 'cafe' || (H && H < '18')
           ? o.k
             ? 'Open ' + j
             : 'Open today'
@@ -6150,6 +6283,7 @@
             (x.oh ? 0.12 : 0) +
             (x.sur ? 0.15 : 0) +
             ((x.par || '').length > 1 ? 0.12 : 0) +
+            (x.src === 'sel' && EN_VUE(x) ? 0.3 : 0) +
             (j < 8 ? 0.25 : 0) +
             (x.p !== undefined && x.p !== null ? 0.12 : 0) +
             Math.min(x.n || 0, 16) / 40 +
@@ -6183,17 +6317,19 @@
       .sort((a, b) => poids(b) - poids(a))
       .slice(0, 20);
   };
+  // Sans accord sur les goûts : un peu de tout, et surtout pas cinq fois la même chose
   const momentV = () => {
-    const vus = new Set(),
-      L = VR.L.filter((x) => x.date && !x.ans && x.src !== 'osm').sort((a, b) => (a.date + a.nom).localeCompare(b.date + b.nom));
-    return [
-      ...L,
-      ...VR.L.filter((x) => x.src === 'sel' && !x.ans && x.sur).sort((a, b) => b.par.length - a.par.length),
-      ...VR.L.filter((x) => x.src === 'sel' && !x.ans && x.par.length > 1),
-    ]
-      .filter((x) => !vus.has(x.d) && vus.add(x.d))
-      .slice(0, 5)
-      .map((x) => ({ x, t: 'Right now' }));
+    const jr = isoV(new Date()),
+      dec = (x) => [...(jr + x.id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) / 997,
+      vus = new Set(),
+      L = VR.L.filter((x) => !x.ans && x.src !== 'osm' && !(x.type === 'bar' && ctxG() === 'famille')).sort(
+        (a, b) => (a.date || '9').localeCompare(b.date || '9') || (b.par || '').length + dec(b) - (a.par || '').length - dec(a),
+      );
+    return ['scene', 'atelier', 'resto', 'expo', 'jeu', 'bar', 'nature']
+      .map((c) => L.find((x) => x.t.categorie[0] === c && !vus.has(x.d) && vus.add(x.d)))
+      .filter(Boolean)
+      .slice(0, 6)
+      .map((x) => ({ x, t: x.src === 'sel' ? 'Recommended' : 'Right now' }));
   };
   // ---- La fiche d'une vraie idée : rien d'inventé, et la réservation se fait chez eux
   const SOURCES = {
@@ -6271,7 +6407,11 @@
           'fort',
         ),
       ),
-      ...(x.url ? [lienV(['osm', 'sel'].includes(x.src) ? 'Visit their site' : 'Info and tickets', x.url, 'gRv')] : []),
+      ...(x.url
+        ? [lienV(['osm', 'sel'].includes(x.src) ? 'Visit their site' : 'Info and tickets', x.url, 'gRv')]
+        : x.src === 'sel' && x.p !== 0
+          ? [lienV('Find their website', 'https://www.google.com/search?q=' + encodeURIComponent(x.nom + ' Paris'), 'gRv')]
+          : []),
       el(
         'div',
         { className: 'gDe' },
@@ -6455,6 +6595,9 @@
       danse: '#c4e6e1',
       platine: '#ffe49a',
       guinguette: '#ffe3bd',
+      plateau: '#c4e6e1',
+      creer: '#ffe3bd',
+      enigme: '#c4e6e1',
     };
   const ENTREE = [
     ['ambiance:cocktails', 'bar', 'Have a drink'],
@@ -6463,6 +6606,9 @@
     ['ambiance:dehors', 'nature', 'Get outside'],
     ['ambiance:classique', 'scene', 'See a show'],
     ['ambiance:calme', 'detente', 'Do nothing'],
+    ['categorie:atelier', 'creer', 'Make something'],
+    ['categorie:jeu', 'plateau', 'Play'],
+    ['categorie:expo', 'expo', 'See an exhibition'],
   ];
   const phraseG = (A) => {
     const c = A.slice(0, 4).map((x) => x.c);
@@ -6546,10 +6692,12 @@
     h2G = (t) => el('h2', { textContent: t, tabIndex: -1 }),
     nota = (t) => el('p', { className: 'doux pt', textContent: t });
   let gQui = 'moi',
-    gPile = [];
+    gPile = [],
+    gTri = false;
   $('goFin').onclick = () => gD.close();
   gD.addEventListener('close', () => {
     gPile = [];
+    gTri = false;
     sCle = '';
     dessiner();
     if (QUI !== 'tout') pourVousG();
@@ -6647,18 +6795,40 @@
       P = deux ? [moiP, ...au.L] : [moiP],
       A = goutsG(P),
       g = G();
-    if (!A.length && !deux)
+    if ((!A.length || gTri) && !deux) {
+      const n = ENTREE.filter(([k]) => g.corr[k] === 1).length;
       return [
         h2G('Where do we start?'),
-        el('p', { className: 'gSous', textContent: 'Tap anything you fancy. Your page draws itself.' }),
+        el('p', { className: 'gSous', textContent: 'Tap anything you fancy.' }),
         tuilesG(
           (k) => {
-            g.corr[k] = 1;
+            gTri = true;
+            if (g.corr[k] === 1) delete g.corr[k];
+            else g.corr[k] = 1;
+            const y = gD.scrollTop;
             majG();
+            gD.scrollTop = y;
           },
-          () => false,
+          (k) => g.corr[k] === 1,
+        ),
+        el(
+          'div',
+          { className: 'acts' },
+          Object.assign(
+            bouton(
+              "Let's go",
+              () => {
+                gTri = false;
+                majG();
+                gD.scrollTop = 0;
+              },
+              'fort',
+            ),
+            { disabled: !n },
+          ),
         ),
       ];
+    }
     const W = Math.min(420, Math.max(270, gD.open ? $('goC').clientWidth : Math.min(innerWidth, 560) - 40)),
       B = A.slice(0, 7),
       H = B.length > 4 ? 300 : B.length > 2 ? 256 : 200,
@@ -7496,7 +7666,7 @@
           el('strong', { textContent: x.nom }),
           el('span', {
             textContent: x.src
-              ? [ouV(x), x.par ? parV(x)[0].replace(/^le /, '') : prixT(x)].filter(Boolean).join(' · ')
+              ? [ouV(x), x.par ? parV(x)[0].replace(/^(le|la|the) /, '') : prixT(x)].filter(Boolean).join(' · ')
               : zone(x.lieu) + ' · ' + euros(of && !x.lieuP ? 12 : x.p),
           }),
         ),
@@ -7504,8 +7674,10 @@
       h,
     );
   };
-  // Les bars et clubs dansants dont on parle : une rangée à part, dans tous les groupes sauf la famille
+  // Les bars et clubs dansants dont on parle : la rangée est masquée pour le moment (“Pour vous” suffit). Mettre true pour la revoir.
+  const RANGEE_VUE = false;
   function enVueG() {
+    if (!RANGEE_VUE) return;
     let z = $('enVue');
     if (!z) {
       z = el(

@@ -2,7 +2,7 @@
 
 Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des lieux, des voyages, puis des souvenirs et un récap.
 
-**C'est une démo.** Tout est inventé : les prénoms, les sorties, les adresses et les billets. Chaque visiteur a sa propre copie, enregistrée dans son navigateur : rien n'est envoyé.
+**C'est une démo.** Les prénoms, les souvenirs et les billets d'exemple sont inventés. Les idées de « Pour vous » sont de vraies adresses parisiennes, choisies d'après des guides, et de vraies sorties (Ville de Paris, OpenAgenda ; horaires : © OpenStreetMap, ODbL). Chaque visiteur a sa propre copie, enregistrée dans son navigateur ; ses goûts n'en sortent pas.
 
 ## Ce qui ne marche que dans la vraie app
 - lire une capture Insta ou TikTok et retrouver l'adresse

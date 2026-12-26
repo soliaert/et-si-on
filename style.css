@@ -5295,3 +5295,38 @@ button.rouge span {
 #enVue > .doux {
   margin: 4px 0 0;
 }
+.avL {
+  display: block;
+  margin-top: 18px;
+  font-weight: 600;
+}
+.avL textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #3a123014;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  resize: none;
+}
+#aCorps .seg {
+  display: flex;
+  margin: 18px 0 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: #efe6e2;
+}
+#aCorps .seg button:not([aria-pressed='true']) {
+  background: none;
+}
+#aCorps .acts {
+  margin-top: 20px;
+}
