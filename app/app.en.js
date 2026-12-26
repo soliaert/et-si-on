@@ -2951,6 +2951,7 @@
     r.court = x ? x.nom : maj(t).slice(0, 80);
     r.detail = [x ? [x.salle, x.lieu].filter(Boolean).join(', ') : maj(lieu), prix, avec].filter(Boolean).join(', ').slice(0, 200);
     r.lien = x?.url || '';
+    r.ou = !!(x || lieu);
     r.avec = [vague, avec].filter(Boolean).join(', ');
     if (x?.date && !r.date) {
       r.date = x.date;
@@ -3069,6 +3070,15 @@
       seul: 1,
       libre: 1,
     },
+    envies: {
+      nom: 'titre',
+      ph: '',
+      dit: "A show, an exhibition, a place? I'll find where and how much.",
+      b: 'Find the details',
+      seul: 1,
+      libre: 1,
+      sans: 1,
+    },
     souvenirs: {
       nom: 'titre',
       ph: 'Weekend in Rome from 3 to 5 May',
@@ -3084,7 +3094,7 @@
   const casesD = (c, r) => {
     const ou = [r.lieu, r.adresse].filter(Boolean).join(', ').slice(0, 200),
       l = https(r.lien);
-    return c === 'sorties'
+    return c === 'sorties' || c === 'envies'
       ? { detail: [ou, r.prix].filter(Boolean).join(', ').slice(0, 200), lien: l }
       : c === 'restos'
         ? { lieu: r.adresse || r.lieu || '', type: r.type || '', cuisine: r.cuisine || '', infos: r.infos || '', lien: l }
@@ -3115,6 +3125,7 @@
       FIN = 'All filled in. Check it, then save.';
     let rec = null,
       ecoute = false,
+      ouDit = false,
       tour = 0,
       deja = '',
       dernier = '',
@@ -3260,7 +3271,7 @@
       let r;
       try {
         const quand = phrase ? '' : $('f-depart')?.value || $('f-date')?.value || '';
-        r = await A.aide('fiche', q + (quand ? ' (' + quand + ')' : ''), c);
+        r = await A.aide('fiche', q + (quand ? ' (' + quand + ')' : ''), c === 'envies' ? 'sorties' : c);
       } catch (e) {
         r = { erreur: e.message };
       }
@@ -3298,9 +3309,14 @@
           .filter((s) => dateD(s.date))
           .map((s) => [s.date, /^\d\d:\d\d$/.test(s.heure) ? s.heure : ''])
           .slice(0, 6);
-      if (dit && !phrase && r.nom) mets(Z.nom, r.nom);
+      if (dit && !phrase && r.nom && c !== 'envies') mets(Z.nom, r.nom);
       if ($('f-depart')?.value || (c === 'souvenirs' && $('f-date').value))
         for (const k of ['depart', 'retour', 'date', 'fin']) delete F[k];
+      const dt = $('f-detail');
+      if (c === 'sorties' && F.detail && dt.value && dt.dataset.auto && !ouDit && !touche.has('detail')) {
+        const av = dt.value;
+        mets('detail', (av.includes('€') ? [r.lieu, r.adresse].filter(Boolean).join(', ') : F.detail) + ', ' + av);
+      }
       for (const k in F) aide(k, F[k]);
       if (dit) dernier = nom();
       vide();
@@ -3364,6 +3380,7 @@
         return;
       }
       const r = lire(s);
+      ouDit = r.ou;
       if (s !== deja && s !== dernier) {
         efface();
         dernier = '';
@@ -3399,7 +3416,7 @@
     function auto() {
       const q = nom();
       if (!aideD || !Z.seul || !neuf || q.length < 3 || q === dernier || comprendreD(q, Z).x) return;
-      if (c === 'sorties' && $('f-date').value && $('f-detail').value) return;
+      if (c === 'sorties' && $('f-date').value && (ouDit || touche.has('detail'))) return;
       remplirD(q);
     }
     async function affiner(s) {
@@ -3420,6 +3437,7 @@
           reserve: r.reserve ? '1' : g.reserve,
         });
         info.textContent = FIN;
+        ouDit = ouDit || r.ou === true;
         auto();
       } catch {
         if (n === tour && ici()) {
@@ -3466,6 +3484,7 @@
     };
     const mic =
       neuf &&
+      !Z.sans &&
       SRD &&
       Object.assign(
         el('button', {
@@ -3542,7 +3561,7 @@
       el(
         'div',
         { id: 'dire' },
-        ...(neuf ? [el('label', {}, mic ? 'Say it or type it' : 'Write it in one go', z)] : []),
+        ...(neuf && !Z.sans ? [el('label', {}, mic ? 'Say it or type it' : 'Write it in one go', z)] : []),
         choix,
         info,
         suite,
@@ -3552,7 +3571,7 @@
   }
   // Enregistré avant la réponse : on complète la fiche juste après, sans toucher à ce qui est déjà écrit
   async function finirD(c, q, r) {
-    if (!r?.trouve || c === 'souvenirs' || c === 'sorties') return;
+    if (!r?.trouve || c === 'souvenirs' || c === 'sorties' || c === 'envies') return;
     const x = (D[c] || []).find(
       (y) => (y.nom === q || (r.dit?.nom && y.nom === r.dit.nom) || q.includes(y.nom)) && Date.now() - (y.cree || 0) < 9e4,
     );
@@ -5209,6 +5228,13 @@
       peindreC();
       mc.scrollTop = 0;
     };
+  // La page d'un groupe, depuis le menu du haut
+  function gererG(id) {
+    mOu = () => pageE(id);
+    peindreC();
+    if (!mc.open) mc.showModal();
+    mc.scrollTop = 0;
+  }
   function peindreC() {
     $('mCorps2').replaceChildren(
       ...(mOu
@@ -5388,7 +5414,7 @@
             el(
               'div',
               { className: 'grp', style: 'margin-top:16px' },
-              el('label', { className: 'lg' }, el('span', { textContent: 'Group name' }), nom),
+              el('label', { className: 'lg' }, el('span', { textContent: 'Rename' }), nom),
             ),
           ]
         : []),
@@ -9152,6 +9178,18 @@
         b.setAttribute('aria-pressed', QUI === k);
         return b;
       }),
+      ...(estG()
+        ? [
+            el('button', {
+              className: 'plusQ',
+              textContent: A.S.espaces.find((e) => e.id === QUI)?.mien ? 'Rename, invite' : 'Group members',
+              onclick() {
+                fermerMenu();
+                gererG(QUI);
+              },
+            }),
+          ]
+        : []),
       el('button', {
         className: 'plusQ',
         textContent: 'New group',

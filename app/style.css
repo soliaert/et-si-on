@@ -5690,3 +5690,13 @@ button.rouge span {
     transform: rotate(1turn);
   }
 }
+#eNom {
+  background: #fcf2ec !important;
+  color: inherit;
+  border-radius: 12px;
+  padding: 9px 14px;
+  text-align: left;
+  flex: 0 1 210px;
+  min-width: 0;
+  font-weight: 600;
+}
