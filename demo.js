@@ -3,8 +3,6 @@
 (() => {
   const { cle: CLE, coffre: PHOTOS, anciennes, depart: DEPART, images: FIXES } = window.DEMO;
   window.DEMO_IMG = { ...FIXES };
-  // Ouvert depuis un lien partagé : on montre d'abord ce qui a été envoyé
-  const recu = location.hash.startsWith('#p=');
 
   let lues = null;
   try {
@@ -128,30 +126,17 @@
     },
   };
 
-  // ---- Écran d'accueil
-  const recommencer = async () => {
+  // ---- Pour la page « Mon compte »
+  window.DEMO.zero = async () => {
     try {
       localStorage.removeItem(CLE);
       localStorage.removeItem(window.DEMO.livre);
     } catch {}
     await ranger('readwrite', (o) => o.clear()).catch(() => {});
-    location.reload();
   };
-  addEventListener('DOMContentLoaded', () => {
-    const $ = (id) => document.getElementById(id);
-    const d = $('accueil');
-    let vu = false;
-    try {
-      vu = !!localStorage.getItem(CLE + '-vu');
-    } catch {}
-    $('aGo').onclick = () => d.close();
-    $('aZero').onclick = recommencer;
-    $('aRevoir').onclick = () => d.showModal();
-    d.onclose = () => {
-      try {
-        localStorage.setItem(CLE + '-vu', '1');
-      } catch {}
-    };
-    if (!vu && !recu) d.showModal();
-  });
+  window.DEMO.vider = () => {
+    base.clear();
+    garder();
+    new Set(ecoutes.map(([c]) => c)).forEach((c) => prevenir(c + '/'));
+  };
 })();

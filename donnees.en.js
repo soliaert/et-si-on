@@ -1,5 +1,5 @@
 // Exemples de la démo : tout est inventé. « @12 » veut dire « dans 12 jours ».
-window.DEMO = {"cle": "et-si-on-demo-en-3", "coffre": "et-si-on-photos-en", "livre": "et-si-on-demo-en-3-livre", "anciennes": ["et-si-on-demo-en-1", "et-si-on-demo-en-2"],
+window.DEMO = {"cle": "et-si-on-v2-en-1", "coffre": "et-si-on-v2-photos-en", "livre": "et-si-on-v2-en-1-livre", "anciennes": [],
 "images": {
 "b1": "billet-1.en.png",
 "b2": "billet-2.en.png",

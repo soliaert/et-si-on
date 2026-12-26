@@ -249,7 +249,7 @@
       quand: q,
       ou: e.lieu,
       infos: e.infos,
-      d: SCENES[TYPE[typeL(e)][1]],
+      d: SCENES[sceneL(e)],
       msg: msg([e.nom, q, e.cuisine, e.lieu, e.infos, https(e.lien)]),
     };
   };
@@ -576,14 +576,15 @@
     const L = agendaCommun(),
       ok = L.filter((x) => x.ok),
       dec = L.filter((x) => !x.ok),
-      x = ok[0],
-      sec = (t, p, l) =>
-        l.length
-          ? [
-              el('div', { className: 'sec' }, el('h3', { textContent: t }), ...(p ? [el('p', { className: 'doux', textContent: p })] : [])),
-              ...l,
-            ]
-          : [];
+      x = ok[0];
+    grandeImage(x);
+    const sec = (t, p, l) =>
+      l.length
+        ? [
+            el('div', { className: 'sec' }, el('h3', { textContent: t }), ...(p ? [el('p', { className: 'doux', textContent: p })] : [])),
+            ...l,
+          ]
+        : [];
     $('suite').replaceChildren(
       ...(x
         ? [
@@ -894,6 +895,7 @@
         ),
       x = l.find((q) => q.id === rId);
 
+    plan(l);
     $('lRestos').replaceChildren(
       ...ranger(l, (e) => {
         const k = cleR(e),
@@ -955,139 +957,33 @@
   const R = (c, y = 0, h = 150) => `<rect y="${y}" width="400" height="${h}" fill="${c}"/>`,
     P = (d, c) => `<path d="${d}" fill="${c}"/>`,
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
-  const pin = (x, y, h) => P(`M${x} ${y - h}l${h * 0.3} ${h}h${-h * 0.6}Z`, '#173f3d');
+
+  const SCENES = Object.fromEntries(
+    'club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
+      .split(' ')
+      .map((n) => [n, `<image href="img/${n}.svg" width="400" height="300"/>`]),
+  );
+  // Le même objet en petit, avec un trait plus épais : pour les listes
+  const icone = (n) => {
+    const v = el('div');
+    v.innerHTML = `<svg class="vue" viewBox="0 0 100 100" aria-hidden="true"><image href="img/i-${n}.svg" width="100" height="100"/></svg>`;
+    return v.firstChild;
+  };
   const PAYS = [
-    [
-      /tenerife|canar|volcan|teide/i,
-      R('#f7a99b') +
-        O(300, 72, 26, '#fff0cf') +
-        P('M60 118Q150 98 188 40Q200 34 212 40Q250 98 350 118Z', '#8a3a62') +
-        P('M206 38Q212 40 212 40Q250 98 350 118H230Q226 74 206 38Z', '#6a2350') +
-        P('M188 40Q200 34 212 40L220 54 208 50 200 60 190 50 178 56Z', '#ffe9e0') +
-        R('#1f7a7e', 114, 36),
-    ],
-    [
-      /suisse|alps|alpes|annecy|thoune|montreux|\blac\b/i,
-      R('#bfe4ea') +
-        P('M-10 112L70 38 120 84 190 18 262 88 316 46 420 112Z', '#4d7fa0') +
-        P('M190 18L262 88 230 112H196Z', '#38657f') +
-        P('M190 18L212 40 200 48 190 40 178 50 166 42ZM70 38L88 55 74 60 58 50Z', '#fff') +
-        P('M0 112Q80 92 160 108T400 98V120H0Z', '#2f6b4f') +
-        R('#1f8a94', 114, 36) +
-        R('#8fd6d6', 126, 3),
-    ],
-    [
-      /norv|norway|fjord|iceland|island|aurore/i,
-      R('#1b2350') +
-        P('M0 44Q90 4 180 40T400 22V44Q300 66 190 58T0 74Z', '#4fd6a8') +
-        P('M0 56Q90 22 180 54T400 40V48Q300 74 190 66T0 80Z', '#8df0c8') +
-        P('M0 120V52L56 40 104 86 150 120ZM400 120V34L330 50 286 92 236 120Z', '#0f1636') +
-        P('M330 50L400 34V120H352Z', '#27315f') +
-        R('#2a4a86', 118, 32),
-    ],
-    [
-      /argentin|boliv|patagon|chili|pérou/i,
-      R('#ffb877') +
-        O(86, 54, 22, '#fff0cf') +
-        P('M90 120L150 74 172 84 196 24 212 58 226 34 246 78 276 62 340 120Z', '#8a3a62') +
-        P('M196 24L212 58 206 120H250L246 78 226 34 226 70Z', '#6a2350') +
-        P('M196 24L204 42 194 52 186 48Z', '#fff') +
-        P('M0 120Q100 100 200 116T400 108V150H0Z', '#c9743d') +
-        P('M0 134Q140 118 400 136V150H0Z', '#a8562f'),
-    ],
-    [
-      /finland|lapon|ruka/i,
-      R('#ffd27a') +
-        O(210, 92, 40, '#fff6d6') +
-        P('M0 112Q110 74 220 104T400 88V150H0Z', '#4f8a76') +
-        P('M0 130Q160 104 400 126V150H0Z', '#2b625a') +
-        pin(48, 134, 44) +
-        pin(78, 138, 32) +
-        pin(330, 132, 50) +
-        pin(362, 136, 34) +
-        pin(300, 136, 28),
-    ],
-    [
-      /barcelon/i,
-      R('#ffc58a') +
-        O(252, 46, 22, '#fff0cf') +
-        P('M0 122V92H40V80H84V98H116V86H142V122ZM232 122V90H262V78H300V96H340V84H400V122Z', '#dd7f8d') +
-        P(
-          'M146 122V74Q149 48 153 40Q157 48 160 74V122ZM166 122V58Q170 26 175 16Q180 26 184 58V122ZM190 122V58Q194 26 199 16Q204 26 208 58V122ZM214 122V74Q217 48 221 40Q225 48 228 74V122Z',
-          '#8a3a62',
-        ) +
-        P('M174 8H176V18H174ZM198 8H200V18H198ZM171 11H179V13H171ZM195 11H203V13H195Z', '#ffc83a') +
-        P('M140 122V96Q187 66 234 96V122Z', '#6a2350') +
-        P('M178 122V108Q187 96 196 108V122Z', '#ffc58a') +
-        R('#1f767b', 120, 30),
-    ],
-    [
-      /bretagne|brittany/i,
-      R('#bfe4ea') +
-        O(262, 38, 18, '#fff6d6') +
-        P('M0 118Q90 84 170 104T400 92V150H0Z', '#2f6b4f') +
-        P('M120 122Q150 92 200 92T286 122Z', '#8a3a62') +
-        P('M188 96L193 40H209L214 96Z', '#fff6ee') +
-        P('M190.5 68H211.5L213 84H189ZM193 40H209L210.4 54H191.6Z', '#e8476a') +
-        P('M190 32H212V40H190Z', '#3a1230') +
-        P('M194 22H208V32H194Z', '#ffc83a') +
-        P('M192 22L201 12 210 22Z', '#6a2350') +
-        P('M130 122V100H164V122Z', '#fff6ee') +
-        P('M126 101L147 84 168 101Z', '#6a2350') +
-        R('#1f767b', 120, 30),
-    ],
-    [
-      /lisbon/i,
-      R('#ffd9b8') +
-        O(258, 40, 20, '#fff6d6') +
-        P('M0 122V70H34V52H70V76H104V60H132V122ZM262 122V74H290V56H326V78H356V62H400V122Z', '#dd7f8d') +
-        P('M44 66H54V80H44ZM112 74H122V88H112ZM300 70H310V84H300ZM336 90H346V104H336ZM16 84H26V98H16Z', '#8a3a62') +
-        P('M0 30H400V31.6H0ZM196 31L204 31 210 50H190Z', '#6a2350') +
-        P('M150 56Q150 48 158 48H242Q250 48 250 56V62H150Z', '#6a2350') +
-        P('M153 62H247V116Q247 120 243 120H157Q153 120 153 116Z', '#ffc83a') +
-        P('M161 68H184V90H161ZM189 68H211V90H189ZM216 68H239V90H216Z', '#4b1840') +
-        P('M153 96H247V100H153Z', '#fff0e6') +
-        O(200, 108, 5, '#fff6d6') +
-        R('#6a2350', 120, 14) +
-        P('M0 127H400V129H0Z', '#dd7f8d') +
-        R('#1f767b', 134, 16),
-    ],
-    [
-      /berlin/i,
-      R('#ffc58a') +
-        O(98, 62, 24, '#fff0cf') +
-        P('M0 122V84H44V98H82V74H128V122ZM250 122V92H292V70H334V88H372V78H400V122Z', '#8a3a62') +
-        P('M197 0H203L205 34H195ZM194 62H206L212 122H188Z', '#3a1230') +
-        O(200, 48, 17, '#e8476a') +
-        P('M183 46H217V51H183Z', '#3a1230') +
-        R('#6a2350', 116, 12) +
-        R('#1f767b', 128, 22),
-    ],
-    [
-      /techno|essen/i,
-      R('#3a1230') +
-        O(306, 46, 20, '#ffc83a') +
-        P('M0 116H400V150H0Z', '#1e0a19') +
-        P('M40 116V84H120V96H160V116ZM250 116V88H372V116Z', '#6a2350') +
-        P('M168 116L196 34H212L240 116H230L204 44 178 116ZM182 82H226V88H182ZM174 104H234V110H174Z', '#e8476a') +
-        O(196, 36, 11, '#e8476a') +
-        O(214, 36, 11, '#e8476a') +
-        O(196, 36, 6, '#3a1230') +
-        O(214, 36, 6, '#3a1230'),
-    ],
-    [
-      /./,
-      R('#f7a99b') +
-        O(286, 60, 26, '#fff0cf') +
-        P('M0 104Q100 64 200 96T400 78V150H0Z', '#dd7f8d') +
-        P('M0 126Q140 90 270 118T400 112V150H0Z', '#8a3a62') +
-        R('#1f7a7e', 134, 16),
-    ],
+    [/tenerife|canar|volcan|teide|corse|sicil|grece|greece|\bile\b/i, SCENES.ile],
+    [/annecy|thoune|montreux|\blac\b|\blake\b/i, SCENES.lac],
+    [/suisse|alps|alpes|annecy|thoune|montreux|\blac\b|\bski\b|chamonix|pyrenees|patagon|argentin|boliv/i, SCENES.montagne],
+    [/norv|norway|fjord|iceland|island|aurore/i, SCENES.glace],
+    [/finland|laponie|lapland|suede|sweden/i, SCENES.glace],
+    [/bretagne|brittany|normandie|ocean|plage|beach/i, SCENES.phare],
+    [/lisbon|porto\b|portugal/i, SCENES.tram],
+    [/berlin|barcelon|paris|london|londres|\brome|madrid|new york|tokyo|copenhag|amsterdam|bruxelles/i, SCENES.cite],
+    [/./, SCENES.valise],
   ];
   const paysage = (n) => {
     const x = el('div');
     x.innerHTML =
-      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       (PAYS.find(([q]) => q.test(n || ' ')) || PAYS.at(-1))[1] +
       '</svg>';
     return x.firstChild;
@@ -1095,113 +991,11 @@
   const quandV = (v) =>
     !jour(v.depart) ? 'One day' : jour(v.retour) && v.retour > v.depart ? maj(periode({ date: v.depart, fin: v.retour })) : dit(v.depart);
   // ---- Pour vous : trois idées par semaine, trouvées sur le web d'après vos goûts
-  const SCENES = {
-    club:
-      R('#2a0d33') +
-      P('M200 -6L40 150H120ZM200 -6L170 150H240ZM200 -6L290 150H372Z', '#e8476a44') +
-      P('M200 -6L100 150H150ZM200 -6L250 150H310Z', '#ffc83a3d') +
-      O(200, 34, 22, '#f7cfd0') +
-      P('M178 34H222M181 24H219M181 44H219M200 12V56M189 14Q183 34 189 54M211 14Q217 34 211 54', 'none').replace(
-        '/>',
-        ' stroke="#8a3a62" stroke-width="1.6"/>',
-      ) +
-      P(
-        'M0 150V128Q14 108 28 126Q44 100 62 124Q80 106 96 126Q114 98 134 124Q152 108 168 128Q186 102 206 126Q224 108 240 126Q258 100 278 124Q296 108 312 126Q330 100 350 124Q368 108 384 126L400 118V150Z',
-        '#12051a',
-      ),
-    scene:
-      R('#5a1230') +
-      P('M200 10L120 134H280Z', '#ffd27a55') +
-      P('M60 150Q120 96 200 96T340 150Z', '#ffd27a') +
-      R('#3a1230', 132, 18) +
-      P('M197 78H203V132H197ZM182 130H218V136H182Z', '#2a0d1f') +
-      O(200, 68, 13, '#2a0d1f') +
-      P('M188 66H212V70H188Z', '#e8476a') +
-      P('M0 0H110Q104 80 46 132L0 140Z', '#c62f4e') +
-      P('M400 0H290Q296 80 354 132L400 140Z', '#c62f4e') +
-      P(
-        'M30 0H52Q50 80 18 137L4 139Q30 80 30 0ZM76 0H94Q88 76 40 134L30 135Q74 76 76 0ZM370 0H348Q350 80 382 137L396 139Q370 80 370 0ZM324 0H306Q312 76 360 134L370 135Q326 76 324 0Z',
-        '#96203c',
-      ) +
-      P(
-        'M0 0H400V16Q380 32 360 16Q340 32 320 16Q300 32 280 16Q260 32 240 16Q220 32 200 16Q180 32 160 16Q140 32 120 16Q100 32 80 16Q60 32 40 16Q20 32 0 16Z',
-        '#e8476a',
-      ),
-    expo:
-      R('#f3e3d3') +
-      R('#c98f6a', 122, 28) +
-      P('M46 24H146V100H46ZM254 24H354V100H254Z', '#3a1230') +
-      P('M172 14H228V104H172Z', '#ffc83a') +
-      P('M54 32H138V92H54Z', '#1f7a7e') +
-      O(96, 60, 18, '#ffd27a') +
-      P('M54 92V78Q90 62 138 82V92Z', '#14606a') +
-      P('M262 32H346V92H262Z', '#f7a99b') +
-      P('M262 92L300 48 322 72 334 62 346 78V92Z', '#8a3a62') +
-      P('M180 22H220V96H180Z', '#e8476a') +
-      P('M180 96L220 22V96Z', '#6a2350') +
-      P('M176 138H224L220 128H180Z', '#8a5a3c'),
-    nature:
-      R('#bfe4d6') +
-      O(318, 42, 22, '#fff6d6') +
-      P('M-10 118L84 36 150 92 220 26 316 100 350 78 420 120Z', '#4f8a76') +
-      P('M220 26L316 100 270 118H226Z', '#3b7464') +
-      P('M0 118Q110 94 220 112T400 104V150H0Z', '#2b625a') +
-      P('M196 150Q230 128 206 116Q196 110 214 106L222 108Q210 112 222 118Q250 130 236 150Z', '#ffe9c4') +
-      pin(54, 138, 46) +
-      pin(88, 142, 32) +
-      pin(330, 138, 50) +
-      pin(364, 142, 34),
-    detente:
-      R('#f7c9b8') +
-      O(200, 70, 46, '#fff0cf') +
-      R('#1f8a94', 98, 52) +
-      P(
-        'M0 106Q25 98 50 106T100 106T150 106T200 106T250 106T300 106T350 106T400 106V112Q375 104 350 112T300 112T250 112T200 112T150 112T100 112T50 112T0 112Z',
-        '#8fd6d6',
-      ) +
-      P('M110 98Q112 84 134 84T160 98ZM118 85Q120 73 136 73T152 85ZM124 74Q126 65 136 65T147 74Z', '#6a2350') +
-      P('M268 98Q250 78 262 58Q276 74 276 90Q282 66 304 58Q304 84 284 98Z', '#2b625a'),
-    table:
-      R('#8a3a62') +
-      P('M164 0H168V22H232V0H236V26H164ZM150 48Q152 24 200 24T250 48Z', '#ffc83a') +
-      P('M150 48H250L300 118H100Z', '#ffd27a33') +
-      R('#3a1230', 116, 34) +
-      P('M96 116Q200 98 304 116Z', '#fff0e6') +
-      P('M150 108Q154 80 200 80T250 108Z', '#f7cfd0') +
-      O(200, 78, 5, '#f7cfd0') +
-      '<g transform="translate(35)">' +
-      P('M58 62H88Q88 88 76 92V112H86V116H60V112H70V92Q58 88 58 62Z', '#fff0e6') +
-      P('M60 74H86Q84 86 73 88Q62 86 60 74Z', '#e8476a') +
-      '</g><g transform="translate(-35)">' +
-      P('M312 62H342Q342 88 330 92V112H340V116H314V112H324V92Q312 88 312 62Z', '#fff0e6') +
-      P('M314 74H340Q338 86 327 88Q316 86 314 74Z', '#e8476a') +
-      '</g>',
-    bar:
-      R('#14606a') +
-      O(296, 40, 18, '#ffc83a55') +
-      O(110, 64, 12, '#f7a99b55') +
-      P('M140 34H260L206 94V130H232V138H168V130H194V94Z', '#fdeae5') +
-      P('M160 52H240L200 96Z', '#e8476a') +
-      P('M214 24L190 74 194 76 219 26Z', '#ffc83a') +
-      O(218, 22, 8, '#ffc83a'),
-    cafe:
-      R('#ffd27a') +
-      R('#c9743d', 128, 22) +
-      P('M178 22Q170 34 178 44T178 60H184Q190 50 184 42T184 22ZM208 22Q200 34 208 44T208 60H214Q220 50 214 42T214 22Z', '#fff6d6') +
-      P('M240 74H252Q270 74 270 90T252 106H240V98H250Q261 98 261 90T250 82H240Z', '#6a2350') +
-      P('M146 68H244V100Q244 124 220 124H170Q146 124 146 100Z', '#6a2350') +
-      P('M130 124H260Q254 134 240 134H150Q136 134 130 124Z', '#3a1230'),
-    ville:
-      R('#f7a99b') +
-      O(96, 60, 26, '#fff0cf') +
-      P('M0 150V84H36V68H70V92H104V76H140V104H170V150Z', '#8a3a62') +
-      P('M250 150V96H282V74H318V88H350V64H384V80H400V150Z', '#6a2350') +
-      P('M210 8L214 8 218 60 238 118 252 150H236Q230 128 212 128T188 150H172L186 118 206 60Z', '#3a1230') +
-      P('M196 80H228V86H196ZM184 112H240V118H184Z', '#3a1230') +
-      R('#1f7a7e', 142, 8),
-  };
   // Dessin d'un souvenir sans photo, choisi d'après son titre et ses infos
   const GENRES = [
+    ['jeu', /bowling|petanque|soiree jeux|escape|billard|board game/],
+    ['fete', /anniversaire|birthday|\bans de\b|gateau/],
+    ['scene', /karaok|marionnet|puppet|jazz|musique|\bmusic/],
     ['table', /noel|reveillon|famille/],
     ['club', /techno|\bclub|rave|\bdj|clubbing|house|berghain|spectrum/],
     ['scene', /opera|theatre|play|show|concert|spectacle|ballet|cabaret|cirque|tango|festival|piece/],
@@ -1219,11 +1013,11 @@
   const genreDe = (t) => GENRES.find(([, q]) => q.test(simple(t)))?.[0] || '';
   function dessinSouv(x) {
     const de = genreDe,
-      pays = PAYS.slice(0, -1).find(([q]) => !/techno/.test(q.source) && q.test(x.titre || '')),
+      pays = PAYS.slice(0, -1).find(([q]) => q.test(x.titre || '')),
       k = de(x.titre) || (pays ? '' : de([x.lieu, x.infos].join(' ')));
     const v = el('div');
     v.innerHTML =
-      '<svg class="vue" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       (k ? SCENES[k] : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
       '</svg>';
     return v.firstChild;
@@ -1239,8 +1033,26 @@
     nature: ['Park, nature', 'nature'],
     autre: ['Other', 'ville'],
   };
+  // Un resto a l'objet de sa cuisine ; une photo ajoutée prend toujours sa place
+  const sceneL = (x) => {
+    const t = typeL(x);
+    if (t !== 'resto') return TYPE[t][1];
+    const c = simple([x.cuisine, x.nom].join(' '));
+    return /ramen|japon|sushi|nouille|noodle|coree|korean|chinois|chinese|vietnam|thai/.test(c)
+      ? 'ramen'
+      : /pizz/.test(c)
+        ? 'pizza'
+        : /burger|americain|american|smash/.test(c)
+          ? 'burger'
+          : /persan|persian|maroc|moroc|liban|leban|orient|tajine|tagine|couscous|indien|indian|turc/.test(c)
+            ? 'tajine'
+            : /brunch|crepe|patisserie|brioche/.test(c)
+              ? 'cafe'
+              : 'table';
+  };
   const vignL = (x) => {
-    const v = image(SCENES[TYPE[typeL(x)][1]]).firstChild;
+    if (photos(x).length) return el('img', { className: 'vue', src: IMG(mini(x, couv(x))), alt: '' });
+    const v = icone(sceneL(x));
     v.setAttribute('class', 'vue');
     return v;
   };
@@ -1319,7 +1131,7 @@
       ...l.map(({ i, k }) => {
         const d = el('div');
         d.innerHTML =
-          '<svg class="vue" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
           (Object.hasOwn(SCENES, i.dessin) ? SCENES[i.dessin] : i.genre === 'resto' ? SCENES.table : SCENES.ville) +
           '</svg>';
         const h = el('button', {
@@ -1653,6 +1465,10 @@
       jour: ['day', 'days'],
       lieu: ['place', 'places'],
       pays: ['country', 'countries'],
+      photo: ['photo', 'photos'],
+      envie: ['wish', 'wishes'],
+      voyage: ['trip', 'trips'],
+      dépense: ['expense', 'expenses'],
     },
     nb = (n, t) => {
       const [s, p] = NB[t] || [t, t + 's'];
@@ -1858,7 +1674,7 @@
   };
   const image = (d, c) => {
     const v = el('div', { className: c || '' });
-    v.innerHTML = '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + d + '</svg>';
+    v.innerHTML = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + d + '</svg>';
     return v;
   };
   const nomP = (p) =>
@@ -2008,11 +1824,30 @@
   // Carte à partager : une image au format story, dessinée dans le téléphone. Rien n'est envoyé tant que tu ne partages pas.
   let telech = null,
     cartePh = -1;
+  const IMGS = {},
+    precharge = (d) =>
+      Promise.all(
+        [...String(d || '').matchAll(/href="([^"]+)"/g)].map(async ([, u]) => {
+          if (IMGS[u]) return;
+          const i = new Image();
+          i.src = u;
+          try {
+            await i.decode();
+            IMGS[u] = i;
+          } catch {}
+        }),
+      );
   function peindre(c, noeud) {
     for (const n of noeud.children) {
       const g = (k) => n.getAttribute(k),
         t = n.localName;
       c.save();
+      if (t === 'image') {
+        const i = IMGS[g('href')];
+        if (i) c.drawImage(i, +g('x'), +g('y'), +g('width'), +g('height'));
+        c.restore();
+        continue;
+      }
       if (t === 'g') {
         const m = /translate\((-?[\d.]+)/.exec(g('transform') || '');
         if (m) c.translate(+m[1], 0);
@@ -2038,6 +1873,7 @@
     }
   }
   async function dessinerCarte(x, photo) {
+    await precharge(x.d);
     const L = 1080,
       H = 1920,
       HH = 800,
@@ -2066,8 +1902,8 @@
         ok = true;
       } catch {}
     if (!ok) {
-      const k = HH / 150;
-      c.translate((L - 400 * k) / 2, 0);
+      const k = Math.max(HH / 300, L / 400);
+      c.translate((L - 400 * k) / 2, (HH - 300 * k) / 2);
       c.scale(k, k);
       peindre(c, image(x.d).firstChild);
     }
@@ -2109,9 +1945,10 @@
   const PIED = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''),
     texteEnvoi = (o) => [o.msg, lienDe(o)].join('\n\n');
   async function dessinerEnvoi(o) {
+    await precharge(o.d);
     const L = 1080,
       M = 72,
-      HH = o.lignes ? 0 : 520,
+      HH = o.lignes ? 0 : 680,
       c0 = el('canvas').getContext('2d'),
       G = 'Gabarito, sans-serif',
       B = 'Figtree, sans-serif',
@@ -2225,7 +2062,7 @@
           py = y - 40,
           w = c0.measureText(t).width;
         O.push((c) => {
-          c.fillStyle = '#6a2350';
+          c.fillStyle = '#3a1230';
           c.beginPath();
           c.roundRect(M, py, w + 72, 84, 42);
           c.fill();
@@ -2251,14 +2088,14 @@
       c.beginPath();
       c.roundRect(0, -100, L, HH + 100, 80);
       c.clip();
-      const k = Math.max(HH / 150, L / 400);
-      c.translate((L - 400 * k) / 2, (HH - 150 * k) / 2);
+      const k = Math.max(HH / 300, L / 400);
+      c.translate((L - 400 * k) / 2, (HH - 300 * k) / 2);
       c.scale(k, k);
       peindre(c, image(o.d).firstChild);
       c.restore();
     }
     O.forEach((f) => f(c));
-    c.fillStyle = '#6a2350';
+    c.fillStyle = '#3a1230';
     c.font = `700 42px ${G}`;
     c.fillText('What if we…', M, H - 58);
     if (PIED) {
@@ -2691,6 +2528,7 @@
       'a place',
       [
         { n: 'nom', t: 'Name', r: 1, p: 'The name is enough' },
+        { n: 'photo', t: 'A photo (optional)', y: 'file' },
         { n: 'lieu', t: 'Town or area (if the name is common)', p: 'Paris 8e' },
         { n: 'etat', t: 'Been there already?', o: { envie: 'Not yet, to try', fait: 'Yes' } },
         { n: 'date', t: 'Date (past or planned)', y: 'date' },
@@ -2801,7 +2639,7 @@
         return el('label', {}, f.t, i);
       }),
     );
-    if (c === 'souvenirs') {
+    if (c === 'souvenirs' || c === 'restos') {
       $('f-photo').parentElement.after(el('div', { id: 'gere', className: 'gere' }));
       gerer();
     }
@@ -2877,7 +2715,7 @@
     delete n._envie;
     delete n._voyage;
     try {
-      if (c === 'souvenirs') {
+      if (c === 'souvenirs' || c === 'restos') {
         let rate = 0;
         const ids = photos(d),
           minis = { ...d.minis };
@@ -3000,7 +2838,7 @@
   };
   {
     const g = matchMedia('(min-width:760px)'),
-      f = () => $('scene').setAttribute('preserveAspectRatio', g.matches ? 'xMidYMid slice' : 'xMidYMax slice');
+      f = () => void 0;
     f();
     g.addEventListener('change', f);
   }
@@ -3187,6 +3025,27 @@
     }));
   }
 
+  const cleD = (h) => (/img\/([a-z]+)\.svg/.exec(h) || [])[1],
+    VOYAGES = 'ile montagne lac glace phare tram cite'.split(' ');
+  const couvAn = (a) => {
+    const { S, R } = bilan(a),
+      u = (l) => [...new Set(l.filter(Boolean))],
+      t = S.map((s) => cleD(vueS(s))),
+      V = u([...t.filter((k) => VOYAGES.includes(k)), 'montagne', 'ile']),
+      M = u([...t.filter((k) => !VOYAGES.includes(k) && k !== 'valise'), ...R.map(sceneL), 'table', 'club', 'nature', 'expo']);
+    const im = (k, x, y, l) =>
+      `<ellipse cx="${x + l / 2}" cy="${y + l * 0.93}" rx="${l * 0.42}" ry="${l * 0.06}" fill="#5a1236" opacity=".22"/><image href="img/o-${k}.svg" x="${x}" y="${y}" width="${l}" height="${l}"/>`;
+    return (
+      '<svg viewBox="0 0 296 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="img/couverture.svg" width="296" height="420"/>' +
+      im(V[0], 6, 126, 78) +
+      im(V[1], 214, 128, 76) +
+      im(M[1], 214, 238, 68) +
+      im(M[0], 14, 238, 88) +
+      im(M[2], 214, 328, 76) +
+      '<image href="img/nous.svg" x="88" y="306" width="104" height="112.700"/></svg>'
+    );
+  };
+  const illAn = (a) => Object.assign(el('div', { className: 'ill' }), { innerHTML: couvAn(a) });
   const dessAn = (a) => {
     const s = estG() && bilan(a).S.find((q) => dure(q) > 1 && ailleurs(q));
     return s ? vueS(s) : PAYS[0][1];
@@ -3364,6 +3223,7 @@
       img: ph.includes(cv) ? cv : null,
       scv,
       d: an ? dessAn(cle) : vueS(L.s),
+      belle: an && cle,
       ch: 'Cover',
     };
     return [c, ...P, { k: 'dos', f: c.f }];
@@ -3374,7 +3234,7 @@
     dess = (d) => {
       const v = el('div', { className: 'ill' });
       v.innerHTML =
-        '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
         d
           .replace(/#1f7a7e|#1f8a94/g, '#1f767b')
           .replace(/cx="(300|286)"/, 'cx="256"')
@@ -3401,9 +3261,15 @@
       teinte(x, p.f);
       x.classList.add('co');
     }
+    const nue = p.belle && !p.img;
+    if (nue) x.classList.add('belle');
     const F = {
       couv: () => [
-        p.img ? el('div', { className: 'ill' }, el('img', { src: IMG(p.img), alt: '', crossOrigin: 'anonymous' })) : dess(p.d),
+        nue
+          ? illAn(p.belle)
+          : p.img
+            ? el('div', { className: 'ill' }, el('img', { src: IMG(p.img), alt: '', crossOrigin: 'anonymous' }))
+            : dess(p.d),
         el('div', { className: 'tx' }, gros(p.t), T('t3', p.s)),
         T('sig', noms()),
       ],
@@ -3733,7 +3599,7 @@
     z.hidden = !l.length;
     if (!l.length || z.dataset.c === QUI + l[0].cle) return;
     z.dataset.c = QUI + l[0].cle;
-    const d = el('span', { className: 'lvMini' }, dess(dessAn(l[0].cle)), el('b', { textContent: l[0].nom }));
+    const d = el('span', { className: 'lvMini belle' }, illAn(l[0].cle), el('b', { textContent: l[0].nom }));
     z.replaceChildren(
       d,
       el(
@@ -3745,6 +3611,696 @@
     );
   }
   $('recaps').after(el('button', { id: 'lvCarte', hidden: true, onclick: () => ouvrirLivre() }));
+  // ---- Le compte. Dans cette démo il vit sur l'appareil du visiteur : aucun vrai compte n'est créé, rien n'est envoyé.
+  const CC = window.DEMO.cle + '-compte';
+  let compte = {};
+  try {
+    compte = JSON.parse(localStorage.getItem(CC)) || {};
+  } catch {}
+  const garderC = () => {
+    try {
+      localStorage.setItem(CC, JSON.stringify(compte));
+    } catch {}
+  };
+  function appliquerC() {
+    const p = compte.prenom || 'Léo',
+      avant = monNom;
+    NOMS[0] = BASE.a = BANDE.a = p;
+    if (avant && avant !== p) {
+      monNom = p;
+      for (const x of TOUS.voyages || D.voyages) if (x.cote === avant) sauver('voyages', x.id, { ...sans(x), cote: p });
+    }
+    const b = $('moiB');
+    if (b) b.replaceChildren(avatar());
+  }
+  const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,
+    SY = {
+      loupe: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+      bas: '<path d="M6 9l6 6 6-6"/>',
+      resto: '<path d="M7 3v7a2.5 2.500 0 0 0 5 0V3M9.500 12v9M17 21V3c-2.500 1-3.500 4-3.500 7 0 2 1 3 3.500 3"/>',
+      bar: '<path d="M4 4h16l-8 9zM12 13v7M8 20h8"/>',
+      cafe: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h2a2.500 2.500 0 0 1 0 5h-2"/>',
+      club: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+      detente: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+      culture: '<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',
+      nature: '<path d="M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4"/>',
+      autre: '<circle cx="12" cy="12" r="3"/>',
+      coeur: '<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',
+      gens: '<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M17.500 14c2.500.8 4 3 4 6"/>',
+      photo: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 16l5-5 4 4 3-2 6 5"/>',
+    };
+  const avatar = (c = '') => {
+    const ph = compte.photo && IMG(compte.photo);
+    return el('span', {
+      className: 'ava ' + c,
+      style: ph ? `background-image:url("${ph}")` : '',
+      textContent: ph ? '' : [...(compte.prenom || 'Léo')][0].toUpperCase(),
+    });
+  };
+  const bouton = (t, f, c = '') => el('button', { type: 'button', className: c, textContent: t, onclick: f });
+  const croix = (id, t) =>
+    `<div class="prise" aria-hidden="true"></div><button class="croix" id="${id}" aria-label="Fermer">${SVG('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>')}</button>${t}`;
+  const feuilleD = (id, label, html) => {
+    const d = Object.assign(el('dialog', { id, className: 'rose bas', ariaLabel: label }), { innerHTML: html });
+    document.body.append(d);
+    d.addEventListener('click', (e) => {
+      if (e.target === d) d.close();
+    });
+    return d;
+  };
+  // ---- Le haut de l'écran : avec qui, et mon compte. La recherche vit à côté des onglets.
+  function fermerMenu() {
+    document.body.classList.remove('menuQ');
+    $('quiB').setAttribute('aria-expanded', 'false');
+  }
+  document.body.prepend(
+    el(
+      'div',
+      { id: 'haut' },
+      Object.assign(
+        el('button', {
+          id: 'quiB',
+          ariaLabel: 'Who with?',
+          onclick(e) {
+            e.stopPropagation();
+            this.setAttribute('aria-expanded', document.body.classList.toggle('menuQ'));
+          },
+        }),
+        { innerHTML: '<span id="quiN"></span>' + SVG(SY.bas) },
+      ),
+      el('button', { id: 'moiB', ariaLabel: 'My account', onclick: () => monCompte() }, avatar()),
+    ),
+  );
+  document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('menuQ') && !e.target.closest('#qui')) fermerMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fermerMenu();
+  });
+  {
+    const n = document.querySelector('nav'),
+      z = el('div', { id: 'barre' });
+    n.after(z);
+    z.append(
+      n,
+      Object.assign(el('button', { id: 'chB', ariaLabel: 'Search', onclick: () => chercherTout() }), { innerHTML: SVG(SY.loupe) }),
+    );
+  }
+  // ---- La prochaine sortie en grand. Sans rien de prévu, les deux personnages regardent le soleil.
+  function grandeImage(x) {
+    const z = $('scene'),
+      d = !x
+        ? null
+        : x.t === 'v'
+          ? (PAYS.find(([q]) => q.test(simple(x.nom)) || q.test(x.nom)) || PAYS.at(-1))[1]
+          : x.t === 'r'
+            ? SCENES[sceneL(x.o)]
+            : SCENES[genreDe([x.nom, x.o.detail].join(' ')) || 'ville'];
+    const src = d ? /href="([^"]+)"/.exec(d)[1] : 'img/banc.svg';
+    if (z.dataset.s === src) return;
+    z.dataset.s = src;
+    z.replaceChildren(el('img', { src, alt: '' }));
+  }
+  // ---- La carte des lieux : un point par adresse à Paris, placé dans son arrondissement
+  const ARR = [
+    0,
+    [2.3364, 48.8626],
+    [2.3441, 48.8683],
+    [2.36, 48.8629],
+    [2.3576, 48.8544],
+    [2.3507, 48.8444],
+    [2.3329, 48.8491],
+    [2.3122, 48.8562],
+    [2.3125, 48.8727],
+    [2.3375, 48.8771],
+    [2.3607, 48.8761],
+    [2.3801, 48.8591],
+    [2.3959, 48.84],
+    [2.3623, 48.8283],
+    [2.3265, 48.8331],
+    [2.2928, 48.8401],
+    [2.27, 48.86],
+    [2.3068, 48.8874],
+    [2.3482, 48.8926],
+    [2.3848, 48.8871],
+    [2.4012, 48.8635],
+  ];
+  const pxP = ([a, b]) => [((a - 2.243) / 0.184) * 400, ((48.9045 - b) / 0.658 / 0.184) * 400];
+  const TEINTE = {
+    resto: '#ff8068',
+    bar: '#ffc93f',
+    cafe: '#f7a452',
+    club: '#5cc4bb',
+    detente: '#ffd9c4',
+    culture: '#ffc93f',
+    nature: '#5cc4bb',
+    autre: '#ffd9c4',
+  };
+  function plan(l) {
+    const z = $('plan'),
+      P = l
+        .map((x) => {
+          const m = /\b75[01](\d\d)\b/.exec(x.lieu || '') || /Paris (\d{1,2})\s*(?:er|e\b|st|nd|rd|th)/i.exec(x.lieu || ''),
+            n = m ? +m[1] : 0;
+          return n > 0 && n < 21 ? { x, n } : null;
+        })
+        .filter(Boolean);
+    z.hidden = !P.length;
+    if (!P.length) return;
+    const vu = {},
+      hors = l.length - P.length;
+    z.replaceChildren(
+      el('img', { className: 'fondP', src: 'img/plan.svg', alt: '' }),
+      ...P.map(({ x, n }) => {
+        const [a, b] = pxP(ARR[n]),
+          k = (vu[n] = (vu[n] ?? -1) + 1),
+          an = k * 2.4,
+          r = k ? 15 + k * 3 : 0,
+          t = typeL(x),
+          p = el('button', {
+            className: 'epg',
+            style: `left:${(a + r * Math.cos(an)) / 4}%;top:${(b + r * Math.sin(an) - 18) / 2.62}%;--t:${TEINTE[t]}`,
+            innerHTML: SVG(SY[t]),
+            ariaLabel: x.nom,
+            onclick: () => ficheResto(x),
+          });
+        return p;
+      }),
+      ...(hors ? [el('span', { className: 'hors', textContent: nb(hors, 'lieu').replace('lieus', 'lieux') + ' outside Paris' })] : []),
+    );
+  }
+  // ---- Chercher partout
+  const chD = feuilleD(
+    'cherch',
+    'Search',
+    croix(
+      'chFin',
+      '<h2>Chercher</h2><input id="chQ" type="search" placeholder="Un lieu, une envie, un souvenir" autocomplete="off" aria-label="Chercher"><div id="chL" aria-live="polite"></div>',
+    ),
+  );
+  $('chFin').onclick = () => chD.close();
+  function chercherTout() {
+    $('chQ').value = '';
+    trouver();
+    chD.showModal();
+    $('chQ').focus();
+  }
+  function trouver() {
+    const q = simple($('chQ').value).trim(),
+      ok = (...t) => q.split(/\s+/).every((m) => simple(t.join(' ')).includes(m)),
+      vers = (v, f) => () => {
+        chD.close();
+        aller(v);
+        f?.();
+      },
+      V = icone;
+    const L =
+      q.length < 2
+        ? []
+        : [
+            ...D.envies
+              .filter((e) => !e.faite && ok(nomE(e), e.detail || ''))
+              .map((e) => [
+                V(genreDe([nomE(e), e.detail].join(' ')) || 'ville'),
+                nomE(e),
+                datee(e) ? jourWa(e.date, e.heure) : 'To do',
+                datee(e) ? vers('avenir') : vers('envies', () => ficheEnvie(e)),
+              ]),
+            ...D.restos
+              .filter((e) => ok(e.nom, e.cuisine || '', e.lieu || ''))
+              .map((e) => [
+                vignL(e),
+                e.nom,
+                [e.cuisine, zone(e.lieu)].filter(Boolean).join(' · '),
+                vers('restos', () => {
+                  rEtat = e.etat;
+                  restos();
+                  ficheResto(e);
+                }),
+              ]),
+            ...D.voyages
+              .filter((x) => ok(x.nom, x.lieu || '', x.mot || ''))
+              .map((x) => [paysageV(x.nom), x.nom, 'Trip', vers('voyages', () => voirVoyage(x.id))]),
+            ...D.souvenirs
+              .filter((x) => ok(x.titre, x.lieu || '', x.mot || ''))
+              .map((x) => [
+                photos(x).length ? el('img', { className: 'vue', src: IMG(mini(x, couv(x))), alt: '' }) : dessinSouv(x),
+                x.titre,
+                periode(x),
+                vers('souvenirs', () => {
+                  album = x.id;
+                  souvenirs();
+                  ouvertD();
+                }),
+              ]),
+          ].slice(0, 20);
+    $('chL').replaceChildren(
+      ...(L.length
+        ? [
+            el(
+              'div',
+              { className: 'grp' },
+              ...L.map(([i, n, s, f]) =>
+                el(
+                  'button',
+                  { className: 'res', onclick: f },
+                  i,
+                  el('span', {}, el('strong', { textContent: n }), el('span', { className: 'doux', textContent: s })),
+                ),
+              ),
+            ),
+          ]
+        : q.length < 2
+          ? []
+          : [el('p', { className: 'doux vide', textContent: 'Nothing found.' })]),
+    );
+  }
+  const paysageV = (n) => icone(cleD((PAYS.find(([q]) => q.test(simple(n)) || q.test(n)) || PAYS.at(-1))[1]));
+  $('chQ').oninput = trouver;
+  // ---- Bienvenue, puis créer un compte en deux gestes
+  const bv = el('dialog', { id: 'bienvenue', ariaLabel: 'Welcome' });
+  document.body.append(bv);
+  bv.addEventListener('cancel', (e) => e.preventDefault());
+  const persos = (n = 'parapente') => el('img', { src: `img/${n}.svg`, alt: '', className: 'persos' });
+  function bienvenue() {
+    const ligne = (s, t, d) =>
+        el(
+          'div',
+          { className: 'arg' },
+          Object.assign(el('i'), { innerHTML: SVG(SY[s]) }),
+          el('span', {}, el('strong', { textContent: t }), d),
+        ),
+      via = (v, t, c) => bouton(t, () => (v === 'mail' ? etapeMail() : etapeNom(v)), c);
+    bv.replaceChildren(
+      el(
+        'div',
+        { className: 'bv' },
+        persos(),
+        el('h1', { textContent: 'Your wishes become memories' }),
+        ligne('coeur', 'Choose together', 'One heart each, and the plan is made.'),
+        ligne('gens', 'Two of you, or the whole gang', 'A group for every crowd.'),
+        ligne('photo', 'Keep the best bits', 'Your outings become an album.'),
+        el(
+          'div',
+          { className: 'bas2' },
+          via('apple', 'Continue with Apple', 'fort'),
+          via('google', 'Continue with Google'),
+          via('mail', 'Use my email'),
+          bouton(
+            'Try without an account',
+            () => {
+              compte = { la: true, invite: true, prenom: 'Léo' };
+              finir();
+            },
+            'nu',
+          ),
+          el('p', { className: 'doux', textContent: 'This is a demo: no real account is created, and everything stays on your device.' }),
+          Object.assign(el('p', { className: 'doux' }), { innerHTML: '<a class="lg2" href="./" lang="fr">Version française</a>' }),
+        ),
+      ),
+    );
+    bv.tabIndex = -1;
+    if (!bv.open) bv.showModal();
+    bv.focus();
+    bv.scrollTop = 0;
+  }
+  const retourB = (f) =>
+    Object.assign(el('button', { type: 'button', className: 'ret', ariaLabel: 'Back', onclick: f }), {
+      innerHTML: SVG('<path d="M15 5l-7 7 7 7"/>'),
+    });
+  function etapeMail() {
+    const i = el('input', { type: 'email', id: 'bMail', autocomplete: 'email', placeholder: 'name@example.com' }),
+      err = el('p', { className: 'rouge', role: 'alert' });
+    bv.replaceChildren(
+      el(
+        'form',
+        {
+          className: 'bv et',
+          noValidate: true,
+          onsubmit(e) {
+            e.preventDefault();
+            if (!/^\S+@\S+\.\S{2,}$/.test(i.value.trim())) {
+              err.textContent = 'That address looks incomplete.';
+              i.focus();
+              return;
+            }
+            etapeNom('mail', i.value.trim());
+          },
+        },
+        retourB(bienvenue),
+        el('h1', { textContent: 'Your email' }),
+        el('p', { className: 'doux', textContent: 'No password to remember: the real app would email you a link. Here, nothing is sent.' }),
+        el('label', {}, 'Email', i),
+        err,
+        el('div', { className: 'bas2' }, el('button', { className: 'fort', textContent: 'Continue' })),
+      ),
+    );
+    i.focus();
+  }
+  function etapeNom(via, mail = '') {
+    let photo = '';
+    const i = el('input', { id: 'bNomC', autocomplete: 'given-name', maxLength: 20, placeholder: 'First name' }),
+      err = el('p', { className: 'rouge', role: 'alert' }),
+      rondP = el('span', { className: 'ava xl', textContent: '?' }),
+      f = el('input', {
+        type: 'file',
+        accept: 'image/jpeg,image/png,image/webp',
+        id: 'bPh',
+        async onchange() {
+          if (!this.files[0]) return;
+          try {
+            photo = (await assets.upload(await carre(this.files[0]))).id;
+            rondP.style.backgroundImage = `url("${IMG(photo)}")`;
+            rondP.textContent = '';
+          } catch {
+            err.textContent = "Can't read that photo. Try a JPEG.";
+          }
+        },
+      });
+    i.oninput = () => {
+      if (!photo) rondP.textContent = [...i.value.trim()][0]?.toUpperCase() || '?';
+    };
+    bv.replaceChildren(
+      el(
+        'form',
+        {
+          className: 'bv et',
+          noValidate: true,
+          onsubmit(e) {
+            e.preventDefault();
+            const n = i.value.trim();
+            if (!n) {
+              err.textContent = 'I need at least your first name.';
+              i.focus();
+              return;
+            }
+            compte = { la: true, prenom: n, mail, photo, via, cree: Date.now(), notif: { veille: true, envie: true } };
+            etapeFin();
+          },
+        },
+        retourB(via === 'mail' ? etapeMail : bienvenue),
+        el('h1', { textContent: "What's your name?" }),
+        el('p', { className: 'doux', textContent: 'This is what the people you go out with will see.' }),
+        el('label', { className: 'phL' }, rondP, el('span', { textContent: 'Add a photo' }), f),
+        el('label', {}, 'First name', i),
+        err,
+        ...(via === 'mail'
+          ? []
+          : [
+              el('p', {
+                className: 'doux pt',
+                textContent: (via === 'apple' ? 'Apple' : 'Google') + " isn't really connected in this demo.",
+              }),
+            ]),
+        el('div', { className: 'bas2' }, el('button', { className: 'fort', textContent: 'Continue' })),
+      ),
+    );
+    i.focus();
+  }
+  function etapeFin() {
+    bv.replaceChildren(
+      el(
+        'div',
+        { className: 'bv et fin' },
+        persos('banc'),
+        el('h1', { textContent: `All set, ${compte.prenom}!` }),
+        el('p', { className: 'doux', textContent: 'Want to see the app with examples, or start fresh with your own wishes?' }),
+        el(
+          'div',
+          { className: 'bas2' },
+          bouton('Show me examples', finir, 'fort'),
+          bouton('Start with an empty app', () => {
+            window.DEMO.vider();
+            finir();
+          }),
+        ),
+      ),
+    );
+  }
+  function finir() {
+    garderC();
+    appliquerC();
+    bv.close();
+    sCle = '';
+    boutonsQui();
+    dessiner();
+  }
+  const carre = async (f) => {
+    const b = await createImageBitmap(f),
+      s = Math.min(b.width, b.height),
+      c = el('canvas', { width: 320, height: 320 });
+    c.getContext('2d').drawImage(b, (b.width - s) / 2, (b.height - s) / 2, s, s, 0, 0, 320, 320);
+    return new Promise((ok, non) => c.toBlob((x) => (x ? ok(x) : non()), 'image/jpeg', 0.88));
+  };
+  // ---- Mon compte
+  const mc = feuilleD('moncompte', 'My account', croix('mFin', '<div id="mCorps2"></div>'));
+  $('mFin').onclick = () => mc.close();
+  mc.addEventListener('close', () => {
+    sCle = '';
+    dessiner();
+  });
+  function monCompte() {
+    peindreC();
+    if (!mc.open) mc.showModal();
+    mc.scrollTop = 0;
+  }
+  const combien = () => ({
+    photos: (TOUS.souvenirs || []).reduce((n, x) => n + photos(x).length, 0),
+    souvenirs: (TOUS.souvenirs || []).length,
+    envies: (TOUS.envies || []).filter((e) => !e.faite).length,
+    lieux: (TOUS.restos || []).length,
+    voyages: (TOUS.voyages || []).length,
+    depenses: (TOUS.depenses || []).filter((d) => !d.remb).length,
+  });
+  function peindreC() {
+    const n = combien(),
+      rang = (t, i) => el('label', { className: 'lg' }, el('span', { textContent: t }), i),
+      champ = (k, o) =>
+        el('input', {
+          ...o,
+          value: compte[k] || '',
+          onchange() {
+            const v = this.value.trim();
+            if (k === 'prenom' && !v) {
+              this.value = compte.prenom;
+              return;
+            }
+            if (k === 'mail' && v && !/^\S+@\S+\.\S{2,}$/.test(v)) {
+              toast('That address looks incomplete.');
+              this.value = compte.mail || '';
+              return;
+            }
+            compte[k] = v;
+            garderC();
+            appliquerC();
+            if (k === 'prenom') {
+              boutonsQui();
+              peindreC();
+            }
+          },
+        }),
+      bascule = (k, t) => {
+        const i = el('input', {
+          type: 'checkbox',
+          className: 'sw',
+          checked: !!compte.notif?.[k],
+          onchange() {
+            compte.notif = { ...compte.notif, [k]: this.checked };
+            garderC();
+          },
+        });
+        i.setAttribute('role', 'switch');
+        return el('label', { className: 'lg' }, el('span', { textContent: t }), i);
+      },
+      act = (t, f, c = '') => el('button', { type: 'button', className: 'lg ' + c, onclick: f }, el('span', { textContent: t })),
+      ph = el('input', {
+        type: 'file',
+        accept: 'image/jpeg,image/png,image/webp',
+        async onchange() {
+          if (!this.files[0]) return;
+          try {
+            compte.photo = (await assets.upload(await carre(this.files[0]))).id;
+            garderC();
+            appliquerC();
+            peindreC();
+          } catch {
+            toast("Can't read that photo. Try a JPEG.");
+          }
+        },
+      });
+    $('mCorps2').replaceChildren(
+      el(
+        'div',
+        { className: 'tete2' },
+        el('label', { className: 'phL' }, avatar('xl'), el('span', { textContent: compte.photo ? 'Change the photo' : 'Add a photo' }), ph),
+        el('h2', { textContent: compte.prenom || 'Léo' }),
+        el('p', {
+          className: 'doux',
+          textContent: compte.invite
+            ? "You're trying without an account"
+            : 'Member since ' + new Date(compte.cree || Date.now()).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+        }),
+      ),
+      el(
+        'div',
+        { className: 'chif' },
+        ...[
+          [n.souvenirs, 'memory', 'memories'],
+          [n.lieux, 'place', 'places'],
+          [n.voyages, 'trip', 'trips'],
+        ].map(([a, s, p]) => el('div', {}, el('strong', { textContent: a }), a > 1 ? p : s)),
+      ),
+      ...(compte.invite
+        ? [
+            el(
+              'div',
+              { className: 'inv' },
+              persos(),
+              el('strong', { textContent: 'Keep everything, even on a new phone' }),
+              el('p', { textContent: 'One account, and your memories follow you everywhere.' }),
+              bouton(
+                'Create my account',
+                () => {
+                  mc.close();
+                  bienvenue();
+                },
+                'fort',
+              ),
+            ),
+          ]
+        : []),
+      el('h3', { textContent: 'My details' }),
+      el(
+        'div',
+        { className: 'grp' },
+        rang('First name', champ('prenom', { maxLength: 20, autocomplete: 'given-name' })),
+        rang('Email', champ('mail', { type: 'email', autocomplete: 'email', placeholder: 'Optional' })),
+        rang('City', champ('ville', { autocomplete: 'address-level2', placeholder: 'Optional', maxLength: 40 })),
+        rang('Birthday', champ('anniv', { type: 'date' })),
+      ),
+      el('h3', { textContent: 'Let me know' }),
+      el(
+        'div',
+        { className: 'grp' },
+        bascule('veille', 'The day before an outing'),
+        bascule('envie', 'When we want the same thing'),
+        bascule('idees', 'When there are new ideas'),
+      ),
+      el('p', { className: 'doux pt', textContent: "The demo doesn't send any notifications." }),
+      el('h3', { textContent: 'My data' }),
+      el(
+        'div',
+        { className: 'grp' },
+        act('Download my data', exporterC),
+        act('Bring the examples back', async () => {
+          await window.DEMO.zero();
+          location.reload();
+        }),
+        Object.assign(el('div'), { innerHTML: '<a class="lg lg2" href="./" lang="fr"><span>Version française</span></a>' }).firstChild,
+      ),
+      el(
+        'div',
+        { className: 'grp', style: 'margin-top:26px' },
+        ...(compte.invite
+          ? []
+          : [
+              act('Log out', () => {
+                compte.la = false;
+                garderC();
+                mc.close();
+                bienvenue();
+              }),
+            ]),
+        act(compte.invite ? 'Erase everything' : 'Delete my account', supprimerC, 'rouge'),
+      ),
+    );
+  }
+  async function exporterC() {
+    const { photo, ...c } = compte,
+      b = new Blob(
+        [
+          JSON.stringify(
+            {
+              compte: c,
+              ...Object.fromEntries(
+                ['envies', 'restos', 'voyages', 'etapes', 'souvenirs', 'phrases', 'depenses', 'groupes'].map((k) => [k, TOUS[k] || []]),
+              ),
+            },
+            null,
+            1,
+          ),
+        ],
+        { type: 'application/json' },
+      );
+    try {
+      await telech.save({ filename: 'what-if-we-my-data.json', data: b });
+      toast('Your data is in your downloads.');
+    } catch {
+      toast('Downloads are blocked here.');
+    }
+  }
+  // ---- Supprimer : on dit exactement ce qui part, et on propose de tout récupérer avant
+  const sd = feuilleD('suppr', 'Delete my account', croix('sFin', '<div id="sCorps"></div>'));
+  $('sFin').onclick = () => sd.close();
+  function supprimerC() {
+    const n = combien(),
+      MOT = 'DELETE',
+      ok = el('button', {
+        type: 'button',
+        className: 'danger',
+        textContent: compte.invite ? 'Erase everything' : 'Delete for good',
+        disabled: true,
+        async onclick() {
+          this.disabled = true;
+          await window.DEMO.zero();
+          try {
+            localStorage.removeItem(CC);
+            sessionStorage.setItem('parti', '1');
+          } catch {}
+          location.reload();
+        },
+      }),
+      i = el('input', {
+        id: 'sMot',
+        autocomplete: 'off',
+        autocapitalize: 'characters',
+        oninput() {
+          ok.disabled = this.value.trim().toUpperCase() !== MOT;
+        },
+      }),
+      perdu = [
+        [n.souvenirs, `${nb(n.souvenirs, 'souvenir')} and ${nb(n.photos, 'photo')}`],
+        [n.envies, nb(n.envies, 'envie')],
+        [n.lieux, nb(n.lieux, 'lieu').replace('lieus', 'lieux')],
+        [n.voyages, nb(n.voyages, 'voyage') + ', with their ideas and packing lists'],
+        [n.depenses, nb(n.depenses, 'dépense') + ' in your shared costs'],
+      ].filter(([k]) => k);
+    $('sCorps').replaceChildren(
+      el('h2', { textContent: compte.invite ? 'Erase everything?' : 'Delete your account?' }),
+      el('p', { style: 'margin-top:8px', textContent: "Careful, you'll lose everything. It's permanent, and nobody can get it back." }),
+      ...(perdu.length
+        ? [el('div', { className: 'grp perdu' }, ...perdu.map(([, t]) => el('p', { className: 'lg', textContent: t })))]
+        : []),
+      el('div', { className: 'acts' }, bouton('Download my data first', exporterC)),
+      el('label', {}, `To confirm, type ${MOT}`, i),
+      ok,
+      bouton(compte.invite ? 'Cancel' : 'Keep my account', () => sd.close(), 'fort large'),
+    );
+    sd.showModal();
+    sd.scrollTop = 0;
+  }
+  appliquerC();
+  if (!compte.la && !location.hash.startsWith('#p='))
+    setTimeout(() => {
+      bienvenue();
+      try {
+        if (sessionStorage.getItem('parti')) {
+          sessionStorage.removeItem('parti');
+          toast('Your account and data have been erased.');
+        }
+      } catch {}
+    }, 0);
+  window.claude.use('assets').then(appliquerC);
   // ---- Avec qui ? Un seul sélecteur filtre toute l'app. Elle s'ouvre toujours sur “À deux”.
   function changerQui(q) {
     if (q === QUI) return;
@@ -3764,14 +4320,31 @@
     const z = $('qui');
     z.replaceChildren(
       ...[...Object.entries(GR).map(([k, g]) => [k, g.nom]), ['tout', 'All']].map(([k, t]) => {
-        const b = el('button', { textContent: t, onclick: () => changerQui(k) });
+        const b = el(
+          'button',
+          {
+            onclick() {
+              fermerMenu();
+              changerQui(k);
+            },
+          },
+          el('i', { style: '--g:' + (GR[k]?.c || '#8e8e93') }),
+          t,
+        );
         b.setAttribute('aria-pressed', QUI === k);
         return b;
       }),
-      el('button', { className: 'plusQ', textContent: '+', ariaLabel: 'Create a group', onclick: ouvrirGr }),
+      el('button', {
+        className: 'plusQ',
+        textContent: 'New group',
+        onclick() {
+          fermerMenu();
+          ouvrirGr();
+        },
+      }),
     );
     const b = z.querySelector('[aria-pressed=true]');
-    if (b) z.scrollLeft = b.offsetLeft - (z.clientWidth - b.offsetWidth) / 2;
+    $('quiN').textContent = QUI === 'tout' ? 'All' : GR[QUI].nom;
   }
   const TEINTESG = ['#a8481a', '#3f7d3a', '#8a3a62', '#33658a', '#7a5b12'],
     RONDS = [
@@ -3935,7 +4508,12 @@
   document.body.dataset.vue = vue;
   const rond = (k) => {
     const [b, c] = RONDS[Object.keys(BANDE).indexOf(k) % RONDS.length],
-      i = el('i', { className: 'rd', style: `--b:${b};--c:${c}`, textContent: [...BANDE[k]][0].toUpperCase() });
+      ph = k === 'a' && compte.photo && IMG(compte.photo),
+      i = el('i', {
+        className: 'rd',
+        style: `--b:${b};--c:${c}` + (ph ? `;background:url("${ph}") center/cover` : ''),
+        textContent: ph ? '' : [...BANDE[k]][0].toUpperCase(),
+      });
     i.title = BANDE[k];
     return i;
   };
@@ -4325,6 +4903,9 @@
     }),
   );
   $('uFin').onclick = () => $('recu').close();
+  $('recu').onclose = () => {
+    if (!compte.la) bienvenue();
+  };
   // Le lien vient de quelqu'un d'autre : tout est relu, raccourci et affiché comme du simple texte
   function recevoir() {
     const m = /^#p=([\w-]{8,4000})$/.exec(location.hash);

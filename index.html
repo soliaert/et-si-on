@@ -8,29 +8,15 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://soliaert.github.io/et-si-on/"><meta property="og:title" content="Et si on…"><meta property="og:description" content="Une petite app pour choisir quoi faire à deux ou à plusieurs."><meta property="og:image" content="https://soliaert.github.io/et-si-on/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="style.css?v=fbb33f6e">
+<link rel="stylesheet" href="style.css?v=d7c91629">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap"></noscript>
 </head><body>
 
 <div id="v-avenir">
-<svg id="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un parapente à deux au-dessus d'un volcan et de la mer">
-<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f08a92"/><stop offset="1" stop-color="#ffd9b8"/></linearGradient><linearGradient id="mer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f767b"/><stop offset="1" stop-color="#1f767b"/></linearGradient></defs>
-<rect width="800" height="420" fill="url(#ciel)"/><circle cx="530" cy="212" r="62" fill="#fff0cf"/>
-<path d="M0 262Q90 226 170 250T360 238L800 268V330H0Z" fill="#dd7f8d"/>
-<path d="M110 312C220 280 292 206 340 138Q352 126 366 134Q378 142 392 132Q404 128 412 140C462 216 560 286 690 312Z" fill="#8a3a62"/>
-<path d="M392 132Q404 128 412 140C462 216 560 286 690 312H436C430 250 398 200 392 132Z" fill="#6a2350"/>
-<path d="M340 138Q352 126 366 134Q378 142 392 132Q404 128 412 140L426 162 408 156 398 172 384 154 368 170 354 156 326 160Z" fill="#ffe9e0"/>
-<path d="M0 300Q120 268 230 300T470 306T800 290V340H0Z" fill="#4b1840"/>
-<rect y="318" width="800" height="102" fill="url(#mer)"/>
-<g fill="#ffe2bd" opacity=".75"><rect x="500" y="330" width="120" height="4" rx="2"/><rect x="528" y="344" width="70" height="4" rx="2"/><rect x="476" y="358" width="96" height="4" rx="2"/></g>
-<g class="voilesA"><use href="#voile" transform="translate(-70 100) scale(.42)"/><use href="#voile" transform="translate(96 92) scale(.3)"/><use href="#voile" transform="translate(498 92) scale(.36)"/></g><g transform="translate(-24 66)"><g id="voile"><path d="M470 96Q530 34 612 72Q636 84 644 108Q556 74 470 96Z" fill="#ffc83a"/><path d="M560 60Q590 60 612 72Q636 84 644 108Q612 94 580 89Z" fill="#f09a2a"/>
-<path d="M472 96L556 178M520 87L556 178M580 89L560 178M642 107L560 178" stroke="#4b1840" stroke-width="1.6" fill="none"/>
-<g fill="#4b1840"><circle cx="551" cy="180" r="6"/><circle cx="566" cy="178" r="6"/><path d="M544 187q14-5 28 0l3 17-9 3 12 13-5 4-16-15-2 0 4 16-6 2-10-22Z"/></g></g></g>
-</svg>
+<div id="scene" aria-hidden="true"></div>
 <main style="padding-top:0">
 <div class="pile"><section id="suite" aria-live="polite"></section></div><div id="passe"></div>
-<button id="aRevoir" class="demo">Démo : comment ça marche</button>
 <div class="rang entre" style="margin-top:22px"><h2>À venir</h2><button class="plusr" data-ajout="sorties" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div id="aPrevu"></div><div id="aDecider" class="feuille rose"></div>
 </main></div>
@@ -42,7 +28,7 @@
 
 <main id="v-restos" hidden><div class="humeurs seg" role="group" aria-label="Envies"></div><section class="feuille rose"><div class="rang entre"><h2>Lieux</h2><button class="plusr" data-ajout="restos" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div class="humeurs" id="rEtat" role="group" aria-label="Lieux à tester, déjà faits ou favoris" style="grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);margin:16px 0 0"></div>
-<div class="liste" id="lRestos"></div></section></main>
+<div id="plan" hidden></div><div class="liste" id="lRestos"></div></section></main>
 
 <main id="v-voyages" hidden><div class="rang entre" id="vTete"><h2>Voyages</h2><button class="plusr" data-ajout="voyages" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="lVoyages"></div></main>
 
@@ -59,7 +45,7 @@
 <dialog id="vis" aria-label="Photos"><div class="bande"></div><div class="rang haut"><span id="vCompte"></span><button id="vCouv">Mettre en couverture</button></div><div class="rang bas"><button id="vPrec">Précédente</button><button id="vFin">Fermer</button><button id="vSuiv">Suivante</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
 
-<dialog id="accueil" class="rose bas" aria-labelledby="aTitre"><h2 id="aTitre">Et si on…</h2><p style="margin-top:10px">Une petite app pour choisir quoi faire à deux ou à plusieurs : les idées, les lieux, les voyages, puis les souvenirs, et même un livre photo déjà mis en page.</p><p class="doux" style="margin-top:10px">En haut, choisis avec qui : à deux, les amis, la famille, ou un groupe à toi. « Tout » mélange les dates, avec une couleur par groupe.</p><p class="doux" style="margin-top:10px">C'est une démo : Léo, Jade, leurs amis et leurs adresses sont inventés. Touche à tout, ajoute même tes photos : elles restent sur ton appareil, rien n'est envoyé. La lecture des captures Insta et la recherche d'adresses marchent seulement dans la vraie app.</p><div class="acts"><button class="fort" id="aGo">C'est parti</button><button id="aZero">Remettre la démo à zéro</button></div><p style="text-align:center;margin-top:16px"><a class="lg2" href="en.html" lang="en">English version</a></p></dialog>
-<script src="donnees.js?v=04b11b81"></script>
-<script src="demo.js?v=fc8c1697"></script>
-<script src="app.js?v=c3cb2185"></script></body></html>
+
+<script src="donnees.js?v=fbb78ba2"></script>
+<script src="demo.js?v=3973bb9c"></script>
+<script src="app.js?v=bf933461"></script></body></html>
