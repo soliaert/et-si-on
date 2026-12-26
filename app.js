@@ -96,8 +96,9 @@
   const DESSIN =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.6 2.8 12.4 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.5-2.2 6.7-9.2 11.6Z"/></svg>';
   let minuteur;
+  const TOASTZ = $('toast');
   function toast(t, annuler) {
-    const z = $('toast'),
+    const z = TOASTZ,
       b = z.lastElementChild;
     z.firstElementChild.textContent = t;
     b.hidden = !annuler;
@@ -107,6 +108,7 @@
     };
     z.style.paddingRight = annuler ? '' : '18px';
     z.hidden = false;
+    poseT();
     clearTimeout(minuteur);
     minuteur = setTimeout(() => (z.hidden = true), 6000);
   }
@@ -420,7 +422,7 @@
   const quandDans = (x) => (reste(x.d) < 0 ? 'En ce moment' : dans(reste(x.d)));
   const ouvrirX = (x) =>
     x.t === 'v' ? voirVoyage(x.o.id) : x.t === 'r' ? ouvrir('restos', x.o) : ouvrir('sorties', x.o, { ...x.o, court: x.nom });
-  function fiche(haut, nom, corps, acts, modif) {
+  function fiche(haut, nom, corps, acts, modif, sup) {
     $('iHaut').textContent = haut || '';
     $('iNom').textContent = nom;
     $('iCorps').replaceChildren(...corps.filter(Boolean).map((t, i) => el('p', { textContent: t, className: i ? 'doux' : '' })));
@@ -429,6 +431,7 @@
     $('iModif').hidden = !modif;
     if (modif) $('iActs').append($('iModif'));
     $('iModif').onclick = modif || null;
+    if (sup?.[1]?.id) $('iActs').append(supB(...sup, () => $('fiche').close()));
     $('fiche').showModal();
     $('fiche').scrollTop = 0;
   }
@@ -472,7 +475,7 @@
       ? voirVoyage(x.o.id)
       : x.t === 'r'
         ? ficheResto(x.o)
-        : fiche(jourLong(x) + ', ' + quandDans(x).toLowerCase(), x.nom, [x.sub], actions(x), () => ouvrirX(x));
+        : fiche(jourLong(x) + ', ' + quandDans(x).toLowerCase(), x.nom, [x.sub], actions(x), () => ouvrirX(x), ['sorties', x.o]);
   function ficheEnvie(e) {
     const A = [el('button', { className: 'fort', textContent: 'Choisir une date', onclick: () => dater(e) })];
     if (https(e.lien)) A.push(el('a', { textContent: 'Voir le lien', target: '_blank', rel: 'noopener', href: e.lien }));
@@ -480,7 +483,7 @@
       el('button', { textContent: "On l'a fait", onclick: () => fait(e) }),
       partB(() => carteSortie({ ...e, date: '' })),
     );
-    fiche(HUM[e.humeur], nomE(e), [e.detail], A, () => ouvrir('envies', e));
+    fiche(HUM[e.humeur], nomE(e), [e.detail], A, () => ouvrir('envies', e), ['envies', e]);
   }
   function actions(x) {
     const A =
@@ -801,8 +804,13 @@
     if (https(e.lien)) A.push(el('a', { textContent: 'Voir la page', target: '_blank', rel: 'noopener', href: e.lien }));
 
     A.push(partB(() => carteLieu(e)));
-    fiche([e.cuisine || TYPE[typeL(e)][0], dit(e.date)].filter(Boolean).join(' · '), e.nom, [e.mot, e.lieu, e.infos], A, () =>
-      ouvrir('restos', e),
+    fiche(
+      [e.cuisine || TYPE[typeL(e)][0], dit(e.date)].filter(Boolean).join(' · '),
+      e.nom,
+      [e.mot, e.lieu, e.infos],
+      A,
+      () => ouvrir('restos', e),
+      ['restos', e],
     );
   }
   // Rubriques automatiques : seulement s'il y a plusieurs types de lieux, et jamais une rubrique vide
@@ -1318,6 +1326,7 @@
         prep,
         el('div', { className: 'acts' }, ...A),
       ),
+      supB('voyages', v, () => voyOuv && fermerD()),
     );
   }
   const photos = (s) => (Array.isArray(s.photos) ? s.photos : s.photo ? [s.photo] : []).filter((p) => /^[\w-]+$/.test(p));
@@ -2336,6 +2345,7 @@
             : []),
         el('div', { className: 'rang entre', style: 'margin-top:30px' }, ...va(l[k - 1], 'Avant : '), ...va(l[k + 1], 'Après : ')),
       ),
+      supB('souvenirs', x, () => album && fermerD()),
     );
   }
   // Depuis un souvenir, les photos y vont tout de suite. Depuis la galerie, on demande lequel après les avoir choisies.
@@ -2520,6 +2530,9 @@
     $('fTitre').textContent = c === 'phrases' ? 'Ce que tu en gardes' : (d.id ? 'Modifier ' : 'Ajouter ') + F[c][0];
     $('fErr').textContent = '';
     $('fSuppr').hidden = !d.id;
+    $('fSuppr').textContent = 'Supprimer';
+    delete $('fSuppr').dataset.sur;
+    if (d.id) boutonS($('fSuppr'), c, d, () => $('dlg').close());
     $('champs').replaceChildren(
       ...F[c][1].map((f) => {
         let i;
@@ -2834,22 +2847,6 @@
   $('dlg').onclose = () => {
     forme = null;
   };
-  $('fSuppr').onclick = async () => {
-    const { c, d } = forme;
-    if (depensesDe(d).length && ['sorties', 'envies', 'voyages', 'souvenirs'].includes(c) && grp(d)) {
-      $('fErr').textContent = "Il y a des dépenses dans ses comptes. Supprime-les d'abord.";
-      return;
-    }
-    if (c === 'voyages' && D.etapes.some((x) => x.voyage === d.id)) {
-      $('fErr').textContent = "Supprime d'abord les lignes de ce voyage.";
-      return;
-    }
-    if (await ecrire(() => db.doc(col(c) + '/' + d.id).delete())) {
-      $('dlg').close();
-      toast('Supprimé.', () => sauver(col(c), d.id, sans(d)));
-    }
-  };
-
   // ---- Navigation
   const SEG = { envies: 'À faire', restos: 'Lieux' };
   const V = { avenir: 'À venir', envies: 'Envies', restos: 'Lieux', voyages: 'Voyages', souvenirs: 'Souvenirs' };
@@ -8197,36 +8194,6 @@
   $('gr').addEventListener('click', (e) => {
     if (e.target === $('gr')) $('gr').close();
   });
-  // Le bouton « retour » du téléphone ferme la fiche ouverte au lieu de quitter l'app
-  let pousse = false;
-  history.scrollRestoration = 'manual';
-  function ouvertD() {
-    if (pousse) return;
-    pousse = true;
-    history.pushState({ fiche: 1 }, '');
-  }
-  function fermerD() {
-    album = voyOuv = null;
-    if (vue === 'souvenirs') souvenirs();
-    else voyages();
-    scrollTo(0, hautL);
-  }
-  function retourD() {
-    if (pousse) history.back();
-    else fermerD();
-  }
-  function libereD() {
-    if (pousse) {
-      pousse = false;
-      history.back();
-    }
-  }
-  addEventListener('popstate', () => {
-    if (pousse) {
-      pousse = false;
-      fermerD();
-    }
-  });
   document.body.prepend(el('div', { id: 'qui', role: 'group', ariaLabel: 'Avec qui ?' }));
   document.body.dataset.vue = vue;
   const rond = (k) => {
@@ -8756,6 +8723,160 @@
     pretL();
   }
   boutonsQui();
+  // ---- Revenir en arrière. Chaque écran ouvert compte pour un pas : le bouton retour du téléphone les refait un par un, et ne quitte l'app que depuis « À venir ».
+  let pas = history.state?.pas || 0,
+    tait = false,
+    ordreD = 0;
+  history.scrollRestoration = 'manual';
+  {
+    const ouvre = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () {
+      this._o = ++ordreD;
+      ouvre.call(this);
+      setTimeout(veille);
+    };
+  }
+  const ouvertsD = () => [...document.querySelectorAll('dialog[open]')].sort((a, b) => (a._o || 0) - (b._o || 0)),
+    flecheD = (d) => [...d.querySelectorAll('.ret,.gRet')].find((b) => b.getClientRects().length);
+  function profondeur() {
+    let n = (album || voyOuv ? 1 : 0) + (vue !== 'avenir' ? 1 : 0) + (document.body.classList.contains('menuQ') ? 1 : 0);
+    for (const d of ouvertsD())
+      n += d.id === 'bienvenue' ? (flecheD(d) ? 1 : 0) : 1 + (d.id === 'gouts' ? Math.max(0, gPile.length - 1) : flecheD(d) ? 1 : 0);
+    return n;
+  }
+  function recule() {
+    const d = ouvertsD().at(-1);
+    if (d) {
+      const f = flecheD(d);
+      if (f) f.click();
+      else if (d.id !== 'bienvenue') d.close();
+      return;
+    }
+    if (document.body.classList.contains('menuQ')) return fermerMenu();
+    if (album || voyOuv) return fermerD();
+    if (vue !== 'avenir') aller('avenir');
+  }
+  function veille() {
+    if (tait) return;
+    const n = profondeur();
+    if (n > pas) while (pas < n) history.pushState({ pas: ++pas }, '');
+    else if (n < pas) {
+      const k = pas - n;
+      pas = n;
+      tait = true;
+      history.go(-k);
+    }
+  }
+  addEventListener('popstate', () => {
+    if (tait) {
+      tait = false;
+      return veille();
+    }
+    if (/^#([pgic]=|lieu)/.test(location.hash)) return;
+    const n = history.state?.pas || 0;
+    if (n > pas) pas = n;
+    else
+      while (pas > n) {
+        pas--;
+        recule();
+      }
+    setTimeout(veille);
+  });
+  document.addEventListener('click', () => setTimeout(veille), true);
+  // Une fenêtre qui se ferme rend le message du bas à celle d'en dessous
+  const poseT = () => {
+    const z = TOASTZ,
+      d = ouvertsD().at(-1) || document.body;
+    if (z.parentElement !== d) d.append(z);
+  };
+  document.addEventListener(
+    'close',
+    () => {
+      poseT();
+      setTimeout(veille);
+    },
+    true,
+  );
+  // « Retour » d'Android dans une fenêtre à plusieurs pages : on recule d'une page avant de fermer
+  document.addEventListener(
+    'cancel',
+    (e) => {
+      const f = e.target instanceof HTMLDialogElement && flecheD(e.target);
+      if (f) {
+        e.preventDefault();
+        f.click();
+      }
+    },
+    true,
+  );
+  function ouvertD() {
+    setTimeout(veille);
+  }
+  function fermerD() {
+    album = voyOuv = null;
+    if (vue === 'souvenirs') souvenirs();
+    else voyages();
+    scrollTo(0, hautL);
+  }
+  const retourD = () => fermerD(),
+    libereD = () => {};
+  // ---- Supprimer, avec six secondes pour changer d'avis. Un voyage part avec ses lignes, une sortie avec ses comptes.
+  const argentDe = (c, d) => (['sorties', 'envies', 'voyages', 'souvenirs'].includes(c) && grp(d) ? depensesDe(d) : []);
+  async function supprimerX(c, d) {
+    const k = col(c),
+      L = [
+        ...(c === 'voyages' ? D.etapes.filter((x) => x.voyage === d.id).map((x) => ['etapes', x]) : []),
+        ...argentDe(c, d).map((x) => ['depenses', x]),
+      ];
+    // tout disparaît d'un coup à l'écran ; la base suit, dans l'ordre
+    Promise.all([...L.map(([q, x]) => ecrire(() => db.doc(q + '/' + x.id).delete())), ecrire(() => db.doc(k + '/' + d.id).delete())]);
+    let garde = false;
+    toast('Supprimé.', async () => {
+      garde = true;
+      await Promise.all([sauver(k, d.id, sans(d)), ...L.map(([q, x]) => sauver(q, x.id, sans(x)))]);
+    });
+    if (photos(d).length) setTimeout(() => garde || jeter(photos(d), d.minis), 8000);
+    return true;
+  }
+  // Une photo qui n'est plus nulle part quitte aussi le coffre
+  function jeter(P, minis = {}) {
+    const T = JSON.stringify(TOUS);
+    for (const p of P) if (!T.includes(p)) for (const i of [p, minis?.[p]]) if (i) assets?.delete?.(i);
+  }
+  function boutonS(b, c, d, fin) {
+    b.onclick = async (e) => {
+      e.stopPropagation();
+      if (argentDe(c, d).length && !b.dataset.sur) {
+        b.dataset.sur = '1';
+        b.textContent = 'Supprimer aussi ses dépenses ?';
+        return;
+      }
+      b.disabled = true;
+      if (await supprimerX(c, d)) fin?.();
+      b.disabled = false;
+    };
+    return b;
+  }
+  const supB = (c, d, fin) => boutonS(el('button', { type: 'button', className: 'supB', textContent: 'Supprimer' }), c, d, fin);
+  $('fFin').onclick = () => $('dlg').close();
+  $('vSup').onclick = async () => {
+    const x = D.souvenirs.find((q) => q.id === vSouv),
+      p = vPh[vPos()];
+    if (!x || !p) return;
+    const reste = photos(x).filter((q) => q !== p),
+      n = { ...sans(x), photos: reste, minis: { ...x.minis } };
+    delete n.photo;
+    delete n.minis[p];
+    if (n.couv === p) delete n.couv;
+    if (!(await sauver('souvenirs', x.id, n))) return;
+    $('vis').close();
+    let garde = false;
+    toast('Photo supprimée.', () => {
+      garde = true;
+      sauver('souvenirs', x.id, sans(x));
+    });
+    setTimeout(() => garde || jeter([p], x.minis), 8000);
+  };
   function peindreVue() {
     if (aFaire.delete(vue)) ECRANS[vue]();
   }
