@@ -5599,7 +5599,7 @@
       return null;
     const pub = /bibliotheque|mediatheque|paris anim|vie associative/.test(s);
     if (/karaok|\bquiz\b|blind.?test/.test(T)) return ['fete', 'bar', 'Soirée festive', { categorie: ['bar'], ambiance: ['festif'] }];
-    if (/escape game|bowling|\barcade\b/.test(T) || (!pub && /jeux de societe/.test(T)))
+    if (/escape game|bowling|\barcade\b/.test(T) || (!pub && /jeux de societe|(soirees?|apres.midis?|cafes?) jeux/.test(T)))
       return ['jeu', 'autre', 'Jeux', { categorie: ['jeu'] }];
     if (pub) return null;
     if (/\byoga\b|bain sonore|meditation|hammam|sophrolog/.test(T))
@@ -6155,7 +6155,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 6 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 7 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -6169,7 +6169,7 @@
         VR.etat = 'la';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 6, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 7, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -6360,7 +6360,7 @@
         (a, b) => (a.date || '9').localeCompare(b.date || '9') || (b.par || '').length + dec(b) - (a.par || '').length - dec(a),
       );
     return ['scene', 'atelier', 'resto', 'expo', 'jeu', 'bar', 'nature']
-      .map((c) => L.find((x) => x.t.categorie[0] === c && !vus.has(x.d) && vus.add(x.d)))
+      .map((c) => L.find((x) => x.t.categorie[0] === c && (c !== 'atelier' || x.src === 'sel') && !vus.has(x.d) && vus.add(x.d)))
       .filter(Boolean)
       .slice(0, 6)
       .map((x) => ({ x, t: x.src === 'sel' ? 'Recommandé' : 'En ce moment' }));
