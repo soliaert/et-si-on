@@ -6,7 +6,7 @@ const COL=['pourvous','vus','partages','avis','phrases','mots','restos','envies'
 let voyOuv=null,prepOuv=false,pFiltre='tout',sousEnvie='envies',album=null,sFiltre='tout',sCle='',proprio=false,monNom='',autre="L'autre",sample=null,cherche=false,enCours=new Set(),rEtat='envie',rId=null;let db=null,assets=null,moi=null,peut=true,vue='avenir',humeur='sortie',filtre='tout',idee=null,forme=null;
 try{humeur=localStorage.humeur in HUM?localStorage.humeur:humeur}catch{}
 const jour=s=>{const [a,m,j]=String(s||'').split('-').map(Number);return a&&m&&j?new Date(a,m-1,j):null};
-const dit=s=>jour(s)?.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})||'';
+const dit=s=>jour(s)?.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ')||'';
 const auj=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const reste=s=>jour(s)?Math.round((jour(s)-jour(auj()))/864e5):null;
 const neuf=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -287,10 +287,11 @@ const R=(c,y=0,h=150)=>`<rect y="${y}" width="400" height="${h}" fill="${c}"/>`,
 const pin=(x,y,h)=>P(`M${x} ${y-h}l${h*.3} ${h}h${-h*.6}Z`,'#173f3d');
 const PAYS=[
 [/tenerife|canar|volcan|teide/i,R('#f7a99b')+O(300,72,26,'#fff0cf')+P('M60 118Q150 98 188 40Q200 34 212 40Q250 98 350 118Z','#8a3a62')+P('M206 38Q212 40 212 40Q250 98 350 118H230Q226 74 206 38Z','#6a2350')+P('M188 40Q200 34 212 40L220 54 208 50 200 60 190 50 178 56Z','#ffe9e0')+R('#1f7a7e',114,36)],
-[/suisse|alpes|thoune|montreux|\blac\b/i,R('#bfe4ea')+P('M-10 112L70 38 120 84 190 18 262 88 316 46 420 112Z','#4d7fa0')+P('M190 18L262 88 230 112H196Z','#38657f')+P('M190 18L212 40 200 48 190 40 178 50 166 42ZM70 38L88 55 74 60 58 50Z','#fff')+P('M0 112Q80 92 160 108T400 98V120H0Z','#2f6b4f')+R('#1f8a94',114,36)+R('#8fd6d6',126,3)],
+[/suisse|alpes|annecy|thoune|montreux|\blac\b/i,R('#bfe4ea')+P('M-10 112L70 38 120 84 190 18 262 88 316 46 420 112Z','#4d7fa0')+P('M190 18L262 88 230 112H196Z','#38657f')+P('M190 18L212 40 200 48 190 40 178 50 166 42ZM70 38L88 55 74 60 58 50Z','#fff')+P('M0 112Q80 92 160 108T400 98V120H0Z','#2f6b4f')+R('#1f8a94',114,36)+R('#8fd6d6',126,3)],
 [/norv|fjord|island|aurore/i,R('#1b2350')+P('M0 44Q90 4 180 40T400 22V44Q300 66 190 58T0 74Z','#4fd6a8')+P('M0 56Q90 22 180 54T400 40V48Q300 74 190 66T0 80Z','#8df0c8')+P('M0 120V52L56 40 104 86 150 120ZM400 120V34L330 50 286 92 236 120Z','#0f1636')+P('M330 50L400 34V120H352Z','#27315f')+R('#2a4a86',118,32)],
 [/argentin|boliv|patagon|chili|pérou/i,R('#ffb877')+O(86,54,22,'#fff0cf')+P('M90 120L150 74 172 84 196 24 212 58 226 34 246 78 276 62 340 120Z','#8a3a62')+P('M196 24L212 58 206 120H250L246 78 226 34 226 70Z','#6a2350')+P('M196 24L204 42 194 52 186 48Z','#fff')+P('M0 120Q100 100 200 116T400 108V150H0Z','#c9743d')+P('M0 134Q140 118 400 136V150H0Z','#a8562f')],
 [/finland|lapon|ruka/i,R('#ffd27a')+O(210,92,40,'#fff6d6')+P('M0 112Q110 74 220 104T400 88V150H0Z','#4f8a76')+P('M0 130Q160 104 400 126V150H0Z','#2b625a')+pin(48,134,44)+pin(78,138,32)+pin(330,132,50)+pin(362,136,34)+pin(300,136,28)],
+[/barcelon/i,R('#ffc58a')+O(252,46,22,'#fff0cf')+P('M0 122V92H40V80H84V98H116V86H142V122ZM232 122V90H262V78H300V96H340V84H400V122Z','#dd7f8d')+P('M146 122V74Q149 48 153 40Q157 48 160 74V122ZM166 122V58Q170 26 175 16Q180 26 184 58V122ZM190 122V58Q194 26 199 16Q204 26 208 58V122ZM214 122V74Q217 48 221 40Q225 48 228 74V122Z','#8a3a62')+P('M174 8H176V18H174ZM198 8H200V18H198ZM171 11H179V13H171ZM195 11H203V13H195Z','#ffc83a')+P('M140 122V96Q187 66 234 96V122Z','#6a2350')+P('M178 122V108Q187 96 196 108V122Z','#ffc58a')+R('#1f767b',120,30)],
 [/berlin/i,R('#ffc58a')+O(98,62,24,'#fff0cf')+P('M0 122V84H44V98H82V74H128V122ZM250 122V92H292V70H334V88H372V78H400V122Z','#8a3a62')+P('M197 0H203L205 34H195ZM194 62H206L212 122H188Z','#3a1230')+O(200,48,17,'#e8476a')+P('M183 46H217V51H183Z','#3a1230')+R('#6a2350',116,12)+R('#1f767b',128,22)],
 [/techno|essen/i,R('#3a1230')+O(306,46,20,'#ffc83a')+P('M0 116H400V150H0Z','#1e0a19')+P('M40 116V84H120V96H160V116ZM250 116V88H372V116Z','#6a2350')+P('M168 116L196 34H212L240 116H230L204 44 178 116ZM182 82H226V88H182ZM174 104H234V110H174Z','#e8476a')+O(196,36,11,'#e8476a')+O(214,36,11,'#e8476a')+O(196,36,6,'#3a1230')+O(214,36,6,'#3a1230')],
 [/./,R('#f7a99b')+O(286,60,26,'#fff0cf')+P('M0 104Q100 64 200 96T400 78V150H0Z','#dd7f8d')+P('M0 126Q140 90 270 118T400 112V150H0Z','#8a3a62')+R('#1f7a7e',134,16)]];
@@ -398,7 +399,7 @@ const vignette=(p,alt,f)=>el('button',{onclick:f},el('img',{src:IMG(p),alt,loadi
 function souvenirs(){
   const faits=D.restos.filter(x=>x.etat==='fait'),lus=MOTS?D.mots.filter(m=>m.lu):[];
   // On ne redessine que si quelque chose a changé, pour que les photos ne clignotent pas
-  const cle=JSON.stringify([D.souvenirs,D.phrases,faits,lus,album,sFiltre,autre,moi,!!assets,pret.souvenirs]);if(cle===sCle)return;sCle=cle;cartesRecap();
+  const cle=JSON.stringify([D.souvenirs,D.phrases,faits,lus,album,sFiltre,autre,moi,!!assets,pret.souvenirs]);if(cle===sCle)return;sCle=cle;cartesRecap();carteLivre();
   const x=album&&D.souvenirs.find(q=>q.id===album);if(album&&!x&&pret.souvenirs)album=null;
   $('album').hidden=!x;$('sListe').hidden=!!x;if(x)return pageAlbum(x);
   const tot=D.souvenirs.reduce((n,q)=>n+photos(q).length,0);
@@ -477,9 +478,10 @@ function pageCarte(x,z){const ph=x.photos||[],im=el('img',{className:'carteI',al
     const f=new File([blob],nom,{type:'image/png'});let peut=false;try{peut=!!navigator.canShare?.({files:[f]})}catch{}
     part.hidden=!peut;enr.hidden=!telech;enr.className=peut?'':'fort';info.textContent=peut||telech?'':"Appuie longuement sur l'image pour l'enregistrer ou la partager."};
   const garder=async()=>{try{await telech.save({filename:nom,data:blob});info.textContent="Image enregistrée. Tu peux l'envoyer depuis ta galerie."}catch{info.textContent="Pas enregistrée. Appuie longuement sur l'image pour la garder."}};
+  const liv=el('button',{textContent:'En faire un livre',hidden:!livres().some(l=>l.cle===x.p),onclick:()=>ouvrirLivre(x.p)});
   part.onclick=async()=>{try{await navigator.share({files:[new File([blob],nom,{type:'image/png'})]})}catch(e){if(e?.name==='AbortError')return;part.hidden=true;enr.className='fort';info.textContent=telech?"Le partage direct est bloqué ici. Enregistre l'image, puis envoie-la.":"Appuie longuement sur l'image pour la partager."}};
   enr.onclick=garder;mode.onclick=()=>{cartePh=cartePh+1<ph.length?cartePh+1:-1;refaire()};
-  z.replaceChildren(im,info,el('div',{className:'rcB carteB'},part,enr,el('div',{className:'deuxB'},mode,el('button',{textContent:'Revoir',onclick(){rcI=0;pageRecap()}}))));refaire()}
+  z.replaceChildren(im,info,el('div',{className:'rcB carteB'},part,enr,liv,el('div',{className:'deuxB'},mode,el('button',{textContent:'Revoir',onclick(){rcI=0;pageRecap()}}))));refaire()}
 function ouvrirRecap(p){cartePh=-1;rcL=pagesRecap(p);rcI=0;$('recap').showModal();pageRecap()}
 function pageRecap(){const x=rcL[rcI],z=$('rcCorps');cancelAnimationFrame(rcRaf);teinte($('recap'),x.f);
   document.querySelector('#recap .barres').replaceChildren(...rcL.map((_,k)=>el('i',{className:k<=rcI?'on':''})));$('rcPrec').hidden=!rcI;$('rcSuiv').hidden=!!x.fin;
@@ -500,7 +502,7 @@ async function situer(){if(situes||!sample||!db||!pret.souvenirs)return;situes=t
 function pageAlbum(x){const p=photos(x),a=D.phrases.filter(f=>f.souv===x.id),mienne=a.find(f=>f.qui===moi),l=[...D.souvenirs].sort((a,b)=>(a.date||'')<(b.date||'')?-1:1),k=l.findIndex(q=>q.id===x.id),va=(q,t)=>q?[el('button',{textContent:t+q.titre,onclick(){album=q.id;souvenirs();scrollTo(0,0)}})]:[];
   $('album').replaceChildren(el('div',{className:'rang entre'},el('button',{textContent:'Retour',onclick(){album=null;souvenirs();scrollTo(0,0)}}),el('button',{textContent:'Modifier',onclick:()=>ouvrir('souvenirs',x)})),
     ...(p.length?[]:[dessinSouv(x)]),el('h2',{textContent:x.titre}),el('p',{className:'doux',textContent:[periode(x),x.lieu].filter(Boolean).join(' · ')}),...(x.mot?[el('p',{textContent:x.mot,style:'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere'})]:[]),...(x.infos?[el('p',{className:'doux',textContent:x.infos,style:'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere'})]:[]),...(https(x.lien)?[el('div',{className:'rang',style:'margin-top:14px'},el('a',{className:'lien',style:'background:var(--carte)',textContent:'Voir la page',href:x.lien,target:'_blank',rel:'noopener'}))]:[]),
-    el('h3',{textContent:p.length?nb(p.length,'photo'):'Photos'}),el('div',{className:'grille'},...p.map((f,k)=>vignette(mini(x,f),`${x.titre}, photo ${k+1}`,()=>voir(p,k,x.id))),...(assets?[el('button',{className:'plus',id:'aPlus',textContent:'Ajouter des photos',onclick:()=>$('aPhotos').click()})]:[])),
+    el('h3',{textContent:p.length?nb(p.length,'photo'):'Photos'}),el('div',{className:'grille'},...p.map((f,k)=>vignette(mini(x,f),`${x.titre}, photo ${k+1}`,()=>voir(p,k,x.id))),...(assets?[el('button',{className:'plus',id:'aPlus',textContent:'Ajouter des photos',onclick:()=>$('aPhotos').click()})]:[])),...(livres().some(l=>l.cle===x.id)?[el('button',{className:'fort',style:'margin-top:16px;width:100%;min-height:50px;border-radius:16px',textContent:'En faire un livre',onclick:()=>ouvrirLivre(x.id)})]:[]),
     el('div',{className:'feuille rose'},el('h3',{textContent:"Ce qu'on en garde"}),...a.filter(f=>f.qui!==moi).map(f=>el('div',{className:'phrase'},el('b',{textContent:autre}),f.texte)),
     ...(mienne?[el('button',{className:'phrase',onclick:()=>ouvrir('phrases',mienne)},el('b',{textContent:'Toi'}),mienne.texte)]:moi?[el('button',{textContent:'Écrire ce que tu en gardes',onclick:()=>ouvrir('phrases',{souv:x.id})})]:[]),
     el('div',{className:'rang entre',style:'margin-top:30px'},...va(l[k-1],'Avant : '),...va(l[k+1],'Après : '))))}
@@ -571,6 +573,110 @@ $('autre').onclick=tirer;
 let prevu=0;
 function tout(){if(prevu)return;prevu=setTimeout(()=>{prevu=0;dessiner()},30)}
 const ECRANS={avenir(){avenir();mots();neuves()},envies(){dessinerIdee();pourVous();envies()},restos,partage,voyages,souvenirs},aFaire=new Set(Object.keys(ECRANS));
+// ---- Le livre : une maquette A5 (148 × 210 mm) composée toute seule à partir des souvenirs. Toutes les mesures sont en millimètres (--u).
+const LV={cle:null,pages:[],retir:{},chang:{},couvs:{},total:0},MESURES=new Map();
+try{const m=JSON.parse(localStorage.getItem('et-si-on-livre')||'null');if(m){LV.retir=m.r||{};LV.chang=m.c||{};LV.couvs=m.v||{}}}catch{}
+const garderLV=()=>{try{localStorage.setItem('et-si-on-livre',JSON.stringify({r:LV.retir,c:LV.chang,v:LV.couvs}))}catch{}};
+const CX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',CH=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+document.body.append(Object.assign(el('dialog',{id:'livre',ariaLabel:'Votre livre'}),{innerHTML:`<div class="lvT"><div class="lvC" role="group" aria-label="Choisir le livre"></div><button class="croix" id="lvFin" aria-label="Fermer">${CX}</button></div>
+<div class="lvZ"><button id="lvP" class="lvF" aria-label="Page précédente">${CH('M15 5l-7 7 7 7')}</button><div id="lvB" tabindex="0" role="group" aria-label="Pages du livre"></div><button id="lvS" class="lvF" aria-label="Page suivante">${CH('M9 5l7 7-7 7')}</button></div>
+<p id="lvN" role="status"></p><div class="lvR" role="group" aria-label="Aller à"></div><p id="lvI"></p><div class="lvA"><button class="fort" id="lvPdf">Enregistrer en PDF</button><button id="lvCouv">Autre couverture</button><button id="lvCom">Commander</button></div>`}),
+Object.assign(el('dialog',{id:'lvPh',className:'rose bas',ariaLabel:'Changer la photo'}),{innerHTML:`<div class="prise" aria-hidden="true"></div><button class="croix" aria-label="Fermer">${CX}</button><h2>Changer la photo</h2><p class="doux" style="margin-top:6px"></p><div class="grille" style="margin-top:16px"></div><div class="acts"><button id="lvOte">Retirer du livre</button></div>`}));
+
+// Le tri des photos se fait sur l'appareil : netteté, lumière, et une empreinte pour repérer les doublons
+function mesurer(s,id){if(!MESURES.has(id))MESURES.set(id,(async()=>{const r={ratio:1.5,net:1,lum:128,emp:null};try{const i=new Image();i.crossOrigin='anonymous';i.src=IMG(mini(s,id));await i.decode();r.ratio=i.naturalWidth/i.naturalHeight;
+    const lire=(w,h)=>{const c=el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});c.drawImage(i,0,0,w,h);const d=c.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let k=0;k<g.length;k++)g[k]=d[k*4]*.3+d[k*4+1]*.59+d[k*4+2]*.11;return g};
+    const w=160,h=Math.max(8,Math.round(160/r.ratio)),g=lire(w,h);let a=0,b=0,n=0,l=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const k=y*w+x,v=4*g[k]-g[k-1]-g[k+1]-g[k-w]-g[k+w];a+=v;b+=v*v;l+=g[k];n++}r.net=b/n-(a/n)**2;r.lum=l/n;
+    const e=lire(9,8);r.emp=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)r.emp.push(e[y*9+x]>e[y*9+x+1])}catch{}return r})());return MESURES.get(id)}
+async function meilleures(s,max){const hors=new Set(LV.retir[LV.cle]||[]),cv=couv(s);let l=[];for(const id of photos(s))if(!hors.has(id))l.push({id,s,jour:s.quand?.[id]||'',...await mesurer(s,id)});
+  const med=[...l].sort((a,b)=>a.net-b.net)[l.length>>1]?.net||1,note=p=>(p.id===cv?1e3:0)+Math.log(p.net+1)-(p.lum<12||p.lum>243?4:0);
+  if(l.length>3)l=l.filter(p=>p.id===cv||p.net>med*.06);
+  l=l.filter((p,i)=>!l.some((q,j)=>j!==i&&p.emp&&q.emp&&p.emp.filter((v,k)=>v!==q.emp[k]).length<11&&(note(q)>note(p)||note(q)===note(p)&&j<i)));
+  // Trop de photos : on garde la meilleure de chaque tranche, pour raconter tout le moment et pas seulement son début
+  if(l.length>max){const g=[];for(let k=0;k<max;k++){const t=l.slice(Math.round(k*l.length/max),Math.round((k+1)*l.length/max));g.push(t.sort((a,b)=>note(b)-note(a))[0])}l=g}
+  const ch=LV.chang[LV.cle]||{};return Promise.all(l.map(async p=>ch[p.id]&&photos(s).includes(ch[p.id])?{...p,id:ch[p.id],dorig:p.id,...await mesurer(s,ch[p.id])}:p))}
+// Une photo en hauteur prend la page. Deux photos en largeur l'une sur l'autre remplissent exactement un A5.
+function enPages(l,cible){const u=l.map(p=>[p]),large=p=>p.ratio>1.1;for(let i=u.length-1;i>0&&u.length>cible;i--){if(!u[i]||u[i].length>1||!large(u[i][0]))continue;let j=i-1;while(j>=0&&(u[j].length>1||!large(u[j][0])))j--;if(j<0)continue;u[j].push(u[i][0]);u.splice(i,1)}
+  let n=0;return u.map(g=>({k:g.length>1?'duo':large(g[0])?'seule':'pleine',ph:g,v:g.length>1||!large(g[0])?0:n++%2}))}
+
+const livres=()=>[...new Set(D.souvenirs.filter(q=>jour(q.date)&&reste(q.date)<=0).map(q=>q.date.slice(0,4)))].sort().reverse().filter(a=>bilan(a).S.length>2).map(a=>({cle:a,nom:a})).concat(D.souvenirs.filter(q=>dure(q)>1&&photos(q).length>9).sort((a,b)=>a.date<b.date?1:-1).map(q=>({cle:q.id,nom:q.titre,s:q})));
+const vueS=s=>{const v=dessinSouv(s);return v.innerHTML},km1=s=>{const d=ailleurs(s);return d?Math.round(2*Math.max(...d.map(kmParis))/10)*10:0};
+async function composer(cle){const L=livres().find(x=>x.cle===cle);if(!L)return null;const P=[],an=!L.s,ajout=(...p)=>P.push(...p),gauche=q=>{if(P.length%2===0)ajout(q)};let dispo=0;
+  const faitDe=s=>[km1(s)&&km1(s).toLocaleString('fr-FR')+' km aller-retour',nb(dure(s),'jour')].filter(Boolean).join(', ');
+  if(an){const {S,R}=bilan(cle),V=S.filter(q=>dure(q)>1&&ailleurs(q)),O=S.filter(q=>!V.includes(q)),fin=pagesRecap(cle).at(-1);dispo=S.reduce((n,q)=>n+photos(q).length,0);
+    ajout({k:'titre',t:cle,s:'Notre année à deux',ch:'Début'},{k:'chiffres',t:"L'année en chiffres",som:fin.som},{k:'sommaire'});
+    for(const s of V){const l=await meilleures(s,5);gauche({k:'couleur',f:'mer',d:vueS(s)});ajout({k:'ouverture',f:'mer',e:'Voyage',s,t:s.titre,a:periode(s),b:faitDe(s),m:s.mot,d:vueS(s),ch:s.titre,gr:'Nos voyages'},...enPages(l,3))}
+    let i=0;
+    for(const s of O){const l=await meilleures(s,3),t=l.findIndex(p=>p.ratio>1.1),tete=t>=0?l.splice(t,1)[0]:null;gauche({k:'couleur',f:'prune',d:vueS(s)});ajout({k:'moment',s,t:s.titre,a:[periode(s),s.lieu].filter(Boolean).join(', '),m:s.mot,b:s.infos,ph:tete?[tete]:[],d:vueS(s),ch:i++?'':'Sorties',gr:'Nos sorties'},...(l.length?enPages(l,1):[{k:'couleur',f:['prune','rose','jaune'][i%3],d:vueS(s)}]))}
+    if(R.length){gauche({k:'coller'});ajout({k:'ouverture',f:'jaune',e:cle,t:'Nos adresses',a:nb(R.length,'lieu').replace('lieus','lieux')+' à deux',d:SCENES.table,ch:'Adresses',gr:'Et aussi'});for(let k=0;k<R.length;k+=5)ajout({k:'adresses',l:R.slice(k,k+5)})}
+    const F=D.phrases.filter(f=>S.some(s=>s.id===f.souv));if(F.length)ajout({k:'phrases',l:F.slice(0,3),t:"Ce qu'on en garde",ch:"Ce qu'on en garde",gr:'Et aussi'});
+    const env=D.envies.filter(e=>e.titre&&(!jour(e.date)||reste(e.date)>=0)).sort((a,b)=>coeurs(b.id).size-coeurs(a.id).size).slice(0,5),voy=D.voyages.filter(v=>!v.fini);if(env.length||voy.length)ajout({k:'suite',env,voy,ch:'La suite',t:'La suite',gr:'Et aussi'})
+  }else{const s=L.s,l=await meilleures(s,40),R=bilan(s.date.slice(0,4)).R.filter(r=>r.date>=s.date&&r.date<=s.fin),J=[...new Set(l.map(p=>p.jour).filter(Boolean))].sort();dispo=photos(s).length;
+    ajout({k:'titre',t:s.titre,s:periode(s),ch:'Début'},{k:'chiffres',t:'Le voyage en chiffres',som:[[dure(s),'jours'],...(km1(s)?[[km1(s).toLocaleString('fr-FR'),'km aller-retour']]:[]),[dispo,'photos'],...(R.length?[[R.length,'adresses']]:[])]},{k:'ouverture',f:'mer',e:'Voyage',t:s.titre,a:periode(s),b:faitDe(s),d:vueS(s)});
+    if(J.length)J.forEach((j,i)=>{const q=l.filter(p=>p.jour===j);ajout({k:'jour',n:i+1,a:maj(jour(j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})),f:['prune','jaune','mer','rose'][i%4],ch:'Jour '+(i+1)},...enPages(q,l.length>30?Math.ceil(q.length/2):q.length))});
+    const reste1=l.filter(p=>!p.jour);if(reste1.length)ajout(...enPages(reste1,l.length>24?Math.ceil(reste1.length/2):reste1.length));
+    if(s.mot)ajout({k:'mot',m:s.mot});for(let k=0;k<R.length;k+=5)ajout({k:'adresses',l:R.slice(k,k+5)});const F=D.phrases.filter(f=>f.souv===s.id);if(F.length)ajout({k:'phrases',l:F.slice(0,3),t:"Ce qu'on en garde",ch:"Ce qu'on en garde"})}
+  // Un livre a un nombre pair de pages, et au moins 24 : celles qui restent sont à remplir à la main
+  let libre=0;while(P.length<23||P.length%2===0)ajout({k:'coller',v:libre++%2,ch:libre===1?'À vous':'',t:'À remplir ensemble',gr:'Et aussi'});ajout({k:'fin'});
+  P.forEach((p,i)=>p.n0=i+1);const cv=LV.couvs[cle],ph=L.s?photos(L.s).slice(0,12):bilan(cle).S.filter(q=>photos(q).length).map(couv),scv=L.s||bilan(cle).S.find(q=>photos(q).includes(cv));
+  const pho=new Set(P.flatMap(p=>(p.ph||[]).map(q=>q.id)));LV.choisies=pho.size;LV.dispo=dispo;LV.couvPh=ph;
+  const c={k:'couv',t:L.nom,s:an?'Notre année à deux':periode(L.s),f:an?'prune':'mer',img:ph.includes(cv)?cv:null,scv,d:an?PAYS[0][1]:vueS(L.s),ch:'Couverture'};return [c,...P,{k:'dos',f:c.f}]}
+
+// Le dessin de chaque page
+const T=(c,t,b='p')=>el(b,{className:c,textContent:t}),dess=d=>{const v=el('div',{className:'ill'});v.innerHTML='<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+d.replace(/#1f7a7e|#1f8a94/g,'#1f767b').replace(/cx="(300|286)"/,'cx="256"').replace('cy="72"','cy="42"')+'</svg>';return v},
+  // Un titre long rétrécit pour que son plus long mot tienne sur la ligne
+  gros=(t,max=30)=>{const m=Math.max(...t.split(/[\s-]+/).map(x=>x.length)),e=T('t1',t,'h2');e.style.fontSize=`calc(${Math.min(max,112/(m*.6),t.length>26?17:t.length>16?21:max).toFixed(1)}*var(--u))`;return e};
+const pho=(p,c)=>el('button',{className:'ph '+c,ariaLabel:'Changer cette photo de '+p.s.titre,onclick:()=>changer(p)},el('img',{src:IMG(p.id),alt:'',loading:'lazy',decoding:'async',crossOrigin:'anonymous'}));
+function page(p,P){const x=el('div',{className:'pg k-'+p.k+(p.v?' v1':'')});if(p.f){teinte(x,p.f);x.classList.add('co')}
+  const F={couv:()=>[p.img?el('div',{className:'ill'},el('img',{src:IMG(p.img),alt:'',crossOrigin:'anonymous'})):dess(p.d),el('div',{className:'tx'},gros(p.t),T('t3',p.s)),T('sig',NOMS.join(' et '))],
+    titre:()=>[gros(p.t),T('t3',p.s),T('sig',NOMS.join(' et '))],
+    chiffres:()=>[T('t2',p.t,'h3'),el('div',{className:'chi'},...p.som.slice(0,8).map(([n,t])=>el('div',{},T('gn',typeof n==='number'?n.toLocaleString('fr-FR'):n),T('',t))))],
+    sommaire:()=>{let g='';const vus=new Set();return [T('t2','Sommaire','h3'),el('div',{className:'som'},...P.filter(q=>q.gr&&q.t&&!vus.has(q.t)&&vus.add(q.t)).flatMap(q=>{const h=q.gr!==g?[T('sg',q.gr)]:[];g=q.gr;return [...h,el('p',{className:'sl'},el('span',{textContent:q.t}),el('b',{textContent:q.n0}))]}))]},
+    ouverture:()=>[dess(p.d),el('div',{className:'tx'},T('et',p.e),T('t2 gd',p.t,'h3'),T('fo',p.a),...(p.b?[T('',p.b)]:[]),...(p.m?[T('mo',p.m)]:[]))],
+    moment:()=>[p.ph.length?pho(p.ph[0],'haut'):dess(p.d),el('div',{className:'tx'},T('et','Sortie'),T('t2',p.t,'h3'),T('fo',p.a),...(p.m?[T('mo',p.m)]:p.b?[T('',p.b)]:[]))],
+    couleur:()=>[dess(p.d)],pleine:()=>[pho(p.ph[0],'tout')],duo:()=>p.ph.map((q,i)=>pho(q,i?'bas':'haut')),seule:()=>[pho(p.ph[0],p.v?'cadre':'grand'),el('p',{className:'leg'},el('b',{textContent:p.ph[0].s.titre}),p.ph[0].jour?maj(jour(p.ph[0].jour).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})):periode(p.ph[0].s))],
+    jour:()=>[T('nj',p.n),el('div',{className:'tx'},T('t2','Jour '+p.n,'h3'),T('fo',p.a))],
+    adresses:()=>p.l.map(r=>el('div',{className:'ad'},T('t4',r.nom,'h4'),T('do',[r.cuisine,dit(r.date)].filter(Boolean).join(', ')),...(r.lieu?[T('do',r.lieu)]:[]),...(r.mot?[T('mo',r.mot)]:[]))),
+    phrases:()=>[T('et',"Ce qu'on en garde"),...p.l.map(f=>el('div',{className:'ci'},T('cit',f.texte),T('do',(f.qui===moi?(proprio?NOMS[0]:NOMS[1]):autre)+', '+(D.souvenirs.find(s=>s.id===f.souv)?.titre||''))))],
+    mot:()=>[T('cit',p.m)],suite:()=>[T('t1 pt','Et si on…','h3'),...p.env.map(e=>T('li',e.titre.replace(/ ?\?+$/,'')+' ?')),...(p.voy.length?[T('et','Et un jour, partir'),T('li',p.voy.map(v=>v.nom).join(', '))]:[])],
+    coller:()=>p.v?[T('do','Quelques lignes à écrire ensemble'),...Array.from({length:14},()=>el('i',{className:'lg'}))]:[el('div',{className:'cad'},T('do','Un billet, une photo, un ticket de caisse : cette place est à vous.'))],
+    fin:()=>[el('div',{className:'tx'},T('t4','Et si on…','h4'),T('do',`Le livre de ${NOMS.join(' et ')}, composé à partir de leurs souvenirs.`))],dos:()=>[T('t4','Et si on…','h4')]};
+  x.append(...F[p.k]());if(p.n0&&!['pleine','duo','titre','fin','couleur'].includes(p.k))x.append(T('fol '+(p.n0%2?'dr':'ga'),p.n0));return x}
+
+const B=()=>$('lvB'),feuilles=()=>[...B().querySelectorAll('.pg')],large=()=>innerWidth>=820,TAILLE=()=>{const w=innerWidth,h=innerHeight,u=large()?Math.min((w-150)/296,(h-278)/210):Math.min((w-72)/148,(h-372)/210);$('livre').style.setProperty('--u',Math.max(1.1,u)+'px')};
+function ou(){const b=B(),m=b.getBoundingClientRect(),c=m.left+m.width/2,l=feuilles();let k=0,d=1e9;l.forEach((e,i)=>{const r=e.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-c);if(q<d-2){d=q;k=i}});return k}
+function etatLV(){const k=ou(),n=LV.pages.length-2,p=LV.pages[k];if(!p)return;const pl=large()&&k>1&&k<=n&&LV.pages[k+1]?.n0?`Pages ${k-k%2} et ${k-k%2+1} sur ${n}`:null;
+  $('lvN').textContent=!k?'Couverture':p.k==='dos'?'Dos du livre':pl||`Page ${k} sur ${n}`;let c=0;LV.pages.forEach((q,i)=>{if(q.ch&&i<=(large()?k+1:k))c=i});for(const b of document.querySelectorAll('.lvR button')){const on=+b.dataset.p===c;if(on&&b.ariaPressed!=='true')b.parentNode.scrollTo({left:b.offsetLeft-60,behavior:'smooth'});b.setAttribute('aria-pressed',on)}
+  $('lvP').disabled=!k;$('lvS').disabled=p.k==='dos'}
+function allerP(k,doux=true){const e=feuilles()[k];if(!e)return;const z=large()?e.closest('.pl'):e,b=B(),r=z.getBoundingClientRect(),m=b.getBoundingClientRect();b.scrollBy({left:r.left+r.width/2-m.left-m.width/2,behavior:doux&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})}
+async function montrerLivre(cle,garde){const k=garde?ou():0;LV.cle=cle;TAILLE();const P=await composer(cle);if(!P||LV.cle!==cle)return;LV.pages=P;const e=P.map(p=>page(p,P));
+  // Planches : la couverture seule, la page 1 à droite, puis deux par deux, comme un vrai livre
+  const pl=[[e[0]],[el('div',{className:'vide'}),e[1]]];for(let i=2;i<e.length-1;i+=2)pl.push([e[i],e[i+1]].filter((_,j)=>i+j<e.length-1));if(pl.at(-1).length<2)pl.at(-1).push(el('div',{className:'vide'}));pl.push([e.at(-1)]);
+  B().replaceChildren(...pl.map(q=>el('div',{className:'pl'},...q)));
+  document.querySelector('.lvC').replaceChildren(...livres().map(l=>{const b=el('button',{textContent:l.nom,onclick:()=>montrerLivre(l.cle)});b.setAttribute('aria-pressed',l.cle===cle);return b}));
+  document.querySelector('.lvR').replaceChildren(...P.flatMap((p,i)=>{if(!p.ch)return [];const b=el('button',{textContent:p.ch,onclick:()=>allerP(i)});b.dataset.p=i;return [b]}));
+  $('lvI').textContent=`A5, ${P.length-2} pages. ${LV.choisies} photos choisies sur ${LV.dispo}. Touche une photo pour la changer.`;requestAnimationFrame(()=>{allerP(k,false);etatLV()})}
+function ouvrirLivre(cle){$('recap').close();if(!$('livre').open)$('livre').showModal();B().replaceChildren();$('lvN').textContent='Choix des photos…';montrerLivre(cle||livres()[0]?.cle)}
+let tLV=0;B().addEventListener('scroll',()=>{cancelAnimationFrame(tLV);tLV=requestAnimationFrame(etatLV)},{passive:true});
+const pasLV=n=>{const k=ou();allerP(Math.max(0,Math.min(LV.pages.length-1,large()?(n>0?(k?k-k%2+2:1):(k<2?0:k-k%2-1)):k+n)))};
+$('lvP').onclick=()=>pasLV(-1);$('lvS').onclick=()=>pasLV(1);$('lvFin').onclick=()=>$('livre').close();$('livre').addEventListener('keydown',e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();pasLV(n)}});
+addEventListener('resize',()=>{if($('livre').open){const k=ou();TAILLE();allerP(k,false);etatLV()}});
+$('lvCouv').onclick=()=>{const l=[null,...LV.couvPh],k=l.indexOf(LV.couvs[LV.cle]??null);LV.couvs[LV.cle]=l[(k+1)%l.length];garderLV();montrerLivre(LV.cle).then(()=>allerP(0,false))};
+$('lvCom').onclick=()=>fiche('Bientôt','Votre livre, en vrai',["Un vrai livre A5, imprimé et livré chez vous. La commande n'est pas encore ouverte.","Rien n'est vendu dans cette démo. En attendant, tu peux garder le livre en PDF."],[el('button',{className:'fort',textContent:"D'accord",onclick:()=>$('fiche').close()})]);
+// Changer ou retirer une photo
+function changer(p){const z=$('lvPh'),dans=new Set(LV.pages.flatMap(q=>(q.ph||[]).map(r=>r.id))),src=p.dorig||p.id,l=photos(p.s).filter(i=>!dans.has(i)),refaire=()=>{garderLV();z.close();montrerLivre(LV.cle,true)};
+  z.querySelector('p').textContent=l.length?'Les autres photos de « '+p.s.titre+' ».':'Toutes les photos de « '+p.s.titre+' » sont déjà dans le livre.';
+  z.querySelector('.grille').replaceChildren(...l.map((i,k)=>vignette(mini(p.s,i),'Choisir la photo '+(k+1),()=>{(LV.chang[LV.cle]??={})[src]=i;refaire()})));
+  $('lvOte').onclick=()=>{(LV.retir[LV.cle]??=[]).push(src);refaire();toast('Photo retirée du livre. Elle reste dans vos souvenirs.',()=>{LV.retir[LV.cle]=LV.retir[LV.cle].filter(i=>i!==src);garderLV();montrerLivre(LV.cle,true)})};z.showModal()}
+$('lvPh').querySelector('.croix').onclick=()=>$('lvPh').close();
+// Le PDF : les pages dans l'ordre, au vrai format, par l'impression du navigateur
+$('lvPdf').onclick=async()=>{const b=$('lvPdf');b.disabled=true;b.textContent='Préparation…';document.getElementById('impression')?.remove();const z=el('div',{id:'impression'},...LV.pages.map(p=>page(p,LV.pages)));z.querySelectorAll('img').forEach(i=>i.loading='eager');
+  const st=el('style',{textContent:'@page{size:560px 793px;margin:0}'});document.head.append(st);document.body.append(z);await Promise.all([...z.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+  const titre=document.title;document.title='Et si on - '+(livres().find(l=>l.cle===LV.cle)?.nom||'livre');b.disabled=false;b.textContent='Enregistrer en PDF';
+  addEventListener('afterprint',()=>{document.title=titre;st.remove();z.remove()},{once:true});window.print()};
+// Les entrées : une carte dans Souvenirs, un bouton à la fin du récap et dans la page d'un voyage
+function carteLivre(){const l=livres(),z=$('lvCarte');z.hidden=!l.length;if(!l.length||z.dataset.c===l[0].cle)return;z.dataset.c=l[0].cle;const d=el('span',{className:'lvMini'},dess(PAYS[0][1]),el('b',{textContent:l[0].nom}));z.replaceChildren(d,el('span',{},el('strong',{textContent:l[0].cle.length===4?`Votre livre ${l[0].nom}`:'Votre livre'}),'Vos plus belles photos, déjà mises en page.'))}
+$('recaps').after(el('button',{id:'lvCarte',hidden:true,onclick:()=>ouvrirLivre()}));
 function peindreVue(){if(aFaire.delete(vue))ECRANS[vue]()}
 function dessiner(){for(const k in ECRANS)aFaire.add(k);if($('billet').open)billets();peindreVue()}
 function start(s={}){aller(s.vue);album=s.album||null;voyOuv=s.voyOuv||null;dessiner();if(s.c)ouvrir(s.c,s.d,s.valeurs)}

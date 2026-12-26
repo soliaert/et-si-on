@@ -9,6 +9,9 @@ Une petite app pour choisir quoi faire à deux : des envies, des lieux, des voya
 - les trois idées de la semaine, cherchées sur le web
 - le partage entre deux téléphones
 
+## Le livre photo
+Dans Souvenirs, l'app compose un livre A5 (148 × 210 mm) à partir des souvenirs : une année, ou un voyage. Le tri des photos se fait sur l'appareil. On peut l'enregistrer en PDF ; la commande imprimée n'est pas ouverte.
+
 ## Les photos
 Celles de Léo et Jade viennent d'[Unsplash](https://unsplash.com/license), libres d'utilisation. Celles que tu ajoutes restent dans ton navigateur.
 
