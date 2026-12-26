@@ -3309,6 +3309,8 @@
     for (let i = 2; i < e.length - 1; i += 2) pl.push([e[i], e[i + 1]].filter((_, j) => i + j < e.length - 1));
     if (pl.at(-1).length < 2) pl.at(-1).push(el('div', { className: 'vide' }));
     pl.push([e.at(-1)]);
+    // L'aimantation est coupée le temps de se placer, sinon le navigateur saute à la page suivante
+    B().style.scrollSnapType = 'none';
     B().replaceChildren(...pl.map((q) => el('div', { className: 'pl' }, ...q)));
     document.querySelector('.lvC').replaceChildren(
       ...livres().map((l) => {
@@ -3329,6 +3331,10 @@
     requestAnimationFrame(() => {
       allerP(k, false);
       etatLV();
+      requestAnimationFrame(() => {
+        B().style.scrollSnapType = '';
+        etatLV();
+      });
     });
   }
   function ouvrirLivre(cle) {
