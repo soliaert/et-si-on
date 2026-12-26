@@ -961,10 +961,17 @@
     O = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
 
   const SCENES = Object.fromEntries(
-    'atelier club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise'
+    'atelier club scene expo nature detente table pizza ramen burger tajine bar cafe ville fete jeu ile montagne lac glace phare tram cite valise gourmet bistrot sushi partage brunch vin cuisiner bougies parfum peindre couture fleurs karaoke petanque pingpong arcade flechettes bateau balade hammam magie photomaton jazz opera concert plateau creer enigme danse platine guinguette'
       .split(' ')
       .map((n) => [n, `<image href="img/${n}.svg" width="400" height="300"/>`]),
   );
+  // Ce qui revient souvent a trois versions : d'autres gens, une autre lumière. Chaque adresse garde la sienne.
+  const VARIE = new Set('table pizza tajine bar cafe danse gourmet bistrot sushi partage brunch vin plateau creer'.split(' ')),
+    desG = (d, id) => {
+      const n = VARIE.has(d) ? [...String(id || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 3 : 0;
+      return n ? d + '-' + (n + 1) : d;
+    },
+    sceneV = (d, id) => (SCENES[d] || '').replace(d + '.svg', desG(d, id) + '.svg');
   // Le même objet en petit, avec un trait plus épais : pour les listes
   const icone = (n) => {
     const v = el('div');
@@ -995,15 +1002,40 @@
   // ---- Pour vous : trois idées par semaine, trouvées sur le web d'après vos goûts
   // Dessin d'un souvenir sans photo, choisi d'après son titre et ses infos
   const GENRES = [
+    ['karaoke', /karaok/],
+    ['petanque', /petanque/],
+    ['pingpong', /ping.?pong/],
+    ['arcade', /arcade|jeux? video|video games?/],
+    ['flechettes', /flechette|\bdarts\b/],
+    ['bateau', /bateau|\bboat\b|peniche/],
+    ['hammam', /hammam/],
+    ['magie', /\bmagie\b|magicien|\bmagic\b/],
+    ['photomaton', /photomaton|photo booth/],
+    ['jazz', /\bjazz\b/],
+    ['opera', /opera|ballet/],
+    ['parfum', /parfum|perfume/],
+    ['bougies', /bougie|candle/],
+    ['couture', /couture|broder|tufting|sewing/],
+    ['peindre', /\bpeindre\b|\bpeinture\b|painting/],
+    ['fleurs', /\bfleurs?\b|bouquet/],
+    ['cuisiner', /cours de cuisine|cooking class/],
+    ['vin', /degustation|wine tasting|bar a vins?/],
+    ['brunch', /brunch/],
+    ['sushi', /sushi/],
+    ['plateau', /jeux? de societe|soirees? jeux/],
+    ['enigme', /escape/],
+    ['concert', /concert|guitare/],
+    ['balade', /\bbalade\b|se promen|\bpromenade\b/],
     ['atelier', /ceramique|pottery|poterie|\bcours de\b|\bclass\b/],
-    ['jeu', /bowling|petanque|soiree jeux|escape|billard|board game/],
+    ['jeu', /bowling|billard/],
+    ['plateau', /board game/],
     ['fete', /anniversaire|birthday|\bans de\b|gateau/],
-    ['scene', /karaok|marionnet|puppet|jazz|musique|\bmusic/],
+    ['scene', /marionnet|puppet|musique|\bmusic/],
     ['jeu', /games night/],
     ['table', /cuisin|gratin|recette|recipe|cooked|cook a/],
     ['nature', /rafting|riviere/],
     ['table', /noel|reveillon|famille/],
-    ['club', /techno|\bclub|rave|\bdj|clubbing|house|berghain|spectrum/],
+    ['club', /techno|\bclub|rave|\bdj|clubbing|house/],
     ['scene', /opera|theatre|play|show|concert|spectacle|ballet|cabaret|cirque|tango|festival|piece/],
     ['expo', /expo|exhibition|museum|pottery|gallery|musee|louvre|galerie|atelier des lumieres|peinture|\bart\b|poterie/],
     ['detente', /\bspa\b|hammam|piscine|massage|thermes|sauna|yoga/],
@@ -1024,7 +1056,7 @@
     const v = el('div');
     v.innerHTML =
       '<svg class="vue" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      (k ? SCENES[k] : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
+      (k ? sceneV(k, x.id) : pays ? pays[1] : /paris/.test(simple([x.titre, x.lieu].join(' '))) ? SCENES.ville : PAYS.at(-1)[1]) +
       '</svg>';
     return v.firstChild;
   }
@@ -1045,16 +1077,26 @@
     if (t !== 'resto') return TYPE[t][1];
     const c = simple([x.cuisine, x.nom].join(' '));
     return /ramen|japon|sushi|nouille|noodle|coree|korean|chinois|chinese|vietnam|thai/.test(c)
-      ? 'ramen'
+      ? /ramen|soba|udon|nouille|noodle|pho|coree|korean|chinois|chinese|vietnam|thai/.test(c)
+        ? 'ramen'
+        : 'sushi'
       : /pizz/.test(c)
         ? 'pizza'
         : /burger|americain|american|smash/.test(c)
           ? 'burger'
           : /persan|persian|maroc|moroc|liban|leban|orient|tajine|tagine|couscous|indien|indian|turc/.test(c)
             ? 'tajine'
-            : /brunch|crepe|patisserie|brioche/.test(c)
-              ? 'cafe'
-              : 'table';
+            : /brunch|crepe|pancake/.test(c)
+              ? 'brunch'
+              : /patisserie|brioche/.test(c)
+                ? 'cafe'
+                : /bistro|brasserie|francais|french|steak/.test(c)
+                  ? 'bistrot'
+                  : /tapas|partager|sharing|mezze|epicerie|charcuterie/.test(c)
+                    ? 'partage'
+                    : /gastro|etoile|michelin|potager/.test(c)
+                      ? 'gourmet'
+                      : 'table';
   };
   const vignL = (x) => {
     if (photos(x).length) return el('img', { className: 'vue', src: IMG(mini(x, couv(x))), alt: '' });
@@ -3766,7 +3808,7 @@
         : x.t === 'v'
           ? (PAYS.find(([q]) => q.test(simple(x.nom)) || q.test(x.nom)) || PAYS.at(-1))[1]
           : x.t === 'r'
-            ? SCENES[sceneL(x.o)]
+            ? sceneV(sceneL(x.o), x.o.id)
             : SCENES[genreDe([x.nom, x.o.detail].join(' ')) || 'ville'];
     const src = d ? /href="([^"]+)"/.exec(d)[1] : 'img/banc.svg';
     if (z.dataset.s === src) return;
@@ -5591,7 +5633,8 @@
     )
       return null;
     const pub = /bibliotheque|mediatheque|paris anim|vie associative/.test(s);
-    if (/karaok|\bquiz\b|blind.?test/.test(T)) return ['fete', 'bar', 'Party night', { categorie: ['bar'], ambiance: ['festif'] }];
+    if (/karaok|\bquiz\b|blind.?test/.test(T))
+      return [/karaok/.test(T) ? 'karaoke' : 'fete', 'bar', 'Party night', { categorie: ['bar'], ambiance: ['festif'] }];
     if (/escape game|bowling|\barcade\b/.test(T) || (!pub && /jeux de societe|(soirees?|apres.midis?|cafes?) jeux/.test(T)))
       return ['jeu', 'autre', 'Games', { categorie: ['jeu'] }];
     if (pub) return null;
@@ -5603,7 +5646,7 @@
       return ['expo', 'culture', 'Exhibition', { categorie: ['expo'], ...(/immersi|insolite/.test(m) ? { ambiance: ['insolite'] } : {}) }];
     if (a('balade urbaine'))
       return [
-        'nature',
+        'balade',
         'nature',
         'Walk',
         { categorie: ['nature'], ambiance: /insolite|secret|souterrain|fantome|cache/.test(T) ? ['dehors', 'insolite'] : ['dehors'] },
@@ -5617,16 +5660,16 @@
     )
       return ['club', 'club', 'Techno and house', { categorie: ['club'], ambiance: ['techno'] }];
     if (a('concert', 'nuit') && (/\bjazz|manouche|be.?bop|\bswing\b/.test(m) || clubJ))
-      return ['scene', 'culture', 'Jazz', { categorie: ['scene'], ambiance: ['jazz'] }];
+      return ['jazz', 'culture', 'Jazz', { categorie: ['scene'], ambiance: ['jazz'] }];
     if (nuit && !a('danse', 'loisirs')) return ['club', 'club', 'Club night', { categorie: ['club'] }];
     if (
       (a('danse') && !a('concert', 'nuit', 'loisirs') && !/\bcours\b|\bjam\b/.test(m)) ||
       (a('concert', 'spectacle musical') &&
         /\bopera\b|ballet|requiem|sonate|symphon|philharmon|quatuor|recital|chopin|mozart|vivaldi|\bbach\b|classique/.test(m))
     )
-      return ['scene', 'culture', a('danse') ? 'Dance' : 'Classical music', { categorie: ['scene'], ambiance: ['classique'] }];
+      return ['opera', 'culture', a('danse') ? 'Dance' : 'Classical music', { categorie: ['scene'], ambiance: ['classique'] }];
     return a('concert', 'spectacle musical')
-      ? ['scene', 'culture', 'Gig', { categorie: ['scene'] }]
+      ? ['concert', 'culture', 'Gig', { categorie: ['scene'] }]
       : a('theatre', 'humour', 'cirque')
         ? ['scene', 'culture', 'Theatre', { categorie: ['scene'] }]
         : null;
@@ -5784,6 +5827,21 @@
       V: 'the City of Paris',
     },
     DECORV = {
+      ramen: [
+        'Kunitoraya',
+        'Haikara Deep Fried',
+        'Echizen Soba Togo',
+        'Menkicchi',
+        'Kodawari Tsukiji',
+        'Totto',
+        'Peco Peco',
+        'Kodawari Ramen',
+        'Hakata Choten',
+        'Ramen Wang',
+        'Ryukishin',
+        'Ukiyo Ramen',
+        'Sanjo',
+      ],
       platine: ['La Patate Douce', 'Bambino', 'Fréquence', 'Harmony', 'Montezuma Café', 'Noa Hi-fi'],
       guinguette: ['Rosa Bonheur', 'À la Folie'],
     },
@@ -5791,17 +5849,17 @@
     NEUFV = ['Bus Palladium', 'Cartilage'],
     EN_VUE = (x) => ((x.code === 'danse' || x.type === 'club') && x.par.replace('J', '').length > 1) || NEUFV.includes(x.nom);
   const GENV = {
-    resto: ['resto', 'Restaurant', 'table'],
+    resto: ['resto', 'Restaurant', 'gourmet'],
     pizza: ['resto', 'Pizzeria', 'pizza', 'italien'],
     italien: ['resto', 'Italian food', 'table', 'italien'],
-    japonais: ['resto', 'Japanese food', 'ramen', 'japonais'],
-    francais: ['resto', 'Bistros', 'table', 'francais'],
+    japonais: ['resto', 'Japanese food', 'sushi', 'japonais'],
+    francais: ['resto', 'Bistros', 'bistrot', 'francais'],
     oriental: ['resto', 'Middle Eastern food', 'tajine', 'oriental'],
-    partage: ['resto', 'Sharing plates', 'table', 'partage'],
-    brunch: ['cafe', 'Brunch', 'cafe', 'brunch'],
+    partage: ['resto', 'Sharing plates', 'partage', 'partage'],
+    brunch: ['cafe', 'Brunch', 'brunch', 'brunch'],
     cocktails: ['bar', 'Cocktails', 'bar', 0, 'cocktails'],
     bar: ['bar', 'Bar', 'bar'],
-    vin: ['bar', 'Wine bar', 'bar'],
+    vin: ['bar', 'Wine bar', 'vin'],
     danse: ['bar', 'Dance bar', 'danse', 0, 'festif'],
     techno: ['club', 'Techno and house', 'club', 0, 'techno'],
     club: ['club', 'Club', 'club'],
@@ -5809,7 +5867,7 @@
     jeu: ['autre', 'Games', 'plateau', 0, 0, 'jeu'],
     enigme: ['autre', 'Escape room', 'enigme', 0, 'insolite', 'jeu'],
     bains: ['detente', 'Spa', 'detente', 0, 'calme', 'detente'],
-    dehors: ['nature', 'Walk', 'ville', 0, 'dehors', 'nature'],
+    dehors: ['nature', 'Walk', 'balade', 0, 'dehors', 'nature'],
     insolite: ['culture', 'Unusual', 'expo', 0, 'insolite', 'expo'],
   };
   // Ce qu'on y fait, avec un dessin plus juste si besoin ; en dernier, l'âge minimum
@@ -5818,31 +5876,31 @@
       pein: ['Pottery painting', 'atelier'],
       brod: ['Embroidery and tufting'],
       diy: ['Craft workshops'],
-      cuir: ['Leatherwork'],
+      cuir: ['Leatherwork', 'couture'],
       reli: ['Bookbinding'],
-      vet: ['Clothes customising'],
-      cou: ['Sewing'],
-      fleu: ['Flower arranging'],
-      boug: ['Candle making'],
-      toile: ['Painting', 'expo'],
-      parf: ['Make your own perfume'],
-      cuis: ['Cooking class', 'table'],
-      vins: ['Wine tasting', 'table', 18],
+      vet: ['Clothes customising', 'couture'],
+      cou: ['Sewing', 'couture'],
+      fleu: ['Flower arranging', 'fleurs'],
+      boug: ['Candle making', 'bougies'],
+      toile: ['Painting', 'peindre'],
+      parf: ['Make your own perfume', 'parfum'],
+      cuis: ['Cooking class', 'cuisiner'],
+      vins: ['Wine tasting', 'vin', 18],
       cock: ['Cocktail class', 'bar', 18],
       soc: ['Board games'],
-      kara: ['Games and karaoke', 'fete'],
-      pet: ['Pétanque', 'guinguette'],
-      pong: ['Ping-pong', 'jeu'],
-      arc: ['Video games and arcade', 'jeu'],
-      shuf: ['Shuffleboard and darts', 'jeu'],
+      kara: ['Games and karaoke', 'karaoke'],
+      pet: ['Pétanque', 'petanque'],
+      pong: ['Ping-pong', 'pingpong'],
+      arc: ['Video games and arcade', 'arcade'],
+      shuf: ['Shuffleboard and darts', 'flechettes'],
       act: ['Action game', 'jeu'],
       esc: ['Escape room'],
-      ham: ['Hammam'],
+      ham: ['Hammam', 'hammam'],
       spa: ['Spa'],
       bal: ['Walk'],
-      bat: ['Boat, no licence needed', 'lac'],
-      mag: ['Close-up magic', 'scene'],
-      pho: ['Korean photo booth', 'fete'],
+      bat: ['Boat, no licence needed', 'bateau'],
+      mag: ['Close-up magic', 'magie'],
+      pho: ['Korean photo booth', 'photomaton'],
       mus: ['Unusual museum'],
     },
     NOMV = {
@@ -6148,7 +6206,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 7 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 8 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -6162,7 +6220,7 @@
         VR.etat = L.length > 12 ? 'la' : 'rien';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 7, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 8, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -6207,9 +6265,13 @@
     }
     const H =
         x.src === 'sel' &&
-        { atelier: x.d === 'table' || x.d === 'bar' ? '19:00' : '15:00', jeu: '20:00', detente: '15:00', nature: '15:00', expo: '15:00' }[
-          x.t.categorie[0]
-        ],
+        {
+          atelier: ['cuisiner', 'vin', 'bar'].includes(x.d) ? '19:00' : '15:00',
+          jeu: '20:00',
+          detente: '15:00',
+          nature: '15:00',
+          expo: '15:00',
+        }[x.t.categorie[0]],
       o = ouvertV(
         x.oh,
         H
@@ -6387,7 +6449,7 @@
           : ''),
       s = SOURCES[x.src];
     return [
-      el('div', { className: 'gGr' }, imG(x.d)),
+      el('div', { className: 'gGr' }, imG(desG(x.d, x.id))),
       el('span', { className: 'gTag' + (m ? '' : ' neuf'), textContent: m ? 'You like ' + voc(...m)[2] : x.cuisine }),
       h2G(x.nom),
       ...(x.par
@@ -6627,12 +6689,37 @@
       plateau: '#c4e6e1',
       creer: '#ffe3bd',
       enigme: '#c4e6e1',
+      gourmet: '#ffcdc2',
+      bistrot: '#cfeadb',
+      sushi: '#c4e6e1',
+      partage: '#ffe3bd',
+      brunch: '#ffe49a',
+      vin: '#ffe49a',
+      cuisiner: '#c4e6e1',
+      bougies: '#c4e6e1',
+      parfum: '#ffd9d0',
+      peindre: '#c4e6e1',
+      couture: '#ffe49a',
+      fleurs: '#ffe3bd',
+      karaoke: '#ffd3dc',
+      petanque: '#ffe3bd',
+      pingpong: '#c4e6e1',
+      arcade: '#c4e6e1',
+      flechettes: '#ffe49a',
+      bateau: '#ffe3bd',
+      balade: '#ffe49a',
+      hammam: '#c4e6e1',
+      magie: '#ffcdc2',
+      photomaton: '#ffd3dc',
+      jazz: '#ffcdc2',
+      opera: '#ffcdc2',
+      concert: '#ffe49a',
     };
   const ENTREE = [
     ['categorie:bar,ambiance:cocktails', 'bar', 'Have a drink'],
-    ['categorie:resto', 'table', 'Eat well'],
+    ['categorie:resto', 'gourmet', 'Eat well'],
     ['ambiance:festif,categorie:club', 'club', 'Dance'],
-    ['ambiance:dehors', 'nature', 'Get outside'],
+    ['ambiance:dehors', 'balade', 'Get outside'],
     ['categorie:scene', 'scene', 'See a show'],
     ['ambiance:calme', 'detente', 'Do nothing'],
     ['categorie:atelier', 'creer', 'Make something'],
@@ -6948,7 +7035,7 @@
               el(
                 'span',
                 { className: 'gHi' },
-                imG(top.x.d),
+                imG(desG(top.x.d, top.x.id)),
                 el('span', { className: 'gTag', textContent: deux ? (au.grp ? 'For all of you' : 'For you both') : 'Picked for you' }),
               ),
               el(
@@ -7086,7 +7173,7 @@
                 el(
                   'button',
                   { onclick: () => montreG(lieuG, y) },
-                  imG(i % 2 ? 'i-' + y.d : y.d),
+                  imG(VARIE.has(y.d) ? desG(y.d, y.id) : i % 2 ? 'i-' + y.d : y.d),
                   el(
                     'span',
                     {},
@@ -7219,7 +7306,7 @@
       prix = promo ? 12 : x.p,
       g = G();
     return [
-      el('div', { className: 'gGr' }, imG(x.d)),
+      el('div', { className: 'gGr' }, imG(desG(x.d, x.id))),
       el('span', {
         className: 'gTag' + (offre || (m && !neuf) ? '' : ' neuf'),
         textContent: offre ? 'Partner offer' : neuf ? 'Never tried' : m ? 'You like ' + voc(...m)[2] : 'For a change',
@@ -7719,7 +7806,12 @@
             montreG(lieuG, x, of);
           },
         },
-        el('span', { className: 'pvI' }, imG(x.d), el('i', { className: 'gTag' + (t === 'Never tried' ? ' neuf' : ''), textContent: t })),
+        el(
+          'span',
+          { className: 'pvI' },
+          imG(desG(x.d, x.id)),
+          el('i', { className: 'gTag' + (t === 'Never tried' ? ' neuf' : ''), textContent: t }),
+        ),
         el(
           'span',
           { className: 'bloc' },
