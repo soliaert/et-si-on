@@ -2703,6 +2703,42 @@
       ote('(?:from )?(' + M + ') (\\d{1,2}) ?(?:to|-|–) ?(\\d{1,2})(?:,? (20\\d\\d))?', (m) =>
         per(num(m[2]), +m[3], num(m[2]), +m[4], +m[5] || 0),
       ) ||
+      ote('(?:du |from )?(\\d{1,2})/(\\d{1,2}) ?(?:au|to|-|–) ?(\\d{1,2})/(\\d{1,2})(?:/(20\\d\\d))?', (m) =>
+        +m[3] > 12 || +m[5] > 12 ? false : per(+m[3] - 1, +m[2], +m[5] - 1, +m[4], +m[6] || 0),
+      ) ||
+      ote('(?:le |au |the )?week-?end (?:du |of )(?:' + J + ')(\\d{1,2}|1er) (' + M + ')(?: (20\\d\\d))?', (m) => {
+        const d = futur(num(m[3]), parseInt(m[2]), +m[4] || 0);
+        if (!d) return false;
+        const f = jour(d);
+        f.setDate(f.getDate() + 1);
+        r.date = d;
+        r.fin = isoV(f);
+      }) ||
+      ote('avant-? ?hier(?: soir)?', () => {
+        r.date = isoV(plusV(-2));
+      }) ||
+      ote('hier(?: soir| matin| midi)?|yesterday|last night', () => {
+        r.date = isoV(plusV(-1));
+      }) ||
+      ote('(?:le )?week-?end (?:dernier|pass[ée])|last weekend', () => {
+        const j = new Date().getDay(),
+          k = j === 0 ? 8 : j === 6 ? 7 : j + 1;
+        r.date = isoV(plusV(-k));
+        r.fin = isoV(plusV(1 - k));
+      }) ||
+      JOURSD.some((p, j) =>
+        ote(
+          '(?:le )?(?:' +
+            p +
+            ') (?:dernier|pass[ée])|last (?:' +
+            p +
+            ')' +
+            (passe ? '|(?:le )?(?:' + p + ')(?: (?:soir|matin|midi|night))?' : ''),
+          () => {
+            r.date = isoV(plusV(-(((new Date().getDay() - j + 6) % 7) + 1)));
+          },
+        ),
+      ) ||
       ote('(?:le |on )?' + J + '(?:le )?(\\d{1,2}|1er)(?:st|nd|rd|th)?(?: of)? (' + M + ')(?: (20\\d\\d))?', (m) => {
         const d = futur(num(m[3]), parseInt(m[2]), +m[4] || 0);
         if (!d) return false;
@@ -2735,7 +2771,7 @@
       }) ||
       ote('(?:le |ce |this |at the |the )?(?:week-?end|week end)(?: prochain)?', () => {
         const j = new Date().getDay();
-        const k = (6 - j + 7) % 7;
+        const k = passe ? (j === 6 ? 0 : -j - 1) : (6 - j + 7) % 7;
         r.date = isoV(plusV(k));
         r.fin = isoV(plusV(k + 1));
       }) ||
@@ -2754,6 +2790,21 @@
         if (!j || j > 31) return false;
         r.date = x && x >= auj ? x : iso(an, d.getMonth() + 1, j);
       });
+    // un mois ou une saison, sans jour précis : on le garde en mots, jamais dans le nom
+    let vague = '';
+    if (libre && !r.date) {
+      const S = 'printemps|[ée]t[ée]|automne|hiver|spring|summer|autumn|fall|winter|no[ëe]l|christmas|p[âa]ques|easter|nouvel an|new year';
+      ote(
+        '((?:(?:en|d[ée]but|fin|mi-?|courant|in|early|late|last|next) ?(?:' +
+          M +
+          ")|(?:au|en|[àa]|cet|cette|cet |l'|l’|pour|in|this|last|next)(?: the)? ?(?:" +
+          S +
+          '))(?: (?:20\\d\\d|dernier|prochain|derni[èe]re|prochaine))?)',
+        (m) => {
+          vague = m[2];
+        },
+      );
+    }
     // l'heure
     const H = (h, m) => {
         h = +h;
@@ -2791,7 +2842,7 @@
         },
       );
     {
-      const m = /[ ,](?:avec|with) ([^,.;!?]{2,40})/iu.exec(t);
+      const m = /[ ,](?:avec|with) ([^,.;!?]{2,40}?)(?= (?:en|au|aux|pour|dans|chez|in|at|for|on) |[,.;!?]| *$)/iu.exec(t);
       if (m) {
         avec = (H24 ? 'avec ' : 'with ') + m[1].trim();
         t = t.slice(0, m.index) + ' ' + t.slice(m.index + m[0].length);
@@ -2836,6 +2887,17 @@
         )
         .replace(/(?:,? (?:[àa]|le|la|les|au|aux|de|du|et|avec|pour|at|the|on|and|for|to|with|vers))$/iu, '')
         .replace(/^[\s,]+|[\s,]+$/g, '');
+      if (libre)
+        t = t.replace(
+          /^(?:(?:veux|veut|voudrais|voudrait|aimerais|aimerait|part|pars|partons|partir|parti|partis|passer|pass[ée]|want to|would like to|leaving for|flying to|off to|r[êe]ve d'?|envie d')(?: (?:[àa]|au|aux|en|pour|de|dans))?)(?: |$)/iu,
+          '',
+        );
+      if (libre) t = t.replace(/^(?:[àa]|au|aux) (?=\p{L})/iu, '');
+      if (libre && !passe)
+        t = t.replace(
+          /^(?:(?:un |une |a |petit |long |quelques |few |\d+ )*(?:voyage|week-?end|semaines?|jours?|vacances|trip|s[ée]jour|holidays?|weeks?|days?)(?: (?:[àa]|au|aux|en|dans|in|to))) /iu,
+          '',
+        );
     }
     let lieu = '';
     if (!x && !libre) {
@@ -2851,7 +2913,7 @@
     r.court = x ? x.nom : maj(t).slice(0, 80);
     r.detail = [x ? [x.salle, x.lieu].filter(Boolean).join(', ') : maj(lieu), prix, avec].filter(Boolean).join(', ').slice(0, 200);
     r.lien = x?.url || '';
-    r.avec = avec;
+    r.avec = [vague, avec].filter(Boolean).join(', ');
     if (x?.date && !r.date) {
       r.date = x.date;
       r.h ||= x.h;
@@ -3027,11 +3089,19 @@
     };
     const mets = (n, v) => {
       const i = $('f-' + n);
-      if (!i || touche.has(n) || v == null || i.value === v || (v === '' && !i.dataset.auto) || (!neuf && i.value && !i.dataset.auto))
+      if (
+        !i ||
+        touche.has(n) ||
+        v == null ||
+        i.value === v ||
+        (v === '' && (!i.dataset.auto || i.dataset.aide)) ||
+        (!neuf && i.value && !i.dataset.auto)
+      )
         return;
       if (n === 'type' && !i.querySelector(`[value="${CSS.escape(v)}"]`)) return;
       i.value = v;
       i.dataset.auto = '1';
+      delete i.dataset.aide;
       i.dispatchEvent(new Event('maj'));
       const l = i.parentElement,
         D2 = l.closest('details');
@@ -3056,6 +3126,32 @@
         mets(c === 'voyages' ? 'depart' : 'date', r.date || '');
         mets(c === 'voyages' ? 'retour' : 'fin', r.fin || '');
         if (r.avec) mets('mot', r.avec[0].toUpperCase() + r.avec.slice(1));
+      }
+    };
+    // Ce que l'aide avait trouvé pour le nom d'avant s'en va quand le nom change
+    const efface = () => {
+        for (const i of $('champs').querySelectorAll('[data-aide]')) {
+          i.value = '';
+          delete i.dataset.aide;
+          delete i.dataset.auto;
+          i.dispatchEvent(new Event('maj'));
+        }
+      },
+      aide = (n, v) => {
+        const i = $('f-' + n);
+        if (!i || !v || i.value) return;
+        mets(n, v);
+        if (i.value === v) i.dataset.aide = '1';
+      };
+    let AT;
+    const attend = (t) => {
+      clearTimeout(AT);
+      $('dire').classList.toggle('va', !!t);
+      if (t) {
+        info.textContent = t;
+        AT = setTimeout(() => {
+          if (ici()) info.textContent = 'Je cherche sur le web. Encore quelques secondes…';
+        }, 3500);
       }
     };
     const vide = () => suite.replaceChildren(),
@@ -3117,28 +3213,46 @@
     const google = (q) =>
       lienV('Regarder sur Google', 'https://www.google.com/search?q=' + encodeURIComponent(q + (Z.libre ? '' : ' Paris')), 'dG');
     // Compléter à partir du nom. « dit » : la personne l'a demandé, alors on répond même si on n'a rien trouvé
-    async function remplirD(q, dit) {
+    async function remplirD(q, dit, phrase) {
       const n = ++tour;
+      if (q !== dernier) efface();
       dernier = q;
       if (dit) vide();
-      info.textContent = dit ? 'Je cherche…' : 'Je complète…';
+      attend(dit ? 'Je cherche…' : 'Je complète…');
       let r;
       try {
-        const quand = $('f-depart')?.value || $('f-date')?.value || '';
+        const quand = phrase ? '' : $('f-depart')?.value || $('f-date')?.value || '';
         r = await A.aide('fiche', q + (quand ? ' (' + quand + ')' : ''), c);
       } catch (e) {
         r = { erreur: e.message };
       }
       if (!ici()) return finirD(c, q, r);
       if (n !== tour) return;
+      attend('');
+      // la phrase, relue par l'aide : le nom sans le reste, et ce que nos règles n'ont pas compris
+      const P = phrase && r?.dit;
+      if (P) {
+        if (P.nom) mets(Z.nom, P.nom);
+        const [a, b] = c === 'voyages' ? ['depart', 'retour'] : ['date', 'fin'];
+        if (!$('f-' + a)?.value && dateD(P.date)) {
+          mets(a, P.date);
+          if (dateD(P.fin)) mets(b, P.fin);
+        }
+        if (P.mot && $('f-mot') && c !== 'restos') mets('mot', P.mot);
+        dernier = nom();
+      }
       if (!r?.trouve) {
         if (!dit) {
           info.textContent = z.value.trim() ? FIN : Z.dit;
           return;
         }
         info.textContent =
-          r?.erreur === 'trop_vite' ? "Tu as beaucoup cherché aujourd'hui. Réessaie demain." : "Je n'ai rien trouvé de sûr.";
-        suite.replaceChildren(google(q));
+          r?.erreur === 'trop_vite'
+            ? "Tu as beaucoup cherché aujourd'hui. Réessaie demain."
+            : r?.erreur
+              ? "La recherche n'a pas répondu. Réessaie dans un instant."
+              : "Je n'ai rien trouvé de sûr.";
+        suite.replaceChildren(google(nom() || q));
         return;
       }
       const F = casesD(c, r),
@@ -3146,8 +3260,11 @@
           .filter((s) => dateD(s.date))
           .map((s) => [s.date, /^\d\d:\d\d$/.test(s.heure) ? s.heure : ''])
           .slice(0, 6);
-      if (dit && r.nom) mets(Z.nom, r.nom);
-      for (const k in F) if (F[k] && !$('f-' + k)?.value) mets(k, F[k]);
+      if (dit && !phrase && r.nom) mets(Z.nom, r.nom);
+      if ($('f-depart')?.value || (c === 'souvenirs' && $('f-date').value))
+        for (const k of ['depart', 'retour', 'date', 'fin']) delete F[k];
+      for (const k in F) aide(k, F[k]);
+      if (dit) dernier = nom();
       vide();
       info.textContent = FIN;
       if (c === 'sorties' && S.length && !$('f-date').value) {
@@ -3163,14 +3280,15 @@
       clearTimeout(T1);
       clearTimeout(T2);
       clearTimeout(T3);
-      const q = (nom() || z.value).trim();
+      const s = z.value.trim(),
+        q = nom() || s;
       if (q.length < 2) {
         info.textContent = Z.libre || R ? "Écris d'abord un nom." : "Écris d'abord ce que tu cherches.";
         z.focus();
         return;
       }
       if (Z.libre || !neuf) {
-        if (aideD) return remplirD(q, true);
+        if (aideD) return neuf && s.includes(' ') && !touche.has(Z.nom) ? remplirD(s, true, true) : remplirD(q, true);
         info.textContent = "La recherche n'est pas disponible.";
         suite.replaceChildren(google(q));
         return;
@@ -3180,6 +3298,7 @@
       info.textContent = 'Je cherche…';
       const L = await chercherD(q);
       if (n !== tour || !ici()) return;
+      if (!L.length && aideD) return R && s.includes(' ') && !touche.has('nom') ? remplirD(s, true, true) : remplirD(q, true);
       info.textContent = L.length ? 'Touche le bon.' : 'Rien dans les agendas de Paris.';
       suite.replaceChildren(
         ...L.map(ligneR),
@@ -3197,21 +3316,36 @@
     function relire(fini) {
       const s = z.value.trim();
       if (!s) {
+        tour++;
+        attend('');
+        efface();
+        dernier = '';
         note();
         vide();
         verser({});
         return;
       }
       const r = lire(s);
+      if (s !== deja && s !== dernier) {
+        efface();
+        dernier = '';
+      }
       verser(r);
       tour++;
+      attend('');
       vide();
       const m = R
         ? [!r.x && "l'adresse"].filter(Boolean)
         : Z.libre
           ? []
           : [!r.date && 'la date', !r.x && !r.detail && 'le lieu'].filter(Boolean);
-      info.textContent = m.length && r.court ? 'Il me manque ' + liste(m) + '.' : FIN;
+      info.textContent = !nom()
+        ? 'Il me manque le nom.'
+        : m.length && r.court
+          ? aideD
+            ? 'Je complète…'
+            : 'Il me manque ' + liste(m) + '.'
+          : FIN;
       if (fini) precise();
     }
     function precise() {
@@ -3219,7 +3353,9 @@
         r = lire(s);
       if (!aideD || s === deja || r.x) return;
       deja = s;
-      if (c === 'sorties' && s.split(' ').length > 4) return affiner(s);
+      if (c === 'sorties') return s.split(' ').length > 4 ? affiner(s) : auto();
+      if (c === 'souvenirs') return;
+      if (s.includes(' ') && !touche.has(Z.nom)) return remplirD(s, false, true);
       auto();
     }
     function auto() {
@@ -3230,9 +3366,12 @@
     }
     async function affiner(s) {
       const n = ++tour;
+      attend('Je complète…');
       try {
         const r = await A.aide('remplir', s);
-        if (n !== tour || !ici() || z.value.trim() !== s || !r) return;
+        if (n !== tour || !ici() || z.value.trim() !== s) return;
+        attend('');
+        if (!r) return;
         const g = lire(s);
         verser({
           court: String(r.court || g.court).slice(0, 80),
@@ -3242,16 +3381,31 @@
           lien: g.lien,
           reserve: r.reserve ? '1' : g.reserve,
         });
-      } catch {}
+        info.textContent = FIN;
+        auto();
+      } catch {
+        if (n === tour && ici()) {
+          attend('');
+          info.textContent = FIN;
+        }
+      }
     }
     $('champs').addEventListener('input', (e) => {
       if ((!e.isTrusted && e.detail !== 'calendrier') || !e.target.id?.startsWith('f-')) return;
       const n = e.target.id.slice(2);
-      touche.add(n);
+      delete e.target.dataset.aide;
+      if (e.target.value) touche.add(n);
+      else touche.delete(n);
       if (n === Z.nom && neuf) {
+        tour++;
+        attend('');
         clearTimeout(T3);
         T3 = setTimeout(() => {
           if (!ici()) return;
+          if (nom() !== dernier) {
+            efface();
+            vide();
+          }
           const x = !Z.libre && comprendreD(nom(), Z).x;
           if (x) {
             dernier = nom();
@@ -3335,6 +3489,7 @@
         clearTimeout(T1);
         clearTimeout(T2);
         clearTimeout(T3);
+        clearTimeout(AT);
         try {
           rec?.abort();
         } catch {}
@@ -3360,7 +3515,9 @@
   // Enregistré avant la réponse : on complète la fiche juste après, sans toucher à ce qui est déjà écrit
   async function finirD(c, q, r) {
     if (!r?.trouve || c === 'souvenirs' || c === 'sorties') return;
-    const x = (D[c] || []).find((y) => y.nom === q && Date.now() - (y.cree || 0) < 9e4);
+    const x = (D[c] || []).find(
+      (y) => (y.nom === q || (r.dit?.nom && y.nom === r.dit.nom) || q.includes(y.nom)) && Date.now() - (y.cree || 0) < 9e4,
+    );
     if (!x) return;
     const F = casesD(c, r),
       n = { ...sans(x) };
@@ -5164,8 +5321,49 @@
       peindreC();
       toast("C'est fait.");
     });
+    // le nom se change ici, seulement par la personne qui a créé le groupe
+    const nom =
+      e.genre === 'groupe' && e.mien
+        ? el('input', {
+            id: 'eNom',
+            value: e.nom,
+            maxLength: 14,
+            autocomplete: 'off',
+            enterKeyHint: 'done',
+            onkeydown(x) {
+              if (x.key === 'Enter') this.blur();
+            },
+            async onchange() {
+              const v = this.value.trim();
+              if (!v || v === e.nom) {
+                this.value = e.nom;
+                return;
+              }
+              this.disabled = true;
+              try {
+                await A.renommer(id, v);
+                A.change();
+                peindreC();
+                toast('Le groupe a changé de nom.');
+              } catch (x) {
+                this.disabled = false;
+                this.value = e.nom;
+                err.textContent = direE(x);
+              }
+            },
+          })
+        : null;
     return [
       h2G(e.nom),
+      ...(nom
+        ? [
+            el(
+              'div',
+              { className: 'grp', style: 'margin-top:16px' },
+              el('label', { className: 'lg' }, el('span', { textContent: 'Nom du groupe' }), nom),
+            ),
+          ]
+        : []),
       el(
         'div',
         { className: 'grp', style: 'margin-top:16px' },

@@ -328,6 +328,7 @@
     reprendre: puis(async (c) => (await connecter(), rpc('reprendre', { c }))),
     groupe: puis((titre) => rpc('creer_groupe_app', { titre })),
     quitter: puis((e) => rpc('quitter', { e })),
+    renommer: puis((e, titre) => rpc('renommer_groupe', { e, titre })),
     profil: puis((nom, portrait) => rpc('profil', { nom, portrait: portrait || null })),
     inviter: (e) => rpc('inviter', { e }),
     passage: () => rpc('passage'),

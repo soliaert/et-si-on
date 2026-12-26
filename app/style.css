@@ -5674,3 +5674,19 @@ button.rouge span {
 #dire #dC:first-child {
   margin-top: 0 !important;
 }
+#dire.va #dI:before {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin: 0 9px -2px 0;
+  border: 2.5px solid #3a123033;
+  border-top-color: #3a1230;
+  border-radius: 50%;
+  animation: tourne 0.8s linear infinite;
+}
+@keyframes tourne {
+  to {
+    transform: rotate(1turn);
+  }
+}
