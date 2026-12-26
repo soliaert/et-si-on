@@ -5185,3 +5185,12 @@ button.rouge span {
 #goC .gS button:not([aria-pressed='true']) {
   background: none;
 }
+.gRv {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 4px;
+  padding: 10px;
+}

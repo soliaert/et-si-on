@@ -4245,6 +4245,12 @@
         }),
         Object.assign(el('div'), { innerHTML: '<a class="lg lg2" href="en.html" lang="en"><span>English version</span></a>' }).firstChild,
       ),
+      el('h3', { textContent: 'Tu as un resto, un bar, une salle ?' }),
+      el(
+        'div',
+        { className: 'grp' },
+        el('a', { className: 'lg lg2', href: 'resto.html' }, el('span', { textContent: 'Ajouter mon lieu gratuitement' })),
+      ),
       el(
         'div',
         { className: 'grp', style: 'margin-top:26px' },
@@ -4337,7 +4343,7 @@
     sd.scrollTop = 0;
   }
   appliquerC();
-  if (!compte.la && !/^#[pg]=/.test(location.hash))
+  if (!compte.la && !/^#([pg]=|lieu$)/.test(location.hash))
     setTimeout(() => {
       bienvenue();
       try {
@@ -5436,7 +5442,7 @@
       return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
     },
     jourG = (x) => maj(jour(prochainJ(x.j)).toLocaleDateString('fr-FR', { weekday: 'long' })) + ' à ' + x.h,
-    euros = (n) => n + ' €';
+    euros = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   // ---- L'écran : une seule fenêtre, plusieurs pages, un retour
   const FLECHE = '<path d="M15 5l-7 7 7 7"/>',
     ENVOI = '<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7.500h14V12"/>',
@@ -5775,8 +5781,61 @@
           : [nota('Tu as déjà gardé toutes nos adresses de ce côté.')]),
     ];
   }
+  // ---- Le lieu créé dans l'espace des lieux (resto.html), sur ce même appareil. Tout est relu et raccourci avant d'être affiché.
+  const CLEL = 'et-si-on-resto',
+    LIEUX = {
+      japonais: ['cuisine', 'ramen', 'resto'],
+      italien: ['cuisine', 'pizza', 'resto'],
+      francais: ['cuisine', 'table', 'resto'],
+      oriental: ['cuisine', 'tajine', 'resto'],
+      partage: ['cuisine', 'table', 'resto'],
+      cocktails: ['ambiance', 'bar', 'bar'],
+      festif: ['ambiance', 'fete', 'bar'],
+      techno: ['ambiance', 'club', 'club'],
+      jazz: ['ambiance', 'scene', 'culture'],
+      classique: ['ambiance', 'scene', 'culture'],
+    };
+  const lireL = () => {
+      try {
+        return JSON.parse(localStorage.getItem(CLEL));
+      } catch {
+        return null;
+      }
+    },
+    lieuP = () => {
+      const s = lireL(),
+        L = Object.hasOwn(LIEUX, s?.cui || '') && LIEUX[s.cui];
+      if (!s?.lance || !L || typeof s.nom !== 'string' || typeof s.rue !== 'string' || !Array.isArray(s.jours)) return null;
+      const v = +s.venus || 0;
+      return {
+        x: {
+          id: 'lieu',
+          nom: s.nom.slice(0, 40),
+          type: L[2],
+          cuisine: voc(L[0], s.cui)[1],
+          lieu: s.rue.slice(0, 80),
+          infos: 'Une adresse qui vient de nous rejoindre.',
+          p: +s.prix || 20,
+          j: (+s.jours[0] || 0) + 1,
+          h: L[2] === 'club' ? '23 h' : '20 h',
+          d: L[1],
+          t: { categorie: [{ culture: 'scene' }[L[2]] || L[2]], [L[0]]: [s.cui] },
+          lieuP: true,
+        },
+        actif: !s.pause && (v < 10 || (s.paye && v - 10 < s.paye)),
+      };
+    };
+  const noterL = (id, n) => {
+    const s = lireL();
+    if (!s) return;
+    s.resas = (Array.isArray(s.resas) ? s.resas : []).filter((r) => r.id !== id);
+    if (n) s.resas.push({ id, n: (compte.prenom || 'Léo').slice(0, 20), nb: n, j: +s.jours?.[0] || 0 });
+    try {
+      localStorage.setItem(CLEL, JSON.stringify(s));
+    } catch {}
+  };
   // ---- Un lieu : une image, un prix, un bouton
-  function lieuG(x, offre) {
+  function lieuG(x, offre, essai) {
     const me = profilG(),
       au = autreG(),
       t = gcts(x),
@@ -5788,7 +5847,8 @@
         ? t.map((k) => [k, au.L.filter((p) => (p.S[k[0]]?.[k[1]]?.v || 0) > 0.2)]).sort((a, b) => b[1].length - a[1].length)[0]
         : null,
       a = qui && qui[1].length >= (au.grp ? 2 : 1) && qui,
-      prix = offre ? 12 : x.p,
+      promo = offre && !x.lieuP,
+      prix = promo ? 12 : x.p,
       g = G();
     return [
       el('div', { className: 'gGr' }, imG(x.d)),
@@ -5828,7 +5888,7 @@
           el('strong', { textContent: euros(prix * n) }),
           el('span', {
             className: 'doux',
-            textContent: (n === 2 ? 'pour deux' : `pour ${n}`) + (offre ? ', au lieu de ' + euros(x.p * n) : ''),
+            textContent: (n === 2 ? 'pour deux' : `pour ${n}`) + (promo ? ', au lieu de ' + euros(x.p * n) : x.lieuP ? ', environ' : ''),
           }),
         ),
         bouton(
@@ -5841,34 +5901,40 @@
         ),
       ),
       offre
-        ? nota('Tu la vois parce que tu aimes la techno. Le lieu ne connaît ni ton nom, ni tes goûts.')
+        ? nota(
+            `Montrée aux gens qui aiment ${voc(...t[0])[2]}. ` +
+              (x.lieuP ? 'Le lieu reçoit ton prénom si tu réserves, jamais tes goûts.' : 'Le lieu ne connaît ni ton nom, ni tes goûts.'),
+          )
         : nota("Démo : rien n'est réservé ni payé pour de vrai."),
+      ...(essai ? [el('a', { className: 'gRv', href: 'resto.html', textContent: 'Aperçu client. Revenir à mon espace' })] : []),
       el(
         'div',
         { className: 'gDe' },
-        ...(offre
-          ? [
-              bouton('Masquer cette offre', () => {
-                g.offM = 1;
-                garderC();
-                gD.close();
-              }),
-            ]
-          : [
-              bouton(garde(x) ? 'Retirer' : 'Plus tard', async () => {
-                sortirG();
-                await tenterG(x);
-              }),
-              bouton('Pas pour moi', () => {
-                g.non.push(x.id);
-                garderC();
-                sortirG();
-                toast("Noté, on évite ce genre d'adresse.", () => {
-                  g.non = g.non.filter((n) => n !== x.id);
-                  majG();
-                });
-              }),
-            ]),
+        ...(essai
+          ? []
+          : offre
+            ? [
+                bouton('Masquer cette offre', () => {
+                  g.offM = 1;
+                  garderC();
+                  gD.close();
+                }),
+              ]
+            : [
+                bouton(garde(x) ? 'Retirer' : 'Plus tard', async () => {
+                  sortirG();
+                  await tenterG(x);
+                }),
+                bouton('Pas pour moi', () => {
+                  g.non.push(x.id);
+                  garderC();
+                  sortirG();
+                  toast("Noté, on évite ce genre d'adresse.", () => {
+                    g.non = g.non.filter((n) => n !== x.id);
+                    majG();
+                  });
+                }),
+              ]),
       ),
     ];
   }
@@ -5897,6 +5963,7 @@
       }))
     )
       return poseG();
+    if (x.lieuP) noterL(id, nbG());
     gPile = [];
     montreG(faitG, x, id, date);
   }
@@ -5924,10 +5991,12 @@
         ),
         bouton('Annuler', async () => {
           await ecrire(() => db.doc('envies/' + id).delete());
+          if (x.lieuP) noterL(id);
           gD.close();
           toast('Annulé.');
         }),
       ),
+      ...(x.lieuP ? [el('a', { className: 'gRv', href: 'resto.html', textContent: 'Voir la réservation côté lieu' })] : []),
       nota("Démo : rien n'est réservé ni payé pour de vrai."),
     ];
   }
@@ -6135,6 +6204,19 @@
       nota(neuve ? 'Vingt secondes, sans compte. Rien ne quitte ton appareil.' : 'Rien ne quitte ton appareil.'),
     ];
   }
+  const essaiL = () => {
+    if (location.hash !== '#lieu') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    const l = lieuP();
+    gPile = [];
+    if (l) montreG(lieuG, l.x, true, true);
+    else if (!compte.la) bienvenue();
+  };
+  if (location.hash === '#lieu') {
+    const pretE = () => (moi && pret.voyages ? essaiL() : setTimeout(pretE, 60));
+    pretE();
+  }
+  addEventListener('hashchange', essaiL);
   addEventListener('hashchange', recevoirG);
   if (location.hash.startsWith('#g=')) {
     const pretG = () => (moi && pret.voyages ? recevoirG() : setTimeout(pretG, 60));
@@ -6194,9 +6276,17 @@
       L = ideesG(P, 99).sort((a, b) => nt(b) - nt(a)),
       vus = new Set(),
       prend = (f, n, t) => L.filter((i) => !vus.has(i.x.d) && f(i) && n-- > 0 && vus.add(i.x.d)).map((i) => ({ x: i.x, t: t(i) }));
-    const of = g.offres && !g.offM && ageG() >= 18 && (me.S.ambiance?.techno?.v || 0) >= 0.3,
-      A = [...(of ? [{ x: CATA.find((x) => x.id === 'cobalt'), t: 'Offre partenaire', of }] : [])];
-    if (of) vus.add('club');
+    // Une seule carte payée, et seulement si on aime déjà ça
+    const lp = lieuP(),
+      po =
+        g.offres && !g.offM && ageG() >= 18
+          ? [...(lp?.actif ? [lp.x] : []), CATA.find((x) => x.id === 'cobalt')].find((x) =>
+              gcts(x).some(([d, c]) => d !== 'categorie' && (me.S[d]?.[c]?.v || 0) >= 0.3),
+            )
+          : null,
+      of = !!po,
+      A = [...(of ? [{ x: po, t: 'Offre partenaire', of }] : [])];
+    if (of) vus.add(po.d);
     const aime = prend(
         (i) => i.r && !jamaisG(me, i.x),
         of ? 2 : 3,
@@ -6230,6 +6320,7 @@
       k = JSON.stringify([
         ctxG(),
         nbG(),
+        lieuP(),
         g.oui,
         g.corr,
         g.non,
@@ -6294,7 +6385,7 @@
               { className: 'bloc' },
               el('span', { className: 'date1', textContent: jourG(x) }),
               el('strong', { textContent: x.nom }),
-              el('span', { textContent: zone(x.lieu) + ' · ' + euros(of ? 12 : x.p) }),
+              el('span', { textContent: zone(x.lieu) + ' · ' + euros(of && !x.lieuP ? 12 : x.p) }),
             ),
           ),
           h,
