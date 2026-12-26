@@ -333,7 +333,7 @@
     passage: () => rpc('passage'),
     secours: puis(() => rpc('cle_secours')),
     // L'aide en ligne : comprendre une phrase, ou chercher une sortie sur le web. Seulement ce qu'on vient de taper.
-    aide: async (mode, texte = '') => reseau('/functions/v1/aide', { method: 'POST', headers: await entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify({ mode, texte, langue: document.documentElement.lang }), long: true }),
+    aide: async (mode, texte = '', genre) => reseau('/functions/v1/aide', { method: 'POST', headers: await entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify({ mode, texte, genre, langue: document.documentElement.lang }), long: true }),
     async partir() {
       await rpc('deconnecter').catch(() => {});
       oublier();

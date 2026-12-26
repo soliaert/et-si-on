@@ -3146,6 +3146,228 @@ img:not([src]) {
 .grille button {
   background-color: #f3e6e0;
 }
+.calZ {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.calZ > span {
+  display: block;
+}
+.calZ .calB {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  font-weight: 400;
+  font-size: 16px;
+  color: inherit;
+  min-height: 48px;
+}
+.calZ .calB.vide {
+  color: #75606c;
+}
+.calZ .calB[aria-expanded='true'] {
+  box-shadow: 0 0 0 3px var(--jaune);
+}
+.calZ.neuf > .calB {
+  animation: rempli 1.8s ease-out;
+}
+.cal {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 22px;
+  background: #fff;
+  font-weight: 400;
+}
+.cal[hidden] {
+  display: none;
+}
+.cal > p {
+  margin: 0 0 8px;
+}
+.calT {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calT select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fcf2ec;
+  font-weight: 600;
+  text-align: center;
+  text-align-last: center;
+}
+.cal .calF {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fcf2ec;
+  display: grid;
+  place-items: center;
+}
+.calF:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: solid;
+  border-width: 2.2px 2.2px 0 0;
+  transform: translateX(-2px) rotate(45deg);
+}
+.calF.g:before {
+  transform: translateX(2px) rotate(-135deg);
+}
+.calP,
+.calG {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.calP {
+  margin: 10px 0 2px;
+  text-align: center;
+  font-size: 13px;
+  color: #75606c;
+  text-transform: uppercase;
+}
+.calG {
+  row-gap: 3px;
+}
+.cal .calG button {
+  padding: 0;
+  height: 44px;
+  min-height: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+  font-size: 16px;
+  color: inherit;
+  display: grid;
+  place-items: center;
+}
+.calG span {
+  width: 42px;
+  max-width: 100%;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.cal .calG .auj span {
+  box-shadow: inset 0 0 0 1.5px #d9c3b8;
+}
+.cal .calG .dans {
+  background: #ffeab0;
+}
+.cal .calG .suit {
+  background: linear-gradient(90deg, #0000 50%, #ffeab0 50%);
+}
+.cal .calG .fin {
+  background: linear-gradient(90deg, #ffeab0 50%, #0000 50%);
+}
+.cal .calG :is(.deb, .fin) span {
+  background: #3a1230;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none;
+}
+.cal .rang {
+  margin-top: 12px;
+  justify-content: space-between;
+}
+.cal .rang button {
+  margin: 0;
+}
+#dejaL {
+  margin: 0 -20px 6px;
+  font-size: 15px;
+}
+#dejaL[hidden] {
+  display: none;
+}
+#dejaL > p {
+  font-weight: 600;
+  margin: 0 20px 8px;
+}
+.dejaR {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 20px 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding: 20px;
+}
+.dejaR::-webkit-scrollbar {
+  display: none;
+}
+#dejaL .dejaR button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 240px;
+  min-height: 60px;
+  margin: 0;
+  padding: 8px 16px 8px 8px;
+  border-radius: 18px;
+  background: #fff;
+  text-align: left;
+  font-weight: 400;
+  scroll-snap-align: start;
+  color: inherit;
+}
+.dejaR .vue {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.dejaR button > span {
+  min-width: 0;
+}
+.dejaR strong,
+.dejaR .doux {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dejaR .doux {
+  font-size: 13px;
+}
+#dejaL .dejaR button[aria-pressed='true'] {
+  background: #ffeab0;
+}
+.acts > .choixG:before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--g);
+  margin-right: 9px;
+}
+.acts > .choixG {
+  justify-content: flex-start !important;
+}
+.lieuT .etq:has(+ .etq),
+.lieuT .etq + .etq {
+  display: inline-block;
+  margin-right: 6px;
+}
+.lieuT .etq + strong {
+  display: block;
+}
 
 /* ==== Deuxième démo : style Lumière. Pas de contour, des dessins qui éclairent, une interface qui s'efface ==== */
 :root {
@@ -5448,4 +5670,7 @@ button.rouge span {
 }
 #dS .dR .doux {
   font-weight: 400;
+}
+#dire #dC:first-child {
+  margin-top: 0 !important;
 }
