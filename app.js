@@ -5644,20 +5644,33 @@
     brunch: `Le Tout Paris|1|J;Coffee Parisien|6|J;Deux|11|J;Café Singuliers|11|J;Holybelly|10|J;Delano Café|8|J;Flora Danica|8|J;Kali Greek Food|10|J;Dos Almas|8|J;Gramme|3|J;Boulom|18|J;Pavyllon|8|J;Le Meurice|1|J;Bar Maillets d'Argent|5|J;Breakfast in America|4|J;Casimir|10|J;Léonie|17|J;Chanceux|11|J;Floréal Belleville|20|J;Passager|11|J;Cafuné|17|J;The Hoxton|2|J;Hôtel du Sentier|2|J`,
     cocktails: `Bibie|5|Z;Babylon|16|Z;Le Shake n'Smash|3|Z;Tiger|6|Z;Le Vieux Carré|11|Z;Brittany|9|Z;Edgar|2|Z;Little Red Door|3|Z5;Avek Bar|2|Z;Isadora Cocktail Bar|1|Z;The 46 Bar|10|Z;The 38 Bar|10|Z;Le Syndicat|10|Z;Le Café Moderne|11|Z;Experimental Cocktail Club|2|Z;Sherry Butt|4|Z;Candelaria|3|Z;Le Verde|8|Z;Bar Nouveau|3|5;Mesures||B;De Vie||B;Superfine||B;Abstract Bistrot||B`,
     bar: `Le Comptoir Général|10|Z`,
-    vin: `Marnes Bleues|19|T;Sor|20|T;Bordel|20|T;Éthanol|11|T;Trouble|9|T;Le Baron Rouge|12|T;Montezuma Café|2|T;Passerina|12|T;Buttes Snack Bar|19|T;Bar Principal|11|T;Bambino|11|T;Furia|11|T;La Liquiderie|11|T;Le Dénicheur|2|T;Yard Cave|11|TJ;Grain(s)|6|T;La Cale|19|T;Isola|11|T;Supra|20|T;La Belle Hortense|4|T;Vertical|15|T;Schmoutz|11|T;Bobance|14|T;Au Petit Rozey|17|T;Stéréo|9|T`,
-    techno: `La Station - Gare des Mines|18|T;Essaim|10|T;Fvtvr|13|T;La Machine du Moulin Rouge|18|TJ;Mia Mao|19|T;Rex Club|2|J;Badaboum|11|J;Glazart|19|J;Wanderlust|13|J`,
-    club: `Le 211|19|T;Virage|17|T;Pamela|6|T;Silencio|2|T;Petit Bain|13|T;Sacré|2|J;Les Étoiles|10|J`,
+    vin: `Marnes Bleues|19|T;Sor|20|T;Bordel|20|T;Éthanol|11|T;Trouble|9|T;Le Baron Rouge|12|T;Passerina|12|T;Buttes Snack Bar|19|T;Bar Principal|11|T;Furia|11|T;La Liquiderie|11|T;Le Dénicheur|2|T;Yard Cave|11|TJ;Grain(s)|6|T;La Cale|19|T;Isola|11|T;Supra|20|T;La Belle Hortense|4|T;Vertical|15|T;Schmoutz|11|T;Bobance|14|T;Au Petit Rozey|17|T;Stéréo|9|T`,
+    danse: `Mishmish|11|TIBD|99 rue Oberkampf;La Patate Douce|3|TIC|10 rue Montgolfier;Bambino|11|TIB|25 rue Saint-Sébastien;Fréquence|11|TIB|20 rue Keller;Wax|10|TIB|98 rue d'Hauteville;Discobar|19|TI|92 rue Rébeval;Andy Wahloo|3|TI|69 rue des Gravilliers;À la Folie|19|TB|26 avenue Corentin Cariou;Rosa Bonheur|19|TB;Vice Versa|11|ID|28 rue Keller;Harmony|9|T|61 rue Claude Rodier;Panic Room|11|T|101 rue Amelot;Montezuma Café|2|T|15 rue Notre-Dame-des-Victoires;Fracas|18|T;Noa Hi-fi|11|T;Serpent à Plume|3|T;Désordre|11|T;Le 9b|19|T;Alimentation Générale|11|T;Le Bibou|9|B|1 rue Pierre Semard;Spootnik Klub|3|B|57 rue des Gravilliers;Miami Boulevard|1|B;Chipie Club|2|B;Notre Dame Music Bar|11|I|6 rue Emile Lepeu;Mira|2|I|4 bis rue Saint-Sauveur`,
+    techno: `La Station - Gare des Mines|18|T;Essaim|10|TN;Fvtvr|13|TD;La Machine du Moulin Rouge|18|TJ;Mia Mao|19|TD;Rex Club|2|J;Badaboum|11|J;Glazart|19|J;Wanderlust|13|J`,
+    club: `Le 211|19|T;Virage|17|T;Pamela|6|TD;Silencio|2|T;Petit Bain|13|T;Sacré|2|J;Les Étoiles|10|J;Bus Palladium|9|NO|6 rue Pierre-Fontaine;Cartilage|12|T|210 rue du Faubourg-Saint-Antoine;Maison 3|1|DN;La Nuit|9|D;Mikado Dancing|9|D;Chez Moune|9|D;Tar|10|N|10 rue Papillon`,
   };
   const GUIDES = {
-    T: 'Time Out',
-    Y: 'Yonder',
-    Z: 'Paris Zigzag',
-    J: "Paris je t'aime",
-    M: 'le guide Michelin',
-    P: 'Paris by Mouth',
-    B: 'Le Bonbon',
-    5: "World's 50 Best Bars",
-  };
+      T: 'Time Out',
+      Y: 'Yonder',
+      Z: 'Paris Zigzag',
+      J: "Paris je t'aime",
+      M: 'le guide Michelin',
+      P: 'Paris by Mouth',
+      B: 'Le Bonbon',
+      5: "World's 50 Best Bars",
+      I: 'Paris Insider',
+      D: 'Do It in Paris',
+      N: 'Numéro',
+      O: "L'Officiel",
+      C: 'Monocle',
+    },
+    DECORV = {
+      platine: ['La Patate Douce', 'Bambino', 'Fréquence', 'Harmony', 'Montezuma Café', 'Noa Hi-fi'],
+      guinguette: ['Rosa Bonheur', 'À la Folie'],
+    },
+    // Ce dont on parle en 2026 : cité par plusieurs guides de sortie, ou ouvert cette année
+    NEUFV = ['Bus Palladium', 'Cartilage'],
+    EN_VUE = (x) => ((x.code === 'danse' || x.type === 'club') && x.par.replace('J', '').length > 1) || NEUFV.includes(x.nom);
   const GENV = {
     resto: ['resto', 'Restaurant', 'table'],
     pizza: ['resto', 'Pizzeria', 'pizza', 'italien'],
@@ -5670,6 +5683,7 @@
     cocktails: ['bar', 'Cocktails', 'bar', 0, 'cocktails'],
     bar: ['bar', 'Bar', 'bar'],
     vin: ['bar', 'Bar à vin', 'bar'],
+    danse: ['bar', 'Bar dansant', 'danse', 0, 'festif'],
     techno: ['club', 'Techno et house', 'club', 0, 'techno'],
     club: ['club', 'Club', 'club'],
   };
@@ -5759,18 +5773,20 @@
   const selV = () =>
     Object.entries(SEL).flatMap(([c, l]) =>
       l.split(';').map((x) => {
-        const [nom, arr, par] = x.split('|'),
+        const [nom, arr, par, rue] = x.split('|'),
           [type, cuisine, d, q, amb] = GENV[c];
         return {
           src: 'sel',
           id: 's' + nuV(nom).replace(/ /g, '-') + (arr || ''),
           nom,
+          code: c,
           arr: +arr || 0,
           par,
-          lieu: arr ? `750${arr.padStart(2, '0')} Paris` : 'Paris',
+          rue: rue || '',
+          lieu: (rue ? rue + ', ' : '') + (arr ? `750${arr.padStart(2, '0')} Paris` : 'Paris'),
           type,
           cuisine,
-          d,
+          d: Object.keys(DECORV).find((k) => DECORV[k].includes(nom)) || d,
           oh: '',
           url: '',
           ...(type === 'club' ? { ans: 18 } : {}),
@@ -5826,7 +5842,7 @@
           sur: 1,
           oh: r.opening_hours || '',
           url: https(String(r.website || '').replace(/^http:/, 'https:')),
-          lieu: `750${String(a).padStart(2, '0')} Paris`,
+          lieu: (x.rue ? x.rue + ', ' : '') + `750${String(a).padStart(2, '0')} Paris`,
           ...(/^(yes|only)$/.test(r.vegetarian) || r.vegan === 'only' ? { veg: 1 } : {}),
           ...(/^(yes|only)$/.test(r.vegan) ? { vegan: 1 } : {}),
         });
@@ -5849,12 +5865,27 @@
       order_by: 'lastdate_end',
       limit: 100,
     }).then((l) => l.map((r) => deAgenda(r, 'Paris')));
-    const clubs = L.filter((x) => x.type === 'club').map((x) => nuV(x.nom)),
+    const clubs = L.filter((x) => x.type === 'club' || x.code === 'danse').map((x) => nuV(x.nom)),
       [A, B] = await Promise.all([
         osm,
         Promise.all([
           ...SALLES.map(paris),
-          paris(['Rex Club', 'Badaboum', 'Glazart', 'Machine du Moulin Rouge', 'Wanderlust', 'Station', 'Essaim', 'Mia Mao', 'Virage']),
+          paris([
+            'Rex Club',
+            'Badaboum',
+            'Glazart',
+            'Machine du Moulin Rouge',
+            'Wanderlust',
+            'Station',
+            'Essaim',
+            'Mia Mao',
+            'Virage',
+            'Bus Palladium',
+            'Cartilage',
+            'Mishmish',
+            'Patate Douce',
+            'Rosa Bonheur',
+          ]),
           shotgun,
         ]),
       ]),
@@ -5943,7 +5974,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 3 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 4 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -5957,7 +5988,7 @@
         VR.etat = L.length > 12 ? 'la' : 'rien';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 3, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 4, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
@@ -5997,12 +6028,20 @@
     }
     const o = ouvertV(
       x.oh,
-      x.type === 'cafe' ? [660, 600, 900] : x.type === 'bar' ? [1200, 1260] : x.type === 'club' ? [1410] : [1200, 750],
+      x.type === 'cafe'
+        ? [660, 600, 900]
+        : x.code === 'danse'
+          ? [1320, 1260]
+          : x.type === 'bar'
+            ? [1200, 1260]
+            : x.type === 'club'
+              ? [1410]
+              : [1200, 750],
     );
     if (!o)
       return {
         date: isoV(plusV((6 - new Date().getDay() + 7) % 7)),
-        h: x.type === 'cafe' ? '11:00' : x.type === 'club' ? '23:00' : '20:00',
+        h: x.type === 'cafe' ? '11:00' : x.type === 'club' ? '23:00' : x.code === 'danse' ? '22:00' : '20:00',
         t: x.cuisine,
       };
     const j = o.k ? (o.k === 1 ? 'demain' : jour(o.date).toLocaleDateString('fr-FR', { weekday: 'long' })) : '';
@@ -6108,6 +6147,17 @@
     for (let k = 0; k < n && o.length < n; k++) for (const l of T) if (l[k] && o.length < n) o.push(l[k]);
     return o;
   }
+  // Les plus en vue d'abord ; un léger brassage chaque jour. Jamais une adresse déjà dans « Pour vous ».
+  const enVueV = (sauf) => {
+    const g = G(),
+      deja = new Set([...sauf, ...(TOUS.restos || []).filter(iciG).map((r) => r.nom)]),
+      jr = isoV(new Date()),
+      dec = (x) => [...(jr + x.id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) / 997,
+      poids = (x) => x.par.length + dec(x) + (NEUFV.includes(x.nom) ? 1.5 : 0);
+    return VR.L.filter((x) => x.src === 'sel' && EN_VUE(x) && (x.ans || 0) <= ageG() && !deja.has(x.nom) && !g.non.includes(x.id))
+      .sort((a, b) => poids(b) - poids(a))
+      .slice(0, 20);
+  };
   const momentV = () => {
     const vus = new Set(),
       L = VR.L.filter((x) => x.date && !x.ans && x.src !== 'osm').sort((a, b) => (a.date + a.nom).localeCompare(b.date + b.nom));
@@ -6162,7 +6212,10 @@
             ),
           ]
         : []),
-      ...(infos ? [el('p', { textContent: infos })] : []),
+      ...(x.src === 'sel' && EN_VUE(x)
+        ? [el('p', { className: 'gOu', textContent: NEUFV.includes(x.nom) ? 'Ouvert en 2026' : 'Très en vue en 2026' })]
+        : []),
+      ...(infos && infos !== q.t + '.' ? [el('p', { textContent: infos })] : []),
       el('p', { className: 'gOu', textContent: q.t }),
       el(
         'p',
@@ -6377,6 +6430,9 @@
       tajine: '#ffcdc2',
       cafe: '#ffe3bd',
       jeu: '#c4e6e1',
+      danse: '#c4e6e1',
+      platine: '#ffe49a',
+      guinguette: '#ffe3bd',
     };
   const ENTREE = [
     ['ambiance:cocktails', 'bar', 'Boire un verre'],
@@ -7379,6 +7435,84 @@
       lienV('OpenStreetMap', SOURCES.osm[1]),
       '.',
     );
+  const carteV = ({ x, t, of }) => {
+    const h = el('button', {
+      className: 'coeur' + (garde(x) ? ' moi' : ''),
+      innerHTML: DESSIN,
+      onclick() {
+        this.disabled = true;
+        tenterG(x).finally(() => (this.disabled = false));
+      },
+    });
+    h.setAttribute('aria-label', (garde(x) ? 'Retirer mon cœur : ' : 'Ça me tente : ') + x.nom);
+    h.setAttribute('aria-pressed', garde(x));
+    return el(
+      'div',
+      { className: 'pv' },
+      el(
+        'button',
+        {
+          className: 'ouvre',
+          onclick() {
+            gPile = [];
+            montreG(lieuG, x, of);
+          },
+        },
+        el('span', { className: 'pvI' }, imG(x.d), el('i', { className: 'gTag' + (t === 'Jamais essayé' ? ' neuf' : ''), textContent: t })),
+        el(
+          'span',
+          { className: 'bloc' },
+          el('span', { className: 'date1', textContent: x.src ? momentDe(x).t : jourG(x) }),
+          el('strong', { textContent: x.nom }),
+          el('span', {
+            textContent: x.src
+              ? [ouV(x), x.par ? parV(x)[0].replace(/^le /, '') : prixT(x)].filter(Boolean).join(' · ')
+              : zone(x.lieu) + ' · ' + euros(of && !x.lieuP ? 12 : x.p),
+          }),
+        ),
+      ),
+      h,
+    );
+  };
+  // Les bars et clubs dansants dont on parle : une rangée à part, dans tous les groupes sauf la famille
+  function enVueG() {
+    let z = $('enVue');
+    if (!z) {
+      z = el(
+        'section',
+        { id: 'enVue' },
+        h2G('Très en vue'),
+        el('p', { className: 'doux', textContent: 'Bars dansants et clubs dont on parle en 2026.' }),
+        el('div', { className: 'pvs' }),
+      );
+      $('pvListe').after(z);
+    }
+    const L = vraiV() && ctxG() !== 'famille' ? enVueV(pvL.map((i) => i.x.nom)) : [];
+    z.hidden = !L.length;
+    z.querySelector('.pvs').replaceChildren(
+      ...L.map((x) => carteV({ x, t: NEUFV.includes(x.nom) ? 'Ouvert en 2026' : `Dans ${x.par.length} guides` })),
+      ...(ageG() < 18 && L.length
+        ? [
+            el(
+              'div',
+              { className: 'pv' },
+              el(
+                'button',
+                { className: 'gInv', onclick: monCompte },
+                imG('club'),
+                el(
+                  'span',
+                  {},
+                  el('strong', { textContent: 'Et les clubs ?' }),
+                  el('span', { textContent: 'Ils sont réservés aux adultes. Ajoute ton anniversaire pour les voir.' }),
+                  el('b', { textContent: 'Ajouter' }),
+                ),
+              ),
+            ),
+          ]
+        : []),
+    );
+  }
   function pourVousG() {
     chargerV();
     const g = G(),
@@ -7435,53 +7569,11 @@
     if (vraiV() && pvL.length) $('pv').append(creditV());
     if (att) {
       $('pvListe').replaceChildren(...[1, 2, 3].map(() => el('div', { className: 'pv gAt' })));
+      if ($('enVue')) $('enVue').hidden = true;
       return;
     }
     $('pvListe').replaceChildren(
-      ...pvL.map(({ x, t, of }) => {
-        const h = el('button', {
-          className: 'coeur' + (garde(x) ? ' moi' : ''),
-          innerHTML: DESSIN,
-          onclick() {
-            this.disabled = true;
-            tenterG(x).finally(() => (this.disabled = false));
-          },
-        });
-        h.setAttribute('aria-label', (garde(x) ? 'Retirer mon cœur : ' : 'Ça me tente : ') + x.nom);
-        h.setAttribute('aria-pressed', garde(x));
-        return el(
-          'div',
-          { className: 'pv' },
-          el(
-            'button',
-            {
-              className: 'ouvre',
-              onclick() {
-                gPile = [];
-                montreG(lieuG, x, of);
-              },
-            },
-            el(
-              'span',
-              { className: 'pvI' },
-              imG(x.d),
-              el('i', { className: 'gTag' + (t === 'Jamais essayé' ? ' neuf' : ''), textContent: t }),
-            ),
-            el(
-              'span',
-              { className: 'bloc' },
-              el('span', { className: 'date1', textContent: x.src ? momentDe(x).t : jourG(x) }),
-              el('strong', { textContent: x.nom }),
-              el('span', {
-                textContent: x.src
-                  ? [ouV(x), x.par ? parV(x)[0].replace(/^le /, '') : prixT(x)].filter(Boolean).join(' · ')
-                  : zone(x.lieu) + ' · ' + euros(of && !x.lieuP ? 12 : x.p),
-              }),
-            ),
-          ),
-          h,
-        );
-      }),
+      ...pvL.map(carteV),
       ...(g.oui
         ? []
         : [
@@ -7504,6 +7596,7 @@
           ]),
     );
     if (neuve) $('pvListe').scrollLeft = 0;
+    if (neuve || !$('enVue')) enVueG();
   }
   // ---- Les réglages, dans Mon compte
   function infosG() {

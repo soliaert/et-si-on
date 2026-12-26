@@ -5287,3 +5287,11 @@ button.rouge span {
 .gVi[hidden] {
   display: none;
 }
+#enVue {
+  margin-top: 30px;
+  background: none;
+  padding: 0;
+}
+#enVue > .doux {
+  margin: 4px 0 0;
+}
