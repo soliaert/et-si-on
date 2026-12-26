@@ -829,7 +829,10 @@
       );
     if (https(e.lien)) A.push(el('a', { textContent: 'See the page', target: '_blank', rel: 'noopener', href: e.lien }));
 
-    A.push(partB(() => carteLieu(e)));
+    A.push(
+      ...boutonL(e),
+      partB(() => carteLieu(e)),
+    );
     fiche(
       [e.cuisine || TYPE[typeL(e)][0], dit(e.date)].filter(Boolean).join(' · '),
       e.nom,
@@ -896,13 +899,15 @@
         return b;
       }),
     );
-    const l = D.restos
-        .filter((x) => (rEtat === 'fav' ? x.etat === 'fait' && coeurs(cleR(x)).size > 0 : x.etat === rEtat))
-        .sort(
-          (a, b) =>
-            coeurs(cleR(b)).size - coeurs(cleR(a)).size ||
-            (rEtat !== 'envie' ? ((a.date || '') < (b.date || '') ? 1 : -1) : (b.cree || 0) - (a.cree || 0)),
-        ),
+    const l = unirL(
+        D.restos
+          .filter((x) => (rEtat === 'fav' ? x.etat === 'fait' && coeurs(cleR(x)).size > 0 : x.etat === rEtat))
+          .sort(
+            (a, b) =>
+              coeurs(cleR(b)).size - coeurs(cleR(a)).size ||
+              (rEtat !== 'envie' ? ((a.date || '') < (b.date || '') ? 1 : -1) : (b.cree || 0) - (a.cree || 0)),
+          ),
+      ),
       x = l.find((q) => q.id === rId);
 
     plan(l);
@@ -927,7 +932,7 @@
               el(
                 'span',
                 {},
-                ...etq(e),
+                ...(MEMES.get(e.id)?.length > 1 ? MEMES.get(e.id).map((g) => etq(g === 'deux' ? {} : { avec: g })[0]) : etq(e)),
                 el('strong', { textContent: e.nom }),
                 el('span', {
                   className: 'doux court',
@@ -2615,6 +2620,8 @@
         return el('label', {}, f.t, i);
       }),
     );
+    if (c === 'voyages') calendrier('depart', 'retour', true);
+    if (c === 'souvenirs') calendrier('date', 'fin');
     if (c === 'souvenirs' || c === 'restos') {
       $('f-photo').parentElement.after(el('div', { id: 'gere', className: 'gere' }));
       gerer();
@@ -2634,7 +2641,9 @@
       );
     }
     if (c === 'sorties' && !d.id) dire();
+    if (c === 'restos' && !d.id && !d.nom && !valeurs) rangeeL();
     if (!$('dlg').open) $('dlg').showModal();
+    $('dlg').scrollTop = 0;
     if (d.id || c === 'sorties') {
       $('fTitre').tabIndex = -1;
       $('fTitre').focus();
@@ -8907,6 +8916,323 @@
     });
     setTimeout(() => garde || jeter([p], x.minis), 8000);
   };
+  // ---- Le calendrier des voyages et des souvenirs : le début puis la fin, au même endroit
+  function calendrier(a, b, voy) {
+    const A = $('f-' + a),
+      B = $('f-' + b),
+      dep = A.parentElement,
+      iso = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    let fin = false,
+      mois = null,
+      T;
+    const quand = el('button', { type: 'button', className: 'calB' }),
+      z = el('div', { className: 'cal', hidden: true }),
+      q = el('p', { className: 'doux', role: 'status' }),
+      grille = el('div', { className: 'calG' }),
+      tete = el('div', { className: 'calT' }),
+      bas = el('div', { className: 'calP' }),
+      pied = el('div', { className: 'rang' });
+    const boite = el('div', { className: 'calZ' }, el('span', { textContent: 'Dates' }), quand, z);
+    dep.replaceWith(boite);
+    B.parentElement.remove();
+    A.hidden = B.hidden = true;
+    boite.append(A, B);
+    const an = new Date().getFullYear(),
+      choix = el(
+        'select',
+        {
+          ariaLabel: 'Month',
+          onchange() {
+            const [y, m] = this.value.split('-').map(Number);
+            mois = new Date(y, m, 1);
+            peindre();
+          },
+        },
+        ...Array.from({ length: (voy ? 8 : 14) * 12 }, (_, i) => new Date(an - (voy ? 3 : 12), i, 1)).map((d) =>
+          el('option', {
+            value: d.getFullYear() + '-' + d.getMonth(),
+            textContent: maj(d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })),
+          }),
+        ),
+      );
+    const saut = (n) => {
+        const m = new Date(mois.getFullYear(), mois.getMonth() + n, 1);
+        if ([...choix.options].some((o) => o.value === m.getFullYear() + '-' + m.getMonth())) {
+          mois = m;
+          peindre();
+        }
+      },
+      fl = (t, n) => el('button', { type: 'button', className: 'calF' + (n < 0 ? ' g' : ''), ariaLabel: t, onclick: () => saut(n) });
+    tete.append(fl('Previous month', -1), choix, fl('Next month', 1));
+    const pose = (d, f) => {
+      A.value = d;
+      B.value = f;
+      for (const i of [A, B]) i.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: 'calendrier' }));
+    };
+    const ferme = () => {
+      clearTimeout(T);
+      z.hidden = true;
+      fin = false;
+      quand.setAttribute('aria-expanded', 'false');
+      peindre();
+    };
+    // Premier toucher : le début. Deuxième : la fin. Un jour plus tôt, ou un troisième toucher, recommence.
+    function touche(j) {
+      clearTimeout(T);
+      if (!fin || j < A.value) {
+        pose(j, '');
+        fin = true;
+        peindre();
+      } else {
+        pose(A.value, j === A.value ? '' : j);
+        fin = false;
+        peindre();
+        T = setTimeout(() => {
+          if (z.isConnected) {
+            ferme();
+            quand.focus({ preventScroll: true });
+          }
+        }, 650);
+      }
+    }
+    function peindre() {
+      const d = A.value,
+        f = B.value;
+      quand.textContent = d ? maj((f > d ? 'From ' : '') + periode({ date: d, fin: f })) : 'Pick the dates';
+      quand.classList.toggle('vide', !d);
+      if (z.hidden) return;
+      choix.value = mois.getFullYear() + '-' + mois.getMonth();
+      const n = new Date(mois.getFullYear(), mois.getMonth() + 1, 0).getDate(),
+        av = (mois.getDay() + 6) % 7,
+        ce = auj(),
+        foc = grille.contains(document.activeElement) ? document.activeElement.dataset.j : '';
+      q.textContent = !fin
+        ? d
+          ? 'Tap a day to change it.'
+          : voy
+            ? 'Tap the day you leave.'
+            : 'Tap the first day.'
+        : voy
+          ? 'Now the day you come back.'
+          : 'Now the last day. Just one day? Tap “Done”.';
+      grille.replaceChildren(
+        ...Array.from({ length: n }, (_, i) => {
+          const x = new Date(mois.getFullYear(), mois.getMonth(), i + 1),
+            j = iso(x),
+            deux = f > d,
+            b = el('button', { type: 'button', onclick: () => touche(j) }, el('span', { textContent: i + 1 }));
+          b.dataset.j = j;
+          if (!i) b.style.gridColumn = av + 1;
+          b.className = [
+            j === d && 'deb',
+            deux && j === f && 'fin',
+            deux && j > d && j < f && 'dans',
+            deux && j === d && 'suit',
+            j === ce && 'auj',
+          ]
+            .filter(Boolean)
+            .join(' ');
+          b.setAttribute('aria-label', dit(j));
+          b.setAttribute('aria-pressed', !!d && j >= d && j <= (f || d));
+          return b;
+        }),
+      );
+      if (foc) grille.querySelector(`[data-j="${foc}"]`)?.focus({ preventScroll: true });
+      pied.firstChild.hidden = !d;
+    }
+    pied.append(
+      el('button', {
+        type: 'button',
+        textContent: 'Clear',
+        onclick() {
+          pose('', '');
+          fin = false;
+          peindre();
+        },
+      }),
+      el('button', { type: 'button', className: 'fort', textContent: 'Done', onclick: () => ferme() }),
+    );
+    bas.append(
+      ...Array.from({ length: 7 }, (_, i) =>
+        el('span', { textContent: new Date(2024, 0, 1 + i).toLocaleDateString('en-GB', { weekday: 'narrow' }) }),
+      ),
+    );
+    bas.ariaHidden = 'true';
+    z.append(q, tete, bas, grille, pied);
+    quand.setAttribute('aria-expanded', 'false');
+    quand.onclick = () => {
+      if (!z.hidden) return ferme();
+      z.hidden = false;
+      fin = false;
+      const x = jour(A.value) || new Date();
+      mois = new Date(x.getFullYear(), x.getMonth(), 1);
+      quand.setAttribute('aria-expanded', 'true');
+      peindre();
+      z.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    for (const i of [A, B])
+      i.addEventListener('maj', () => {
+        const x = jour(A.value);
+        if (x && !z.hidden) mois = new Date(x.getFullYear(), x.getMonth(), 1);
+        peindre();
+      });
+    boite.hidden = false;
+    peindre();
+  }
+  // ---- Un lieu déjà rangé dans un groupe se reprend dans un autre, sans le retaper. Seuls le nom, l'adresse et le type suivent : l'avis, les photos et la date restent où ils sont.
+  const cleL = (x) =>
+      String(x.nom || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ''),
+    cpL = (x) => /\b\d{5}\b/.exec(x.lieu || '')?.[0],
+    memeL = (a, b) => !!cleL(a) && cleL(a) === cleL(b) && (!cpL(a) || !cpL(b) || cpL(a) === cpL(b)),
+    lieuxT = () => (TOUS.restos || []).filter((x) => !x.cote);
+  const chezL = (e) =>
+    new Set(
+      lieuxT()
+        .filter((x) => memeL(x, e))
+        .map(cleG),
+    );
+  async function reprendreL(e, g) {
+    const id = neuf(),
+      n = {
+        nom: e.nom,
+        lieu: e.lieu || '',
+        type: e.type || '',
+        cuisine: e.cuisine || '',
+        etat: 'envie',
+        date: '',
+        mot: '',
+        infos: '',
+        lien: '',
+        tente: !!e.lieu,
+        cree: Date.now(),
+        ...(monNom ? { par: monNom } : {}),
+        ...(g === 'deux' ? {} : { avec: g }),
+      };
+    return (await sauver('restos', id, n)) ? id : '';
+  }
+  const oterL = (id) => ecrire(() => db.doc('restos/' + id).delete());
+  // Depuis la fiche d'un lieu
+  function boutonL(e) {
+    const deja = chezL(e),
+      L = Object.keys(GR).filter((k) => !deja.has(k));
+    return L.length
+      ? [
+          el('button', {
+            textContent: 'Add to another group',
+            onclick: () =>
+              setTimeout(
+                () =>
+                  fiche(
+                    e.nom,
+                    'Which group?',
+                    ['The name, address and type go along. Your review, photos and date stay here.'],
+                    L.map((k) => {
+                      const b = el('button', {
+                        className: 'choixG',
+                        textContent: GR[k].nom,
+                        async onclick() {
+                          const id = await reprendreL(e, k);
+                          if (id) toast(`Added to the group ${GR[k].nom}.`, () => oterL(id));
+                        },
+                      });
+                      b.style.setProperty('--g', GR[k].c);
+                      return b;
+                    }),
+                  ),
+                60,
+              ),
+          }),
+        ]
+      : [];
+  }
+  // En ajoutant un lieu : ceux de tes autres groupes, à toucher
+  function rangeeL() {
+    const s = $('f-avec'),
+      z = el('div', { id: 'dejaL' }),
+      faits = new Map(),
+      fm = forme;
+    $('dire') ? $('dire').after(z) : $('champs').prepend(z);
+    const peins = () => {
+      const g = s?.value || 'deux',
+        q = cleL({ nom: $('f-nom').value || $('dT')?.value || '' }),
+        vus = [];
+      for (const x of lieuxT().sort((a, b) => (b.cree || 0) - (a.cree || 0))) {
+        if (
+          cleG(x) === g ||
+          [...faits.values()].includes(x.id) ||
+          vus.some((y) => memeL(x, y)) ||
+          (chezL(x).has(g) && !faits.has(g + cleL(x))) ||
+          (q && !cleL(x).includes(q) && !q.includes(cleL(x)))
+        )
+          continue;
+        vus.push(x);
+      }
+      z.hidden = !vus.length;
+      z.replaceChildren(
+        el('p', { textContent: 'Already in your other groups' }),
+        el(
+          'div',
+          { className: 'dejaR' },
+          ...vus.slice(0, 40).map((x) => {
+            const k = g + cleL(x),
+              oui = faits.has(k),
+              b = el(
+                'button',
+                {
+                  type: 'button',
+                  async onclick() {
+                    b.disabled = true;
+                    if (oui) {
+                      await oterL(faits.get(k));
+                      faits.delete(k);
+                    } else {
+                      const id = await reprendreL(x, g);
+                      if (id) faits.set(k, id);
+                    }
+                    if (forme === fm) peins();
+                  },
+                },
+                vignL({ ...x, photos: [], photo: '' }),
+                el(
+                  'span',
+                  {},
+                  el('strong', { textContent: x.nom }),
+                  el('span', {
+                    className: 'doux',
+                    textContent: oui ? 'Added' : [TYPE[typeL(x)][0], zone(x.lieu)].filter(Boolean).join(' · '),
+                  }),
+                ),
+              );
+            b.setAttribute('aria-pressed', oui);
+            b.style.setProperty('--g', GR[cleG(x)].c);
+            return b;
+          }),
+        ),
+      );
+    };
+    s?.addEventListener('change', peins);
+    $('champs').addEventListener('input', () => setTimeout(() => forme === fm && peins(), 0));
+    peins();
+  }
+  // Dans “Tout”, un lieu rangé dans deux groupes n'apparaît qu'une fois, avec ses deux étiquettes
+  const MEMES = new Map();
+  function unirL(l) {
+    MEMES.clear();
+    if (QUI !== 'tout') return l;
+    const R = [];
+    for (const x of l) {
+      const y = R.find((r) => memeL(r, x));
+      if (!y) {
+        R.push(x);
+        MEMES.set(x.id, [cleG(x)]);
+      } else if (!MEMES.get(y.id).includes(cleG(x))) MEMES.get(y.id).push(cleG(x));
+    }
+    return R;
+  }
   function peindreVue() {
     if (aFaire.delete(vue)) ECRANS[vue]();
   }
