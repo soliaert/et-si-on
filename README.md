@@ -9,8 +9,8 @@ Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des
 - les trois idées de la semaine, cherchées sur le web
 - le partage entre deux téléphones
 
-## À deux, ou entre amis
-Le sélecteur en haut filtre toute l'app. Côté amis, chaque voyage ou sortie a ses comptes : qui a payé, et le moins de remboursements possible. Aucun paiement ne passe par l'app.
+## À deux, entre amis, en famille
+Le sélecteur en haut filtre toute l'app, et le « + » crée un groupe. « Tout » montre tout dans l'ordre des dates, avec une étiquette de couleur par groupe. Dans un groupe, chaque voyage ou sortie a ses comptes : qui a payé, et le moins de remboursements possible. Aucun paiement ne passe par l'app.
 
 In English: https://soliaert.github.io/et-si-on/en.html
 

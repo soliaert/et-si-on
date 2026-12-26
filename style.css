@@ -399,14 +399,13 @@ nav button[aria-current=page]{background:#ffffff14;color:var(--jaune)}
 @media print{html,body{background:none!important}body>*:not(#impression){display:none!important}#impression{display:block;overflow:clip;--u:1mm}#impression .pg{width:560px;height:793px;break-after:page;break-inside:avoid}#impression .pg:last-child{break-after:auto}}
 #livre>*{flex-shrink:0}
 #livre{scrollbar-width:none}
-#qui{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:22px;background:#40203a}
-#qui button{min-height:38px;padding:6px 18px;border-radius:19px;background:none;color:#fdeae5;font-size:15px;white-space:nowrap}
+#qui{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;padding:3px;border-radius:22px;background:#40203a}
+#qui button{flex:none;min-height:38px;padding:6px 14px;border-radius:19px;background:none;color:#fdeae5;font-size:15px;white-space:nowrap}
 #qui button[aria-pressed=true]{background:#fdeae5;color:#3a1230}
 body[data-vue=avenir] #qui{background:#4b1840cc}
 body:not([data-vue=avenir]) main:not([hidden]){padding-top:calc(max(14px,env(safe-area-inset-top,0px)) + 66px)}
-.voilesA{display:none}body[data-qui=amis] .voilesA{display:block}
+.voilesA{display:none}body[data-qui=groupe] .voilesA{display:block}
 .rds{display:inline-flex;flex:none;padding-left:6px}.rd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 13px/1 Gabarito,sans-serif;font-style:normal;background:var(--b);color:var(--c)}.rds .rd{margin-left:-6px;box-shadow:0 0 0 2px var(--carte)}
-.r-a{--b:#6a2350;--c:#fff}.r-b{--b:#f3a9b4;--c:#3a1230}.r-c{--b:#ffc83a;--c:#3a1230}.r-d{--b:#1f767b;--c:#fff}.r-e{--b:#c62f4e;--c:#fff}.r-f{--b:#bfe4d6;--c:#3a1230}
 .txt .rds{margin-top:7px}
 .cptC{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:18px 0 6px;padding:16px 18px;border-radius:20px;text-align:left;font-weight:500;font-size:16px;background:#ffc83a;color:#3a1230}.cptC strong{display:block;font:700 20px/1.15 Gabarito,sans-serif;margin-bottom:2px}.cptC .rd,.envie.deux .rd{box-shadow:0 0 0 2px #fff6e6}
 @media(max-width:380px){.cptC .rd:nth-child(n+4){display:none}}
@@ -418,5 +417,16 @@ body:not([data-vue=avenir]) main:not([hidden]){padding-top:calc(max(14px,env(saf
 .cptT{font-weight:600;margin:18px 0 8px}.puces{display:flex;flex-wrap:wrap;gap:8px}.puce{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;font-size:15px;opacity:.55}.puce[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px var(--prune)}.puces+.doux{margin-top:12px}
 .lg2{color:var(--ink);font-weight:600;display:inline-block;padding:8px 12px}
 @media(min-width:760px){#scene{height:min(64vh,560px)}}
+#qui .plusQ{padding:0;width:38px;font-size:22px;line-height:1;opacity:.85}
+.etq{display:inline-block;width:fit-content;padding:4px 10px 4px;margin-bottom:6px;border-radius:9px;background:var(--g);color:#fff;font:600 13px/1.2 Figtree,sans-serif;font-style:normal;white-space:nowrap}
+#suite .etq{font-size:15px;margin:6px 0 4px;padding:5px 12px;box-shadow:0 0 0 2px #fff}
+.txt .etq,.souv .etq,.vc .etq{display:block}
+.cptL .etq{margin:0}
+/* Dans « Tout » : la case de la date prend la couleur du groupe, et les cartes jaunes se calment pour laisser parler les étiquettes */
+body[data-qui=tout] .date .jour{background:var(--g)!important;color:#fff!important}
+body[data-qui=tout] .envie.resto.deux{margin:0!important;border-bottom:1px solid var(--trait)!important;border-radius:0!important;background:none!important;padding-left:0!important;padding-right:0!important;color:var(--ink)!important}
+body[data-qui=tout] .envie.resto.deux .doux{color:var(--doux)!important}
+.court{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal!important}
+#gr h2{padding-right:44px}#gr h3{font-size:20px;margin:26px 0 10px}
 
 .demo{align-self:flex-start;margin-top:16px;background:none;border:1px solid var(--trait);color:var(--doux);font-size:15px;font-weight:500;padding:8px 16px}
