@@ -5621,10 +5621,18 @@
   }
   function sortieV(src, r, C, o) {
     if (!C || !o.nom) return null;
-    const [d, type, cuisine, t] = C,
-      l = isoV(new Date()) + 'T' + new Date().toTimeString().slice(0, 5),
+    let [d, type, cuisine, t] = C;
+    const l = isoV(new Date()) + 'T' + new Date().toTimeString().slice(0, 5),
       q = o.dates.find(([a, b]) => (d === 'expo' && b > a ? b : a) > l && a.slice(0, 10) <= isoV(plusV(45)));
-    if (!q && !(d === 'expo' && o.fin && o.fin >= l.slice(0, 10))) return null;
+    if (!q && !(d === 'expo' && o.fin && o.fin >= l.slice(0, 10))) return null; // après 22 h, ce n'est ni un ballet ni un cours : c'est une soirée, et pour les adultes
+    if (
+      q &&
+      (q[0].slice(11, 13) >= '22' || (q[0].slice(11, 13) > '00' && q[0].slice(11, 13) < '06')) &&
+      ['classique'].includes(t.ambiance?.[0])
+    ) {
+      [d, type, cuisine, t] = ['club', 'club', 'Club night', { categorie: ['club'] }];
+      o.ans = Math.max(o.ans || 0, 18);
+    }
     const p = /^75[01](\d\d)$/.exec(o.cp || '');
     return {
       src,
@@ -5698,12 +5706,18 @@
       ]
         .filter(([q]) => q.test(m))
         .map((x) => x[1]);
+    if (sg && tags.includes('danse')) tags.splice(tags.indexOf('danse'), 1);
     if (sg && !tags.length) tags.push('nuit');
     if (/france ?travail|emploi/i.test(r.originagenda_title || '')) return null;
     const c = courtV(r.conditions_fr, 200),
       rue = courtV(r.location_address, 90).split(/,?\s*\d{5}/)[0];
     return sortieV('agenda', r.uid, classeV(tags, courtV(r.title_fr, 200), courtV(r.description_fr, 500), r.location_name || ''), {
-      nom: nomV(courtV(r.title_fr, 120).split(' | ')[0], 80),
+      nom: nomV(
+        courtV(r.title_fr, 120)
+          .split(' | ')[0]
+          .replace(/\s*[–-]\s*(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b.*$/i, ''),
+        80,
+      ),
       salle: nomV(r.location_name, 60),
       rue,
       cp: r.location_postalcode,
@@ -6122,7 +6136,7 @@
     VR.etat = 'charge';
     try {
       const c = JSON.parse(localStorage.getItem(CLEV));
-      if (c?.v === 5 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
+      if (c?.v === 6 && c.ville === v && Date.now() - c.q < 432e5 && c.L.length > 12) {
         VR.L = encoreV(c.L);
         VR.etat = 'la';
         return;
@@ -6136,7 +6150,7 @@
         VR.etat = L.length > 12 ? 'la' : 'rien';
         if (VR.etat === 'la' && L.some((x) => x.sur || x.src !== 'sel'))
           try {
-            localStorage.setItem(CLEV, JSON.stringify({ v: 5, ville: v, q: Date.now(), L }));
+            localStorage.setItem(CLEV, JSON.stringify({ v: 6, ville: v, q: Date.now(), L }));
           } catch {}
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
