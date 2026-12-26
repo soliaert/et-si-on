@@ -199,7 +199,9 @@
     wa = (t) => 'https://wa.me/?text=' + encodeURIComponent(t);
   const jourWa = (d, h) =>
     jour(d)
-      ? maj(jour(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + (h ? ' à ' + h : '')
+      ? maj(
+          jour(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/ 1 /, ' 1er '),
+        ) + (h ? ' à ' + h : '')
       : '';
   const https = (u) => (/^https:\/\//.test(u || '') ? u : '');
   const carteSortie = (e) => ({
@@ -690,6 +692,7 @@
   }
   function envies() {
     boutonSort();
+    peindreEnv();
     const F = { tout: 'Toutes', deux: estG() ? 'Les plus demandées' : 'Tous les deux', ...HUM };
     if (!(filtre in F)) filtre = 'tout';
     document.querySelector('#v-envies .filtres').replaceChildren(
@@ -4194,7 +4197,16 @@
               this.value = compte.mail || '';
               return;
             }
+            if (k === 'anniv' && v && ageDe(v) < 15) {
+              toast("L'app est ouverte à partir de 15 ans.");
+              this.value = compte.anniv || '';
+              return;
+            }
             compte[k] = v;
+            if (k === 'anniv' && ageG() < 18 && compte.gouts?.offres) {
+              compte.gouts.offres = 0;
+              peindreC();
+            }
             garderC();
             appliquerC();
             if (k === 'prenom') {
@@ -4282,9 +4294,12 @@
       carteB(
         '<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',
         'Tes goûts',
-        "Ce que l'app a compris, et des idées pour toi.",
+        'Ton portrait, ta carte, et où aller.',
         'gB',
-        ouvrirGouts,
+        () => {
+          mc.close();
+          ouvrirGouts();
+        },
       ),
       el('h3', { textContent: 'Mes infos' }),
       el(
@@ -4294,7 +4309,13 @@
         rang('E-mail', champ('mail', { type: 'email', autocomplete: 'email', placeholder: 'Facultatif' })),
         rang('Ville', champ('ville', { autocomplete: 'address-level2', placeholder: 'Facultatif', maxLength: 40 })),
         rang('Anniversaire', champ('anniv', { type: 'date' })),
+        ...infosG(),
       ),
+      el('p', {
+        className: 'doux pt',
+        textContent: "Tout est facultatif. L'âge ouvre les lieux pour adultes, le budget évite les adresses trop chères.",
+      }),
+      ...reglagesG(),
       el('h3', { textContent: 'Me prévenir' }),
       el(
         'div',
@@ -4407,7 +4428,7 @@
     sd.scrollTop = 0;
   }
   appliquerC();
-  if (!compte.la && !location.hash.startsWith('#p='))
+  if (!compte.la && !/^#[pg]=/.test(location.hash))
     setTimeout(() => {
       bienvenue();
       try {
@@ -4687,45 +4708,64 @@
       type: 'resto',
       cuisine: 'Japonais',
       lieu: '26 rue du Vent, 75011 Paris',
-      infos: 'Un bouillon qui mijote dix-huit heures.',
-      b: 2,
+      infos: 'Douze places au comptoir, un bouillon qui mijote dix-huit heures.',
+      p: 18,
+      j: 6,
+      h: '20 h',
       d: 'ramen',
       t: { categorie: ['resto'], cuisine: ['japonais'], quartier: ['11'] },
     },
     {
-      id: 'lucioles',
-      nom: 'La Cave aux Lucioles',
-      type: 'culture',
-      cuisine: 'Jazz',
-      lieu: '9 rue des Lampions, 75005 Paris',
-      infos: 'Deux sets par soir, à la lueur des bougies.',
-      b: 2,
-      d: 'scene',
-      t: { categorie: ['scene'], ambiance: ['jazz'], quartier: ['5'] },
-    },
-    {
-      id: 'cobalt',
-      nom: 'Nuit Cobalt',
-      type: 'club',
-      cuisine: 'Techno',
-      lieu: '70 quai des Grues, 75019 Paris',
-      infos: 'Une salle, un son énorme, pas de photo.',
-      b: 2,
-      ans: 18,
-      d: 'club',
-      t: { categorie: ['club'], ambiance: ['techno'], quartier: ['19'] },
-    },
-    {
-      id: 'pomelo',
-      nom: 'Trattoria Pomelo',
+      id: 'tonbo',
+      nom: 'Izakaya Tonbo',
       type: 'resto',
-      cuisine: 'Italien',
-      lieu: '3 rue du Citronnier, 75010 Paris',
-      infos: 'Pâtes fraîches roulées devant toi.',
-      b: 2,
-      veg: 1,
-      d: 'pizza',
-      t: { categorie: ['resto'], cuisine: ['italien'], quartier: ['10'] },
+      cuisine: 'Japonais',
+      lieu: '7 rue des Libellules, 75010 Paris',
+      infos: "Des petites assiettes à partager jusqu'à tard.",
+      p: 25,
+      j: 5,
+      h: '21 h',
+      d: 'ramen',
+      t: { categorie: ['resto'], cuisine: ['japonais'], quartier: ['10'] },
+    },
+    {
+      id: 'soba',
+      nom: 'Soba Kin',
+      type: 'resto',
+      cuisine: 'Japonais',
+      lieu: '19 rue du Sarrasin, 75009 Paris',
+      infos: 'Des nouilles coupées au couteau, devant toi.',
+      p: 16,
+      j: 7,
+      h: '13 h',
+      d: 'ramen',
+      t: { categorie: ['resto'], cuisine: ['japonais'], quartier: ['9'] },
+    },
+    {
+      id: 'mirabelle',
+      nom: 'Bar Mirabelle',
+      type: 'bar',
+      cuisine: 'Cocktails',
+      lieu: '4 rue des Vergers, 75002 Paris',
+      infos: 'Six cocktails, pas un de plus. Avec ou sans alcool.',
+      p: 14,
+      j: 5,
+      h: '19 h 30',
+      d: 'bar',
+      t: { categorie: ['bar'], ambiance: ['cocktails'], quartier: ['2'] },
+    },
+    {
+      id: 'tabouret',
+      nom: 'Le Tabouret Vert',
+      type: 'bar',
+      cuisine: 'Cocktails',
+      lieu: '31 rue du Citron, 75011 Paris',
+      infos: 'Huit tabourets et un barman qui devine.',
+      p: 13,
+      j: 4,
+      h: '20 h',
+      d: 'bar',
+      t: { categorie: ['bar'], ambiance: ['cocktails'], quartier: ['11'] },
     },
     {
       id: 'renard',
@@ -4734,9 +4774,227 @@
       cuisine: 'Danse',
       lieu: '15 rue de la Rampe, 75009 Paris',
       infos: 'Un ballet de poche, cinquante places.',
-      b: 3,
+      p: 28,
+      j: 6,
+      h: '20 h 30',
       d: 'scene',
       t: { categorie: ['scene'], ambiance: ['classique'], quartier: ['9'] },
+    },
+    {
+      id: 'poche',
+      nom: "L'Opéra de Poche",
+      type: 'culture',
+      cuisine: 'Opéra',
+      lieu: '2 impasse du Rideau, 75018 Paris',
+      infos: 'Un grand air, trois musiciens, et toi au premier rang.',
+      p: 32,
+      j: 4,
+      h: '20 h 30',
+      d: 'scene',
+      t: { categorie: ['scene'], ambiance: ['classique'], quartier: ['18'] },
+    },
+    {
+      id: 'lucioles',
+      nom: 'La Cave aux Lucioles',
+      type: 'culture',
+      cuisine: 'Jazz',
+      lieu: '9 rue des Lampions, 75005 Paris',
+      infos: 'Deux sets par soir, à la lueur des bougies.',
+      p: 22,
+      j: 4,
+      h: '21 h',
+      d: 'scene',
+      t: { categorie: ['scene'], ambiance: ['jazz'], quartier: ['5'] },
+    },
+    {
+      id: 'contretemps',
+      nom: 'Le Contretemps',
+      type: 'culture',
+      cuisine: 'Jazz',
+      lieu: '44 rue de la Gamme, 75019 Paris',
+      infos: 'Une contrebasse, un piano, et personne qui parle.',
+      p: 15,
+      j: 2,
+      h: '20 h 30',
+      d: 'scene',
+      t: { categorie: ['scene'], ambiance: ['jazz'], quartier: ['19'] },
+    },
+    {
+      id: 'cobalt',
+      nom: 'Nuit Cobalt',
+      type: 'club',
+      cuisine: 'Techno',
+      lieu: '70 quai des Grues, 75019 Paris',
+      infos: 'Une salle, un son énorme, pas de photo.',
+      p: 18,
+      j: 6,
+      h: '23 h',
+      d: 'club',
+      ans: 18,
+      t: { categorie: ['club'], ambiance: ['techno'], quartier: ['19'] },
+    },
+    {
+      id: 'volt',
+      nom: 'Hangar Volt',
+      type: 'club',
+      cuisine: 'House',
+      lieu: '5 rue des Bobines, 75013 Paris',
+      infos: "De la house jusqu'au premier métro.",
+      p: 20,
+      j: 5,
+      h: '23 h',
+      d: 'club',
+      ans: 18,
+      t: { categorie: ['club'], ambiance: ['techno'], quartier: ['13'] },
+    },
+    {
+      id: 'pomelo',
+      nom: 'Trattoria Pomelo',
+      type: 'resto',
+      cuisine: 'Italien',
+      lieu: '3 rue du Citronnier, 75010 Paris',
+      infos: 'Des pâtes fraîches roulées devant toi.',
+      p: 24,
+      j: 6,
+      h: '20 h',
+      d: 'pizza',
+      veg: 1,
+      t: { categorie: ['resto'], cuisine: ['italien'], quartier: ['10'] },
+    },
+    {
+      id: 'lupo',
+      nom: 'Forno Lupo',
+      type: 'resto',
+      cuisine: 'Pizza',
+      lieu: '12 rue de la Braise, 75020 Paris',
+      infos: 'Quatre pizzas, un four, et la queue qui va avec.',
+      p: 16,
+      j: 4,
+      h: '19 h 30',
+      d: 'pizza',
+      veg: 1,
+      t: { categorie: ['resto'], cuisine: ['italien'], quartier: ['20'] },
+    },
+    {
+      id: 'citron',
+      nom: 'Dar Citron',
+      type: 'resto',
+      cuisine: 'Marocain',
+      lieu: '21 rue des Épices, 75018 Paris',
+      infos: 'Un tajine qui arrive fermé, et tout le monde se tait.',
+      p: 26,
+      j: 7,
+      h: '13 h',
+      d: 'tajine',
+      t: { categorie: ['resto'], cuisine: ['oriental'], quartier: ['18'] },
+    },
+    {
+      id: 'grenadier',
+      nom: 'Le Grenadier',
+      type: 'resto',
+      cuisine: 'Persan',
+      lieu: '6 rue des Figues, 75015 Paris',
+      infos: 'Du riz au safran, croustillant en dessous.',
+      p: 24,
+      j: 4,
+      h: '20 h',
+      d: 'tajine',
+      t: { categorie: ['resto'], cuisine: ['oriental'], quartier: ['15'] },
+    },
+    {
+      id: 'odette',
+      nom: 'Chez Odette et Fils',
+      type: 'resto',
+      cuisine: 'Bistrot',
+      lieu: '18 rue du Panier, 75014 Paris',
+      infos: "Trois plats à l'ardoise, et un dessert pour deux.",
+      p: 26,
+      j: 4,
+      h: '20 h',
+      d: 'table',
+      t: { categorie: ['resto'], cuisine: ['francais'], quartier: ['14'] },
+    },
+    {
+      id: 'mandarine',
+      nom: 'Bistrot Mandarine',
+      type: 'resto',
+      cuisine: 'Bistrot',
+      lieu: '50 rue des Tilleuls, 75012 Paris',
+      infos: 'Le plat du jour, et du pain qui croustille.',
+      p: 22,
+      j: 5,
+      h: '20 h',
+      d: 'table',
+      veg: 1,
+      t: { categorie: ['resto'], cuisine: ['francais'], quartier: ['12'] },
+    },
+    {
+      id: 'longue',
+      nom: 'La Longue Table',
+      type: 'resto',
+      cuisine: 'Plats à partager',
+      lieu: '8 rue du Banc, 75011 Paris',
+      infos: 'Une seule table, trente inconnus, dix plats au milieu.',
+      p: 24,
+      j: 3,
+      h: '20 h',
+      d: 'table',
+      veg: 1,
+      t: { categorie: ['resto'], cuisine: ['partage'], quartier: ['11'] },
+    },
+    {
+      id: 'lou',
+      nom: 'Dimanche chez Lou',
+      type: 'cafe',
+      cuisine: 'Brunch',
+      lieu: '33 rue de la Grasse Matinée, 75003 Paris',
+      infos: "Des brioches chaudes jusqu'à seize heures.",
+      p: 19,
+      j: 7,
+      h: '11 h 30',
+      d: 'cafe',
+      veg: 1,
+      t: { categorie: ['cafe'], cuisine: ['brunch'], quartier: ['3'] },
+    },
+    {
+      id: 'pistache',
+      nom: 'Café Pistache',
+      type: 'cafe',
+      cuisine: 'Café',
+      lieu: '10 rue du Moulin à Café, 75018 Paris',
+      infos: 'La meilleure terrasse quand il fait froid.',
+      p: 7,
+      j: 6,
+      h: '10 h',
+      d: 'cafe',
+      veg: 1,
+      t: { categorie: ['cafe'], quartier: ['18'] },
+    },
+    {
+      id: 'micro',
+      nom: 'Micro Ouvert',
+      type: 'bar',
+      cuisine: 'Karaoké',
+      lieu: '27 rue de la Fausse Note, 75011 Paris',
+      infos: 'Un karaoké où tout le monde connaît les paroles.',
+      p: 10,
+      j: 5,
+      h: '21 h',
+      d: 'fete',
+      t: { categorie: ['bar'], ambiance: ['festif'], quartier: ['11'] },
+    },
+    {
+      id: 'quizz',
+      nom: 'Le Grand Quiz',
+      type: 'bar',
+      cuisine: 'Bar à quiz',
+      lieu: '3 rue du Buzzer, 75005 Paris',
+      infos: 'Vingt questions, et une revanche à prendre.',
+      p: 6,
+      j: 2,
+      h: '20 h',
+      d: 'fete',
+      t: { categorie: ['bar'], ambiance: ['festif'], quartier: ['5'] },
     },
     {
       id: 'ondine',
@@ -4745,9 +5003,89 @@
       cuisine: 'Bains chauds',
       lieu: '8 rue des Sources, 75012 Paris',
       infos: 'Trois bassins, et personne qui parle fort.',
-      b: 3,
+      p: 36,
+      j: 7,
+      h: '18 h',
       d: 'detente',
       t: { categorie: ['detente'], ambiance: ['calme'], quartier: ['12'] },
+    },
+    {
+      id: 'vapeur',
+      nom: 'La Vapeur Douce',
+      type: 'detente',
+      cuisine: 'Hammam',
+      lieu: '14 rue de la Brume, 75020 Paris',
+      infos: 'Deux heures sans téléphone. On en ressort tout mou.',
+      p: 29,
+      j: 3,
+      h: '19 h 30',
+      d: 'detente',
+      t: { categorie: ['detente'], ambiance: ['calme'], quartier: ['20'] },
+    },
+    {
+      id: 'tente',
+      nom: 'Une nuit sous la tente',
+      type: 'nature',
+      cuisine: 'Camping',
+      lieu: 'Clairière des Trois Pins, à une heure de Paris',
+      infos: 'Le feu, le lac, et zéro réseau. Tout est déjà monté.',
+      p: 24,
+      j: 6,
+      h: '18 h',
+      d: 'nature',
+      t: { categorie: ['nature'], ambiance: ['dehors'] },
+    },
+    {
+      id: 'lanternes',
+      nom: 'Le Sentier des Lanternes',
+      type: 'nature',
+      cuisine: 'Balade de nuit',
+      lieu: 'Bois des Clairières, 75012 Paris',
+      infos: 'Une boucle de trois kilomètres, à la lanterne.',
+      p: 8,
+      j: 5,
+      h: '21 h',
+      d: 'nature',
+      t: { categorie: ['nature'], ambiance: ['dehors'], quartier: ['12'] },
+    },
+    {
+      id: 'perdues',
+      nom: 'Le Musée des Choses Perdues',
+      type: 'culture',
+      cuisine: 'Expo',
+      lieu: "16 rue de l'Oubli, 75004 Paris",
+      infos: 'Mille objets oubliés dans le métro, et leur histoire.',
+      p: 9,
+      j: 7,
+      h: '15 h',
+      d: 'expo',
+      t: { categorie: ['expo'], ambiance: ['insolite'], quartier: ['4'] },
+    },
+    {
+      id: 'encre',
+      nom: "Lumières d'Encre",
+      type: 'culture',
+      cuisine: 'Expo',
+      lieu: '60 rue des Pinceaux, 75013 Paris',
+      infos: 'On marche dans les dessins. Oui, vraiment.',
+      p: 14,
+      j: 6,
+      h: '16 h',
+      d: 'expo',
+      t: { categorie: ['expo'], ambiance: ['insolite'], quartier: ['13'] },
+    },
+    {
+      id: 'strike',
+      nom: 'Strike Palace',
+      type: 'autre',
+      cuisine: 'Bowling',
+      lieu: '2 rue des Quilles, 75014 Paris',
+      infos: 'Douze pistes, et des chaussures qui brillent.',
+      p: 11,
+      j: 5,
+      h: '20 h',
+      d: 'jeu',
+      t: { categorie: ['jeu'], quartier: ['14'] },
     },
     {
       id: 'argile',
@@ -4755,32 +5093,12 @@
       type: 'autre',
       cuisine: 'Cours de céramique',
       lieu: '11 rue du Potier, 75020 Paris',
-      infos: 'Deux heures, un bol chacun.',
-      b: 3,
+      infos: 'Deux heures, de la terre partout, un bol chacun.',
+      p: 39,
+      j: 7,
+      h: '15 h',
       d: 'expo',
       t: { categorie: ['atelier'], quartier: ['20'] },
-    },
-    {
-      id: 'serres',
-      nom: 'Le Sentier des Lanternes',
-      type: 'nature',
-      cuisine: 'Balade de nuit',
-      lieu: 'Bois des Clairières, 75012 Paris',
-      infos: 'Une boucle de trois kilomètres, à la lanterne.',
-      b: 1,
-      d: 'nature',
-      t: { categorie: ['nature'], ambiance: ['dehors'], quartier: ['12'] },
-    },
-    {
-      id: 'mezcla',
-      nom: 'Bar Mirabelle',
-      type: 'bar',
-      cuisine: 'Cocktails',
-      lieu: '4 rue des Vergers, 75002 Paris',
-      infos: 'Six cocktails, pas un de plus.',
-      b: 2,
-      d: 'bar',
-      t: { categorie: ['bar'], ambiance: ['cocktails'], quartier: ['2'] },
     },
   ];
   const METIERS = [
@@ -4816,7 +5134,12 @@
       ['sansgluten', 'Sans gluten'],
     ];
   const G = () => (compte.gouts ||= { corr: {}, non: [], reg: [] }),
-    ageG = () => (G().an ? new Date().getFullYear() - G().an - 1 : 0),
+    ageDe = (s) => {
+      const n = jour(s),
+        a = new Date();
+      return n ? a.getFullYear() - n.getFullYear() - (a.getMonth() * 32 + a.getDate() < n.getMonth() * 32 + n.getDate()) : 0;
+    },
+    ageG = () => ageDe(compte.anniv),
     voc = (d, c) => VOC[d]?.find((v) => v[0] === c);
   const TYPC = { resto: 'resto', bar: 'bar', cafe: 'cafe', club: 'club', detente: 'detente', culture: 'expo', nature: 'nature' },
     GENC = { club: 'club', scene: 'scene', expo: 'expo', nature: 'nature', detente: 'detente', jeu: 'jeu', table: 'resto' };
@@ -4907,14 +5230,10 @@
   }
   const nbS = (n) => `${n} sortie${n > 1 ? 's' : ''}`,
     nbC = (n) => `${n} cœur${n > 1 ? 's' : ''}`;
-  const aimesG = (p) =>
-    ['cuisine', 'ambiance', 'categorie']
-      .flatMap((d) => Object.entries(p.S[d] || {}).map(([c, o]) => ({ d, c, o, v: voc(d, c) })))
-      .filter((x) => x.v && x.o.v > 0.2 && !(x.d === 'categorie' && x.c === 'resto'))
-      .sort((a, b) => b.o.v - a.o.v);
+
   const POIDS = { cuisine: 1.2, ambiance: 1.2, categorie: 1, quartier: 0.4 };
-  function ideesG(P, n) {
-    const deja = new Set((TOUS.restos || []).map((r) => r.nom)),
+  function ideesG(P, n, code) {
+    const deja = new Set([...(TOUS.restos || []).map((r) => r.nom), ...(TOUS.envies || []).filter((e) => !e.faite).map((e) => e.court)]),
       dur = G().bud && +G().bud,
       note = (p, x) => {
         let s = 0,
@@ -4928,10 +5247,11 @@
       };
     let L = CATA.filter(
       (x) =>
+        (!code || Object.values(x.t).flat().includes(code)) &&
         !deja.has(x.nom) &&
         !G().non.includes(x.id) &&
         (x.ans || 0) <= ageG() &&
-        (!dur || x.b <= dur) &&
+        (!dur || x.p <= [15, 35, 70, 999][dur - 1]) &&
         !(x.type === 'resto' && G().regOk && G().reg.length && !(x.veg && G().reg.every((r) => r === 'vegetarien'))) &&
         !Object.entries(x.t).some(([d, l]) => l.some((c) => P.some((p) => p.S[d]?.[c]?.v === -1))),
     )
@@ -4943,6 +5263,7 @@
         return { x, s: (N.reduce((a, b) => a + b) / N.length + Math.min(...N)) / 2, r: r[0] > 0.15 ? r[1] : null };
       })
       .sort((a, b) => b.s - a.s);
+    if (code) return L.slice(0, n);
     const vu = {};
     for (const i of L) {
       const c = i.x.t.categorie[0];
@@ -4959,246 +5280,354 @@
     else if (neufs[0]) o.push(neufs[0]);
     return o;
   }
-  // ---- L'écran
-  const gD = feuilleD('gouts', 'Tes goûts', croix('goFin', '<h2></h2><div id="goC"></div>'));
-  $('goFin').onclick = () => gD.close();
-  gD.querySelector('h2').textContent = 'Tes goûts';
+  // ---- Une phrase par portrait. Écrites à l'avance : d'abord les mélanges, puis le goût le plus fort.
+  const PHR = [
+    ['japonais,techno', 'Ramen à minuit, techno à deux heures'],
+    ['classique,festif', "L'opéra le jeudi, le karaoké le vendredi"],
+    ['techno,calme', 'Danse la nuit, trempe le dimanche'],
+    ['jazz,cocktails', 'Une contrebasse, deux verres, trois rappels'],
+    ['classique,japonais', 'Ballet, puis bol de nouilles'],
+    ['dehors,techno', 'Bottes le jour, baskets la nuit'],
+    ['italien,classique', 'Un grand air, une grande pizza'],
+    ['cocktails,calme', 'Du bar au bain, sans se presser'],
+    ['insolite,dehors', 'Jamais deux fois le même chemin'],
+    ['japonais', 'Plutôt comptoir que nappe blanche'],
+    ['italien', "Jamais loin d'un four à pizza"],
+    ['francais', 'Plutôt plat du jour que grand menu'],
+    ['oriental', 'Toujours partant pour un tajine de plus'],
+    ['partage', 'Tout au milieu, et on partage'],
+    ['brunch', 'Le matin commence à onze heures'],
+    ['techno', 'Rentre avec le premier métro'],
+    ['jazz', "Une bougie, une contrebasse, et c'est bon"],
+    ['classique', 'Premier rang, et les larmes au deuxième acte'],
+    ['cocktails', 'Plutôt tabouret que canapé'],
+    ['festif', 'Jamais loin du micro'],
+    ['calme', 'Téléphone éteint, tout va bien'],
+    ['insolite', "Plus c'est bizarre, mieux c'est"],
+    ['dehors', 'Plutôt herbe que moquette'],
+    ['bar', 'Un tabouret, et la soirée commence'],
+    ['cafe', "Toujours une terrasse d'avance"],
+    ['club', 'Le lundi attendra'],
+    ['scene', 'Arrive avant le lever de rideau'],
+    ['expo', 'Lit vraiment les petits panneaux'],
+    ['nature', 'Plutôt sentier que trottoir'],
+    ['detente', 'Le peignoir, une seconde peau'],
+    ['jeu', 'Joue pour rire, compte les points'],
+    ['atelier', 'Fait les choses de ses mains'],
+  ];
+  const COURT = {
+      japonais: 'Japonais',
+      italien: 'Italien',
+      francais: 'Bistrots',
+      oriental: 'Tajines',
+      partage: 'Partage',
+      brunch: 'Brunch',
+      techno: 'Techno',
+      jazz: 'Jazz',
+      classique: 'Opéra',
+      cocktails: 'Cocktails',
+      festif: 'La fête',
+      calme: 'Le calme',
+      insolite: 'Insolite',
+      dehors: 'Dehors',
+      bar: 'Bars',
+      cafe: 'Cafés',
+      club: 'Clubs',
+      scene: 'Spectacles',
+      expo: 'Expos',
+      nature: 'Nature',
+      detente: 'Bains',
+      jeu: 'Jeux',
+      atelier: 'Ateliers',
+    },
+    FONDG = {
+      ramen: '#ffd9bd',
+      bar: '#c4e6e1',
+      scene: '#ffcdc2',
+      nature: '#ffe49a',
+      club: '#ffd3dc',
+      expo: '#ffe3bd',
+      fete: '#ffd9bd',
+      detente: '#c4e6e1',
+      table: '#ffcdc2',
+      pizza: '#ffe49a',
+      tajine: '#ffcdc2',
+      cafe: '#ffe3bd',
+      jeu: '#c4e6e1',
+    };
+  const ENTREE = [
+    ['ambiance:cocktails', 'bar', 'Boire un verre'],
+    ['cuisine:partage', 'table', 'Bien manger'],
+    ['ambiance:techno', 'club', 'Danser'],
+    ['ambiance:dehors', 'nature', "Prendre l'air"],
+    ['ambiance:classique', 'scene', 'Voir un spectacle'],
+    ['ambiance:calme', 'detente', 'Ne rien faire'],
+  ];
+  const phraseG = (A) => {
+    const c = A.slice(0, 4).map((x) => x.c);
+    return (
+      PHR.find(([k]) => k.includes(',') && k.split(',').every((q) => c.includes(q))) ||
+      PHR.find(([k]) => k === c[0]) ||
+      PHR.find(([k]) => c.includes(k)) ||
+      PHR[9]
+    );
+  };
+  // Un seul goût par dessin : pas « les bars » à côté des « cocktails »
+  function goutsG(P) {
+    const S = {},
+      non = new Set();
+    for (const [k, v] of Object.entries(G().corr)) if (v < 0) non.add(voc(...k.split(':'))?.[3]);
+    for (const d of ['cuisine', 'ambiance', 'categorie'])
+      for (const v of VOC[d]) {
+        const l = P.map((p) => p.S[d]?.[v[0]]?.v || 0),
+          m = (l.reduce((a, b) => a + b) / l.length + Math.min(...l)) / 2,
+          o = P[0].S[d]?.[v[0]];
+        if (m > 0.12 && Math.min(...l) > 0.05 && !l.includes(-1) && COURT[v[0]] && !(d === 'categorie' && non.has(v[3])))
+          (S[v[3]] ??= []).push({ d, c: v[0], v, s: m, o, fin: d !== 'categorie' });
+      }
+    return Object.values(S)
+      .map((l) => l.sort((a, b) => b.fin - a.fin || b.s - a.s)[0])
+      .sort((a, b) => b.s - a.s);
+  }
+  // L'autre : la personne avec qui on est à deux, ou l'ami qui a envoyé sa carte
+  function autreG() {
+    const a = G().ami;
+    if (a) {
+      const S = {};
+      for (const k of a.l) {
+        const [d, c] = k.split(':');
+        (S[d] ??= {})[c] = { v: 0.8, c: 0, s: 0 };
+      }
+      return { nom: a.n, p: { S, n: 1 } };
+    }
+    const p = profilG('b');
+    return p.n ? { nom: BANDE.b, p } : null;
+  }
+  // Les goûts d'un lieu, du plus précis au plus général ; « jamais essayé » veut dire aucune trace, ni cœur ni sortie
+  const gcts = (x) => ['cuisine', 'ambiance', 'categorie'].flatMap((d) => (x.t[d] || []).map((c) => [d, c])),
+    jamaisG = (p, x) => {
+      const t = gcts(x),
+        f = t.filter(([d]) => d !== 'categorie');
+      return (f.length ? f : t).every(([d, c]) => !p.S[d]?.[c]);
+    };
+  const prochainJ = (j) => {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + ((j - d.getDay() + 7) % 7 || 7));
+      return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    },
+    jourG = (x) => maj(jour(prochainJ(x.j)).toLocaleDateString('fr-FR', { weekday: 'long' })) + ' à ' + x.h,
+    euros = (n) => n + ' €';
+  // ---- L'écran : une seule fenêtre, plusieurs pages, un retour
+  const FLECHE = '<path d="M15 5l-7 7 7 7"/>',
+    ENVOI = '<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7.500h14V12"/>',
+    gD = feuilleD(
+      'gouts',
+      'Tes goûts',
+      '<div class="prise" aria-hidden="true"></div><button class="croix" id="goFin" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button><div id="goC"></div>',
+    ),
+    rondG = (d, t, f, c = '') =>
+      Object.assign(el('button', { type: 'button', className: 'gRd ' + c, ariaLabel: t, onclick: f }), { innerHTML: SVG(d) }),
+    imG = (n, c = '') => el('img', { src: `img/${n}.svg`, alt: '', className: c }),
+    h2G = (t) => el('h2', { textContent: t, tabIndex: -1 }),
+    nota = (t) => el('p', { className: 'doux pt', textContent: t });
   let gQui = 'moi',
-    gTout = false;
-  function ouvrirGouts() {
-    if (G().an === undefined && compte.anniv) G().an = +compte.anniv.slice(0, 4) || 0;
-    gTout = false;
-    peindreG();
+    gPile = [];
+  $('goFin').onclick = () => gD.close();
+  gD.addEventListener('close', () => {
+    gPile = [];
+    sCle = '';
+    dessiner();
+    peindreEnv();
+    if (!compte.la) bienvenue();
+  });
+  function montreG(f, ...a) {
+    gPile.push([f, a]);
+    poseG();
     if (!gD.open) gD.showModal();
     gD.scrollTop = 0;
+    $('goC').querySelector('h2')?.focus({ preventScroll: true });
   }
-  const etL = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l.at(-1)),
-    h3G = (t) => el('h3', { textContent: t }),
-    nota = (t) => el('p', { className: 'doux pt', textContent: t });
-  function peindreG() {
-    const g = G(),
-      z = $('goC'),
-      haut = gD.scrollTop,
-      maj = () => {
-        garderC();
-        peindreG();
-      };
-    if (!g.oui) {
-      z.replaceChildren(
-        el('img', { src: 'img/parapente.svg', alt: '', className: 'gIm' }),
-        el(
-          'div',
-          { className: 'gOui' },
-          el('strong', { textContent: 'Des idées qui te ressemblent' }),
-          el('p', {
-            textContent:
-              "L'app regarde tes cœurs, tes lieux et tes sorties, et te propose les bonnes adresses. Jamais tes photos, jamais tes mots.",
-          }),
-          el(
-            'div',
-            { className: 'acts' },
-            bouton(
-              'Oui, montre-moi',
-              () => {
-                g.oui = Date.now();
-                maj();
-                gD.scrollTop = 0;
-              },
-              'fort',
-            ),
-            bouton('Non merci', () => gD.close()),
-          ),
-          nota('Tu peux tout voir, corriger ou effacer quand tu veux. Dans cette démo, rien ne quitte ton appareil.'),
+  function poseG() {
+    const [f, a] = gPile.at(-1),
+      z = $('goC');
+    z.className = 'gV-' + f.name;
+    z.replaceChildren(...f(...a).filter(Boolean));
+    if (gPile.length > 1)
+      z.prepend(
+        rondG(
+          FLECHE,
+          'Retour',
+          () => {
+            gPile.pop();
+            poseG();
+            gD.scrollTop = 0;
+          },
+          'gRet',
         ),
       );
-      return;
-    }
-    const p = profilG(),
-      A = aimesG(p),
-      deux = gQui === 'deux',
-      P = deux ? [p, profilG('b')] : [p],
-      I = ideesG(P, 5),
-      sept = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
-      mx = Math.max(...p.jours),
-      fj = p.jours.indexOf(mx);
-    // Trois goûts différents : pas « les bars et les cocktails »
-    const trois = [];
-    for (const x of A) {
-      const m = trois.findIndex((y) => y.v[3] === x.v[3]);
-      if (m < 0) trois.push(x);
-      else if (trois[m].d === 'categorie' && x.d !== 'categorie') trois[m] = x;
-    }
-    trois.length = Math.min(3, trois.length);
-    const vide = !A.length,
-      corr = (x, v) => () => {
-        const k = x.d + ':' + x.c;
-        if (g.corr[k] === v) delete g.corr[k];
-        else g.corr[k] = v;
-        maj();
-      };
-    const carteI = ({ x, r, sur }) =>
+  }
+  const majG = () => {
+    garderC();
+    if (gPile.length) poseG();
+  };
+  function ouvrirGouts() {
+    gPile = [];
+    montreG(G().oui ? pageG : ouiG);
+  }
+  function ouiG() {
+    return [
+      imG('parapente', 'gIm'),
+      h2G('Des idées qui te ressemblent'),
+      el('p', {
+        textContent: "L'app regarde tes cœurs et tes sorties, et te propose les bonnes adresses. Jamais tes photos, jamais tes mots.",
+      }),
       el(
         'div',
-        { className: 'gI' },
-        el('img', { src: `img/${x.d}.svg`, alt: '' }),
-        Object.assign(
-          el('button', {
-            className: 'gX',
-            ariaLabel: 'Pas pour moi : ' + x.nom,
-            onclick() {
-              g.non.push(x.id);
-              maj();
-              toast("Noté, on évite ce genre d'adresse.", () => {
-                g.non = g.non.filter((n) => n !== x.id);
-                maj();
-              });
-            },
-          }),
-          { innerHTML: SVG('<path d="M7 7l10 10M17 7L7 17"/>') },
-        ),
-        el(
-          'div',
-          {},
-          el('span', {
-            className: 'gR' + (sur ? ' sur' : ''),
-            textContent: sur ? 'Pour changer' : r ? (deux ? 'Vous aimez ' : 'Tu aimes ') + r[2] : 'À découvrir',
-          }),
-          el('strong', { textContent: x.nom }),
-          el('p', { textContent: x.infos }),
-          el('span', { className: 'doux', textContent: x.cuisine + ' · ' + zone(x.lieu) }),
-          bouton('Ajouter à nos lieux', async function () {
-            this.disabled = true;
-            const id = neuf();
-            if (
-              !(await sauver('restos', id, {
-                nom: x.nom,
-                type: x.type,
-                cuisine: x.cuisine,
-                lieu: x.lieu,
-                infos: x.infos,
-                etat: 'envie',
-                mot: '',
-                lien: '',
-                date: '',
-                tente: true,
-                cree: Date.now(),
-              }))
-            ) {
-              this.disabled = false;
-              return;
-            }
-            peindreG();
-            toast(x.nom + ' est dans vos lieux.');
-          }),
-        ),
-      );
-    const choix = (k, L) =>
-        el(
-          'select',
-          {
-            onchange() {
-              g[k] = this.value;
-              maj();
-            },
+        { className: 'acts' },
+        bouton(
+          'Oui, montre-moi',
+          () => {
+            G().oui = Date.now();
+            garderC();
+            gPile = [];
+            montreG(pageG);
           },
-          el('option', { value: '', textContent: 'Choisir' }),
-          ...L.map(([v, t]) => el('option', { value: v, textContent: t, selected: g[k] === v })),
+          'fort',
         ),
-      rang = (t, i) => el('label', { className: 'lg' }, el('span', { textContent: t }), i);
-    const sw = (t, on, f) => {
-        const i = el('input', {
-          type: 'checkbox',
-          className: 'sw',
-          checked: on,
-          onchange() {
-            f(this.checked, this);
+        bouton('Non merci', () => gD.close()),
+      ),
+      nota('Tu peux tout corriger ou effacer quand tu veux. Dans cette démo, rien ne quitte ton appareil.'),
+    ];
+  }
+  // Range les bulles, la préférée d'abord : chacune prend la place libre la plus proche du centre, sans en toucher une autre.
+  // On part grand et on rétrécit jusqu'à ce que tout tienne ; s'il le faut, la dernière sort.
+  const RAYONS = [88, 69, 58, 51, 45, 40, 37];
+  function rangeG(L, W, H) {
+    for (let k = 1.12; k > 0.72; k -= 0.03) {
+      const P = [];
+      for (const [i, x] of L.entries()) {
+        const r = Math.max(34, RAYONS[i] * k);
+        let m = null;
+        for (let a = r; a <= W - r; a += 5)
+          for (let b = r; b <= H - r; b += 5) {
+            if (!P.every((p) => Math.hypot(p.a - a, p.b - b) >= p.r + r + 5)) continue;
+            const d = P.length
+              ? Math.hypot(a - W * 0.5, (b - H * 0.5) * 1.25)
+              : Math.hypot(a - W * (L.length > 2 ? 0.33 : 0.5), b - H * (L.length > 2 ? 0.44 : 0.5));
+            if (!m || d < m.d) m = { d, x, a, b, r };
+          }
+        if (!m) break;
+        P.push(m);
+      }
+      if (P.length === L.length) return P;
+    }
+    return L.length > 1 ? rangeG(L.slice(0, -1), W, H) : [];
+  }
+  function pageG() {
+    const moiP = profilG(),
+      au = autreG();
+    if (!au) gQui = 'moi';
+    const deux = gQui === 'deux',
+      P = deux ? [moiP, au.p] : [moiP],
+      A = goutsG(P),
+      g = G();
+    if (!A.length && !deux)
+      return [
+        h2G('Par quoi on commence ?'),
+        el('p', { className: 'gSous', textContent: 'Touche tout ce qui te fait envie. Ta page se dessine toute seule.' }),
+        tuilesG(
+          (k) => {
+            g.corr[k] = 1;
+            majG();
           },
-        });
-        i.setAttribute('role', 'switch');
-        return el('label', { className: 'lg' }, el('span', { textContent: t }), i);
-      },
-      adulte = ageG() >= 18;
-    z.replaceChildren(
-      el(
-        'div',
-        { className: 'gP' },
-        el('img', { src: `img/${vide ? 'banc' : trois[0].v[3]}.svg`, alt: '' }),
-        el('p', {
-          textContent: vide
-            ? 'On ne te connaît pas encore. Mets quelques cœurs, et cette page se remplira toute seule.'
-            : `Tu aimes ${etL(trois.map((x) => x.v[2]))}.` +
-              (mx > 2 && mx * 7 > 1.7 * p.jours.reduce((a, b) => a + b) ? ` Tu sors surtout le ${sept[fj]}.` : ''),
-        }),
-      ),
-      h3G('Des idées pour toi'),
-      el(
-        'div',
-        { className: 'seg gS' },
-        ...[
-          ['moi', 'Pour moi'],
-          ['deux', `Avec ${BANDE.b}`],
-        ].map(([k, t]) => {
-          const b = bouton(t, () => {
-            gQui = k;
-            peindreG();
-          });
-          b.setAttribute('aria-pressed', gQui === k);
-          return b;
-        }),
-      ),
-      I.length ? el('div', { className: 'gL' }, ...I.map(carteI)) : nota("Tu as tout vu pour l'instant."),
-      ...(adulte ? [] : [nota("Les clubs n'apparaissent qu'avec ton année de naissance, plus bas.")]),
-      ...(vide
-        ? []
-        : [
-            h3G('Ce que tu aimes'),
+          () => false,
+        ),
+      ];
+    const W = Math.min(420, Math.max(270, gD.open ? $('goC').clientWidth : Math.min(innerWidth, 560) - 40)),
+      B = A.slice(0, 7),
+      H = B.length > 4 ? 300 : B.length > 2 ? 256 : 200,
+      top = (B.length && ideesG(P, 1, B[0].c)[0]) || ideesG(P, 1)[0],
+      ph = B.length ? phraseG(B)[1] : 'Tout reste à inventer';
+    return [
+      el('p', { className: 'gSur', textContent: deux ? `Toi et ${au.nom}` : compte.prenom || 'Léo' }),
+      h2G(ph),
+      ...(au
+        ? [
             el(
               'div',
-              { className: 'grp' },
-              ...A.slice(0, gTout ? 30 : 5).map((x) => {
-                const k = g.corr[x.d + ':' + x.c],
-                  n = [x.o.c ? nbC(x.o.c) : '', x.o.s ? nbS(x.o.s) : ''].filter(Boolean).join(', ');
-                return el(
-                  'div',
-                  { className: 'gA' },
-                  icone(x.v[3]),
-                  el(
-                    'span',
-                    {},
-                    el('strong', { textContent: x.v[1] }),
-                    el('span', { className: 'doux', textContent: k === 1 ? "C'est toi qui l'as dit" : n || 'Un peu' }),
-                  ),
-                  Object.assign(
-                    el('button', {
-                      className: 'gO',
-                      ariaLabel: "C'est vrai : " + x.v[1],
-                      ariaPressed: String(k === 1),
-                      onclick: corr(x, 1),
-                    }),
-                    { innerHTML: SVG('<path d="M5 12.500l4.500 4.500L19 7.500"/>') },
-                  ),
-                  Object.assign(el('button', { className: 'gO', ariaLabel: 'Pas pour moi : ' + x.v[1], onclick: corr(x, -1) }), {
-                    innerHTML: SVG('<path d="M7 7l10 10M17 7L7 17"/>'),
-                  }),
-                );
+              { className: 'seg gS' },
+              ...[
+                ['moi', 'Tes goûts'],
+                ['deux', `Avec ${au.nom}`],
+              ].map(([k, t]) => {
+                const b = bouton(t, () => {
+                  gQui = k;
+                  poseG();
+                });
+                b.setAttribute('aria-pressed', gQui === k);
+                return b;
               }),
-              ...(A.length > 5 && !gTout
-                ? [
-                    el(
-                      'button',
-                      {
-                        className: 'lg',
-                        onclick() {
-                          gTout = true;
-                          peindreG();
-                        },
-                      },
-                      el('span', { textContent: 'Voir tout' }),
-                    ),
-                  ]
-                : []),
             ),
-          ]),
+          ]
+        : []),
+      el(
+        'div',
+        { className: 'gBu', style: `width:${W}px;height:${H}px` },
+        ...(B.length ? rangeG(B, W, H) : []).map(({ x, a, b, r }, i) => {
+          const gr = r >= 43,
+            l = el(
+              'button',
+              {
+                className: 'gb',
+                style: `left:${a - r}px;top:${b - r}px;width:${2 * r}px;height:${2 * r}px;--f:${FONDG[x.v[3]] || '#ffe3bd'};--i:${i};font-size:${Math.min(19, Math.max(12.5, r * 0.225))}px`,
+                onclick: () => montreG(goutG, x),
+              },
+              ...(gr ? [imG('o-' + x.v[3])] : []),
+              el('span', { textContent: COURT[x.c] }),
+            );
+          return l;
+        }),
+      ),
+      ...(B.length ? [] : [nota('Pas encore de goût en commun. Mettez quelques cœurs chacun.')]),
+      ...(top
+        ? [
+            el(
+              'button',
+              { className: 'gH', onclick: () => montreG(lieuG, top.x) },
+              el(
+                'span',
+                { className: 'gHi' },
+                imG(top.x.d),
+                el('span', { className: 'gTag', textContent: deux ? 'Pour vous deux' : 'Choisi pour toi' }),
+              ),
+              el(
+                'span',
+                { className: 'gHt' },
+                el('strong', { textContent: top.x.nom }),
+                el('b', { textContent: euros(top.x.p) }),
+                el('span', { className: 'doux', textContent: jourG(top.x) + ', ' + zone(top.x.lieu) }),
+              ),
+              el('span', { className: 'gBt', textContent: 'Réserver' }),
+            ),
+          ]
+        : []),
+      ...(B.length && !deux
+        ? [
+            el(
+              'button',
+              { className: 'gCa', onclick: () => montreG(carteG, B) },
+              el('span', { className: 'gMi' }, imG(B[0].v[3])),
+              el(
+                'span',
+                {},
+                el('strong', { textContent: 'Ta carte' }),
+                el('span', { className: 'doux', textContent: 'Envoie-la, et découvre celle de tes amis.' }),
+              ),
+              Object.assign(el('i'), { innerHTML: SVG('<path d="M9 5l7 7-7 7"/>') }),
+            ),
+          ]
+        : []),
       ...(Object.values(g.corr).includes(-1)
         ? [
             el(
@@ -5213,11 +5642,11 @@
                   return (
                     v &&
                     el('button', {
-                      textContent: v[1] + ' ×',
+                      textContent: (COURT[c] || v[1]) + ' ×',
                       ariaLabel: 'Remettre : ' + v[1],
                       onclick() {
                         delete g.corr[k];
-                        maj();
+                        majG();
                       },
                     })
                   );
@@ -5226,161 +5655,629 @@
             ),
           ]
         : []),
-      ...(mx
+    ];
+  }
+  const tuilesG = (f, on) =>
+    el(
+      'div',
+      { className: 'gTu' },
+      ...ENTREE.map(([k, d, t]) => {
+        const b = el(
+          'button',
+          {
+            style: `--f:${FONDG[d]}`,
+            onclick() {
+              f(k, this);
+            },
+          },
+          imG('o-' + d),
+          t,
+        );
+        b.setAttribute('aria-pressed', on(k));
+        return b;
+      }),
+    );
+  // ---- Un goût : on le corrige d'un geste, et on trouve où aller
+  function goutG(x) {
+    const g = G(),
+      k = x.d + ':' + x.c,
+      v = g.corr[k] || 0,
+      L = ideesG([profilG()], 3, x.c),
+      n = [x.o?.c ? nbC(x.o.c) : '', x.o?.s ? nbS(x.o.s) : ''].filter(Boolean).join(', '),
+      ferme = !L.length && CATA.some((y) => y.ans > ageG() && Object.values(y.t).flat().includes(x.c));
+    return [
+      el('div', { className: 'gHa', style: `--f:${FONDG[x.v[3]] || '#ffe3bd'}` }, imG('o-' + x.v[3])),
+      h2G(x.v[1]),
+      el('p', { className: 'gSous', textContent: v === 1 ? 'Tu en veux encore plus.' : n || 'Un début de goût.' }),
+      el(
+        'div',
+        { className: 'seg gS gS3' },
+        ...[
+          [-1, 'Pas pour moi'],
+          [0, "C'est ça"],
+          [1, 'Encore plus'],
+        ].map(([q, t]) => {
+          const b = bouton(t, () => {
+            if (q) g.corr[k] = q;
+            else delete g.corr[k];
+            if (q < 0) {
+              garderC();
+              gPile.pop();
+              poseG();
+              gD.scrollTop = 0;
+              toast("C'est noté, on n'en parle plus.", () => {
+                delete g.corr[k];
+                majG();
+              });
+            } else majG();
+          });
+          b.setAttribute('aria-pressed', v === q);
+          return b;
+        }),
+      ),
+      ...(L.length
         ? [
-            h3G('Tes habitudes'),
+            el('h3', { textContent: 'Où aller cette semaine' }),
             el(
               'div',
-              { className: 'grp gH' },
-              el(
-                'div',
-                { className: 'gJ', role: 'img', ariaLabel: 'Tes sorties par jour de la semaine' },
-                ...p.jours.map((n, i) =>
+              { className: 'gLi' },
+              ...L.map(({ x: y }, i) =>
+                el(
+                  'button',
+                  { onclick: () => montreG(lieuG, y) },
+                  imG(i % 2 ? 'i-' + y.d : y.d),
                   el(
                     'span',
                     {},
-                    el('i', { className: n === mx ? 'max' : '', style: `height:${n ? 14 + (n / mx) * 62 : 5}px` }),
-                    sept[i].slice(0, 3),
+                    el('strong', { textContent: y.nom }),
+                    el('span', { className: 'doux', textContent: jourG(y) + ', ' + zone(y.lieu) }),
                   ),
+                  el('b', { textContent: euros(y.p) }),
                 ),
-              ),
-              el(
-                'div',
-                { className: 'gT' },
-                ...[
-                  [p.budget && BUDGETS[p.budget - 1][1], 'Budget habituel'],
-                  [p.quartier && zone('750' + p.quartier.padStart(2, '0') + ' Paris'), 'Quartier préféré'],
-                  [nbS(p.jours.reduce((a, b) => a + b)), 'Prises en compte'],
-                ]
-                  .filter(([v]) => v)
-                  .map(([v, t]) => el('div', {}, el('strong', { textContent: v }), t)),
               ),
             ),
           ]
-        : []),
-      h3G('Un peu plus sur toi'),
-      el(
-        'div',
-        { className: 'grp' },
-        rang(
-          'Année de naissance',
-          el('input', {
-            type: 'number',
-            inputMode: 'numeric',
-            min: 1920,
-            max: new Date().getFullYear() - 16,
-            value: g.an || '',
-            placeholder: 'Facultatif',
-            onchange() {
-              const v = +this.value,
-                mxA = new Date().getFullYear() - 16;
-              if (this.value && (v < 1920 || v > mxA)) {
-                toast("L'app est ouverte à partir de 15 ans.");
-                this.value = g.an || '';
-                return;
-              }
-              g.an = v || 0;
-              if (ageG() < 18) g.offres = 0;
-              maj();
-            },
-          }),
-        ),
-        rang('Métier', choix('met', METIERS)),
-        rang('Horaires', choix('ryt', RYTHMES)),
-        rang('Budget par sortie', choix('bud', BUDGETS)),
-      ),
-      nota(
-        "Tout est facultatif, et rien n'est deviné. L'âge ouvre les lieux pour adultes, le budget évite les adresses trop chères, les horaires et le métier affinent les offres.",
-      ),
-      el(
-        'div',
-        { className: 'grp', style: 'margin-top:14px' },
-        sw('Tenir compte de ce que je mange', !!g.regOk, (v) => {
-          g.regOk = v;
-          if (!v) g.reg = [];
-          maj();
-        }),
-        ...(g.regOk
+        : ferme
           ? [
+              nota('Ces adresses sont réservées aux adultes. Il nous faut ta date de naissance.'),
               el(
                 'div',
-                { className: 'gM' },
-                ...REGIMES.map(([k, t]) => {
-                  const b = bouton(t, () => {
-                    g.reg = g.reg.includes(k) ? g.reg.filter((r) => r !== k) : [...g.reg, k];
-                    maj();
-                  });
-                  b.setAttribute('aria-pressed', g.reg.includes(k));
-                  return b;
-                }),
+                { className: 'acts' },
+                bouton(
+                  "L'ajouter dans Mon compte",
+                  () => {
+                    gD.close();
+                    monCompte();
+                  },
+                  'fort',
+                ),
               ),
             ]
-          : []),
-      ),
-      nota("Ça ne sert qu'à choisir les restos. Jamais aux offres."),
-      h3G('Offres de partenaires'),
-      el(
-        'div',
-        { className: 'grp' },
-        sw('Me montrer des offres', !!g.offres, (v, i) => {
-          if (v && !adulte) {
-            i.checked = false;
-            toast("Ajoute d'abord ton année de naissance : les offres sont pour les adultes.");
-            return;
-          }
-          g.offres = v ? Date.now() : 0;
-          g.offM = 0;
-          maj();
-        }),
-      ),
-      nota('Deux par semaine au plus. Les partenaires reçoivent des totaux : jamais ton nom, ni tes goûts.'),
-      ...(g.offres && !g.offM && (p.S.ambiance?.techno?.v || 0) >= 0.3
+          : [nota('Tu as déjà gardé toutes nos adresses de ce côté.')]),
+    ];
+  }
+  // ---- Un lieu : une image, un prix, un bouton
+  function lieuG(x, offre) {
+    const me = profilG(),
+      au = autreG(),
+      t = gcts(x),
+      aime = (p) => t.find(([d, c]) => (p.S[d]?.[c]?.v || 0) > 0.2),
+      m = aime(me),
+      neuf = jamaisG(me, x),
+      a = au && aime(au.p),
+      prix = offre ? 12 : x.p,
+      g = G();
+    return [
+      el('div', { className: 'gGr' }, imG(x.d)),
+      el('span', {
+        className: 'gTag' + (offre || (m && !neuf) ? '' : ' neuf'),
+        textContent: offre ? 'Offre partenaire' : neuf ? 'Jamais essayé' : m ? 'Tu aimes ' + voc(...m)[2] : 'Pour changer',
+      }),
+      h2G(x.nom),
+      el('p', { textContent: x.infos }),
+      el('p', { className: 'gOu', textContent: jourG(x) }),
+      el('p', { className: 'doux', textContent: x.lieu }),
+      ...(a
         ? [
             el(
               'div',
-              { className: 'gF' },
-              el('img', { src: 'img/club.svg', alt: '' }),
-              el(
-                'div',
-                {},
-                el('span', { className: 'gR', textContent: 'Offre partenaire' }),
-                el('strong', { textContent: 'Nuit Cobalt' }),
-                el('p', { textContent: 'Prévente à 12 € au lieu de 18 €.' }),
-                el('span', {
-                  className: 'doux',
-                  textContent: 'Pourquoi toi : tu aimes la techno, et tu as plus de 18 ans. Exemple inventé.',
-                }),
-                bouton('Masquer cette offre', () => {
-                  g.offM = 1;
-                  maj();
-                }),
-              ),
+              { className: 'gAm' },
+              el('span', { className: 'gAv' }, avatar(), el('span', { className: 'ava b', textContent: au.nom[0] })),
+              el('span', { textContent: `${au.nom} aime aussi ${voc(...a)[2]}` }),
             ),
           ]
         : []),
       el(
         'div',
-        { className: 'grp', style: 'margin-top:28px' },
+        { className: 'gPr' },
         el(
-          'button',
-          {
-            className: 'lg rouge',
-            onclick() {
-              const v = compte.gouts;
-              compte.gouts = undefined;
-              garderC();
-              gD.close();
-              toast('Tes goûts sont effacés.', () => {
-                compte.gouts = v;
-                garderC();
-              });
-            },
+          'div',
+          {},
+          el('strong', { textContent: euros(prix * 2) }),
+          el('span', { className: 'doux', textContent: offre ? 'pour deux, au lieu de ' + euros(x.p * 2) : 'pour deux' }),
+        ),
+        bouton(
+          'Réserver',
+          function () {
+            this.disabled = true;
+            reserverG(x, prix);
           },
-          el('span', { textContent: 'Effacer mes goûts et tout arrêter' }),
+          'fort',
+        ),
+      ),
+      offre
+        ? nota('Tu la vois parce que tu aimes la techno. Le lieu ne connaît ni ton nom, ni tes goûts.')
+        : nota("Démo : rien n'est réservé ni payé pour de vrai."),
+      el(
+        'div',
+        { className: 'gDe' },
+        ...(offre
+          ? [
+              bouton('Masquer cette offre', () => {
+                g.offM = 1;
+                garderC();
+                gD.close();
+              }),
+            ]
+          : [
+              bouton('Plus tard', async () => {
+                const id = neuf();
+                if (
+                  !(await sauver('restos', id, {
+                    nom: x.nom,
+                    type: x.type,
+                    cuisine: x.cuisine,
+                    lieu: x.lieu,
+                    infos: x.infos,
+                    etat: 'envie',
+                    mot: '',
+                    lien: '',
+                    date: '',
+                    tente: true,
+                    cree: Date.now(),
+                  }))
+                )
+                  return;
+                sortirG();
+                toast(x.nom + ' est dans vos lieux.', () => ecrire(() => db.doc('restos/' + id).delete()));
+              }),
+              bouton('Pas pour moi', () => {
+                g.non.push(x.id);
+                garderC();
+                sortirG();
+                toast("Noté, on évite ce genre d'adresse.", () => {
+                  g.non = g.non.filter((n) => n !== x.id);
+                  majG();
+                });
+              }),
+            ]),
+      ),
+    ];
+  }
+  const sortirG = () => {
+    gPile.pop();
+    if (gPile.length) {
+      poseG();
+      gD.scrollTop = 0;
+    } else gD.close();
+  };
+  async function reserverG(x, prix) {
+    const id = neuf(),
+      date = prochainJ(x.j);
+    if (
+      !(await sauver('envies', id, {
+        titre: '',
+        court: x.nom,
+        humeur: 'sortie',
+        date,
+        heure: x.h,
+        reserve: '1',
+        detail: `${x.lieu}. Pour deux, ${euros(prix * 2)}.`,
+        lien: '',
+        cree: Date.now(),
+      }))
+    )
+      return poseG();
+    gPile = [];
+    montreG(faitG, x, id, date);
+  }
+  function faitG(x, id, date) {
+    return [
+      el(
+        'div',
+        { className: 'gHa fini', style: `--f:${FONDG[x.d] || '#ffe3bd'}` },
+        imG('o-' + x.d),
+        Object.assign(el('i'), { innerHTML: SVG('<path d="M5 12.500l4.500 4.500L19 7.500"/>') }),
+      ),
+      h2G("C'est réservé"),
+      el('p', { className: 'gSous', textContent: x.nom }),
+      el('p', { className: 'gOu', textContent: jourWa(date, x.h) }),
+      el(
+        'div',
+        { className: 'acts' },
+        bouton(
+          'Voir dans À venir',
+          () => {
+            gD.close();
+            if (QUI !== 'deux' && QUI !== 'tout') changerQui('deux');
+            aller('avenir');
+          },
+          'fort',
+        ),
+        bouton('Annuler', async () => {
+          await ecrire(() => db.doc('envies/' + id).delete());
+          gD.close();
+          toast('Annulé.');
+        }),
+      ),
+      nota("Démo : rien n'est réservé ni payé pour de vrai."),
+    ];
+  }
+  // ---- La carte à envoyer
+  const envoiG = (b) => {
+      const t = b.textContent;
+      b.innerHTML = SVG(ENVOI);
+      b.append(t);
+      return b;
+    },
+    troisG = (B) => B.slice(0, 3),
+    lienG = (B) =>
+      location.origin +
+      location.pathname +
+      '#g=' +
+      btoa(
+        String.fromCharCode(
+          ...new TextEncoder().encode(
+            JSON.stringify({
+              n: (compte.prenom || 'Léo').slice(0, 20),
+              k: PHR.indexOf(phraseG(B)),
+              l: troisG(B).map((x) => x.d + ':' + x.c),
+            }),
+          ),
+        ),
+      )
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+  const afficheG = (nom, ph, L) =>
+    el(
+      'div',
+      { className: 'gCarte' },
+      imG(L[0].v[3], 'fd'),
+      el(
+        'div',
+        {},
+        el('strong', { textContent: ph }),
+        ...L.map((x, i) => el('span', {}, el('b', { textContent: i + 1 }), imG('o-' + x.v[3]), x.v[1])),
+        el('em', { textContent: nom }),
+      ),
+    );
+  function carteG(B) {
+    const L = troisG(B),
+      ph = phraseG(B)[1],
+      nom = compte.prenom || 'Léo',
+      t = ph + '. ' + 'Et toi ?',
+      lien = lienG(B),
+      f = dessineG(nom, ph, L);
+    let blob = null;
+    f.then((b) => (blob = b)).catch(() => {});
+    return [
+      el('h2', { textContent: 'Ta carte', tabIndex: -1, className: 'pt2' }),
+      afficheG(nom, ph, L),
+      el(
+        'div',
+        { className: 'acts' },
+        envoiG(
+          bouton(
+            'Envoyer ma carte',
+            async () => {
+              try {
+                const i = blob && new File([blob], 'ma-carte.png', { type: 'image/png' }),
+                  d = i && navigator.canShare?.({ files: [i], text: t }) ? { files: [i], text: t + '\n' + lien } : { text: t, url: lien };
+                if (!navigator.share) throw 0;
+                await navigator.share(d);
+              } catch (e) {
+                if (e?.name !== 'AbortError') open(wa(t + '\n' + lien), '_blank', 'noopener');
+              }
+            },
+            'fort gEn',
+          ),
+        ),
+        bouton("Enregistrer l'image", async () => {
+          try {
+            await telech.save({ filename: 'ma-carte.png', data: blob || (await f) });
+            toast('Ta carte est dans tes téléchargements.');
+          } catch {
+            toast('Le téléchargement est bloqué ici.');
+          }
+        }),
+      ),
+      nota('La carte ne contient que ton prénom, cette phrase et ces trois goûts.'),
+    ];
+  }
+  async function dessineG(nom, ph, L) {
+    const W = 1080,
+      H = 1580,
+      c = el('canvas', { width: W, height: H }).getContext('2d'),
+      im = async (n) => {
+        const i = new Image();
+        i.src = `img/${n}.svg`;
+        await i.decode();
+        return i;
+      };
+    await Promise.all(
+      ['700 112px Gabarito', '600 58px Gabarito', '500 44px Figtree'].map((f) => document.fonts.load(f, 'é').catch(() => {})),
+    );
+    c.fillStyle = '#ffc93f';
+    c.fillRect(0, 0, W, H);
+    c.drawImage(await im(L[0].v[3]), -60, 0, 1200, 900);
+    const d = c.createLinearGradient(0, 560, 0, 810);
+    d.addColorStop(0, '#ffc93f00');
+    d.addColorStop(1, '#ffc93f');
+    c.fillStyle = d;
+    c.fillRect(0, 560, W, 400);
+    c.fillStyle = '#3a1230';
+    let px = 118,
+      l;
+    do {
+      c.font = `700 ${px}px Gabarito,sans-serif`;
+      l = [''];
+      for (const m of ph.split(' ')) {
+        const b = l.at(-1) ? l.at(-1) + ' ' + m : m;
+        if (c.measureText(b).width > 936 && l.at(-1)) l.push(m);
+        else l[l.length - 1] = b;
+      }
+      px -= 4;
+    } while (l.length > 3 && px > 60);
+    let y = 1090 - (l.length - 1) * (px + 2);
+    y = Math.max(790, y);
+    for (const t of l) {
+      c.fillText(t, 72, y);
+      y += px + 2;
+    }
+    y = Math.max(y - px + 110, 1200);
+    let k = 1;
+    for (const x of L) {
+      c.font = '700 62px Gabarito,sans-serif';
+      c.fillText(String(k++), 72, y + 22);
+      c.drawImage(await im('o-' + x.v[3]), 130, y - 54, 108, 108);
+      c.font = '600 52px Gabarito,sans-serif';
+      c.fillText(x.v[1], 268, y + 18);
+      y += 108;
+    }
+    c.font = '500 38px Figtree,sans-serif';
+    c.textAlign = 'right';
+    c.fillText(nom + ' · ' + 'Et si on…', 1008, 1536);
+    return new Promise((ok, non) => c.canvas.toBlob((b) => (b ? ok(b) : non()), 'image/png'));
+  }
+  // ---- La carte reçue. Le lien vient de quelqu'un d'autre : on ne garde que ce qui est dans nos propres listes.
+  function recevoirG() {
+    const m = /^#g=([\w-]{8,600})$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    let p;
+    try {
+      p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+    } catch {}
+    const n = typeof p?.n === 'string' ? p.n.trim().slice(0, 20) : '',
+      ph = PHR[p?.k]?.[1],
+      l = (Array.isArray(p?.l) ? p.l : []).slice(0, 3).filter((k) => typeof k === 'string' && voc(...k.split(':')));
+    if (!n || !ph || !l.length) {
+      toast("Ce lien est abîmé. Demande qu'on te le renvoie.");
+      if (!compte.la) bienvenue();
+      return;
+    }
+    gPile = [];
+    montreG(recuG, n, ph, l, new Set());
+  }
+  function recuG(n, ph, l, pris) {
+    const L = l.map((k) => {
+        const [d, c] = k.split(':');
+        return { d, c, v: voc(d, c) };
+      }),
+      neuve = !compte.la,
+      go = () => {
+        const g0 = { corr: {}, non: [], reg: [] };
+        if (neuve) {
+          compte = { la: true, invite: true, prenom: $('gPre').value.trim() || 'Moi' };
+          window.DEMO.vider();
+          garderC();
+          appliquerC();
+          boutonsQui();
+        }
+        Object.assign((compte.gouts ||= g0), { oui: compte.gouts?.oui || Date.now(), ami: { n, l } });
+        for (const k of pris) compte.gouts.corr[k] = 1;
+        garderC();
+        gQui = 'moi';
+        gPile = [];
+        montreG(pageG);
+      };
+    return [
+      el('div', { className: 'gRe' }, afficheG(n, ph, L)),
+      h2G(`Voilà ${n}. Et toi ?`),
+      ...(neuve
+        ? [
+            el('p', { className: 'gSous', textContent: 'Touche ce qui te fait envie. On te dit où sortir ensemble.' }),
+            tuilesG(
+              (k, b) => {
+                pris.has(k) ? pris.delete(k) : pris.add(k);
+                b.setAttribute('aria-pressed', pris.has(k));
+                $('gGo').disabled = !pris.size;
+              },
+              (k) => pris.has(k),
+            ),
+            el('input', { id: 'gPre', maxLength: 20, autocomplete: 'given-name', placeholder: 'Ton prénom', ariaLabel: 'Ton prénom' }),
+          ]
+        : [el('p', { className: 'gSous', textContent: 'Regarde ce que vous avez en commun.' })]),
+      el(
+        'div',
+        { className: 'acts' },
+        el('button', { id: 'gGo', className: 'fort', textContent: 'Voir mes goûts', disabled: neuve && !pris.size, onclick: go }),
+      ),
+      nota(neuve ? 'Vingt secondes, sans compte. Rien ne quitte ton appareil.' : 'Rien ne quitte ton appareil.'),
+    ];
+  }
+  addEventListener('hashchange', recevoirG);
+  if (location.hash.startsWith('#g=')) {
+    const pretG = () => (moi && pret.voyages ? recevoirG() : setTimeout(pretG, 60));
+    pretG();
+  }
+  // ---- Dans Envies : ce que vous n'avez jamais essayé
+  const envG = el('section', { id: 'gEnv', hidden: true });
+  $('pv').after(envG);
+  function peindreEnv() {
+    const g = G();
+    envG.hidden = QUI !== 'deux';
+    if (envG.hidden) return;
+    if (!g.oui) {
+      envG.replaceChildren(
+        carteB(
+          '<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',
+          'Des idées qui te ressemblent',
+          "L'app apprend ce que tu aimes, si tu veux bien.",
+          'gB',
+          ouvrirGouts,
+        ),
+      );
+      return;
+    }
+    const me = profilG(),
+      au = autreG(),
+      P = au ? [me, au.p] : [me],
+      vus = new Set(),
+      L = ideesG(P, 99)
+        .filter(({ x }) => jamaisG(me, x) && !vus.has(x.d) && vus.add(x.d))
+        .slice(0, 5)
+        .map((i) => ({ x: i.x })),
+      of = g.offres && !g.offM && ageG() >= 18 && (me.S.ambiance?.techno?.v || 0) >= 0.3;
+    if (of) L.splice(1, 0, { x: CATA.find((x) => x.id === 'cobalt'), of });
+    envG.replaceChildren(
+      el('div', { className: 'rang entre' }, el('h2', { textContent: 'Jamais essayé' }), bouton('Tes goûts', ouvrirGouts, 'gLn')),
+      el(
+        'div',
+        { className: 'gL' },
+        ...L.map(({ x, of }) =>
+          el(
+            'button',
+            {
+              className: 'gI',
+              onclick() {
+                gPile = [];
+                montreG(lieuG, x, of);
+              },
+            },
+            imG(x.d),
+            el(
+              'span',
+              {},
+              ...(of ? [el('i', { className: 'gTag', textContent: 'Offre partenaire' })] : []),
+              el('strong', { textContent: x.nom }),
+              el('span', { className: 'doux', textContent: jourG(x) + ', ' + euros(of ? 12 : x.p) }),
+            ),
+          ),
         ),
       ),
     );
-    gD.scrollTop = haut;
+    envG.hidden = !L.length;
+  }
+  // ---- Les réglages, dans Mon compte
+  function infosG() {
+    const g = G(),
+      choix = (k, L) =>
+        el(
+          'select',
+          {
+            onchange() {
+              g[k] = this.value;
+              garderC();
+            },
+          },
+          el('option', { value: '', textContent: 'Choisir' }),
+          ...L.map(([v, t]) => el('option', { value: v, textContent: t, selected: g[k] === v })),
+        );
+    return [
+      ['Métier', choix('met', METIERS)],
+      ['Horaires', choix('ryt', RYTHMES)],
+      ['Budget par sortie', choix('bud', BUDGETS)],
+    ].map(([t, i]) => el('label', { className: 'lg' }, el('span', { textContent: t }), i));
+  }
+  function reglagesG() {
+    const g = G(),
+      re = () => {
+        garderC();
+        const y = mc.scrollTop;
+        peindreC();
+        mc.scrollTop = y;
+      },
+      sw = (t, on, f) => {
+        const i = el('input', {
+          type: 'checkbox',
+          className: 'sw',
+          checked: !!on,
+          onchange() {
+            f(this.checked, this);
+          },
+        });
+        i.setAttribute('role', 'switch');
+        return el('label', { className: 'lg' }, el('span', { textContent: t }), i);
+      };
+    return [
+      el('h3', { textContent: 'Mes goûts' }),
+      el(
+        'div',
+        { className: 'grp' },
+        sw('Des idées selon mes goûts', g.oui, (v) => {
+          const a = compte.gouts;
+          if (v) g.oui = Date.now();
+          else {
+            compte.gouts = undefined;
+            toast('Tes goûts sont effacés.', () => {
+              compte.gouts = a;
+              re();
+            });
+          }
+          re();
+        }),
+        ...(g.oui
+          ? [
+              sw('Tenir compte de ce que je mange', g.regOk, (v) => {
+                g.regOk = v;
+                if (!v) g.reg = [];
+                re();
+              }),
+              ...(g.regOk
+                ? [
+                    el(
+                      'div',
+                      { className: 'gM' },
+                      ...REGIMES.map(([k, t]) => {
+                        const b = bouton(t, () => {
+                          g.reg = g.reg.includes(k) ? g.reg.filter((r) => r !== k) : [...g.reg, k];
+                          re();
+                        });
+                        b.setAttribute('aria-pressed', g.reg.includes(k));
+                        return b;
+                      }),
+                    ),
+                  ]
+                : []),
+              sw('Des offres de partenaires', g.offres, (v, i) => {
+                if (v && ageG() < 18) {
+                  i.checked = false;
+                  toast("Ajoute d'abord ton anniversaire : les offres sont pour les adultes.");
+                  return;
+                }
+                g.offres = v ? Date.now() : 0;
+                g.offM = 0;
+                re();
+              }),
+            ]
+          : []),
+      ),
+      nota(
+        "Rien n'est deviné : c'est toi qui le dis. Ce que tu manges ne sert qu'aux restos. Les partenaires reçoivent des totaux, jamais ton nom ni tes goûts.",
+      ),
+    ];
   }
   // ---- Avec qui ? Un seul sélecteur filtre toute l'app. Elle s'ouvre toujours sur « À deux ».
   function changerQui(q) {
