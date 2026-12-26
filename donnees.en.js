@@ -292,5 +292,22 @@ window.DEMO = {"cle": "et-si-on-demo-en-3", "coffre": "et-si-on-photos-en", "liv
 ["coeurs/nori-retour--b", {"envie": "nori-retour", "qui": "b", "quand": 1}],
 ["coeurs/rhum-retour--a", {"envie": "rhum-retour", "qui": "a", "quand": 1}],
 ["coeurs/rhum-retour--b", {"envie": "rhum-retour", "qui": "b", "quand": 1}],
-["coeurs/lune-retour--b", {"envie": "lune-retour", "qui": "b", "quand": 1}]
+["coeurs/lune-retour--b", {"envie": "lune-retour", "qui": "b", "quand": 1}],
+["coeurs/idee-s0--a", {"envie": "idee-s0", "qui": "a", "quand": 1}],
+["coeurs/idee-s0--b", {"envie": "idee-s0", "qui": "b", "quand": 1}],
+["coeurs/idee-s2--b", {"envie": "idee-s2", "qui": "b", "quand": 1}],
+["coeurs/idee-g0--a", {"envie": "idee-g0", "qui": "a", "quand": 1}],
+["coeurs/idee-g0--c", {"envie": "idee-g0", "qui": "c", "quand": 1}],
+["coeurs/idee-g0--d", {"envie": "idee-g0", "qui": "d", "quand": 1}],
+["coeurs/idee-g0--e", {"envie": "idee-g0", "qui": "e", "quand": 1}],
+["coeurs/idee-g0--f", {"envie": "idee-g0", "qui": "f", "quand": 1}],
+["coeurs/idee-g1--b", {"envie": "idee-g1", "qui": "b", "quand": 1}],
+["coeurs/idee-g1--c", {"envie": "idee-g1", "qui": "c", "quand": 1}],
+["coeurs/idee-g1--d", {"envie": "idee-g1", "qui": "d", "quand": 1}],
+["coeurs/idee-f0--a", {"envie": "idee-f0", "qui": "a", "quand": 1}],
+["coeurs/idee-f0--b", {"envie": "idee-f0", "qui": "b", "quand": 1}],
+["coeurs/idee-f0--g", {"envie": "idee-f0", "qui": "g", "quand": 1}],
+["coeurs/idee-f0--h", {"envie": "idee-f0", "qui": "h", "quand": 1}],
+["coeurs/idee-f0--i", {"envie": "idee-f0", "qui": "i", "quand": 1}],
+["coeurs/idee-f1--g", {"envie": "idee-f1", "qui": "g", "quand": 1}]
 ]};

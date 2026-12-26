@@ -127,6 +127,38 @@
   const sans = ({ id, ...d }) => d;
 
   // Une envie datée vit dans “À venir”. Si la date passe sans avoir été confirmée, elle revient dans Envies.
+  // Qui en a envie : une pastille avec les initiales, jamais une phrase perdue dans les détails
+
+  const avisDe = (x, c, f) =>
+    grp(x)
+      ? chauds(x, c, f)
+      : c.size > 1
+        ? f
+          ? 'Both of you, again'
+          : 'Both of you'
+        : c.size && !c.has(moi)
+          ? autre + (f ? ' would go back' : ' is keen')
+          : '';
+  const pastille = (x, c, f) => {
+    const t = avisDe(x, c, f);
+    return t
+      ? [
+          el(
+            'span',
+            { className: 'past' },
+            el(
+              'span',
+              { className: 'rds', ariaHidden: 'true' },
+              ...Object.keys(BANDE)
+                .filter((k) => c.has(k))
+                .slice(0, 6)
+                .map(rond),
+            ),
+            t,
+          ),
+        ]
+      : [];
+  };
   const datee = (e) => !!jour(e.date) && (reste(e.date) >= 0 || !!e.reserve),
     libre = (e) => !e.faite && !datee(e);
   const libres = () =>
@@ -187,34 +219,59 @@
   // ---- Quoi de neuf depuis la dernière fois
 
   const dater = (e) => ouvrir('sorties', e, { court: nomE(e), date: '' });
-  // Partage WhatsApp : infos pratiques seulement, jamais vos avis, vos cœurs ni le lien de l'app
-  const wa = (l) =>
-    'https://wa.me/?text=' + encodeURIComponent([...l.map((t) => String(t || '').trim()).filter(Boolean), 'Fancy it?'].join('\n'));
+  // Partage : infos pratiques seulement, jamais vos avis, vos cœurs ni le lien de l'app
+  const msg = (l) => [...l.map((t) => String(t || '').trim()).filter(Boolean), 'Fancy it?'].join('\n'),
+    wa = (t) => 'https://wa.me/?text=' + encodeURIComponent(t);
   const jourWa = (d, h) =>
     jour(d)
       ? maj(jour(d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) +
         (h ? ' at ' + h : '')
       : '';
   const https = (u) => (/^https:\/\//.test(u || '') ? u : '');
-  const waSortie = (e) => wa([nomE(e), jourWa(e.date, e.heure), e.detail, https(e.lien)]);
-  const waResto = (e) => wa([e.nom, e.etat !== 'fait' && jourWa(e.date), e.cuisine, e.lieu, e.infos, https(e.lien)]);
-  const waVoyage = (v) =>
-    wa([
-      v.nom,
-      jour(v.depart) ? (jour(v.retour) && v.retour > v.depart ? 'From ' + dit(v.depart) + ' to ' + dit(v.retour) : jourWa(v.depart)) : '',
-      v.lieu,
-      v.infos,
-      https(v.lien),
-    ]);
-  const lienWa = (h) =>
-    el('a', {
-      className: 'lien',
-      textContent: 'Send on WhatsApp',
-      href: h,
-      target: '_blank',
-      rel: 'noopener',
-      ariaLabel: 'Share on WhatsApp',
-    });
+  const carteSortie = (e) => ({
+    t: 's',
+    o: e,
+    haut: HUM[e.humeur] || 'Outing',
+    nom: nomE(e),
+    quand: jourWa(e.date, e.heure),
+    ou: '',
+    infos: e.detail,
+    d: SCENES[genreDe([nomE(e), e.detail].join(' ')) || 'ville'],
+    msg: msg([nomE(e), jourWa(e.date, e.heure), e.detail, https(e.lien)]),
+  });
+  const carteLieu = (e) => {
+    const q = e.etat !== 'fait' ? jourWa(e.date) : '';
+    return {
+      t: 'r',
+      o: e,
+      haut: e.cuisine || TYPE[typeL(e)][0],
+      nom: e.nom,
+      quand: q,
+      ou: e.lieu,
+      infos: e.infos,
+      d: SCENES[TYPE[typeL(e)][1]],
+      msg: msg([e.nom, q, e.cuisine, e.lieu, e.infos, https(e.lien)]),
+    };
+  };
+  const carteVoyage = (v) => {
+    const q = jour(v.depart)
+      ? jour(v.retour) && v.retour > v.depart
+        ? 'From ' + dit(v.depart) + ' to ' + dit(v.retour)
+        : jourWa(v.depart)
+      : '';
+    return {
+      t: 'v',
+      o: v,
+      haut: 'Trip',
+      nom: v.nom,
+      quand: q,
+      ou: v.lieu,
+      infos: v.infos,
+      d: paysage(v.nom).innerHTML,
+      msg: msg([v.nom, q, v.lieu, v.infos, https(v.lien)]),
+    };
+  };
+  const partB = (f) => el('button', { textContent: 'Share', onclick: () => partager(f()) });
   // Billets : une capture ou un lien, rangés dans la sortie
   const lesBillets = (o) => (Array.isArray(o?.billets) ? o.billets : []).filter((p) => /^[\w-]+$/.test(p)),
     aBillet = (o) => !!(lesBillets(o).length || https(o?.billetLien));
@@ -441,7 +498,10 @@
   function ficheEnvie(e) {
     const A = [el('button', { className: 'fort', textContent: 'Pick a date', onclick: () => dater(e) })];
     if (https(e.lien)) A.push(el('a', { textContent: 'Open the link', target: '_blank', rel: 'noopener', href: e.lien }));
-    A.push(el('button', { textContent: 'We did it', onclick: () => fait(e) }), lienWa(waSortie({ ...e, date: '' })));
+    A.push(
+      el('button', { textContent: 'We did it', onclick: () => fait(e) }),
+      partB(() => carteSortie({ ...e, date: '' })),
+    );
     fiche(HUM[e.humeur], nomE(e), [e.detail], A, () => ouvrir('envies', e));
   }
   function actions(x) {
@@ -476,26 +536,13 @@
     if (x.t === 's' && /^https:\/\//.test(x.o.lien || '')) lien('See tickets', x.o.lien);
     if (x.t === 's' && x.ok) lien('Google Calendar', agenda(x.o));
     if (x.t === 's' && grp(x.o)) A.push(el('button', { textContent: 'Shared costs', onclick: () => ouvrirCpt(x.o) }));
-    A.push(lienWa(x.t === 's' ? waSortie(x.o) : x.t === 'v' ? waVoyage(x.o) : waResto(x.o)));
+    A.push(partB(() => (x.t === 's' ? carteSortie(x.o) : x.t === 'v' ? carteVoyage(x.o) : carteLieu(x.o))));
     return A;
   }
   function carteDate(x) {
     const j = jour(x.d),
       c = x.t === 's' ? coeurs(x.o.id) : null,
-      avis =
-        c && !x.ok
-          ? grp(x.o)
-            ? chauds(x.o, c)
-            : c.size > 1
-              ? "You're both keen"
-              : c.size
-                ? c.has(moi)
-                  ? "You're keen"
-                  : autre + ' is keen'
-                : ''
-          : x.t === 's' && aBillet(x.o)
-            ? 'Tickets ready'
-            : '';
+      avis = x.ok && x.t === 's' && aBillet(x.o) ? 'Tickets ready' : '';
     const h = c && el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(x.o.id) });
     if (h) {
       h.setAttribute('aria-pressed', c.has(moi));
@@ -519,7 +566,7 @@
         el('span', { textContent: [x.heure, quandDans(x)].filter(Boolean).join(' · ') }),
         ...(avis ? [el('span', { textContent: avis, style: 'font-weight:600' })] : []),
         ...(x.sub ? [el('span', { className: 'doux court', textContent: x.sub })] : []),
-        ...(c && grp(x.o) && QUI !== 'tout' ? ronds(c) : []),
+        ...(c && !x.ok ? pastille(x.o, c) : []),
       ),
       h || el('span'),
       ...(c && !x.ok && oui(x.o, c) ? [el('div', { className: 'rang' }, actions(x)[0])] : []),
@@ -713,15 +760,9 @@
               el('strong', { textContent: n }),
               el('span', {
                 className: 'doux court',
-                textContent: [
-                  grp(e) ? chauds(e, c) : c.size > 1 ? 'both of you' : c.size ? (c.has(moi) ? 'just you for now' : autre + ' is keen') : '',
-                  jour(e.date) ? 'the suggested date has passed' : '',
-                  e.detail,
-                ]
-                  .filter(Boolean)
-                  .join(' · '),
+                textContent: [jour(e.date) ? 'the suggested date has passed' : '', e.detail].filter(Boolean).join(' · '),
               }),
-              ...(grp(e) && QUI !== 'tout' ? ronds(c) : []),
+              ...pastille(e, c),
             ),
             h,
           ),
@@ -782,7 +823,7 @@
       );
     if (https(e.lien)) A.push(el('a', { textContent: 'See the page', target: '_blank', rel: 'noopener', href: e.lien }));
 
-    A.push(lienWa(waResto(e)));
+    A.push(partB(() => carteLieu(e)));
     fiche([e.cuisine || TYPE[typeL(e)][0], dit(e.date)].filter(Boolean).join(' · '), e.nom, [e.mot, e.lieu, e.infos], A, () =>
       ouvrir('restos', e),
     );
@@ -861,21 +902,6 @@
           h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(k) });
         h.setAttribute('aria-pressed', c.has(moi));
         h.setAttribute('aria-label', (f ? "I'd go back: " : "I'd like to go: ") + e.nom);
-        const avis = grp(e)
-          ? chauds(e, c, f)
-          : c.size > 1
-            ? f
-              ? 'worth a second visit, you both say'
-              : 'both of you'
-            : c.size
-              ? c.has(moi)
-                ? f
-                  ? "you'd go back"
-                  : 'just you for now'
-                : f
-                  ? autre + ' would go back'
-                  : autre + ' is keen'
-              : '';
         return el(
           'div',
           { className: 'envie resto' + (oui(e, c) ? ' deux' : '') },
@@ -897,13 +923,12 @@
                     e.cuisine,
                     zone(e.lieu),
                     f && jour(e.date) && jour(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
-                    avis,
                   ]
                     .filter(Boolean)
                     .join(' · '),
                 }),
                 ...(e.mot && f ? [el('span', { textContent: e.mot, style: 'display:block;margin-top:4px' })] : []),
-                ...(grp(e) && QUI !== 'tout' ? ronds(c) : []),
+                ...pastille(e, c, f),
               ),
             ),
             h,
@@ -1335,9 +1360,27 @@
         el('a', { textContent: i.genre === 'soiree' ? 'See tickets' : 'See the page', target: '_blank', rel: 'noopener', href: i.lien }),
       );
     A.push(
-      lienWa(
-        wa([i.nom, jour(i.date) ? jourWa(i.date, i.heure) : jour(i.fin) ? pvQuand(i) : '', i.cuisine, i.lieu, i.detail, https(i.lien)]),
-      ),
+      partB(() => {
+        const q = jour(i.date) ? jourWa(i.date, i.heure) : jour(i.fin) ? pvQuand(i) : '',
+          re = i.genre === 'resto',
+          o = re
+            ? { nom: i.nom, cuisine: i.cuisine, lieu: i.lieu, infos: i.detail, lien: i.lien, etat: 'envie', type: 'resto' }
+            : {
+                court: i.nom,
+                humeur: 'sortie',
+                date: i.date || '',
+                heure: i.heure || '',
+                detail: [i.lieu, i.detail].filter(Boolean).join('. '),
+                lien: i.lien,
+              };
+        return {
+          ...(re ? carteLieu(o) : carteSortie(o)),
+          quand: q,
+          ou: i.lieu,
+          infos: i.detail,
+          msg: msg([i.nom, q, i.cuisine, i.lieu, i.detail, https(i.lien)]),
+        };
+      }),
     );
     fiche(pvQuand(i), i.nom, [[i.cuisine, i.lieu].filter(Boolean).join(' · '), i.detail, i.raison], A);
   }
@@ -1406,13 +1449,32 @@
         }),
       );
   }
+  function carteIdee(v, x) {
+    const k = 'idee-' + x.id,
+      c = coeurs(k),
+      h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(k) });
+    h.setAttribute('aria-pressed', c.has(moi));
+    h.setAttribute('aria-label', (c.has(moi) ? 'Remove my heart: ' : 'Add a heart: ') + x.texte);
+    return el(
+      'div',
+      { className: 'idee' + (oui(v, c) ? ' deux' : '') },
+      el(
+        'button',
+        { className: 'txt', onclick: () => ouvrir('etapes', x) },
+        el('strong', { textContent: x.texte }),
+        ...(x.detail ? [el('span', { className: 'doux', textContent: x.detail })] : []),
+        ...pastille(v, c),
+      ),
+      h,
+    );
+  }
   function pageVoyage(v) {
     const et = D.etapes.filter((x) => x.voyage === v.id).sort((a, b) => (a.ordre || 99) - (b.ordre || 99)),
       de = (t) => et.filter((x) => x.type === t),
       A = [];
     if (https(v.lien)) A.push(el('a', { textContent: 'See the website', href: v.lien, target: '_blank', rel: 'noopener' }));
 
-    A.push(lienWa(waVoyage(v)));
+    A.push(partB(() => carteVoyage(v)));
     if (monNom && !grp(v))
       A.push(
         el('button', {
@@ -1502,14 +1564,7 @@
         'div',
         { className: 'feuille rose' },
         el('h3', { textContent: 'Our ideas there' }),
-        ...de('faire').map((x) =>
-          el(
-            'button',
-            { className: 'idee', onclick: () => ouvrir('etapes', x) },
-            x.texte,
-            ...(x.detail ? [el('span', { className: 'doux', textContent: x.detail })] : []),
-          ),
-        ),
+        ...de('faire').map((x) => carteIdee(v, x)),
         el('button', { textContent: 'Add an idea', onclick: () => ouvrir('etapes', { voyage: v.id, type: 'faire' }) }),
         prep,
         el('div', { className: 'acts' }, ...A),
@@ -2050,6 +2105,224 @@
     T('What if we…', L - 78, 1846, `600 40px ${G}`, '#d3a9bf', 'right');
     return v;
   }
+  // Carte d'une sortie, d'un lieu ou d'un voyage, à envoyer. Elle aussi est dessinée dans le téléphone.
+  const PIED = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''),
+    texteEnvoi = (o) => [o.msg, lienDe(o)].join('\n\n');
+  async function dessinerEnvoi(o) {
+    const L = 1080,
+      M = 72,
+      HH = o.lignes ? 0 : 520,
+      c0 = el('canvas').getContext('2d'),
+      G = 'Gabarito, sans-serif',
+      B = 'Figtree, sans-serif',
+      O = [];
+    let y = HH + (o.lignes ? 0 : 96);
+    await Promise.all(
+      ['700 90px Gabarito', '600 40px Gabarito', '500 40px Figtree', '600 40px Figtree'].map((f) =>
+        document.fonts.load(f, '2026 é').catch(() => {}),
+      ),
+    );
+    const couper = (t, f, max, n) => {
+        c0.font = f;
+        const l = [];
+        let a = '';
+        for (const m of String(t).split(/\s+/)) {
+          const b = a ? a + ' ' + m : m;
+          if (a && c0.measureText(b).width > max) {
+            l.push(a);
+            a = m;
+          } else a = b;
+        }
+        l.push(a);
+        if (l.length > n) {
+          l.length = n;
+          l[n - 1] += '…';
+        }
+        return l.map((x) => {
+          while (x.length > 2 && c0.measureText(x).width > max) x = x.slice(0, -2) + '…';
+          return x;
+        });
+      },
+      bloc = (t, f, col, pas, n, max = L - 2 * M) => {
+        for (const l of couper(t, f, max, n)) {
+          const py = y;
+          O.push((c) => {
+            c.font = f;
+            c.fillStyle = col;
+            c.fillText(l, M, py);
+          });
+          y += pas;
+        }
+      };
+    if (o.lignes) {
+      y = 110;
+      bloc(o.haut, `500 40px ${B}`, '#5a3010', 50, 1);
+      y += 40;
+      bloc(o.nom, `700 84px ${G}`, '#3a1230', 90, 2);
+      if (o.quand) bloc(o.quand, `500 40px ${B}`, '#3a1230', 50, 1);
+      const bas = y + 10;
+      O.unshift((c) => {
+        c.fillStyle = '#ffc83a';
+        c.beginPath();
+        c.roundRect(0, -100, L, bas + 100, 80);
+        c.fill();
+      });
+      y = bas + 50;
+      const l = o.lignes.slice(0, 8),
+        h = 132,
+        d = y;
+      O.push((c) => {
+        c.fillStyle = '#fbece7';
+        c.beginPath();
+        c.roundRect(M - 24, d, L - 2 * M + 48, l.length * h, 44);
+        c.fill();
+      });
+      l.forEach((x, k) => {
+        const cy = d + k * h + h / 2;
+        O.push((c) => {
+          if (k) {
+            c.fillStyle = '#f0ddd7';
+            c.fillRect(M, d + k * h, L - 2 * M, 2);
+          }
+          [x.vers, x.de].forEach((q, n) => {
+            const cx = M + 36 + (n ? 0 : 52);
+            c.fillStyle = '#fbece7';
+            c.beginPath();
+            c.arc(cx, cy, 42, 0, 7);
+            c.fill();
+            c.fillStyle = q.b;
+            c.beginPath();
+            c.arc(cx, cy, 36, 0, 7);
+            c.fill();
+            c.fillStyle = q.c;
+            c.textAlign = 'center';
+            c.font = `700 38px ${G}`;
+            c.fillText([...q.nom][0].toUpperCase(), cx, cy + 13);
+            c.textAlign = 'left';
+          });
+          c.font = `700 46px ${G}`;
+          c.textAlign = 'right';
+          c.fillStyle = '#2d0f26';
+          c.fillText(x.m, L - M, cy + 15);
+          const w = c.measureText(x.m).width;
+          c.textAlign = 'left';
+          c.font = `600 40px ${B}`;
+          let t = x.t;
+          const mx = L - 2 * M - 190 - w;
+          while (t.length > 2 && c.measureText(t).width > mx) t = t.slice(0, -2) + '…';
+          c.fillText(t, M + 152, cy + 14);
+        });
+      });
+      y = d + l.length * h + 20;
+    } else {
+      if (o.haut) bloc(o.haut, `500 40px ${B}`, '#6f5165', 46, 1);
+      y += 44;
+      const long = String(o.nom).length;
+      bloc(o.nom, `700 ${long > 34 ? 70 : 88}px ${G}`, '#2d0f26', long > 34 ? 78 : 94, 3);
+      if (o.quand) {
+        const f = `600 40px ${B}`,
+          t = couper(o.quand, f, L - 2 * M - 72, 1)[0],
+          py = y - 40,
+          w = c0.measureText(t).width;
+        O.push((c) => {
+          c.fillStyle = '#6a2350';
+          c.beginPath();
+          c.roundRect(M, py, w + 72, 84, 42);
+          c.fill();
+          c.fillStyle = '#fff';
+          c.font = f;
+          c.fillText(t, M + 36, py + 56);
+        });
+        y += 104;
+      }
+      if (o.ou) {
+        bloc(o.ou, `600 40px ${B}`, '#2d0f26', 54, 2);
+        y += 6;
+      }
+      if (o.infos) bloc(o.infos, `500 38px ${B}`, '#6f5165', 52, 3);
+    }
+    const H = Math.round(Math.max(y + 110, o.lignes ? 0 : 1000)),
+      v = el('canvas', { width: L, height: H }),
+      c = v.getContext('2d');
+    c.fillStyle = '#fff9f6';
+    c.fillRect(0, 0, L, H);
+    if (HH) {
+      c.save();
+      c.beginPath();
+      c.roundRect(0, -100, L, HH + 100, 80);
+      c.clip();
+      const k = Math.max(HH / 150, L / 400);
+      c.translate((L - 400 * k) / 2, (HH - 150 * k) / 2);
+      c.scale(k, k);
+      peindre(c, image(o.d).firstChild);
+      c.restore();
+    }
+    O.forEach((f) => f(c));
+    c.fillStyle = '#6a2350';
+    c.font = `700 42px ${G}`;
+    c.fillText('What if we…', M, H - 58);
+    if (PIED) {
+      c.font = `500 32px ${B}`;
+      c.fillStyle = '#6f5165';
+      c.textAlign = 'right';
+      c.fillText(PIED, L - M, H - 58);
+    }
+    return v;
+  }
+  let tourE = 0;
+  async function partager(o) {
+    const n = ++tourE,
+      t = texteEnvoi(o),
+      nom = 'et-si-on.png',
+      im = el('img', { className: 'envI', alt: [o.haut, o.nom, o.quand, o.ou].filter(Boolean).join(', ') }),
+      info = $('eInfo');
+    info.textContent = '';
+    const part = el('button', { className: 'fort', textContent: 'Send the card', disabled: true }),
+      txte = el('a', { textContent: 'Send as text on WhatsApp', href: wa(t), target: '_blank', rel: 'noopener' }),
+      enr = el('button', { textContent: 'Save the image', hidden: !telech, disabled: true });
+    $('eCorps').replaceChildren(im);
+    $('eActs').replaceChildren(part, txte, enr);
+    $('envoi').showModal();
+    $('envoi').scrollTop = 0;
+    const v = await dessinerEnvoi(o);
+    if (n !== tourE) return;
+    im.onerror = () => {
+      v.className = 'envI';
+      im.replaceWith(v);
+    };
+    im.src = v.toDataURL('image/png');
+    const blob = await new Promise((q) => v.toBlob(q, 'image/png')),
+      f = new File([blob], nom, { type: 'image/png' });
+    let peut = false;
+    try {
+      peut = !!navigator.canShare?.({ files: [f], text: t });
+    } catch {}
+    part.disabled = enr.disabled = false;
+    part.hidden = !peut;
+    if (!peut) txte.className = 'fort';
+    part.onclick = async () => {
+      try {
+        await navigator.share({ files: [f], text: t });
+      } catch (e) {
+        if (e?.name === 'AbortError') return;
+        part.hidden = true;
+        txte.className = 'fort';
+        info.textContent = 'Direct sharing is blocked here. Send the text, or save the image.';
+      }
+    };
+    enr.onclick = async () => {
+      try {
+        await telech.save({ filename: nom, data: blob });
+        info.textContent = 'Image saved. You can send it from your gallery.';
+      } catch {
+        info.textContent = 'Not saved. Press and hold the image to keep it.';
+      }
+    };
+  }
+  $('eFin').onclick = () => $('envoi').close();
+  $('envoi').addEventListener('click', (e) => {
+    if (e.target === $('envoi')) $('envoi').close();
+  });
   function pageCarte(x, z) {
     const ph = x.photos || [],
       im = el('img', { className: 'carteI', alt: `${x.t} : ${x.som.map(([n, t]) => n + ' ' + t).join(', ')}` }),
@@ -3666,18 +3939,6 @@
     i.title = BANDE[k];
     return i;
   };
-  const ronds = (c) =>
-    c.size
-      ? [
-          el(
-            'span',
-            { className: 'rds', ariaHidden: 'true' },
-            ...Object.keys(BANDE)
-              .filter((k) => c.has(k))
-              .map(rond),
-          ),
-        ]
-      : [];
 
   // ---- Les comptes : qui a payé quoi, et le moins de remboursements possible. Montants en centimes, aucun paiement dans l'app.
   // “1 250,50”, “1.250,50” et “1,250.50” donnent le même montant : le dernier signe suivi d'un ou deux chiffres est la virgule
@@ -3887,23 +4148,7 @@
             $('cQuoi').focus();
           },
         }),
-        ...(q.length
-          ? [
-              el('a', {
-                textContent: 'Send the summary on WhatsApp',
-                target: '_blank',
-                rel: 'noopener',
-                href:
-                  'https://wa.me/?text=' +
-                  encodeURIComponent(
-                    [
-                      `Shared costs, ${$('cHaut').textContent} :`,
-                      ...q.map((v) => `${BANDE[v.de]} pays ${eur(v.m)} to ${BANDE[v.vers]}`),
-                    ].join('\n'),
-                  ),
-              }),
-            ]
-          : []),
+        ...(q.length ? [el('button', { textContent: 'Share the costs', onclick: () => partager(carteCpt(cX, vrai, q)) })] : []),
       ),
     );
   }
@@ -4037,6 +4282,174 @@
     );
     z.replaceChildren(f);
     direPart();
+  }
+
+  // ---- Partager : la carte des comptes, et le lien qui ouvre la même chose dans l'app de celui qui reçoit
+  const nomC = (x) => x.nom || (x.court || x.humeur ? nomE(x) : x.titre) || '',
+    rondC = (k) => {
+      const [b, c] = RONDS[Object.keys(BANDE).indexOf(k) % RONDS.length];
+      return { nom: BANDE[k], b, c };
+    };
+  const carteCpt = (x, vrai, q) => ({
+    t: 'c',
+    haut: 'Shared costs',
+    nom: nomC(x),
+    quand: eur(vrai.reduce((n, d) => n + d.montant, 0)) + ' spent in total',
+    l: q.map((v) => [BANDE[v.de], BANDE[v.vers], v.m]),
+    lignes: q.map((v) => ({ de: rondC(v.de), vers: rondC(v.vers), t: `${BANDE[v.de]} pays back ${BANDE[v.vers]}`, m: eur(v.m) })),
+    msg: [`Shared costs, ${nomC(x)} :`, ...q.map((v) => `${BANDE[v.de]} pays ${eur(v.m)} to ${BANDE[v.vers]}`)].join('\n'),
+  });
+  function lienDe(o) {
+    const x = o.o || {},
+      c = (t, n) => String(t || '').slice(0, n),
+      p = { t: o.t, n: c(o.nom, 80) };
+    if (o.t === 'r') Object.assign(p, { y: x.type, q: c(x.cuisine, 40), a: c(x.lieu, 90), i: c(x.infos, 110) });
+    if (o.t === 's') Object.assign(p, { d: x.date, h: x.heure, g: x.humeur, i: c(x.detail, 110) });
+    if (o.t === 'v') Object.assign(p, { d: x.depart, f: x.retour, a: c(x.lieu, 60) });
+    if (o.t === 'c') p.l = o.l.slice(0, 12);
+    for (const k in p) if (!p[k]) delete p[k];
+    return (
+      location.origin +
+      location.pathname +
+      '#p=' +
+      btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(p))))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '')
+    );
+  }
+  document.body.append(
+    Object.assign(el('dialog', { id: 'recu', className: 'rose bas', ariaLabel: 'Received' }), {
+      innerHTML:
+        '<div class="prise" aria-hidden="true"></div><button class="croix" id="uFin" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div id="uCorps"></div>',
+    }),
+  );
+  $('uFin').onclick = () => $('recu').close();
+  // Le lien vient de quelqu'un d'autre : tout est relu, raccourci et affiché comme du simple texte
+  function recevoir() {
+    const m = /^#p=([\w-]{8,4000})$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    let p;
+    try {
+      p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+    } catch {
+      return toast('This link is broken. Ask them to send it again.');
+    }
+    const s = (k, n) => (typeof p?.[k] === 'string' ? p[k].trim().slice(0, n) : ''),
+      dt = (k) => (jour(s(k, 10)) ? s(k, 10) : ''),
+      nom = s('n', 80);
+    if (!nom || !['r', 's', 'v', 'c'].includes(p.t)) return toast('This link is broken. Ask them to send it again.');
+    const z = $('uCorps'),
+      fini = () => $('recu').close(),
+      avec = QUI === 'deux' || QUI === 'tout' ? '' : QUI;
+    if (p.t === 'c') {
+      const l = (Array.isArray(p.l) ? p.l : [])
+          .slice(0, 12)
+          .filter((v) => Array.isArray(v) && typeof v[0] === 'string' && typeof v[1] === 'string' && Number.isFinite(v[2])),
+        R = [...new Set(l.flatMap((v) => [v[0], v[1]]))],
+        rd = (t) => {
+          const [b, c] = RONDS[R.indexOf(t) % RONDS.length];
+          return el('i', { className: 'rd', style: `--b:${b};--c:${c}`, textContent: ([...t][0] || '').toUpperCase() });
+        };
+      z.replaceChildren(
+        el('p', { className: 'doux', textContent: 'Someone shared the costs with you' }),
+        el('h2', { textContent: nom }),
+        el(
+          'div',
+          { className: 'cptG', style: 'margin-top:18px' },
+          ...l.map((v) =>
+            el(
+              'div',
+              { className: 'cptL' },
+              el('span', { className: 'rds', ariaHidden: 'true' }, rd(v[0]), rd(v[1])),
+              el('span', { textContent: `${v[0].slice(0, 20)} pays ${eur(v[2])} to ${v[1].slice(0, 20)}` }),
+            ),
+          ),
+        ),
+        el('div', { className: 'acts' }, el('button', { className: 'fort', textContent: 'Got it', onclick: fini })),
+      );
+    } else {
+      const lieu = p.t === 'r',
+        voy = p.t === 'v',
+        type = Object.hasOwn(TYPE, s('y', 12)) ? s('y', 12) : 'resto',
+        base = { cree: Date.now(), par: monNom, ...(avec ? { avec } : {}) },
+        g = Object.hasOwn(HUM, s('g', 12)) ? s('g', 12) : 'sortie';
+      const [col, x, ou] = lieu
+        ? [
+            'restos',
+            { ...base, nom, type, etat: 'envie', cuisine: s('q', 40), lieu: s('a', 90), infos: s('i', 110), date: '', mot: '', lien: '' },
+            'restos',
+          ]
+        : voy
+          ? ['voyages', { ...base, nom, depart: dt('d'), retour: dt('f'), lieu: s('a', 60), mot: '', infos: '', lien: '' }, 'voyages']
+          : [
+              'envies',
+              {
+                ...base,
+                titre: '',
+                court: nom,
+                humeur: g,
+                date: dt('d'),
+                heure: dt('d') ? s('h', 10) : '',
+                detail: s('i', 110),
+                lien: '',
+                reserve: '',
+              },
+              dt('d') && reste(dt('d')) >= 0 ? 'avenir' : 'envies',
+            ];
+      const o = lieu ? carteLieu(x) : voy ? carteVoyage(x) : carteSortie(x),
+        im = image(o.d, 'recuI');
+      z.replaceChildren(
+        im,
+        el('p', {
+          className: 'doux',
+          textContent: lieu ? 'Someone suggests a place' : voy ? 'Someone suggests a trip' : 'Someone suggests an outing',
+        }),
+        el('h2', { textContent: nom }),
+        ...(o.quand ? [el('p', { style: 'margin-top:6px;font-weight:600', textContent: o.quand })] : []),
+        ...[o.ou, lieu ? s('q', 40) : '', o.infos]
+          .filter(Boolean)
+          .map((t) => el('p', { className: 'doux', style: 'margin-top:6px', textContent: t })),
+        el(
+          'div',
+          { className: 'acts' },
+          el('button', {
+            className: 'fort',
+            textContent: 'Add to my app',
+            async onclick() {
+              const id = neuf();
+              if (!(await sauver(col, id, x))) return;
+              fini();
+              if (lieu) rEtat = 'envie';
+              aller(ou);
+              toast('Added.', () => ecrire(() => db.doc(col + '/' + id).delete()));
+            },
+          }),
+          ...(lieu
+            ? [
+                el('a', {
+                  textContent: 'Open in Google Maps',
+                  target: '_blank',
+                  rel: 'noopener',
+                  href:
+                    'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([nom, s('a', 90)].filter(Boolean).join(' ')),
+                }),
+              ]
+            : []),
+          el('button', { textContent: 'No thanks', onclick: fini }),
+        ),
+      );
+    }
+    z.tabIndex = -1;
+    $('recu').showModal();
+    z.focus();
+    $('recu').scrollTop = 0;
+  }
+  addEventListener('hashchange', recevoir);
+  if (location.hash.startsWith('#p=')) {
+    const pretL = () => (moi && pret.voyages ? recevoir() : setTimeout(pretL, 60));
+    pretL();
   }
   boutonsQui();
   function peindreVue() {

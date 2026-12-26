@@ -3,6 +3,8 @@
 (() => {
   const { cle: CLE, coffre: PHOTOS, anciennes, depart: DEPART, images: FIXES } = window.DEMO;
   window.DEMO_IMG = { ...FIXES };
+  // Ouvert depuis un lien partagé : on montre d'abord ce qui a été envoyé
+  const recu = location.hash.startsWith('#p=');
 
   let lues = null;
   try {
@@ -150,6 +152,6 @@
         localStorage.setItem(CLE + '-vu', '1');
       } catch {}
     };
-    if (!vu) d.showModal();
+    if (!vu && !recu) d.showModal();
   });
 })();

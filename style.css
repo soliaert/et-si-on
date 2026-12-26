@@ -1746,6 +1746,224 @@ nav button[aria-current='page'] {
     height: min(56vh, 480px);
   }
 }
+/* Un seul fond, clair, même si le téléphone est en mode nuit. Le violet sert aux titres, aux boutons et à l'onglet actif. */
+:root {
+  color-scheme: only light;
+  --bg: #fff9f6;
+  --ink: #2d0f26;
+  --doux: #6f5165;
+  --carte: #fff;
+  --trait: #f0ddd7;
+  --prune: #6a2350;
+  --surprune: #fff;
+}
+.rose {
+  --bg: #fff9f6;
+  --carte: #fbece7;
+  --trait: #f0ddd7;
+}
+.feuille.rose {
+  background: none;
+  margin-top: 6px;
+}
+.grille button,
+.date .jour {
+  background: #f7e6e0;
+}
+.date .jour {
+  color: #2d0f26;
+}
+.date:not(.dec) .jour {
+  background: #6a2350;
+  color: #fff;
+}
+.date.voy .jour {
+  background: #14606a;
+  color: #fff;
+}
+.humeurs.seg,
+#rEtat {
+  background: #f5e4de !important;
+}
+.seg button,
+#rEtat button {
+  color: #6f5165;
+}
+.seg button[aria-pressed='true'],
+#rEtat button[aria-pressed='true'] {
+  background: #fff;
+  color: #2d0f26;
+  box-shadow: 0 1px 4px #2d0f2624;
+}
+nav {
+  background: #fff;
+  box-shadow:
+    0 8px 28px #2d0f262b,
+    inset 0 0 0 1px #2d0f2614;
+}
+nav button {
+  color: #7d6073;
+}
+nav button[aria-current='page'] {
+  background: #fbe8e2;
+  color: #6a2350;
+}
+.plusr {
+  background: #6a2350;
+  color: #fff;
+}
+.idee,
+.phrase {
+  background: #fbece7;
+}
+#album > .rang button:not(.fort),
+.vp > .rang button:not(.fort) {
+  background: #f5e4de;
+}
+.vp .acts > :not(.fort) {
+  background: #fbece7 !important;
+}
+.souv,
+.envie.resto {
+  border-color: #f0ddd7;
+}
+#lSouvenirs #gPlus {
+  margin-top: 14px;
+}
+#suite .rang button:not(.fort) {
+  background: #0f565b;
+  color: #fff;
+}
+/* Pastille « qui en a envie » */
+.rds {
+  display: inline-flex;
+  flex: none;
+  padding-left: 6px;
+}
+.rd {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font:
+    700 13px/1 Gabarito,
+    sans-serif;
+  background: var(--b);
+  color: var(--c);
+}
+.rds .rd {
+  margin-left: -6px;
+  box-shadow: 0 0 0 2px var(--carte);
+}
+.txt span.past.past {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 9px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 99px;
+  background: #fbdce1;
+  color: #86183d;
+  font:
+    600 14px/1.25 Figtree,
+    sans-serif;
+}
+.txt span.past .rds {
+  display: inline-flex !important;
+  margin: 0;
+}
+.past .rd {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+.txt .past .rd {
+  box-shadow: 0 0 0 2px #fbdce1;
+}
+.deux .txt span.past.past {
+  background: #fff3cf;
+  color: #5a2a10;
+}
+.deux .txt span.past .rd {
+  box-shadow: 0 0 0 2px #fff3cf;
+}
+/* Idées d'un voyage : une carte par idée */
+.vp .feuille > h3 {
+  margin-bottom: 12px;
+}
+.vp .idee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px 14px 18px;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 20px;
+  background: #fbece7;
+  font-weight: 400;
+}
+.vp .idee .txt {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border-radius: 6px;
+  text-align: left;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.vp .idee strong {
+  display: block;
+  font:
+    600 18px/1.25 Gabarito,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+.vp .idee .coeur {
+  padding-right: 8px;
+  width: 52px;
+}
+.vp .idee .coeur svg {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.vp .idee.deux {
+  background: var(--jaune);
+}
+.vp .idee.deux .doux {
+  color: #5a3010;
+}
+.vp .idee + button:not(.idee) {
+  margin-top: 6px;
+}
+
+.acts > [hidden] {
+  display: none !important;
+}
+.envI {
+  display: block;
+  max-width: 100%;
+  max-height: 50dvh;
+  margin: 16px auto 0;
+  border-radius: 20px;
+  box-shadow:
+    0 6px 26px #2d0f2626,
+    0 0 0 1px #2d0f2612;
+}
+#eInfo {
+  margin-top: 12px;
+  text-align: center;
+}
+#eInfo:empty {
+  display: none;
+}
 #lvCarte {
   display: flex;
   align-items: center;
@@ -2402,32 +2620,6 @@ body:not([data-vue='avenir']) main:not([hidden]) {
 body[data-qui='groupe'] .voilesA {
   display: block;
 }
-.rds {
-  display: inline-flex;
-  flex: none;
-  padding-left: 6px;
-}
-.rd {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  font:
-    700 13px/1 Gabarito,
-    sans-serif;
-  font-style: normal;
-  background: var(--b);
-  color: var(--c);
-}
-.rds .rd {
-  margin-left: -6px;
-  box-shadow: 0 0 0 2px var(--carte);
-}
-.txt .rds {
-  margin-top: 7px;
-}
 .cptC {
   display: flex;
   align-items: center;
@@ -2450,8 +2642,7 @@ body[data-qui='groupe'] .voilesA {
     sans-serif;
   margin-bottom: 2px;
 }
-.cptC .rd,
-.envie.deux .rd {
+.cptC .rd {
   box-shadow: 0 0 0 2px #fff6e6;
 }
 @media (max-width: 380px) {
@@ -2651,6 +2842,28 @@ body[data-qui='tout'] .envie.resto.deux .doux {
   background: #0f565b;
   color: #fff;
 }
+body[data-qui='tout'] .deux .txt span.past.past {
+  background: #fbdce1;
+  color: #86183d;
+}
+.recuI svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+#recu .croix {
+  background: #fff;
+  top: 32px;
+  right: 28px;
+}
+#recu h2 {
+  margin-top: 2px;
+}
+#uCorps:focus {
+  outline: none;
+}
 /* Un seul fond, clair, même si le téléphone est en mode nuit */
 :root {
   color-scheme: only light;
@@ -2737,8 +2950,8 @@ nav button[aria-current='page'] {
 .phrase {
   background: #fbece7;
 }
-#album > .rang button,
-.vp > .rang button {
+#album > .rang button:not(.fort),
+.vp > .rang button:not(.fort) {
   background: #f5e4de;
 }
 .vp .acts > :not(.fort) {
@@ -2747,6 +2960,9 @@ nav button[aria-current='page'] {
 .souv,
 .envie.resto {
   border-color: #f0ddd7;
+}
+#lSouvenirs #gPlus {
+  margin-top: 14px;
 }
 #livre {
   background: #f3e5df;
