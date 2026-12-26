@@ -126,6 +126,7 @@ main{max-width:760px;margin:auto}
 .grille img{display:block;width:100%;height:100%;object-fit:cover}
 #album h2{margin:16px 0 4px;overflow-wrap:anywhere}
 #album h3{margin:26px 0 10px}
+#lSouvenirs .ajph{display:block;width:100%;min-height:54px;margin:4px 0 18px;background:none;border:2px dashed var(--prune);border-radius:16px;color:var(--prune);font-weight:600}
 #album .grille button.plus{background:var(--carte);border:2px dashed var(--prune);color:var(--prune);font-size:15px;line-height:1.2;padding:4px}
 .phrase{border-radius:20px;padding:14px 18px;display:block;width:100%;text-align:left;font-weight:400;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .phrase b{display:block;font:600 16px Gabarito,sans-serif;color:var(--prune)}

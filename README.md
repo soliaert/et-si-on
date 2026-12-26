@@ -7,7 +7,10 @@ Une petite app pour choisir quoi faire à deux : des envies, des lieux, des voya
 ## Ce qui ne marche que dans la vraie app
 - lire une capture Insta ou TikTok et retrouver l'adresse
 - les trois idées de la semaine, cherchées sur le web
-- l'ajout de photos et de billets, et le partage entre deux téléphones
+- le partage entre deux téléphones
+
+## Les photos
+Celles de Léo et Jade viennent d'[Unsplash](https://unsplash.com/license), libres d'utilisation. Celles que tu ajoutes restent dans ton navigateur.
 
 ## Les fichiers
 - `index.html` : la page
