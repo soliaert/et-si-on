@@ -1,6 +1,6 @@
 # Et si on…
 
-Une petite app pour choisir quoi faire à deux : des envies, des lieux, des voyages, puis des souvenirs et un récap.
+Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des lieux, des voyages, puis des souvenirs et un récap.
 
 **C'est une démo.** Tout est inventé : les prénoms, les sorties, les adresses et les billets. Chaque visiteur a sa propre copie, enregistrée dans son navigateur : rien n'est envoyé.
 
