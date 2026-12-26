@@ -24,4 +24,6 @@ Celles de Léo et Jade viennent d'[Unsplash](https://unsplash.com/license), libr
 - `index.html` : la page
 - `style.css` : l'apparence
 - `app.js` : l'app
-- `demo.js` : les données de démonstration
+- `demo.js` : la fausse base de données, dans le navigateur du visiteur
+- `donnees.js`, `donnees.en.js` : les exemples, en français et en anglais
+- `en.html`, `app.en.js` : la version anglaise, traduite automatiquement à partir de la française
