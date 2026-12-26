@@ -2651,136 +2651,134 @@ body[data-qui='tout'] .envie.resto.deux .doux {
   background: #0f565b;
   color: #fff;
 }
-/* Fond clair par défaut. Le violet sombre revient quand le téléphone est réglé en mode nuit. */
-@media not (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: light;
-    --bg: #fff9f6;
-    --ink: #2d0f26;
-    --doux: #6f5165;
-    --carte: #fff;
-    --trait: #f0ddd7;
-    --prune: #6a2350;
-    --surprune: #fff;
-  }
-  .rose {
-    --bg: #fff9f6;
-    --carte: #fbece7;
-    --trait: #f0ddd7;
-  }
-  .feuille.rose {
-    background: none;
-    margin-top: 6px;
-  }
-  .grille button,
-  .date .jour {
-    background: #f7e6e0;
-  }
-  .date .jour {
-    color: #2d0f26;
-  }
-  .date:not(.dec) .jour {
-    background: #6a2350;
-    color: #fff;
-  }
-  .date.voy .jour {
-    background: #14606a;
-    color: #fff;
-  }
-  #qui {
-    background: #f5e4de;
-  }
-  #qui button {
-    color: #6a2350;
-  }
-  #qui button[aria-pressed='true'] {
-    background: #6a2350;
-    color: #fff;
-  }
-  body[data-vue='avenir'] #qui {
-    background: #fff9f6eb;
-  }
-  .humeurs.seg,
-  #rEtat {
-    background: #f5e4de !important;
-  }
-  .seg button,
-  #rEtat button {
-    color: #6f5165;
-  }
-  .seg button[aria-pressed='true'],
-  #rEtat button[aria-pressed='true'] {
-    background: #fff;
-    color: #2d0f26;
-    box-shadow: 0 1px 4px #2d0f2624;
-  }
-  nav {
-    background: #fff;
-    box-shadow:
-      0 8px 28px #2d0f262b,
-      inset 0 0 0 1px #2d0f2614;
-  }
-  nav button {
-    color: #7d6073;
-  }
-  nav button[aria-current='page'] {
-    background: #fbe8e2;
-    color: #6a2350;
-  }
-  .plusr {
-    background: #6a2350;
-    color: #fff;
-  }
-  .demo {
-    border-color: #e3cac2;
-  }
-  .idee,
-  .phrase {
-    background: #fbece7;
-  }
-  #album > .rang button,
-  .vp > .rang button {
-    background: #f5e4de;
-  }
-  .vp .acts > :not(.fort) {
-    background: #fbece7 !important;
-  }
-  .souv,
-  .envie.resto {
-    border-color: #f0ddd7;
-  }
-  #livre {
-    background: #f3e5df;
-    color: #2d0f26;
-  }
-  .lvC button[aria-pressed='true'] {
-    background: #6a2350;
-    color: #fff;
-  }
-  .lvR button {
-    opacity: 1;
-    color: #6f5165;
-  }
-  .lvR button[aria-pressed='true'] {
-    background: #fff;
-    color: #2d0f26;
-  }
-  #livre .lvT .croix,
-  .lvF,
-  .lvA button {
-    background: #fff;
-    color: #2d0f26;
-  }
-  .lvA .fort {
-    background: #ffc83a;
-    color: #3a1230;
-  }
-  #lvB .pg {
-    box-shadow: 0 10px 26px #4a1a3a33;
-  }
-  #lvI {
-    color: #6f5165;
-  }
+/* Un seul fond, clair, même si le téléphone est en mode nuit */
+:root {
+  color-scheme: only light;
+  --bg: #fff9f6;
+  --ink: #2d0f26;
+  --doux: #6f5165;
+  --carte: #fff;
+  --trait: #f0ddd7;
+  --prune: #6a2350;
+  --surprune: #fff;
+}
+.rose {
+  --bg: #fff9f6;
+  --carte: #fbece7;
+  --trait: #f0ddd7;
+}
+.feuille.rose {
+  background: none;
+  margin-top: 6px;
+}
+.grille button,
+.date .jour {
+  background: #f7e6e0;
+}
+.date .jour {
+  color: #2d0f26;
+}
+.date:not(.dec) .jour {
+  background: #6a2350;
+  color: #fff;
+}
+.date.voy .jour {
+  background: #14606a;
+  color: #fff;
+}
+#qui {
+  background: #f5e4de;
+}
+#qui button {
+  color: #6a2350;
+}
+#qui button[aria-pressed='true'] {
+  background: #6a2350;
+  color: #fff;
+}
+body[data-vue='avenir'] #qui {
+  background: #fff9f6eb;
+}
+.humeurs.seg,
+#rEtat {
+  background: #f5e4de !important;
+}
+.seg button,
+#rEtat button {
+  color: #6f5165;
+}
+.seg button[aria-pressed='true'],
+#rEtat button[aria-pressed='true'] {
+  background: #fff;
+  color: #2d0f26;
+  box-shadow: 0 1px 4px #2d0f2624;
+}
+nav {
+  background: #fff;
+  box-shadow:
+    0 8px 28px #2d0f262b,
+    inset 0 0 0 1px #2d0f2614;
+}
+nav button {
+  color: #7d6073;
+}
+nav button[aria-current='page'] {
+  background: #fbe8e2;
+  color: #6a2350;
+}
+.plusr {
+  background: #6a2350;
+  color: #fff;
+}
+.demo {
+  border-color: #e3cac2;
+}
+.idee,
+.phrase {
+  background: #fbece7;
+}
+#album > .rang button,
+.vp > .rang button {
+  background: #f5e4de;
+}
+.vp .acts > :not(.fort) {
+  background: #fbece7 !important;
+}
+.souv,
+.envie.resto {
+  border-color: #f0ddd7;
+}
+#livre {
+  background: #f3e5df;
+  color: #2d0f26;
+}
+.lvC button[aria-pressed='true'] {
+  background: #6a2350;
+  color: #fff;
+}
+.lvR button {
+  opacity: 1;
+  color: #6f5165;
+}
+.lvR button[aria-pressed='true'] {
+  background: #fff;
+  color: #2d0f26;
+}
+#livre .lvT .croix,
+.lvF,
+.lvA button {
+  background: #fff;
+  color: #2d0f26;
+}
+.lvA .fort {
+  background: #ffc83a;
+  color: #3a1230;
+}
+#lvB .pg {
+  box-shadow: 0 10px 26px #4a1a3a33;
+}
+#lvI {
+  color: #6f5165;
 }
 
 .demo {
