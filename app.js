@@ -584,11 +584,11 @@ document.body.append(Object.assign(el('dialog',{id:'livre',ariaLabel:'Votre livr
 Object.assign(el('dialog',{id:'lvPh',className:'rose bas',ariaLabel:'Changer la photo'}),{innerHTML:`<div class="prise" aria-hidden="true"></div><button class="croix" aria-label="Fermer">${CX}</button><h2>Changer la photo</h2><p class="doux" style="margin-top:6px"></p><div class="grille" style="margin-top:16px"></div><div class="acts"><button id="lvOte">Retirer du livre</button></div>`}));
 
 // Le tri des photos se fait sur l'appareil : netteté, lumière, et une empreinte pour repérer les doublons
-function mesurer(s,id){if(!MESURES.has(id))MESURES.set(id,(async()=>{const r={ratio:1.5,net:1,lum:128,emp:null};try{const i=new Image();i.crossOrigin='anonymous';i.src=IMG(mini(s,id));await i.decode();r.ratio=i.naturalWidth/i.naturalHeight;
+function mesurer(s,id){if(!MESURES.has(id))MESURES.set(id,(async()=>{const r={ratio:1.5,net:1,lum:128,emp:null};try{const i=new Image();i.crossOrigin='anonymous';i.src=IMG(mini(s,id));await Promise.race([i.decode(),new Promise((_,non)=>setTimeout(non,8000))]);r.ratio=i.naturalWidth/i.naturalHeight;
     const lire=(w,h)=>{const c=el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});c.drawImage(i,0,0,w,h);const d=c.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let k=0;k<g.length;k++)g[k]=d[k*4]*.3+d[k*4+1]*.59+d[k*4+2]*.11;return g};
     const w=160,h=Math.max(8,Math.round(160/r.ratio)),g=lire(w,h);let a=0,b=0,n=0,l=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const k=y*w+x,v=4*g[k]-g[k-1]-g[k+1]-g[k-w]-g[k+w];a+=v;b+=v*v;l+=g[k];n++}r.net=b/n-(a/n)**2;r.lum=l/n;
     const e=lire(9,8);r.emp=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)r.emp.push(e[y*9+x]>e[y*9+x+1])}catch{}return r})());return MESURES.get(id)}
-async function meilleures(s,max){const hors=new Set(LV.retir[LV.cle]||[]),cv=couv(s);let l=[];for(const id of photos(s))if(!hors.has(id))l.push({id,s,jour:s.quand?.[id]||'',...await mesurer(s,id)});
+async function meilleures(s,max){const hors=new Set(LV.retir[LV.cle]||[]),cv=couv(s);let l=await Promise.all(photos(s).filter(id=>!hors.has(id)).map(async id=>({id,s,jour:s.quand?.[id]||'',...await mesurer(s,id)})));
   const med=[...l].sort((a,b)=>a.net-b.net)[l.length>>1]?.net||1,note=p=>(p.id===cv?1e3:0)+Math.log(p.net+1)-(p.lum<12||p.lum>243?4:0);
   if(l.length>3)l=l.filter(p=>p.id===cv||p.net>med*.06);
   l=l.filter((p,i)=>!l.some((q,j)=>j!==i&&p.emp&&q.emp&&p.emp.filter((v,k)=>v!==q.emp[k]).length<11&&(note(q)>note(p)||note(q)===note(p)&&j<i)));
@@ -603,6 +603,7 @@ const livres=()=>[...new Set(D.souvenirs.filter(q=>jour(q.date)&&reste(q.date)<=
 const vueS=s=>{const v=dessinSouv(s);return v.innerHTML},km1=s=>{const d=ailleurs(s);return d?Math.round(2*Math.max(...d.map(kmParis))/10)*10:0};
 async function composer(cle){const L=livres().find(x=>x.cle===cle);if(!L)return null;const P=[],an=!L.s,ajout=(...p)=>P.push(...p),gauche=q=>{if(P.length%2===0)ajout(q)};let dispo=0;
   const faitDe=s=>[km1(s)&&km1(s).toLocaleString('fr-FR')+' km aller-retour',nb(dure(s),'jour')].filter(Boolean).join(', ');
+  for(const s of an?bilan(cle).S:[L.s])for(const id of photos(s))mesurer(s,id);// toutes les photos se chargent ensemble
   if(an){const {S,R}=bilan(cle),V=S.filter(q=>dure(q)>1&&ailleurs(q)),O=S.filter(q=>!V.includes(q)),fin=pagesRecap(cle).at(-1);dispo=S.reduce((n,q)=>n+photos(q).length,0);
     ajout({k:'titre',t:cle,s:'Notre année à deux',ch:'Début'},{k:'chiffres',t:"L'année en chiffres",som:fin.som},{k:'sommaire'});
     for(const s of V){const l=await meilleures(s,5);gauche({k:'couleur',f:'mer',d:vueS(s)});ajout({k:'ouverture',f:'mer',e:'Voyage',s,t:s.titre,a:periode(s),b:faitDe(s),m:s.mot,d:vueS(s),ch:s.titre,gr:'Nos voyages'},...enPages(l,3))}
@@ -643,10 +644,10 @@ function page(p,P){const x=el('div',{className:'pg k-'+p.k+(p.v?' v1':'')});if(p
     fin:()=>[el('div',{className:'tx'},T('t4','Et si on…','h4'),T('do',`Le livre de ${NOMS.join(' et ')}, composé à partir de leurs souvenirs.`))],dos:()=>[T('t4','Et si on…','h4')]};
   x.append(...F[p.k]());if(p.n0&&!['pleine','duo','titre','fin','couleur'].includes(p.k))x.append(T('fol '+(p.n0%2?'dr':'ga'),p.n0));return x}
 
-const B=()=>$('lvB'),feuilles=()=>[...B().querySelectorAll('.pg')],large=()=>innerWidth>=820,TAILLE=()=>{const w=innerWidth,h=innerHeight,u=large()?Math.min((w-150)/296,(h-278)/210):Math.min((w-72)/148,(h-372)/210);$('livre').style.setProperty('--u',Math.max(1.1,u)+'px')};
+const B=()=>$('lvB'),feuilles=()=>[...B().querySelectorAll('.pg')],large=()=>innerWidth>=820,TAILLE=()=>{const w=innerWidth,h=innerHeight,u=large()?Math.min((w-150)/296,(h-296)/210):Math.min((w-72)/148,(h-372)/210);$('livre').style.setProperty('--u',Math.max(1.1,u)+'px')};
 function ou(){const b=B(),m=b.getBoundingClientRect(),c=m.left+m.width/2,l=feuilles();let k=0,d=1e9;l.forEach((e,i)=>{const r=e.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-c);if(q<d-2){d=q;k=i}});return k}
 function etatLV(){const k=ou(),n=LV.pages.length-2,p=LV.pages[k];if(!p)return;const pl=large()&&k>1&&k<=n&&LV.pages[k+1]?.n0?`Pages ${k-k%2} et ${k-k%2+1} sur ${n}`:null;
-  $('lvN').textContent=!k?'Couverture':p.k==='dos'?'Dos du livre':pl||`Page ${k} sur ${n}`;let c=0;LV.pages.forEach((q,i)=>{if(q.ch&&i<=(large()?k+1:k))c=i});for(const b of document.querySelectorAll('.lvR button')){const on=+b.dataset.p===c;if(on&&b.ariaPressed!=='true')b.parentNode.scrollTo({left:b.offsetLeft-60,behavior:'smooth'});b.setAttribute('aria-pressed',on)}
+  $('lvN').textContent=!k?'Couverture':p.k==='dos'?'Dos du livre':pl||`Page ${k} sur ${n}`;let c=0;LV.pages.forEach((q,i)=>{if(q.ch&&i<=(large()&&k?k+1:k))c=i});for(const b of document.querySelectorAll('.lvR button')){const on=+b.dataset.p===c;if(on&&b.ariaPressed!=='true')b.parentNode.scrollTo({left:b.offsetLeft-60,behavior:'smooth'});b.setAttribute('aria-pressed',on)}
   $('lvP').disabled=!k;$('lvS').disabled=p.k==='dos'}
 function allerP(k,doux=true){const e=feuilles()[k];if(!e)return;const z=large()?e.closest('.pl'):e,b=B(),r=z.getBoundingClientRect(),m=b.getBoundingClientRect();b.scrollBy({left:r.left+r.width/2-m.left-m.width/2,behavior:doux&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})}
 async function montrerLivre(cle,garde){const k=garde?ou():0;LV.cle=cle;TAILLE();const P=await composer(cle);if(!P||LV.cle!==cle)return;LV.pages=P;const e=P.map(p=>page(p,P));
