@@ -5261,3 +5261,29 @@ button.rouge span {
   text-decoration: none;
   font-weight: 600;
 }
+.gPa {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+.gPa i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1f7a78;
+  color: #fff;
+}
+.gPa svg {
+  width: 15px;
+  height: 15px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 3;
+}
+.gVi[hidden] {
+  display: none;
+}
