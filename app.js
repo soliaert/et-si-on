@@ -689,6 +689,7 @@
     );
   }
   function envies() {
+    boutonSort();
     const F = { tout: 'Toutes', deux: estG() ? 'Les plus demandées' : 'Tous les deux', ...HUM };
     if (!(filtre in F)) filtre = 'tout';
     document.querySelector('#v-envies .filtres').replaceChildren(
@@ -969,6 +970,9 @@
     ['jeu', /bowling|petanque|soiree jeux|escape|billard|board game/],
     ['fete', /anniversaire|birthday|\bans de\b|gateau/],
     ['scene', /karaok|marionnet|puppet|jazz|musique|\bmusic/],
+    ['jeu', /games night/],
+    ['table', /cuisin|gratin|recette|recipe|cooked|cook a/],
+    ['nature', /rafting|riviere/],
     ['table', /noel|reveillon|famille/],
     ['club', /techno|\bclub|rave|\bdj|clubbing|house|berghain|spectrum/],
     ['scene', /opera|theatre|concert|spectacle|ballet|cabaret|cirque|tango|festival|piece/],
@@ -4407,6 +4411,234 @@
       } catch {}
     }, 0);
   window.claude.use('assets').then(appliquerC);
+  // Un bouton-carte : un dessin, un titre, une ligne
+  const carteB = (d, t, l, c, f) => {
+    const b = el(
+      'button',
+      { className: 'capB ' + c, onclick: f },
+      el('span', {}, el('strong', { textContent: t }), el('span', { textContent: l })),
+    );
+    b.insertAdjacentHTML('afterbegin', SVG(d));
+    return b;
+  };
+  // ---- Depuis une capture. Dans cette démo c'est une simulation : trois posts inventés, aucune image n'est lue ni envoyée.
+  const POSTS = [
+    {
+      k: 'ramen',
+      a: 'les.bols.de.mina',
+      l: 'Le ramen dont tout le monde parle dans le 13e',
+      n: {
+        nom: 'Le Bol Volant',
+        type: 'resto',
+        cuisine: 'Japonais',
+        lieu: '18 rue des Nuages, 75013 Paris',
+        infos: 'Du mercredi au dimanche. Pas de réservation, arriver tôt.',
+      },
+    },
+    {
+      k: 'bar',
+      a: 'paris.apres.minuit',
+      l: 'Ce bar caché derrière une librairie',
+      n: {
+        nom: 'Le Marque-page',
+        type: 'bar',
+        cuisine: 'Cocktails',
+        lieu: '5 passage des Merles, 75020 Paris',
+        infos: 'Tous les soirs dès 19 h. Demander le livre rouge.',
+      },
+    },
+    {
+      k: 'detente',
+      a: 'petits.detours',
+      l: "Deux heures dans l'eau chaude, sans quitter Paris",
+      n: {
+        nom: 'Les Bains Céladon',
+        type: 'detente',
+        cuisine: 'Bains chauds',
+        lieu: '40 quai des Saules, 75012 Paris',
+        infos: 'Sur réservation, de 10 h à 21 h.',
+      },
+    },
+  ];
+  const kD = feuilleD(
+      'capt',
+      'Depuis une capture',
+      croix('kFin', '<h2></h2><p class="doux" id="kI" role="status"></p><div id="kC"></div>'),
+    ),
+    pauseK = (t) => new Promise((r) => setTimeout(r, t));
+  $('kFin').onclick = () => kD.close();
+  kD.querySelector('h2').textContent = 'Depuis une capture';
+  let kTour = 0;
+  const fauxPost = (p) =>
+    el(
+      'span',
+      { className: 'post' },
+      el('img', { src: `img/${p.k}.svg`, alt: '' }),
+      el('span', { className: 'postT' }, el('b', { textContent: p.a }), p.l),
+    );
+  function choixPost() {
+    kTour++;
+    $('kI').textContent = 'Simulation : touche un post. Dans la vraie app, tu envoies ta capture Insta ou TikTok.';
+    $('kC').replaceChildren(
+      el(
+        'div',
+        { className: 'posts' },
+        ...POSTS.map((p) => el('button', { className: 'postB', ariaLabel: p.l, onclick: () => lirePost(p) }, fauxPost(p))),
+      ),
+    );
+  }
+  async function lirePost(p) {
+    const t = ++kTour,
+      ici = () => t === kTour && kD.open,
+      vu = el('div', { className: 'lu' }, fauxPost(p));
+    $('kC').replaceChildren(vu);
+    kD.scrollTop = 0;
+    $('kI').textContent = "Je lis l'image…";
+    await pauseK(1300);
+    if (!ici()) return;
+    $('kI').textContent = "Je cherche l'adresse…";
+    await pauseK(1100);
+    if (!ici()) return;
+    const deja = (TOUS.restos || []).find((r) => r.nom === p.n.nom);
+    vu.classList.add('ok');
+    $('kI').textContent = deja ? 'Celui-là est déjà dans vos lieux.' : 'Trouvé. Vérifie, puis ajoute.';
+    $('kC').append(
+      el(
+        'div',
+        { className: 'grp kR' },
+        el(
+          'div',
+          { className: 'res' },
+          icone(p.k),
+          el(
+            'span',
+            {},
+            el('strong', { textContent: p.n.nom }),
+            el('span', { className: 'doux', textContent: p.n.cuisine + ' · ' + zone(p.n.lieu) }),
+            el('span', { className: 'doux', textContent: p.n.infos }),
+          ),
+        ),
+      ),
+      el(
+        'div',
+        { className: 'acts' },
+        ...(deja
+          ? []
+          : [
+              el('button', {
+                className: 'fort',
+                textContent: 'Ajouter à nos lieux',
+                async onclick() {
+                  this.disabled = true;
+                  const id = neuf();
+                  if (
+                    !(await sauver('restos', id, {
+                      ...p.n,
+                      etat: 'envie',
+                      mot: '',
+                      lien: '',
+                      date: '',
+                      tente: true,
+                      cree: Date.now(),
+                      ...(QUI === 'deux' || QUI === 'tout' ? {} : { avec: QUI }),
+                    }))
+                  ) {
+                    this.disabled = false;
+                    return;
+                  }
+                  kD.close();
+                  rEtat = 'envie';
+                  restos();
+                  scrollTo({ top: 0, behavior: 'smooth' });
+                  toast(`${p.n.nom} est rangé dans vos lieux.`, () => ecrire(() => db.doc('restos/' + id).delete()));
+                  await pauseK(350);
+                  for (const b of document.querySelectorAll('.epg'))
+                    if (b.getAttribute('aria-label') === p.n.nom) b.classList.add('arrive');
+                },
+              }),
+            ]),
+        el('button', { textContent: 'Un autre post', onclick: choixPost }),
+      ),
+    );
+  }
+  document.querySelector('#v-restos .entre').after(
+    carteB(
+      '<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M3.5 16.5l5-5 4.2 4.2 2.6-2.6 5.2 5"/><circle cx="15.8" cy="9" r="1.3"/>',
+      'Depuis une capture',
+      "Un post Insta ou TikTok, et l'adresse se range ici.",
+      '',
+      () => {
+        choixPost();
+        kD.showModal();
+      },
+    ),
+  );
+  // ---- On n'arrive pas à choisir : dans un groupe, l'app tire au sort parmi les idées que plusieurs personnes aiment
+  const aimees = () => libres().filter((e) => coeurs(e.id).size > 1),
+    sD = feuilleD('sort', 'Le tirage', croix('oFin', '<h2></h2><p class="doux" id="oI" role="status"></p><div id="oC"></div>'));
+  $('oFin').onclick = () => sD.close();
+  sD.querySelector('h2').textContent = 'On laisse le hasard choisir';
+  const sortB = carteB(
+    '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/>',
+    "On n'arrive pas à choisir",
+    "L'app tire au sort parmi vos idées préférées.",
+    'sortB',
+    () => {
+      sD.showModal();
+      lancerSort();
+    },
+  );
+  sortB.hidden = true;
+  document.querySelector('#v-envies .filtres').before(sortB);
+  const boutonSort = () => {
+    sortB.hidden = !estG() || aimees().length < 2;
+  };
+  let oTour = 0;
+  async function lancerSort(sauf) {
+    const t = ++oTour,
+      L = aimees().filter((e) => e.id !== sauf);
+    if (!L.length) return;
+    const ici = () => t === oTour && sD.open,
+      im = el('img', { alt: '' }),
+      nom = el('strong'),
+      carte = el('div', { className: 'tire' }, im, nom),
+      met = (e) => {
+        im.src = `img/${genreDe([nomE(e), e.detail].join(' ')) || 'ville'}.svg`;
+        nom.textContent = nomE(e);
+      };
+    $('oC').replaceChildren(carte);
+    $('oI').textContent = `Tirage parmi les ${L.length} idées que vous êtes plusieurs à aimer.`;
+    if (L.length === 1) $('oI').textContent = 'Il ne reste que celle-là.';
+    const e = L[Math.floor(Math.random() * L.length)],
+      calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let k = Math.floor(Math.random() * L.length);
+    if (!calme && L.length > 1)
+      for (let i = 0; i < 15; i++) {
+        k = (k + 1) % L.length;
+        met(L[k]);
+        await pauseK(70 + i * i * 1.3);
+        if (!ici()) return;
+      }
+    met(e);
+    carte.classList.add('ok');
+    $('oI').textContent = sauf ? "C'est décidé, plus de relance." : "C'est tombé !";
+    $('oC').append(
+      el('div', { className: 'chaudsT txt' }, ...pastille(e, coeurs(e.id))),
+      el(
+        'div',
+        { className: 'acts' },
+        el('button', {
+          className: 'fort',
+          textContent: 'Choisir une date',
+          onclick() {
+            sD.close();
+            dater(e);
+          },
+        }),
+        ...(sauf || L.length < 2 ? [] : [el('button', { textContent: 'Relancer, une seule fois', onclick: () => lancerSort(e.id) })]),
+      ),
+    );
+  }
   // ---- Avec qui ? Un seul sélecteur filtre toute l'app. Elle s'ouvre toujours sur « À deux ».
   function changerQui(q) {
     if (q === QUI) return;

@@ -4240,3 +4240,203 @@ button.rouge span {
 #dire #dM.on {
   background: #c2183a;
 }
+
+/* depuis une capture, et le tirage */
+.capB {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--fil);
+  text-align: left;
+  font-weight: 400;
+}
+.capB > svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #ff9a6e, #e8524f);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sortB > svg {
+  background: linear-gradient(160deg, #35b8ae, #0c5570);
+  stroke-width: 2.4;
+}
+.capB strong,
+.capB span span {
+  display: block;
+}
+.capB strong {
+  font: 600 18px/1.25 var(--ti);
+}
+.capB span span {
+  color: var(--doux);
+  font-size: 15px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.capB[hidden] {
+  display: none;
+}
+#capt h2,
+#sort h2 {
+  padding-right: 52px;
+}
+#kI,
+#oI {
+  margin: 8px 0 16px;
+}
+.posts {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -20px;
+  padding: 2px 20px 8px;
+  scrollbar-width: none;
+}
+.postB {
+  flex: none;
+  width: min(52%, 210px);
+  padding: 0;
+  border-radius: 22px;
+  background: none;
+  scroll-snap-align: center;
+}
+.post {
+  position: relative;
+  display: block;
+  aspect-ratio: 3/4.4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #3a1230;
+  text-align: left;
+}
+.post img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post img[src*='ramen'] {
+  object-position: 78%;
+}
+.postT {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 14px 14px;
+  background: linear-gradient(#3a123000, #3a1230e6 55%);
+  color: #fff;
+  font: 600 16px/1.25 var(--ti);
+}
+.postT b {
+  display: block;
+  margin-bottom: 4px;
+  font:
+    500 13px/1.3 Figtree,
+    sans-serif;
+}
+.lu {
+  position: relative;
+  width: min(58%, 220px);
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.lu::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#ffc93f00 42%, #ffc93fb0 50%, #ffc93f00 58%);
+  background-size: 100% 220%;
+  animation: lecture 1.2s linear infinite alternate;
+}
+.lu.ok::after {
+  display: none;
+}
+@keyframes lecture {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.kR .res {
+  align-items: flex-start;
+}
+.kR .vue {
+  width: 62px;
+  height: 62px;
+}
+.kR + .acts {
+  margin-top: 16px;
+}
+.epg.arrive {
+  z-index: 3;
+  animation: arrive 0.7s cubic-bezier(0.3, 1.7, 0.5, 1) 2;
+}
+@keyframes arrive {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.35);
+  }
+}
+.tire {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.tire img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.tire strong {
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  padding: 14px 18px;
+  background: #fff;
+  text-align: center;
+  font: 700 25px/1.15 var(--ti);
+}
+.tire.ok {
+  animation: tombe 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tire.ok strong {
+  background: #ffc93f;
+}
+@keyframes tombe {
+  0% {
+    transform: scale(0.94);
+  }
+}
+.chaudsT {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 2px;
+}
+#oC .acts {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu::after,
+  .epg.arrive,
+  .tire.ok {
+    animation: none;
+  }
+}
