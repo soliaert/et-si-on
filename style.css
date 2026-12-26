@@ -325,4 +325,5 @@ nav button[aria-current=page]{background:#ffffff14;color:var(--jaune)}
 #suite .rang button:not(.fort){background:#ffffff29;color:#fff}
 @media(max-height:700px){.carteI{height:46dvh}}
 @media(min-width:760px){#suite{margin:0;padding:14px 0 28px;border-radius:0;box-shadow:0 0 0 100vmax #1f767b;clip-path:inset(0 -100vmax)}}
+@media(min-width:760px){#scene{height:min(56vh,480px)}}
 .demo{align-self:flex-start;margin-top:16px;background:none;border:1px solid var(--trait);color:var(--doux);font-size:15px;font-weight:500;padding:8px 16px}
