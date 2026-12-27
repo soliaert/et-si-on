@@ -1,48 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<script>try{if(localStorage.getItem('et-si-on-app-1-session')&&location.hash!=='#demo')location.replace('app/'+location.hash)}catch{}</script>
+<!-- L'adresse principale ouvre la démo, qui vit dans demo/. L'aperçu sert aux liens envoyés par message. -->
 <title>Et si on…</title>
 <meta name="description" content="Une petite app pour choisir quoi faire à deux ou à plusieurs.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#fff9f6">
-<meta name="color-scheme" content="only light">
-<meta property="og:type" content="website"><meta property="og:url" content="https://soliaert.github.io/et-si-on/"><meta property="og:title" content="Et si on…"><meta property="og:description" content="Une petite app pour choisir quoi faire à deux ou à plusieurs."><meta property="og:image" content="https://soliaert.github.io/et-si-on/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="style.css?v=b31fb8e0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap"></noscript>
-</head><body>
-
-<div id="v-avenir">
-<div id="scene" aria-hidden="true"></div>
-<main style="padding-top:0">
-<div class="pile"><section id="suite" aria-live="polite"></section></div><div id="passe"></div>
-<div class="rang entre" style="margin-top:22px"><h2>À venir</h2><button class="plusr" data-ajout="sorties" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-<section id="aIdees" hidden></section><div id="aPrevu"></div><div id="aDecider" class="feuille rose"></div>
-</main></div>
-
-<main id="v-envies" hidden><section id="pv" hidden style="margin-top:22px;background:none;padding:0"><h2>Pour vous</h2><p class="doux" id="pvMot" style="margin-top:6px"></p><div class="pvs" id="pvListe"></div></section>
-<section class="feuille rose"><div class="rang entre"><h2 id="eTit">Vos envies</h2><span class="rang"><button class="plusr planB" id="ePlan" aria-label="La carte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500L3.500 6.800v13L9 17.500l6 2.300 5.500-2.300v-13L15 6.800zM9 4.500v13M15 6.800v13"/></svg></button><button class="plusr" id="ePlus" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></div>
-<div class="rang filtres" role="group" aria-label="Filtrer"></div><div id="plan" class="planZ" hidden></div><div class="liste" id="lEnvies"></div></section></main>
-
-
-<main id="v-voyages" hidden><div class="rang entre" id="vTete"><h2>Voyages</h2><button class="plusr" data-ajout="voyages" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="lVoyages"></div></main>
-
-<main id="v-souvenirs" hidden>
-<div id="sListe"><div class="rang entre"><h2>Souvenirs</h2><button class="plusr" id="sPlus" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><p class="doux" id="sBilan" style="margin-top:6px"></p><div id="recaps" class="pvs" role="group" aria-label="Vos récaps"></div><div class="feuille rose"><div class="rang filtres" id="sFiltres" role="group" aria-label="Trier les souvenirs" style="margin-top:0"></div><div id="planS" class="planZ" hidden></div><div id="lSouvenirs"></div></div></div>
-<div id="album" hidden></div><input type="file" id="aPhotos" accept="image/jpeg,image/png,image/webp" multiple hidden></main>
-
-<nav aria-label="Rubriques"></nav>
-<dialog id="dlg" class="rose bas"><form id="form" method="dialog" novalidate><button type="button" class="croix" id="fFin" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><h3 id="fTitre"></h3><div id="champs"></div><p id="fErr" class="doux" role="alert"></p><div class="rang entre" style="margin-top:20px"><button type="button" id="fSuppr" style="background:none;padding:9px 0;color:var(--doux)">Supprimer</button><span class="rang"><button type="button" id="fAnnul" style="background:var(--bg)">Annuler</button><button class="fort" id="fOk">Enregistrer</button></span></div></form></dialog>
-<dialog id="fiche" class="rose bas"><div class="prise" aria-hidden="true"></div><button id="iFin" class="croix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><p class="doux" id="iHaut"></p><h2 id="iNom"></h2><div id="iCorps"></div><div class="acts" id="iActs"></div><button id="iModif">Modifier</button></dialog>
-<dialog id="billet" class="rose bas" aria-label="Nos billets"><div class="prise" aria-hidden="true"></div><button id="bFin" class="croix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><p class="doux" id="bHaut"></p><h2 id="bNom"></h2><div id="bCorps"></div><p class="doux" id="bInfo" role="status"></p><div class="acts" id="bActs"></div><input type="file" id="bFile" accept="image/jpeg,image/png,image/webp" multiple hidden></dialog>
-<dialog id="envoi" class="rose bas" aria-label="Partager"><div class="prise" aria-hidden="true"></div><button id="eFin" class="croix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><h2>Partager</h2><div id="eCorps"></div><p class="doux" id="eInfo" role="status"></p><div class="acts" id="eActs"></div></dialog>
-<dialog id="recap" aria-label="Récap"><div class="barres" aria-hidden="true"></div><button class="croix" id="rcFin" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="zone g" id="rcPrec" aria-label="Précédent"></button><button class="zone d" id="rcSuiv" aria-label="Suivant"></button><div id="rcCorps" aria-live="polite"></div></dialog>
-<dialog id="vis" aria-label="Photos"><div class="bande"></div><div class="rang haut"><span id="vCompte"></span><button id="vSup">Supprimer</button><button id="vCouv">Mettre en couverture</button></div><div class="rang bas"><button id="vPrec">Précédente</button><button id="vFin">Fermer</button><button id="vSuiv">Suivante</button></div></dialog>
-<div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
-
-
-<script src="donnees.js?v=5d739628"></script>
-<script src="demo.js?v=3973bb9c"></script>
-<script src="app.js?v=11d6c6db"></script></body></html>
+<meta name="theme-color" content="#fff9f6">
+<meta property="og:type" content="website"><meta property="og:url" content="https://soliaert.github.io/et-si-on/"><meta property="og:title" content="Et si on…"><meta property="og:description" content="Une petite app pour choisir quoi faire à deux ou à plusieurs."><meta property="og:image" content="https://soliaert.github.io/et-si-on/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<script>location.replace('./demo/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=./demo/"></noscript>
+</head><body style="background:#fff9f6"><noscript><a href="./demo/">Ouvrir la démo</a></noscript></body></html>
