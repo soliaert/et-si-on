@@ -102,23 +102,6 @@ main {
   background: #f7a99b;
 }
 
-.humeurs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--bg);
-  border-radius: 24px;
-  padding: 4px;
-  margin-bottom: 20px;
-}
-.humeurs button {
-  background: none;
-  padding: 8px 4px;
-  font-size: 15px;
-}
-.humeurs button[aria-pressed='true'] {
-  background: var(--prune);
-  color: var(--surprune);
-}
 .pile {
   margin-top: -46px;
   position: relative;
@@ -952,17 +935,12 @@ main:not([hidden]) {
   stroke-width: 2.4;
   stroke-linecap: round;
 }
-.humeurs.seg,
 #rEtat {
   padding: 3px;
   border-radius: 14px;
   margin-bottom: 0;
 }
-.humeurs button {
-  border-radius: 11px;
-  min-height: 44px;
-  transition: background-color 0.2s;
-}
+
 .seg button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--bg);
@@ -1005,7 +983,7 @@ main:not([hidden]) {
   margin: 0;
 }
 #v-envies .resto,
-#v-restos .resto {
+#v-souvenirs .resto {
   padding: 16px 0;
 }
 .liste > :last-child,
@@ -1032,7 +1010,7 @@ main:not([hidden]) {
   transform: scale(0.82);
 }
 #v-envies .deux.resto,
-#v-restos .deux.resto {
+#v-souvenirs .deux.resto {
   background: var(--jaune);
   border: 0;
   border-radius: 20px;
@@ -1668,14 +1646,7 @@ nav button[aria-current='page'] {
   flex: none;
   display: block;
 }
-.rub {
-  margin: 28px 0 2px;
-  font-size: 20px;
-}
-.rub:first-child {
-  margin-top: 18px;
-}
-.envie:has(+ .rub),
+
 .encore {
   border-bottom: 0 !important;
 }
@@ -1774,7 +1745,6 @@ nav button[aria-current='page'] {
   background: #14606a;
   color: #fff;
 }
-.humeurs.seg,
 #rEtat {
   background: #f5e4de !important;
 }
@@ -2993,7 +2963,6 @@ body[data-qui='tout'] .deux .txt span.past.past {
 body[data-vue='avenir'] #qui {
   background: #fff9f6eb;
 }
-.humeurs.seg,
 #rEtat {
   background: #f5e4de !important;
 }
@@ -3612,9 +3581,9 @@ body[data-vue='avenir'] #qui {
 }
 /* listes groupées : cartes blanches, séparateurs fins */
 #v-envies .envie.resto,
-#v-restos .envie.resto,
+#v-souvenirs .envie.resto,
 #v-envies .deux.resto,
-#v-restos .deux.resto,
+#v-souvenirs .deux.resto,
 .date,
 .souv,
 body[data-qui='tout'] .envie.resto.deux {
@@ -3661,14 +3630,14 @@ body[data-qui='tout'] .envie.resto.deux .doux {
   height: 1px;
   background: var(--trait);
 }
-#lRestos .envie + .envie::before,
+#lEnvies .envie + .envie::before,
 .date + .date::before {
   left: 88px !important;
 }
 .souv + .souv::before {
   left: 114px !important;
 }
-#lRestos,
+#lEnvies,
 #lEnvies {
   margin-top: 16px;
 }
@@ -3774,7 +3743,6 @@ body[data-qui='tout'] .deux .txt span.past.past {
 .idee {
   background: #fff;
 }
-.humeurs.seg,
 #rEtat {
   background: #efe6e2 !important;
   border-radius: 18px;
@@ -3847,11 +3815,11 @@ body[data-qui='tout'] .deux .txt span.past.past {
   background: #3a1230;
 }
 /* la carte de Paris, en premier dans les lieux */
-#v-restos > section {
+#v-souvenirs > section {
   display: flex;
   flex-direction: column;
 }
-#plan {
+.planZ {
   order: -1;
   position: relative;
   margin: -14px 0 22px;
@@ -3859,7 +3827,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
   overflow: hidden;
   background: #ffe9d2;
 }
-#plan::after {
+.planZ::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -3867,7 +3835,7 @@ body[data-qui='tout'] .deux .txt span.past.past {
   box-shadow: var(--fil);
   pointer-events: none;
 }
-#plan[hidden] {
+.planZ[hidden] {
   display: none;
 }
 .fondP {
@@ -4032,14 +4000,14 @@ body[data-qui='tout'] .deux .txt span.past.past {
 }
 /* pages vides : les deux personnages */
 #lEnvies > p.doux:only-child,
-#lRestos > p.doux:only-child,
+#lEnvies > p.doux:only-child,
 #lVoyages > p.doux:only-child,
 #lSouvenirs > p.doux:only-child {
   text-align: center;
   padding: 4px 0;
 }
 #lEnvies > p.doux:only-child::before,
-#lRestos > p.doux:only-child::before,
+#lEnvies > p.doux:only-child::before,
 #lVoyages > p.doux:only-child::before,
 #lSouvenirs > p.doux:only-child::before {
   content: '';
@@ -5629,3 +5597,75 @@ button.rouge span {
 #goC .gM2 {
   padding: 10px 0 0;
 }
+/* Une seule liste d'envies */
+#v-envies > .feuille .rang.entre > .rang {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.plusr.planB {
+  background: #fff;
+  color: #3a1230;
+}
+.plusr.planB svg {
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+.plusr.planB[aria-pressed='true'] {
+  background: #3a1230;
+  color: #fff;
+}
+.planZ {
+  order: 0;
+  margin: 14px 0 4px;
+}
+#planS {
+  margin-top: 18px;
+}
+#lSouvenirs .envie:first-child {
+  margin-top: 16px !important;
+}
+.encore {
+  display: block;
+  width: 100%;
+  background: none;
+  text-align: center;
+  font-weight: 600;
+  padding: 16px 6px;
+}
+#v-envies .rang.filtres[hidden] {
+  display: none;
+}
+/* Le bouton + demande quoi ajouter */
+#iActs .choixP {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 66px;
+}
+#iActs .choixP strong,
+#iActs .choixP .doux {
+  display: block;
+}
+#iActs .choixP .doux {
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 15px;
+}
+/* L'accueil n'est jamais vide */
+#aIdees {
+  margin-top: 6px;
+}
+#aIdees h2 {
+  font-size: 21px;
+}
+#aIdees .pvs {
+  margin-top: 12px;
+}
+/* Retour et Modifier restent en haut, et la page passe dessous sans se mélanger */
+#album > .rang.entre:first-child,
+.vp > .rang.entre:first-child {
+  margin: 0 -20px 6px;
+  padding: 0 20px 12px;
+  background: linear-gradient(var(--bg) calc(100% - 12px), transparent);
+  box-shadow: 0 -90px 0 var(--bg);
+}
+/* Le + de « Qui vient ? » est au centre, partout */

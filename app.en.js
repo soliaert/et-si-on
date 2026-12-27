@@ -110,7 +110,7 @@
     z.hidden = false;
     poseT();
     clearTimeout(minuteur);
-    minuteur = setTimeout(() => (z.hidden = true), 6000);
+    minuteur = setTimeout(() => (z.hidden = true), annuler ? 6000 : Math.max(1600, t.length * 65));
   }
   async function ecrire(f) {
     if (!db) {
@@ -163,8 +163,8 @@
   };
   const datee = (e) => !!jour(e.date) && (reste(e.date) >= 0 || !!e.reserve),
     libre = (e) => !e.faite && !datee(e);
-  const libres = () =>
-    D.envies.filter((e) => libre(e) && (filtre === 'tout' || (filtre === 'deux' ? oui(e, coeurs(e.id)) : e.humeur === filtre)));
+  const libres = () => D.envies.filter(libre),
+    SEUL = () => false;
   const IRR = {
     went: 'go',
     took: 'take',
@@ -234,7 +234,7 @@
   const carteSortie = (e) => ({
     t: 's',
     o: e,
-    haut: HUM[e.humeur] || 'Outing',
+    haut: CATE[catE(e)],
     nom: nomE(e),
     quand: jourWa(e.date, e.heure),
     ou: '',
@@ -506,7 +506,7 @@
       el('button', { textContent: 'We did it', onclick: () => fait(e) }),
       partB(() => carteSortie({ ...e, date: '' })),
     );
-    fiche(HUM[e.humeur], nomE(e), [e.detail], A, () => ouvrir('envies', e), ['envies', e]);
+    fiche(CATE[catE(e)], nomE(e), [e.detail], A, () => ouvrir('envies', e), ['envies', e]);
   }
   function actions(x) {
     const A =
@@ -648,6 +648,7 @@
     ];
     $('passe').replaceChildren(...pas.map(([n, f]) => el('button', { textContent: n + ': how was it? Keep a memory of it.', onclick: f })));
     $('aPrevu').replaceChildren(...sec(x ? 'After that' : "It's on", '', ok.slice(1).map(carteDate)));
+    ideesA(!ok.length);
     $('aDecider').replaceChildren(...sec('To decide together', 'Tap an idea to choose it.', dec.map(carteDate)));
   }
   const maj = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -721,73 +722,49 @@
   }
   function envies() {
     boutonSort();
-    const F = { tout: 'All', deux: estG() ? 'Most wanted' : 'Both keen', ...HUM };
-    if (!(filtre in F)) filtre = 'tout';
-    document.querySelector('#v-envies .filtres').replaceChildren(
-      ...Object.entries(F).map(([k, t]) => {
-        const b = el('button', {
-          textContent: t,
-          onclick() {
-            filtre = k;
-            idee = null;
-            if (k in HUM) {
-              humeur = k;
-              try {
-                localStorage.humeur = k;
-              } catch {}
-            }
-            envies();
-          },
-        });
-        b.setAttribute('aria-pressed', filtre === k);
-        return b;
-      }),
-    );
-    const l = libres().sort(
-      (a, b) => (b.id === idee) - (a.id === idee) || coeurs(b.id).size - coeurs(a.id).size || (b.cree || 0) - (a.cree || 0),
-    );
+    $('eTit').textContent = SEUL() ? 'Your wishes' : 'Your wishes';
+    const T = [...libres(), ...unirL(D.restos.filter((x) => x.etat === 'envie'))].sort(parCoeur()),
+      n = {};
+    for (const x of T) (n[catE(x)] ??= []).push(x);
+    const deux = T.filter((x) => oui(x, coeurs(x.id))),
+      F = [
+        ['tout', 'All'],
+        ...(deux.length && SEUL() === false ? [['deux', estG() ? 'Most wanted' : 'Both keen']] : []),
+        ...Object.entries(CATE).filter(([k]) => n[k]),
+      ];
+    if (!F.some(([k]) => k === filtre)) filtre = 'tout';
+    const z = document.querySelector('#v-envies .filtres');
+    z.hidden = F.length < 3;
+    pucesE(z, F, filtre, (k) => {
+      filtre = k;
+      toutE = false;
+      envies();
+    });
+    const l = filtre === 'tout' ? T : filtre === 'deux' ? deux : n[filtre],
+      Q = l.filter(estLieu),
+      court = !toutE && l.length > COURTE + 2;
+    plan(Q);
+    planB.hidden = !Q.some(enPlan);
+    planB.setAttribute('aria-pressed', carteO);
+    if (!carteO) $('plan').hidden = true;
     $('lEnvies').replaceChildren(
-      ...l.map((e) => {
-        const c = coeurs(e.id),
-          n = nomE(e),
-          h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(e.id) });
-        h.setAttribute('aria-label', (c.has(moi) ? 'Remove my heart: ' : 'Add a heart: ') + n);
-        h.setAttribute('aria-pressed', c.has(moi));
-        return el(
-          'div',
-          { className: 'envie resto' + (oui(e, c) ? ' deux' : '') },
-          el(
-            'div',
-            { className: 'haut' },
-            el(
-              'button',
-              { className: 'txt', onclick: () => ficheEnvie(e) },
-              ...etq(e),
-              el('strong', { textContent: n }),
-              el('span', {
-                className: 'doux court',
-                textContent: [jour(e.date) ? 'the suggested date has passed' : '', e.detail].filter(Boolean).join(' · '),
-              }),
-              ...pastille(e, c),
-            ),
-            h,
-          ),
-        );
-      }),
+      ...(court ? l.slice(0, COURTE) : l).map((x) => (estLieu(x) ? carteL(x) : carteE(x))),
+      ...(court
+        ? [
+            el('button', {
+              className: 'encore',
+              textContent: `See the ${l.length - COURTE} others`,
+              onclick() {
+                toutE = true;
+                envies();
+              },
+            }),
+          ]
+        : []),
     );
     if (!l.length)
       $('lEnvies').append(
-        el('p', {
-          className: 'doux',
-          textContent:
-            filtre === 'deux' && estG()
-              ? 'When more than half the group adds a heart, the wish shows up here.'
-              : filtre === 'deux'
-                ? 'When you both add a heart, the wish shows up here.'
-                : pret.envies
-                  ? 'Nothing here yet.'
-                  : 'Loading.',
-        }),
+        el('p', { className: 'doux', textContent: pret.envies ? 'A restaurant, a gig, a walk: note down what you fancy.' : 'Loading.' }),
       );
   }
   // Un cœur “à tester” et un cœur “on y retourne” sont deux choix différents
@@ -843,129 +820,12 @@
     );
   }
   // Rubriques automatiques : seulement s'il y a plusieurs types de lieux, et jamais une rubrique vide
-  const RUB = {
-      resto: 'Restaurants',
-      bar: 'Bars',
-      cafe: 'Cafés',
-      club: 'Clubs',
-      detente: 'Spas and wellness',
-      culture: 'Museums and shows',
-      nature: 'Parks and nature',
-      autre: 'Others',
-    },
-    deplie = new Set();
-  function ranger(l, carte) {
-    const g = Object.keys(RUB)
-        .map((k) => [k, l.filter((e) => typeL(e) === k)])
-        .filter(([, a]) => a.length),
-      seul = g.length < 2;
-    return g.flatMap(([k, a]) => {
-      const tout = deplie.has(rEtat + k) || a.length < 6,
-        v = tout ? a : a.slice(0, 4);
-      return [
-        ...(seul ? [] : [el('h3', { className: 'rub', textContent: RUB[k] })]),
-        ...v.map(carte),
-        ...(tout
-          ? []
-          : [
-              el('button', {
-                className: 'encore',
-                textContent: `See the ${a.length - 4} others`,
-                onclick() {
-                  deplie.add(rEtat + k);
-                  restos();
-                },
-              }),
-            ]),
-      ];
-    });
-  }
-  function restos() {
-    $('rEtat').replaceChildren(
-      ...[
-        ['envie', 'To try'],
-        ['fait', 'Been there'],
-        ['fav', 'Favourites'],
-      ].map(([k, t]) => {
-        const b = el('button', {
-          textContent: t,
-          onclick() {
-            rEtat = k;
-            rId = null;
-            restos();
-          },
-        });
-        b.setAttribute('aria-pressed', rEtat === k);
-        return b;
-      }),
-    );
-    const l = unirL(
-        D.restos
-          .filter((x) => (rEtat === 'fav' ? x.etat === 'fait' && coeurs(cleR(x)).size > 0 : x.etat === rEtat))
-          .sort(
-            (a, b) =>
-              coeurs(cleR(b)).size - coeurs(cleR(a)).size ||
-              (rEtat !== 'envie' ? ((a.date || '') < (b.date || '') ? 1 : -1) : (b.cree || 0) - (a.cree || 0)),
-          ),
-      ),
-      x = l.find((q) => q.id === rId);
 
-    plan(l);
-    $('lRestos').replaceChildren(
-      ...ranger(l, (e) => {
-        const k = cleR(e),
-          c = coeurs(k),
-          f = e.etat === 'fait',
-          h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(k) });
-        h.setAttribute('aria-pressed', c.has(moi));
-        h.setAttribute('aria-label', (f ? "I'd go back: " : "I'd like to go: ") + e.nom);
-        return el(
-          'div',
-          { className: 'envie resto' + (oui(e, c) ? ' deux' : '') },
-          el(
-            'div',
-            { className: 'haut' },
-            el(
-              'button',
-              { className: 'txt lieuT', onclick: () => ficheResto(e) },
-              vignL(e),
-              el(
-                'span',
-                {},
-                ...(MEMES.get(e.id)?.length > 1 ? MEMES.get(e.id).map((g) => etq(g === 'deux' ? {} : { avec: g })[0]) : etq(e)),
-                el('strong', { textContent: e.nom }),
-                el('span', {
-                  className: 'doux court',
-                  textContent: [
-                    e.cuisine,
-                    zone(e.lieu),
-                    f && jour(e.date) && jour(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
-                  ]
-                    .filter(Boolean)
-                    .join(' · '),
-                }),
-                ...(e.mot && f ? [el('span', { textContent: e.mot, style: 'display:block;margin-top:4px' })] : []),
-                ...pastille(e, c, f),
-              ),
-            ),
-            h,
-          ),
-        );
-      }),
-    );
-    if (!l.length)
-      $('lRestos').append(
-        el('p', {
-          className: 'doux',
-          textContent: pret.restos
-            ? rEtat === 'fav'
-              ? "Heart a place you've been to and it shows up here."
-              : rEtat === 'fait'
-                ? "Add the places you've already been to."
-                : "Add the places you'd like to try."
-            : 'Loading.',
-        }),
-      );
+  function restos() {
+    sCle = '';
+    aFaire.add('envies');
+    aFaire.add('souvenirs');
+    peindreVue();
   }
 
   // Petits paysages dessinés, choisis d'après le nom du voyage
@@ -1011,7 +871,11 @@
     return x.firstChild;
   };
   const quandV = (v) =>
-    !jour(v.depart) ? 'One day' : jour(v.retour) && v.retour > v.depart ? maj(periode({ date: v.depart, fin: v.retour })) : dit(v.depart);
+    !jour(v.depart)
+      ? 'No date yet'
+      : jour(v.retour) && v.retour > v.depart
+        ? maj(periode({ date: v.depart, fin: v.retour }))
+        : dit(v.depart);
   // ---- Pour vous : trois idées par semaine, trouvées sur le web d'après vos goûts
   // Dessin d'un souvenir sans photo, choisi d'après son titre et ses infos
   const GENRES = [
@@ -1206,7 +1070,7 @@
         'button',
         { className: 'vc' + (g ? ' une' : ''), onclick: () => voirVoyage(q.id) },
         paysage(q.nom),
-        el('span', {}, ...etq(q), el('strong', { textContent: q.nom }), qd(q) || (g ? 'One day' : '')),
+        el('span', {}, ...etq(q), el('strong', { textContent: q.nom }), qd(q) || (g ? 'No date yet' : '')),
       );
     const grille = (t, p, a) =>
       a.length
@@ -1333,7 +1197,7 @@
       el('h2', { textContent: v.nom }),
       el('p', {
         style: 'margin-top:6px;font-weight:600',
-        textContent: jour(v.depart) ? quandV(v) + (reste(v.depart) > 0 ? ', ' + dans(reste(v.depart)).toLowerCase() : '') : 'One day',
+        textContent: jour(v.depart) ? quandV(v) + (reste(v.depart) > 0 ? ', ' + dans(reste(v.depart)).toLowerCase() : '') : 'No date yet',
       }),
       ...[v.lieu, v.mot, v.infos]
         .filter(Boolean)
@@ -1456,7 +1320,21 @@
     const faits = D.restos.filter((x) => x.etat === 'fait'),
       lus = [];
     // On ne redessine que si quelque chose a changé, pour que les photos ne clignotent pas
-    const cle = JSON.stringify([D.souvenirs, D.phrases, faits, lus, album, sFiltre, autre, moi, !!assets, pret.souvenirs, QUI, D.depenses]);
+    const cle = JSON.stringify([
+      D.souvenirs,
+      D.coeurs,
+      D.phrases,
+      faits,
+      lus,
+      album,
+      sFiltre,
+      autre,
+      moi,
+      !!assets,
+      pret.souvenirs,
+      QUI,
+      D.depenses,
+    ]);
     if (cle === sCle) return;
     sCle = cle;
     cartesRecap();
@@ -1479,6 +1357,7 @@
         ['tout', 'All'],
         ['photos', 'Photos'],
         ['restos', 'Places'],
+        ...(faits.some((x) => coeurs(cleR(x)).size) || sFiltre === 'fav' ? [['fav', 'Favourites']] : []),
       ].map(([k, t]) => {
         const b = el('button', {
           textContent: t,
@@ -1491,6 +1370,29 @@
         return b;
       }),
     );
+    $('planS').hidden = true;
+    if (sFiltre === 'restos' || sFiltre === 'fav') {
+      const l = unirL(
+        faits.filter((x) => sFiltre === 'restos' || coeurs(cleR(x)).size).sort((a, b) => ((a.date || '') < (b.date || '') ? 1 : -1)),
+      );
+      plan(l, 'planS');
+      $('lSouvenirs').replaceChildren(
+        ...l.map(carteL),
+        ...(l.length
+          ? []
+          : [
+              el('p', {
+                className: 'doux',
+                style: 'margin-top:18px',
+                textContent:
+                  sFiltre === 'fav'
+                    ? "Put a heart on a place you've been to: it shows up here."
+                    : "Places you've been to will appear here.",
+              }),
+            ]),
+      );
+      return;
+    }
     const L = [];
     if (sFiltre === 'tout' || sFiltre === 'photos')
       for (const q of D.souvenirs) if (sFiltre === 'tout' || photos(q).length) L.push({ d: q.date || '', q });
@@ -1526,14 +1428,7 @@
             ...h,
             el(
               'button',
-              {
-                className: 'souv',
-                onclick() {
-                  rEtat = 'fait';
-                  restos();
-                  aller('restos');
-                },
-              },
+              { className: 'souv', onclick: () => ficheResto(resto) },
               vignL(resto),
               el(
                 'span',
@@ -2484,7 +2379,223 @@
   };
 
   // ---- Formulaires
-  const hum = { n: 'humeur', t: 'Mood', o: HUM };
+  // ---- Une seule liste d'envies : les catégories se trouvent toutes seules, et on peut les corriger
+  const CATE = {
+      resto: 'Restaurants',
+      bar: 'Bars and cafés',
+      soiree: 'Nights out',
+      culture: 'Culture',
+      nature: 'Nature',
+      activite: 'Activities',
+    },
+    CATLI = {
+      resto: 'resto',
+      bar: 'bar',
+      cafe: 'bar',
+      club: 'soiree',
+      culture: 'culture',
+      nature: 'nature',
+      detente: 'activite',
+      autre: 'activite',
+    },
+    CATG = {
+      club: 'soiree',
+      danse: 'soiree',
+      concert: 'soiree',
+      jazz: 'soiree',
+      karaoke: 'soiree',
+      fete: 'soiree',
+      scene: 'culture',
+      expo: 'culture',
+      opera: 'culture',
+      magie: 'culture',
+      nature: 'nature',
+      balade: 'nature',
+      bateau: 'nature',
+      table: 'resto',
+      brunch: 'resto',
+      sushi: 'resto',
+      vin: 'bar',
+    },
+    DESC = { resto: 'table', bar: 'bar', soiree: 'danse', culture: 'expo', nature: 'nature', activite: 'ville' },
+    CATM = [
+      ['bar', /\bbars?\b|\bbiere|\bbeer|cocktail|\bapero|boire un verre|\bpub\b|\bcafes?\b|coffee|drinks?\b/],
+      ['resto', /\brestos?\b|restaurant|\bdiner\b|\bdinner|\bdejeuner|\blunch|pizz|burger|ramen|\bmanger\b/],
+      [
+        'nature',
+        /\bmer\b|\bplage|\bsea\b|\bbeach|\blac\b|\blake|\brando|\bhik|\bvelo\b|\bforet|\bforest|pique.?nique|picnic|\bparc\b|\bpark\b|jardin|garden|campagne|montagne|mountain|\bwalk|cabane|\bcabin|camping|bivouac/,
+      ],
+    ];
+  const estLieu = (x) => typeof x.nom === 'string' && !x.titre && !x.court,
+    mienC = (x) => (Object.hasOwn(CATE, x.cat || '') ? x.cat : '');
+  // D'abord ce que la personne a choisi, puis le nom, puis les détails
+  const catE = (x) => {
+    if (estLieu(x)) return CATLI[typeL(x)];
+    if (mienC(x)) return x.cat;
+    for (const t of [nomE(x), x.detail]) {
+      const s = simple(t),
+        m = CATM.find(([, q]) => q.test(s));
+      if (m) return m[0];
+      const g = CATG[genreDe(t || '')];
+      if (g) return g;
+    }
+    return 'activite';
+  };
+  const dessinE = (e) => {
+    const v = icone(mienC(e) && CATG[genreDe(nomE(e))] !== e.cat ? DESC[e.cat] : genreDe([nomE(e), e.detail].join(' ')) || DESC[catE(e)]);
+    v.setAttribute('class', 'vue');
+    return v;
+  };
+  const parCoeur =
+    (k = (x) => x.id) =>
+    (a, b) =>
+      coeurs(k(b)).size - coeurs(k(a)).size || (b.cree || 0) - (a.cree || 0);
+  const pucesE = (z, L, sel, f) =>
+    z.replaceChildren(
+      ...L.map(([k, t]) => {
+        const b = el('button', { textContent: t, onclick: () => f(k) });
+        b.setAttribute('aria-pressed', sel === k);
+        return b;
+      }),
+    );
+  function carteE(e) {
+    const c = coeurs(e.id),
+      n = nomE(e),
+      h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(e.id) });
+    h.setAttribute('aria-label', (c.has(moi) ? 'Remove my heart: ' : 'Add a heart: ') + n);
+    h.setAttribute('aria-pressed', c.has(moi));
+    return el(
+      'div',
+      { className: 'envie resto' + (oui(e, c) ? ' deux' : '') },
+      el(
+        'div',
+        { className: 'haut' },
+        el(
+          'button',
+          { className: 'txt lieuT', onclick: () => ficheEnvie(e) },
+          dessinE(e),
+          el(
+            'span',
+            {},
+            ...etq(e),
+            el('strong', { textContent: n }),
+            el('span', {
+              className: 'doux court',
+              textContent: [jour(e.date) ? 'the suggested date has passed' : '', e.detail].filter(Boolean).join(' · '),
+            }),
+            ...pastille(e, c),
+          ),
+        ),
+        h,
+      ),
+    );
+  }
+  function carteL(e) {
+    const k = cleR(e),
+      c = coeurs(k),
+      f = e.etat === 'fait',
+      h = el('button', { className: 'coeur' + (c.has(moi) ? ' moi' : ''), innerHTML: DESSIN, onclick: () => aimer(k) });
+    h.setAttribute('aria-pressed', c.has(moi));
+    h.setAttribute('aria-label', (f ? "I'd go back: " : "I'd like to go: ") + e.nom);
+    return el(
+      'div',
+      { className: 'envie resto' + (oui(e, c) ? ' deux' : '') },
+      el(
+        'div',
+        { className: 'haut' },
+        el(
+          'button',
+          { className: 'txt lieuT', onclick: () => ficheResto(e) },
+          vignL(e),
+          el(
+            'span',
+            {},
+            ...(MEMES.get(e.id)?.length > 1 ? MEMES.get(e.id).map((g) => etq(g === 'deux' ? {} : { avec: g })[0]) : etq(e)),
+            el('strong', { textContent: e.nom }),
+            el('span', {
+              className: 'doux court',
+              textContent: [
+                e.cuisine || (f ? '' : TYPE[typeL(e)][0]),
+                zone(e.lieu),
+                f && jour(e.date) && jour(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+              ]
+                .filter(Boolean)
+                .join(' · '),
+            }),
+            ...(e.mot && f ? [el('span', { textContent: e.mot, style: 'display:block;margin-top:4px' })] : []),
+            ...pastille(e, c, f),
+          ),
+        ),
+        h,
+      ),
+    );
+  }
+  let toutE = false,
+    carteO = false;
+  const COURTE = 12;
+  // La carte s'ouvre d'un geste, et seulement s'il y a des lieux à y mettre
+  const planB = $('ePlan');
+  planB.onclick = () => {
+    carteO = !carteO;
+    envies();
+  };
+  // Le bouton + : un lieu, ou autre chose. Deux mots, et le bon formulaire s'ouvre.
+  const choixP = (t, L) =>
+    fiche(
+      '',
+      t,
+      [],
+      L.map(([n, s, f]) =>
+        el(
+          'button',
+          { className: 'choixP', onclick: () => setTimeout(f, 60) },
+          el('span', {}, el('strong', { textContent: n }), el('span', { className: 'doux', textContent: s })),
+        ),
+      ),
+    );
+  $('ePlus').onclick = () =>
+    choixP('What do you fancy?', [
+      [
+        'A place',
+        'Restaurant, bar, museum, spa',
+        () => {
+          rEtat = 'envie';
+          ouvrir('restos');
+        },
+      ],
+      ['An outing or an activity', 'Gig, walk, workshop', () => ouvrir('envies')],
+    ]);
+  $('sPlus').onclick = () =>
+    choixP('What are you keeping?', [
+      ['A moment', 'An outing or a trip, with its photos', () => ouvrir('souvenirs')],
+      [
+        "A place you've been to",
+        'A restaurant, a bar, a museum',
+        () => {
+          rEtat = 'fait';
+          ouvrir('restos');
+        },
+      ],
+    ]);
+  // Trois idées à l'accueil quand rien n'est prévu
+  function ideesA(vide) {
+    const z = $('aIdees');
+    z.hidden = !vide || !pret.envies;
+    if (z.hidden) return;
+    chargerV();
+    const L = VR.etat === 'charge' ? [] : choisirPV().slice(0, 3);
+    z.replaceChildren(
+      el(
+        'div',
+        { className: 'rang entre' },
+        el('h2', { textContent: 'Three ideas' }),
+        bouton('Voir plus', () => aller('envies'), 'gLn'),
+      ),
+      el('div', { className: 'pvs' }, ...(VR.etat === 'charge' ? [1, 2, 3].map(() => el('div', { className: 'pv gAt' })) : L.map(carteV))),
+    );
+    z.hidden = VR.etat !== 'charge' && !L.length;
+  }
+  const hum = { n: 'cat', t: 'Category', o: { '': 'The app works it out', ...CATE } };
   const F = {
     phrases: ['what stays with you', [{ n: 'texte', t: 'Your own memory of it', y: 'zone', r: 1, p: 'A detail, a laugh, a place' }]],
     sorties: [
@@ -2835,6 +2946,7 @@
       return;
     }
     $('fOk').disabled = true;
+    if (c === 'envies') n.humeur = n.humeur || 'sortie';
     const envie = n._envie,
       voyage = n._voyage;
     delete n._envie;
@@ -2906,14 +3018,16 @@
   };
   // ---- Navigation
   // “À partager” est masqué par choix : mettre true pour le réafficher, rien n'a été supprimé
-  const SEG = { envies: 'To do', restos: 'Places' };
-  const V = { avenir: 'Coming up', envies: 'Wishes', restos: 'Places', voyages: 'Trips', souvenirs: 'Memories' };
+  const SEG = { envies: 'To do' };
+  const V = { avenir: 'Coming up', envies: 'Wishes', voyages: 'Trips', souvenirs: 'Memories' };
   function aller(v) {
     libereD();
     if (album) {
       album = null;
       souvenirs();
     }
+    if (v === 'restos')
+      [v, filtre, sFiltre] = rEtat === 'envie' ? ['envies', 'tout', sFiltre] : ['souvenirs', filtre, rEtat === 'fav' ? 'fav' : 'restos'];
     if (!(v in V)) v = 'avenir';
     if (voyOuv) {
       voyOuv = null;
@@ -2987,7 +3101,6 @@
         pourVous();
         envies();
       },
-      restos,
       voyages,
       souvenirs,
     },
@@ -3867,13 +3980,17 @@
     nature: '#5cc4bb',
     autre: '#ffd9c4',
   };
-  function plan(l) {
-    const z = $('plan'),
+  const enPlan = (x) => {
+    const m = /\b75[01](\d\d)\b/.exec(x.lieu || '') || /Paris (\d{1,2})\s*(?:er|e\b|st|nd|rd|th)/i.exec(x.lieu || ''),
+      n = m ? +m[1] : 0;
+    return n > 0 && n < 21 ? n : 0;
+  };
+  function plan(l, ou = 'plan') {
+    const z = $(ou),
       P = l
         .map((x) => {
-          const m = /\b75[01](\d\d)\b/.exec(x.lieu || '') || /Paris (\d{1,2})\s*(?:er|e\b|st|nd|rd|th)/i.exec(x.lieu || ''),
-            n = m ? +m[1] : 0;
-          return n > 0 && n < 21 ? { x, n } : null;
+          const n = enPlan(x);
+          return n ? { x, n } : null;
         })
         .filter(Boolean);
     z.hidden = !P.length;
@@ -3943,9 +4060,7 @@
                 vignL(e),
                 e.nom,
                 [e.cuisine, zone(e.lieu)].filter(Boolean).join(' · '),
-                vers('restos', () => {
-                  rEtat = e.etat;
-                  restos();
+                vers(e.etat === 'envie' ? 'envies' : 'souvenirs', () => {
                   ficheResto(e);
                 }),
               ]),
@@ -4660,7 +4775,7 @@
       ),
     );
   }
-  document.querySelector('#v-restos .entre').after(
+  document.querySelector('#v-envies .feuille .entre').after(
     carteB(
       '<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M3.5 16.5l5-5 4.2 4.2 2.6-2.6 5.2 5"/><circle cx="15.8" cy="9" r="1.3"/>',
       'From a screenshot',
@@ -6239,6 +6354,8 @@
           try {
             localStorage.setItem(CLEV, JSON.stringify({ v: 8, ville: v, q: Date.now(), L }));
           } catch {}
+        aFaire.add('avenir');
+        if (vue === 'avenir') peindreVue();
         pvCle = '';
         if (QUI !== 'tout') pourVousG();
         if ([goutG, pageG].includes(gPile.at(-1)?.[0])) poseG();
@@ -6848,7 +6965,7 @@
   function poseG() {
     const [f, a] = gPile.at(-1),
       z = $('goC');
-    z.className = 'gV-' + f.name;
+    z.className = 'gV-' + f.name.replace(/\d+$/, '');
     z.replaceChildren(...f(...a).filter(Boolean));
     if (gPile.length > 1)
       z.prepend(
