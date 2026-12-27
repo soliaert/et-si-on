@@ -1,7 +1,5 @@
 # Seewen
 
-*Say when.*
-
 Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des sorties, des voyages, puis des souvenirs.
 
 **L'app : https://seewen.app** (en test, sur invitation)
