@@ -2317,7 +2317,7 @@
         'div',
         { className: 'grille' },
         ...p.map((f, k) => vignette(mini(x, f), `${x.titre}, photo ${k + 1}`, () => voir(p, k, x.id))),
-        ...(assets
+        ...(assets && p.length < MAXPH
           ? [el('button', { className: 'plus', id: 'aPlus', textContent: 'Ajouter des photos', onclick: () => $('aPhotos').click() })]
           : []),
       ),
@@ -2350,7 +2350,12 @@
     );
   }
   // Depuis un souvenir, les photos y vont tout de suite. Depuis la galerie, on demande lequel après les avoir choisies.
+  const MAXPH = 30;
   async function deposer(id, f) {
+    const place = Math.max(0, MAXPH - photos(D.souvenirs.find((q) => q.id === id) || {}).length),
+      trop = f.length > place;
+    f = f.slice(0, place);
+    if (!f.length) return toast('Ce souvenir est plein : 30 photos au maximum.');
     const ids = [],
       minis = {},
       btn = () => $(album ? 'aPlus' : 'gPlus');
@@ -2383,9 +2388,11 @@
     }
     if (ok)
       toast(
-        rate
-          ? `${nb(ids.length, 'photo')} sur ${f.length}. Les autres ne sont pas passées, essaie en JPEG.`
-          : nb(ids.length, 'photo') + (ids.length > 1 ? ' ajoutées' : ' ajoutée') + (album ? '.' : ` à « ${x?.titre} ».`),
+        trop && !rate
+          ? "30 photos au maximum : les dernières n'ont pas été ajoutées."
+          : rate
+            ? `${nb(ids.length, 'photo')} sur ${f.length}. Les autres ne sont pas passées, essaie en JPEG.`
+            : nb(ids.length, 'photo') + (ids.length > 1 ? ' ajoutées' : ' ajoutée') + (album ? '.' : ` à « ${x?.titre} ».`),
       );
   }
   function versQuel(f) {
@@ -3593,6 +3600,10 @@
       n.humeur = n.humeur || 'sortie';
       if (!n.date) n.reserve = '';
     }
+    if (photos(d).length + fichiers.length > MAXPH) {
+      $('fErr').textContent = '30 photos au maximum. Choisis-en un peu moins.';
+      return;
+    }
     if (c === 'voyages' && n.depart && n.retour && n.retour < n.depart) {
       $('fErr').textContent = 'Le retour est avant le départ.';
       return;
@@ -4768,6 +4779,7 @@
       complet: "Il n'y a plus de place ici.",
       code_inconnu: 'Ce code ne marche pas. Vérifie-le, ou prends-en un neuf.',
       notifs_bloquees: "Ton téléphone bloque les notifications de l'app. Autorise-les dans ses réglages, puis réessaie.",
+      trop_de_photos: '30 photos au maximum par souvenir.',
       trop_de_groupes: "Tu as déjà beaucoup de groupes. Quittes-en un d'abord.",
     },
     direE = (e) => DIRE[e.message] || "Ça n'a pas marché. Réessaie.";
@@ -4792,7 +4804,42 @@
       Object.assign(el('button', { type: 'button', className: 'ret', ariaLabel: 'Retour', onclick: f }), {
         innerHTML: SVG('<path d="M15 5l-7 7 7 7"/>'),
       });
+  // La langue : deux boutons, à l'accueil et dans Mon compte. Le choix est gardé sur le téléphone.
+  const LG = document.documentElement.lang,
+    langueC = (l) => {
+      if (l === LG) return;
+      try {
+        localStorage.setItem(A.nom + '-langue', l);
+        if (A.notifs.ici()) localStorage.setItem(A.nom + '-notifs', '1');
+      } catch {}
+      location.href = (l === 'en' ? 'en.html' : './') + location.search;
+    };
+  const segL = (court) => {
+    const d = el(
+      'div',
+      { className: 'lang' + (court ? ' court' : ''), ariaLabel: 'Langue' },
+      ...[
+        ['fr', 'Français'],
+        ['en', 'English'],
+      ].map(([k, t]) => {
+        const b = el('button', {
+          type: 'button',
+          textContent: court ? k.toUpperCase() : t,
+          ariaLabel: t,
+          lang: k,
+          onclick: () => langueC(k),
+        });
+        b.setAttribute('aria-pressed', k === LG);
+        return b;
+      }),
+    );
+    d.setAttribute('role', 'group');
+    return d;
+  };
+  // Tant qu'on ne l'a pas renommé, « À deux » suit la langue de l'app
+  const nomEsp = (e) => (e.genre === 'deux' && /^. deux$/.test(e.nom) ? 'À deux' : e.nom);
   const montreB = (...k) => {
+    if (!compte.la) k[0]?.append(segL(true));
     bv.replaceChildren(...k);
     bv.tabIndex = -1;
     if (!bv.open) bv.showModal();
@@ -4850,7 +4897,6 @@
           bouton('Commencer', () => etapeNom(), 'fort'),
           bouton("J'ai déjà un compte", etapeCode),
           REGLES(),
-          Object.assign(el('p', { className: 'doux' }), { innerHTML: '<a class="lg2" href="en.html" lang="en">English version</a>' }),
         ),
       ),
     );
@@ -5103,6 +5149,10 @@
     if (x) BASE.b = BANDE.b = x.prenom;
     autre = NOMS[1] = x?.prenom || "L'autre";
     GRB.deux.m = x ? ['a', 'b'] : ['a'];
+    {
+      const d = A.deux();
+      if (d) GR.deux.nom = nomEsp(d);
+    }
     for (const k in GR) if (k !== 'deux') delete GR[k];
     S.espaces
       .filter((e) => e.genre === 'groupe')
@@ -5274,7 +5324,7 @@
         { className: 'grp' },
         ...G2.filter((e) => e.genre !== 'deux' || !seul).map((e) =>
           ligneC(
-            e.nom,
+            nomEsp(e),
             listeP(e),
             allerC(() => pageE(e.id)),
           ),
@@ -5301,6 +5351,7 @@
                 peindreC();
               }),
             ]),
+        el('div', { className: 'lg' }, el('span', { textContent: 'Langue' }), segL()),
         ligneC('Mes infos', 'Prénom, âge, budget', allerC(pageInfos)),
         ligneC(
           'Mes idées',
@@ -5315,9 +5366,6 @@
         ),
         ligneC('Confidentialité', 'Tes données, et comment partir', allerC(pageConf)),
       ),
-      Object.assign(el('p', { className: 'doux', style: 'margin-top:22px;text-align:center' }), {
-        innerHTML: '<a class="lg2" href="en.html" lang="en">English version</a>',
-      }),
     ];
   }
   function pageE(id) {
@@ -5356,12 +5404,13 @@
       peindreC();
       toast("C'est fait.");
     });
-    // le nom se change ici, seulement par la personne qui a créé le groupe
+    // le titre se touche pour changer le nom : la personne qui a créé le groupe, ou l'un des deux
     const nom =
-      e.genre === 'groupe' && e.mien
+      D || e.mien
         ? el('input', {
             id: 'eNom',
-            value: e.nom,
+            ariaLabel: 'Renommer',
+            value: nomEsp(e),
             maxLength: 14,
             autocomplete: 'off',
             enterKeyHint: 'done',
@@ -5370,8 +5419,8 @@
             },
             async onchange() {
               const v = this.value.trim();
-              if (!v || v === e.nom) {
-                this.value = e.nom;
+              if (!v || v === nomEsp(e)) {
+                this.value = nomEsp(e);
                 return;
               }
               this.disabled = true;
@@ -5382,23 +5431,23 @@
                 toast('Le groupe a changé de nom.');
               } catch (x) {
                 this.disabled = false;
-                this.value = e.nom;
+                this.value = nomEsp(e);
                 err.textContent = direE(x);
               }
             },
           })
         : null;
     return [
-      h2G(e.nom),
-      ...(nom
-        ? [
-            el(
-              'div',
-              { className: 'grp', style: 'margin-top:16px' },
-              el('label', { className: 'lg' }, el('span', { textContent: 'Renommer' }), nom),
-            ),
-          ]
-        : []),
+      nom
+        ? el(
+            'label',
+            { className: 'titG' },
+            nom,
+            Object.assign(el('i', { ariaHidden: 'true' }), {
+              innerHTML: SVG('<path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 2.800 0l.7.700a2 2 0 0 1 0 2.800L8.500 19z"/>'),
+            }),
+          )
+        : h2G(nomEsp(e)),
       el(
         'div',
         { className: 'grp', style: 'margin-top:16px' },
@@ -5498,7 +5547,7 @@
         ...(G.length
           ? [
               el('h3', { textContent: 'Pour quels groupes ?' }),
-              el('div', { className: 'grp' }, ...G.map((e) => inter(e.nom, '', !m.includes(e.id), (v) => N.sourdine(e.id, !v)))),
+              el('div', { className: 'grp' }, ...G.map((e) => inter(nomEsp(e), '', !m.includes(e.id), (v) => N.sourdine(e.id, !v)))),
             ]
           : []),
         el(
