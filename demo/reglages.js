@@ -1,0 +1,1 @@
+{const e="et-si-on-demo-app",n=t=>{try{return localStorage.getItem(e+t)}catch{return null}},l=document.documentElement.lang,o=n("-langue")||(n("-session")?l:/^fr/i.test(navigator.language)?"fr":"en");o!==l?location.replace((o==="en"?"en.html":"./")+location.search+location.hash):window.APP={url:"demo:",cle:"sb_publishable_kRwhNq7Ts5S_i99HB_ENWQ_9Sph00zQ",nom:e}}
