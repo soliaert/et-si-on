@@ -19,15 +19,20 @@
   const GRB = { deux: { nom: 'À deux', c: '#c62f4e', m: ['a'] } },
     GR = { ...GRB };
   const cleG = (x) => (Object.hasOwn(GR, x?.avec || '') ? x.avec : 'deux'),
-    grp = (x) => cleG(x) !== 'deux',
+    grp = (x) => !!x?.evt || cleG(x) !== 'deux',
     estG = () => QUI !== 'deux' && QUI !== 'tout',
-    membres = (x) => GR[cleG(x)].m,
+    membres = (x) => evtDe(x)?.membres.map((m) => A.lettre(m.id)) || GR[cleG(x)].m,
     triQui = (c) =>
       (TOUS[c] || []).filter(
         (x) =>
           !['envies', 'restos', 'voyages', 'souvenirs', 'pourvous'].includes(c) || (QUI === 'tout' && c !== 'pourvous') || cleG(x) === QUI,
       ),
-    etq = (x) => (QUI === 'tout' ? [el('i', { className: 'etq', style: '--g:' + GR[cleG(x)].c, textContent: GR[cleG(x)].nom })] : []),
+    etq = (x) =>
+      evtDe(x)
+        ? etqE(x)
+        : QUI === 'tout'
+          ? [el('i', { className: 'etq', style: '--g:' + GR[cleG(x)].c, textContent: GR[cleG(x)].nom })]
+          : [],
     liste = (l) => (l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l.at(-1) : l.join('')),
     ens = () => ({ deux: ' à deux', amis: ' entre amis', famille: ' en famille', tout: '' })[QUI] ?? ' avec ' + GR[QUI].nom,
     noms = () => (QUI === 'tout' ? 'Tout le monde' : liste(GR[QUI].m.map((k) => BANDE[k]))),
@@ -419,11 +424,17 @@
   const ouvrirX = (x) =>
     x.t === 'v' ? voirVoyage(x.o.id) : x.t === 'r' ? ouvrir('restos', x.o) : ouvrir('sorties', x.o, { ...x.o, court: x.nom });
   function fiche(haut, nom, corps, acts, modif, sup) {
+    $('iGens')?.remove();
+    if (sup && estInvite(sup[1])) modif = null;
     $('iHaut').textContent = haut || '';
     $('iNom').textContent = nom;
     $('iCorps').replaceChildren(...corps.filter(Boolean).map((t, i) => el('p', { textContent: t, className: i ? 'doux' : '' })));
     $('fiche').append($('iModif'));
     $('iActs').replaceChildren(...acts);
+    if (sup && (sup[0] === 'sorties' || sup[0] === 'envies')) {
+      const g = ligneG(...sup);
+      if (g) $('iCorps').after(g);
+    }
     $('iModif').hidden = !modif;
     if (modif) $('iActs').append($('iModif'));
     $('iModif').onclick = modif || null;
@@ -475,10 +486,7 @@
   function ficheEnvie(e) {
     const A = [el('button', { className: 'fort', textContent: 'Choisir une date', onclick: () => dater(e) })];
     if (https(e.lien)) A.push(el('a', { textContent: 'Voir le lien', target: '_blank', rel: 'noopener', href: e.lien }));
-    A.push(
-      el('button', { textContent: "On l'a fait", onclick: () => fait(e) }),
-      partB(() => carteSortie({ ...e, date: '' })),
-    );
+    A.push(el('button', { textContent: "On l'a fait", onclick: () => fait(e) }));
     fiche(HUM[e.humeur], nomE(e), [e.detail], A, () => ouvrir('envies', e), ['envies', e]);
   }
   function actions(x) {
@@ -513,7 +521,7 @@
     if (x.t === 's' && /^https:\/\//.test(x.o.lien || '')) lien('Voir les places', x.o.lien);
     if (x.t === 's' && x.ok) lien('Google Agenda', agenda(x.o));
     if (x.t === 's' && grp(x.o)) A.push(el('button', { textContent: 'Les comptes', onclick: () => ouvrirCpt(x.o) }));
-    A.push(partB(() => (x.t === 's' ? carteSortie(x.o) : x.t === 'v' ? carteVoyage(x.o) : carteLieu(x.o))));
+    if (x.t === 'r') A.push(partB(() => carteLieu(x.o)));
     return A;
   }
   function carteDate(x) {
@@ -607,6 +615,7 @@
           () =>
             ouvrir('souvenirs', {
               avec: v.avec || '',
+              evt: v.evt || '',
               sur: v.id,
               titre: v.nom,
               date: v.depart,
@@ -654,6 +663,7 @@
   function fait(e) {
     ouvrir('souvenirs', {
       avec: e.avec || '',
+      evt: e.evt || '',
       sur: e.sur || e.id,
       infos: e.detail || '',
       lien: https(e.lien),
@@ -1232,7 +1242,6 @@
       A = [];
     if (https(v.lien)) A.push(el('a', { textContent: 'Voir le site', href: v.lien, target: '_blank', rel: 'noopener' }));
 
-    A.push(partB(() => carteVoyage(v)));
     if (monNom && !grp(v))
       A.push(
         el('button', {
@@ -1297,7 +1306,7 @@
         'div',
         { className: 'rang entre' },
         el('button', { textContent: 'Retour', onclick: retourD }),
-        el('button', { textContent: 'Modifier', onclick: () => ouvrir('voyages', v) }),
+        ...(estInvite(v) ? [] : [el('button', { textContent: 'Modifier', onclick: () => ouvrir('voyages', v) })]),
       ),
       paysage(v.nom),
       el('h2', { textContent: v.nom }),
@@ -1305,6 +1314,7 @@
         style: 'margin-top:6px;font-weight:600',
         textContent: jour(v.depart) ? quandV(v) + (reste(v.depart) > 0 ? ', ' + dans(reste(v.depart)).toLowerCase() : '') : 'Un jour',
       }),
+      ligneG('voyages', v),
       ...[v.lieu, v.mot, v.infos]
         .filter(Boolean)
         .map((t) => el('p', { className: t === v.mot ? '' : 'doux', textContent: t, style: 'margin-top:8px;white-space:pre-wrap' })),
@@ -1342,6 +1352,9 @@
     const c = !!x && couv(x) === vPh[k];
     $('vCouv').textContent = c ? 'Photo de couverture' : 'Mettre en couverture';
     $('vCouv').disabled = c;
+    const inv = estInvite(x);
+    $('vCouv').hidden = inv;
+    $('vSup').hidden = inv && !String(vPh[k]).startsWith(A.S.moi.id + '/');
   }
   bande().onscroll = () => vEtat();
   $('vCouv').onclick = async () => {
@@ -2287,11 +2300,12 @@
         'div',
         { className: 'rang entre' },
         el('button', { textContent: 'Retour', onclick: retourD }),
-        el('button', { textContent: 'Modifier', onclick: () => ouvrir('souvenirs', x) }),
+        ...(estInvite(x) ? [] : [el('button', { textContent: 'Modifier', onclick: () => ouvrir('souvenirs', x) })]),
       ),
       ...(p.length ? [] : [dessinSouv(x)]),
       el('h2', { textContent: x.titre }),
       el('p', { className: 'doux', textContent: [periode(x), x.lieu].filter(Boolean).join(' · ') }),
+      ligneG('souvenirs', x),
       ...(x.mot ? [el('p', { textContent: x.mot, style: 'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere' })] : []),
       ...(x.infos
         ? [el('p', { className: 'doux', textContent: x.infos, style: 'margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere' })]
@@ -2379,7 +2393,13 @@
     if (x && ids.length) {
       const n = { ...sans(x), photos: [...photos(x), ...ids], minis: { ...x.minis, ...minis } };
       delete n.photo;
-      ok = await sauver('souvenirs', id, n);
+      ok = await A.poser('souvenirs/' + id, ids, minis).then(
+        () => true,
+        (e) => {
+          toast(direE(e));
+          return false;
+        },
+      );
     }
     const b = btn();
     if (b) {
@@ -2585,6 +2605,7 @@
         return el('label', {}, f.t, i);
       }),
     );
+    if (d.evt && $('f-avec')) $('f-avec').parentElement.hidden = true;
     if (c === 'voyages') calendrier('depart', 'retour', true);
     if (c === 'souvenirs') calendrier('date', 'fin');
     if (c === 'souvenirs' || c === 'restos') {
@@ -4779,6 +4800,7 @@
       complet: "Il n'y a plus de place ici.",
       code_inconnu: 'Ce code ne marche pas. Vérifie-le, ou prends-en un neuf.',
       notifs_bloquees: "Ton téléphone bloque les notifications de l'app. Autorise-les dans ses réglages, puis réessaie.",
+      introuvable: "Ce moment n'existe plus.",
       trop_de_photos: '30 photos au maximum par souvenir.',
       trop_de_groupes: "Tu as déjà beaucoup de groupes. Quittes-en un d'abord.",
     },
@@ -5027,7 +5049,9 @@
     };
     if (v?.dedans) {
       fini('i');
-      return bv.close();
+      bv.close();
+      if (v.sujet) ouvreSujet(v.sujet.c, v.sujet.id);
+      return;
     }
     if (!v || v.pleine)
       return montreB(
@@ -5043,6 +5067,7 @@
           el('div', { className: 'bas2' }, bouton('Continuer', non, 'fort')),
         ),
       );
+    if (v.genre === 'evenement') return inviteE(v, non);
     const la = compte.la,
       i = champN(),
       err = el('p', { className: 'rouge', role: 'alert' }),
@@ -5115,26 +5140,7 @@
     }
     const l = location.origin + location.pathname + '#i=' + c,
       t = D ? 'Et si on… choisissait nos sorties ensemble ? Rejoins-moi :' : `Et si on… Rejoins « ${e.nom} » :`;
-    B.replaceChildren(
-      ...(navigator.share ? [bouton('Envoyer le lien', () => navigator.share({ text: t + ' ' + l }).catch(() => {}), 'fort')] : []),
-      Object.assign(
-        el('a', {
-          className: navigator.share ? '' : 'fort',
-          textContent: 'Envoyer sur WhatsApp',
-          href: wa(t + ' ' + l),
-          target: '_blank',
-          rel: 'noopener',
-        }),
-      ),
-      bouton('Copier le lien', async function () {
-        try {
-          await navigator.clipboard.writeText(l);
-          this.textContent = 'Copié';
-        } catch {
-          err.textContent = l;
-        }
-      }),
-    );
+    B.replaceChildren(...boutonsLien(t, l, err));
   }
   // ---- Un groupe : son nom, ses gens, inviter, partir
   const listeP = (e) => {
@@ -5167,6 +5173,8 @@
           }),
         };
       });
+    for (const e of S.espaces) if (e.genre === 'evenement') for (const p of e.membres) BANDE[A.lettre(p.id)] ??= p.prenom;
+    for (const e of S.espaces) for (const p of e.membres) BANDE[A.lettre(p.id)] ??= p.prenom;
     // quelqu'un est parti, mais ses dépenses comptent encore
     for (const d of TOUS.depenses || []) for (const k of [d.par, ...d.pour]) BANDE[k] ??= 'Ancien membre';
     // On rouvre là où on était : le dernier groupe choisi sur ce téléphone
@@ -5285,7 +5293,7 @@
           }
         },
       }),
-      G2 = A.S.espaces.filter((e) => e.genre !== 'solo'),
+      G2 = A.S.espaces.filter((e) => e.genre !== 'solo' && e.genre !== 'evenement'),
       seul = !A.autre();
     return [
       el(
@@ -5542,7 +5550,7 @@
       try {
         m = (await N.etat()).muets;
       } catch {}
-      const G = A.S.espaces.filter((e) => e.genre !== 'solo' && (e.genre === 'groupe' || e.membres.length > 1));
+      const G = A.S.espaces.filter((e) => e.genre !== 'solo' && e.genre !== 'evenement' && (e.genre === 'groupe' || e.membres.length > 1));
       z.replaceChildren(
         ...(G.length
           ? [
@@ -5626,10 +5634,11 @@
   }
   // Une notification touchée ouvre le bon groupe, au bon endroit
   A.vers = (v) => {
-    const [q, p] = String(v || '').split(',');
+    const [q, p, id] = String(v || '').split(',');
     for (const d of document.querySelectorAll('dialog[open]')) if (d !== bv) d.close();
     if (q === 'tout' || GR[q]) changerQui(q);
-    if (p) aller(p);
+    if (id) ouvreSujet(p, id);
+    else if (p) aller(p);
   };
   function pageInfos() {
     const rang = (t, i) => el('label', { className: 'lg' }, el('span', { textContent: t }), i),
@@ -5775,7 +5784,8 @@
     const P = {};
     for (const [c, x0] of L) {
       const { id, ...x } = x0;
-      if (typeof x.avec === 'string' && x.avec && !GR[x.avec]) delete x.avec;
+      if ((typeof x.avec === 'string' && x.avec && !GR[x.avec]) || x.avec === 'inv') delete x.avec;
+      delete x.evt;
       if (photos(x).length) {
         const ids = [],
           minis = {};
@@ -5943,6 +5953,453 @@
     c.getContext('2d').drawImage(b, (b.width - s) / 2, (b.height - s) / 2, s, s, 0, 0, 320, 320);
     return new Promise((ok, non) => c.toBlob((x) => (x ? ok(x) : non()), 'image/jpeg', 0.88));
   };
+  // ---- Qui vient ? Une ligne, la même sur une sortie, un voyage et un souvenir. On invite à ce moment-là, et à rien d'autre.
+  const evtDe = (x) => (x?.evt ? A.S.espaces.find((e) => e.id === x.evt) : null),
+    estInvite = (x) => {
+      const e = evtDe(x);
+      return !!e && !e.hote;
+    },
+    GINV = { nom: 'Invitations', c: '#6b5563', m: ['a'] },
+    clesG = { sorties: 'envies' },
+    cleQ = (c, id) => (clesG[c] || c) + '/' + id;
+  Object.defineProperty(GR, 'inv', { value: GINV, enumerable: false });
+  const chezQui = (x) =>
+      x.cote
+        ? A.S.espaces.find((e) => e.genre === 'solo')
+        : x.avec && x.avec !== 'inv'
+          ? A.S.espaces.find((e) => e.id === x.avec)
+          : x.avec
+            ? null
+            : A.deux(),
+    presents = (x) => (evtDe(x) || chezQui(x))?.membres || [],
+    enPlus = (x) => {
+      const e = evtDe(x);
+      if (!e) return [];
+      const g = x.avec === 'inv' ? [{ id: A.S.moi.id }] : chezQui(x)?.membres || [];
+      return e.membres.filter((m) => !g.some((q) => q.id === m.id));
+    },
+    petite = (L, n = 2) => (L.length > n + 1 ? [...L.slice(0, n), `${L.length - n} autres`] : L),
+    moiDans = (x) => evtDe(x)?.membres.find((m) => m.id === A.S.moi.id);
+  // Les étiquettes d'une carte : d'où ça vient, et qui s'ajoute
+  function etqE(x) {
+    const P = enPlus(x),
+      t = (nom, c) => el('i', { className: 'etq', style: '--g:' + c, textContent: nom }),
+      d = !!evtDe(x) && !x.titre && !moiDans(x)?.reponse ? [t('Tu viens ?', '#b3122f')] : [];
+    if (x.avec === 'inv')
+      return [
+        ...d,
+        ...(P.length ? [t('Avec ' + liste(petite(P.map((m) => m.prenom))), GINV.c)] : QUI === 'tout' ? [t('De côté', GINV.c)] : []),
+      ];
+    return [
+      ...d,
+      ...(QUI === 'tout' ? [t(GR[cleG(x)].nom, GR[cleG(x)].c)] : []),
+      ...(P.length ? [t('+ ' + (P.length > 1 ? P.length : P[0].prenom), GINV.c)] : []),
+    ];
+  }
+  const QG = (c) => (c === 'souvenirs' ? 'Qui y était ?' : 'Qui vient ?');
+  function ligneG(c, x) {
+    if (!x?.id || !A.S.moi) return null;
+    const L = presents(x),
+      n = L.map((m) => (m.id === A.S.moi.id ? 'Toi' : m.prenom)).sort((a, b) => (b === 'Toi') - (a === 'Toi')),
+      att = c !== 'souvenirs' && evtDe(x) && !moiDans(x)?.reponse,
+      b = el(
+        'button',
+        { type: 'button', className: 'gensL', onclick: () => setTimeout(() => ouvrirGens(c, x.id), 60) },
+        el(
+          'span',
+          { className: 'rds', ariaHidden: 'true' },
+          ...L.slice(0, 4).map((m) => rond(A.lettre(m.id))),
+          ...(L.length > 4 ? [el('i', { className: 'rd plusR', textContent: '+' + (L.length - 4) })] : []),
+        ),
+        el(
+          'span',
+          { className: 'gensT' },
+          el('strong', { textContent: QG(c) }),
+          el('span', { className: 'doux', textContent: n.length > 1 ? liste(petite(n)) : "Toi seul pour l'instant" }),
+        ),
+        ...(estInvite(x)
+          ? []
+          : [Object.assign(el('i', { className: 'gensP', ariaHidden: 'true' }), { innerHTML: SVG('<path d="M12 5v14M5 12h14"/>') })]),
+      );
+    return el('div', { id: 'iGens', className: 'gensZ' }, ...(att ? [carteRep(c, x)] : []), b);
+  }
+  // La réponse, en un toucher
+  const REP = [
+    ['oui', 'Je viens'],
+    ['peut', 'Peut-être'],
+    ['non', 'Pas cette fois'],
+  ];
+  async function repondreG(c, x, r) {
+    try {
+      await A.repondre(x.evt, r);
+      if (r === 'non') {
+        gG.close();
+        $('fiche').close();
+        album = voyOuv = null;
+        dessiner();
+      }
+      toast({ oui: "C'est noté, tu viens.", peut: "C'est noté : peut-être.", non: "C'est noté. Ça disparaît de ton app." }[r]);
+      return true;
+    } catch (e) {
+      toast(direE(e));
+      return false;
+    }
+  }
+  function carteRep(c, x) {
+    const e = evtDe(x),
+      h = e.membres.find((m) => m.id === e.par);
+    return el(
+      'div',
+      { className: 'repC' },
+      el('strong', { textContent: h ? `${h.prenom} t'invite` : 'Tu es invité' }),
+      el(
+        'div',
+        { className: 'repB' },
+        ...REP.map(([r, t]) =>
+          el('button', { type: 'button', className: r === 'oui' ? 'fort' : '', textContent: t, onclick: () => repondreG(c, x, r) }),
+        ),
+      ),
+    );
+  }
+  // La feuille : les gens, puis comment en ajouter
+  const gG = feuilleD('gens', 'Qui vient ?', croix('gensFin', '<div id="gensC"></div>'));
+  $('gensFin').onclick = () => gG.close();
+  let gC = null,
+    gIdees = false;
+  const objetG = () => {
+    const c = clesG[gC?.c] || gC?.c;
+    return c && (TOUS[c] || []).find((q) => q.id === gC.id);
+  };
+  function ouvrirGens(c, id) {
+    gC = { c, id };
+    gIdees = false;
+    peindreGens();
+    if (!gG.open) gG.showModal();
+    gG.scrollTop = 0;
+  }
+  gG.addEventListener('close', () => {
+    gC = null;
+  });
+  function peindreGens() {
+    const c = gC?.c,
+      x = objetG();
+    if (!x) return gG.close();
+    const e = evtDe(x),
+      L = presents(x),
+      moiId = A.S.moi.id,
+      hote = !estInvite(x),
+      pas = c === 'souvenirs',
+      err = el('p', { id: 'gensE', className: 'rouge', role: 'alert' }),
+      titre = x.nom || x.court || x.titre,
+      la = new Set(L.map((m) => m.id)),
+      dela = new Set((x.avec === 'inv' ? [] : chezQui(x)?.membres || []).map((m) => m.id));
+    // ouvrir : ce moment-là, et lui seul, devient visible par les invités
+    const ouvre = async () => x.evt || objetG()?.evt || (await A.ouvrirA(cleQ(c, x.id), gIdees)),
+      fais = async (f) => {
+        let t = '';
+        try {
+          await f();
+        } catch (q) {
+          t = direE(q);
+        }
+        if (gC) {
+          peindreGens();
+          $('gensE').textContent = t;
+        }
+      };
+    const etat = (m) => (pas || !e ? '' : m.reponse === 'oui' ? 'Vient' : m.reponse === 'peut' ? 'Peut-être' : 'Pas répondu');
+    const gens = L.map((m) => {
+      const r = el(
+        'div',
+        { className: 'lg' },
+        rond(A.lettre(m.id)),
+        el('span', { textContent: m.id === moiId ? 'Toi' : m.prenom, style: 'flex:1;margin-left:12px' }),
+        ...(etat(m) ? [el('span', { className: 'doux', textContent: etat(m) })] : []),
+      );
+      if (e && hote && m.id !== moiId && m.id !== e.par && !dela.has(m.id))
+        r.append(
+          bouton(
+            'Retirer',
+            function () {
+              if (!this.dataset.sur) {
+                this.dataset.sur = '1';
+                this.textContent = 'Vraiment ?';
+                return;
+              }
+              this.disabled = true;
+              fais(() => A.retirerG(e.id, m.id));
+            },
+            'mini',
+          ),
+        );
+      return r;
+    });
+    const vus = new Set(la),
+      connus = A.S.espaces.flatMap((q) => q.membres).filter((m) => !vus.has(m.id) && vus.add(m.id)),
+      ides = c === 'voyages' ? (TOUS.etapes || []).filter((q) => q.voyage === x.id && (!e || A.ou('etapes/' + q.id) !== e.id)).length : 0;
+    const liens = el(
+      'div',
+      { className: 'acts' },
+      bouton(
+        'Inviter avec un lien',
+        async function () {
+          this.disabled = true;
+          await (async () => {
+            try {
+              const id = await ouvre(),
+                l = location.origin + location.pathname + '#i=' + (await A.inviter(id)),
+                q = c === 'voyages' ? (jour(x.depart) ? periode({ date: x.depart, fin: x.retour }) : '') : jour(x.date) ? dit(x.date) : '',
+                t = pas
+                  ? `Nos souvenirs de « ${titre} ». Ajoute tes photos :`
+                  : `Et si on… ${titre}${q ? ', ' + q : ''}. Dis-moi si tu viens :`;
+              liens.replaceChildren(...boutonsLien(t, l, err));
+            } catch (q) {
+              err.textContent = direE(q);
+              this.disabled = false;
+            }
+          })();
+        },
+        'fort',
+      ),
+      ...(c === 'voyages' || c === 'sorties' || c === 'envies'
+        ? [
+            bouton('Envoyer juste la carte', () => {
+              gG.close();
+              partager(c === 'voyages' ? carteVoyage(x) : carteSortie(c === 'envies' ? { ...x, date: '' } : x));
+            }),
+          ]
+        : []),
+    );
+    $('gensC').replaceChildren(
+      h2G(QG(c)),
+      el('p', { className: 'doux', style: 'margin-top:4px', textContent: titre }),
+      ...(e && !pas ? [segR(c, x)] : []),
+      el('div', { className: 'grp', style: 'margin-top:16px' }, ...gens),
+      err,
+      ...(hote
+        ? [
+            el('h3', { textContent: pas ? 'Ajouter ceux qui y étaient' : 'Inviter' }),
+            ...(connus.length
+              ? [
+                  el(
+                    'div',
+                    { className: 'gensR' },
+                    ...connus.map((m) =>
+                      el(
+                        'button',
+                        {
+                          type: 'button',
+                          onclick() {
+                            this.disabled = true;
+                            this.classList.add('va');
+                            fais(async () => {
+                              await A.ajouterG(await ouvre(), [m.id]);
+                              toast(pas ? `${m.prenom} retrouve ce souvenir dans son app.` : `${m.prenom} est invité.`);
+                            });
+                          },
+                        },
+                        rond(A.lettre(m.id)),
+                        el('span', { textContent: m.prenom }),
+                      ),
+                    ),
+                  ),
+                ]
+              : []),
+            ...(ides
+              ? [
+                  el(
+                    'div',
+                    { className: 'grp', style: 'margin-top:12px' },
+                    inter(
+                      'Montrer nos idées déjà notées',
+                      ides > 1 ? `${ides} idées, visibles seulement par vous` : 'Une idée, visible seulement par vous',
+                      gIdees,
+                      async (v) => {
+                        gIdees = v;
+                        if (v && e) {
+                          await A.ouvrirA(cleQ(c, x.id), true);
+                          if (gC) peindreGens();
+                        }
+                      },
+                    ),
+                  ),
+                ]
+              : []),
+            liens,
+            el('p', {
+              className: 'doux petitG',
+              textContent:
+                (pas
+                  ? 'Ils voient ce souvenir et ajoutent leurs photos.'
+                  : c === 'voyages'
+                    ? 'Ils voient ce voyage et ajoutent leurs idées.'
+                    : 'Ils voient cette sortie.') +
+                " Rien d'autre de ton app." +
+                (aBillet(x) ? ' Les billets sont visibles aussi.' : ''),
+            }),
+          ]
+        : [
+            el(
+              'div',
+              { style: 'margin-top:26px' },
+              partirB(c, x, () => gG.close()),
+            ),
+          ]),
+    );
+  }
+  const segR = (c, x) => {
+    const r = moiDans(x)?.reponse,
+      d = el(
+        'div',
+        { className: 'lang segR' },
+        ...REP.slice(0, 2).map(([k, t]) => {
+          const b = el('button', {
+            type: 'button',
+            textContent: t,
+            async onclick() {
+              if (k !== r && (await repondreG(c, x, k)) && gC) peindreGens();
+            },
+          });
+          b.setAttribute('aria-pressed', k === r);
+          return b;
+        }),
+      );
+    d.setAttribute('role', 'group');
+    d.setAttribute('aria-label', 'Ta réponse');
+    return d;
+  };
+  // Un invité ne supprime rien pour les autres : il s'en va
+  const partirB = (c, x, fin) => {
+    const t = c === 'souvenirs' ? 'Retirer de mes souvenirs' : 'Ne plus participer',
+      b = el('button', {
+        type: 'button',
+        className: 'supB',
+        textContent: t,
+        async onclick(e) {
+          e.stopPropagation();
+          if (!b.dataset.sur) {
+            b.dataset.sur = '1';
+            b.textContent = 'Vraiment ?';
+            return;
+          }
+          b.disabled = true;
+          try {
+            await (c === 'souvenirs' ? A.quitter(x.evt) : A.repondre(x.evt, 'non'));
+            fin?.();
+            album = voyOuv = null;
+            $('fiche').close();
+            dessiner();
+            toast("C'est fait. Les autres le gardent.");
+          } catch (q) {
+            toast(direE(q));
+            b.disabled = false;
+          }
+        },
+      });
+    return b;
+  };
+  const boutonsLien = (t, l, err) => [
+    ...(navigator.share ? [bouton('Envoyer le lien', () => navigator.share({ text: t + ' ' + l }).catch(() => {}), 'fort')] : []),
+    Object.assign(
+      el('a', {
+        className: navigator.share ? '' : 'fort',
+        textContent: 'Envoyer sur WhatsApp',
+        href: wa(t + ' ' + l),
+        target: '_blank',
+        rel: 'noopener',
+      }),
+    ),
+    bouton('Copier le lien', async function () {
+      try {
+        await navigator.clipboard.writeText(l);
+        this.textContent = 'Copié';
+      } catch {
+        err.textContent = l;
+      }
+    }),
+  ];
+  // Aller droit à une sortie, un voyage ou un souvenir
+  function ouvreSujet(c, id) {
+    const D1 = clesG[c] || c,
+      x = (TOUS[D1] || []).find((q) => q.id === id);
+    if (!x) return;
+    if (QUI !== 'tout' && cleG(x) !== QUI) changerQui('tout');
+    if (D1 === 'souvenirs') {
+      aller('souvenirs');
+      album = id;
+      souvenirs();
+      scrollTo(0, 0);
+      ouvertD();
+    } else if (D1 === 'voyages') voirVoyage(id);
+    else {
+      const q = agendaCommun().find((q) => q.t === 's' && q.o.id === id);
+      aller(q ? 'avenir' : 'envies');
+      q ? ficheDate(q) : ficheEnvie(x);
+    }
+  }
+  // L'écran d'une invitation à un moment : quoi, quand, avec qui. Une réponse suffit.
+  function inviteE(v, non) {
+    const s = v.sujet,
+      pas = s.c === 'souvenirs',
+      la = compte.la,
+      i = champN(),
+      err = el('p', { className: 'rouge', role: 'alert' }),
+      q = jour(s.date) ? maj((s.fin > s.date ? 'Du ' : '') + periode(s)) : '',
+      B = [];
+    const va = (r) => async () => {
+      const n = i.value.trim();
+      if (!la && !n) {
+        err.textContent = 'Il me faut au moins ton prénom.';
+        i.focus();
+        return;
+      }
+      B.forEach((b) => (b.disabled = true));
+      err.textContent = '';
+      try {
+        if (!la) await A.commencer(n, null, recu.i);
+        const e = await A.rejoindre(recu.i);
+        await A.repondre(e, r).catch(() => {});
+        fini('i');
+        entre();
+        changerQui('tout');
+        ouvreSujet(s.c, s.id);
+        toast(pas ? 'Ce souvenir est aussi à toi. Ajoute tes photos.' : r === 'oui' ? "C'est noté, tu viens." : "C'est noté : peut-être.");
+      } catch (x) {
+        err.textContent = direE(x);
+      }
+      B.forEach((b) => (b.disabled = false));
+    };
+    B.push(
+      ...(pas ? [bouton('Voir ce souvenir', va('oui'), 'fort')] : [bouton('Je viens', va('oui'), 'fort'), bouton('Peut-être', va('peut'))]),
+      bouton(pas ? 'Non merci' : 'Pas cette fois', non, 'nu'),
+    );
+    montreB(
+      el(
+        'form',
+        {
+          className: 'bv et',
+          noValidate: true,
+          onsubmit(e) {
+            e.preventDefault();
+            B[0].click();
+          },
+        },
+        persos({ souvenirs: 'banc', voyages: 'parapente' }[s.c] || 'fete'),
+        el('p', {
+          className: 'doux',
+          style: 'margin-top:20px',
+          textContent: pas ? `${v.de} partage un souvenir avec toi` : `${v.de} t'invite`,
+        }),
+        el('h1', { style: 'margin-top:4px', textContent: s.titre }),
+        ...(q || s.lieu ? [el('p', { style: 'font-weight:600', textContent: [q, s.lieu].filter(Boolean).join(' · ') })] : []),
+        el('p', { className: 'doux', textContent: 'Avec ' + liste(petite(v.gens || [v.de], 3)) }),
+        ...(la ? [] : [el('label', {}, 'Ton prénom', i)]),
+        err,
+        el('div', { className: 'bas2' }, ...B, ...(la ? [] : [REGLES()])),
+      ),
+    );
+  }
+
   // ---- Au départ : on attend de savoir si ce téléphone est déjà connecté. Sans réseau, on montre ce qu'on avait.
   appliquerC();
   A.pret.then((r) => {
@@ -5975,7 +6432,7 @@
       if (recu.i) invite();
       else if (r === 'reseau') toast('Pas de connexion. Tu vois ce que tu avais la dernière fois.');
       else rappel();
-      const v = /^#v=([\w,-]{0,60})$/.exec(location.hash);
+      const v = /^#v=([\w,-]{0,160})$/.exec(location.hash);
       if (v) {
         history.replaceState(null, '', location.pathname + location.search);
         A.vers(v[1]);
@@ -10074,7 +10531,8 @@
     };
     return b;
   }
-  const supB = (c, d, fin) => boutonS(el('button', { type: 'button', className: 'supB', textContent: 'Supprimer' }), c, d, fin);
+  const supB = (c, d, fin) =>
+    estInvite(d) ? partirB(c, d, fin) : boutonS(el('button', { type: 'button', className: 'supB', textContent: 'Supprimer' }), c, d, fin);
   $('fFin').onclick = () => $('dlg').close();
   $('vSup').onclick = async () => {
     const x = D.souvenirs.find((q) => q.id === vSouv),

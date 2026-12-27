@@ -88,7 +88,8 @@
     cleApp = (k) => (QUI.test(k) ? k.replace(/--([0-9a-f-]{36})$/, (_, i) => '--' + lettre(i)) : k);
   const versApp = (k, { e, d }) => {
     const x = { ...d },
-      g = esp((q) => q.id === e)?.genre;
+      E = esp((q) => q.id === e),
+      g = E?.genre;
     if (k.startsWith('depenses/')) {
       x.par = lettre(x.par);
       x.pour = (x.pour || []).map(lettre);
@@ -96,9 +97,15 @@
     if (x.qui) x.qui = lettre(x.qui);
     if (g === 'groupe') x.avec = e;
     if (g === 'solo') x.cote = S.moi.prenom;
+    // invité à ce moment-là seulement : on garde son espace, et le groupe d'où il vient si j'en suis
+    if (g === 'evenement') {
+      const o = E.origine && esp((q) => q.id === E.origine);
+      x.evt = e;
+      if (o?.genre !== 'deux') x.avec = o?.genre === 'groupe' ? o.id : 'inv';
+    }
     return x;
   };
-  const versBase = (k, { avec, cote, ...d }) => {
+  const versBase = (k, { avec, cote, evt, ...d }) => {
     if (k.startsWith('depenses/')) {
       d.par = personne(d.par);
       d.pour = d.pour.map(personne);
@@ -107,12 +114,15 @@
     return d;
   };
   // Un cœur, une dépense ou une étape vivent là où vit ce dont ils parlent
-  const PARENT = { coeurs: ['envie', ['envies', 'restos', 'voyages', 'souvenirs']], etapes: ['voyage', ['voyages']], phrases: ['souv', ['souvenirs']], depenses: ['sur', ['voyages', 'envies', 'souvenirs', 'restos']] },
-    tige = (s) => String(s || '').replace(/-retour$/, '');
+  const PARENT = { coeurs: ['envie', ['envies', 'restos', 'voyages', 'souvenirs', 'etapes']], etapes: ['voyage', ['voyages']], phrases: ['souv', ['souvenirs']], depenses: ['sur', ['voyages', 'envies', 'souvenirs', 'restos']] },
+    tige = (s) => String(s || '').replace(/-retour$/, '').replace(/^idee-/, '');
   const espaceDe = (k, d) => {
     const c = k.split('/')[0],
       P = PARENT[c];
-    if (!P) return (d.cote ? solo() : (d.avec && esp((e) => e.id === d.avec)) || deux()).id;
+    if (!P) return ((d.evt && esp((e) => e.id === d.evt)) || (d.cote ? solo() : (d.avec && esp((e) => e.id === d.avec)) || deux())).id;
+    // ce qui existe déjà reste où c'est
+    const la = base.get(k);
+    if (la && esp((e) => e.id === la.e)) return la.e;
     const id = tige(d[P[0]]);
     for (const q of P[1]) {
       const v = base.get(q + '/' + id);
@@ -328,6 +338,13 @@
     reprendre: puis(async (c) => (await connecter(), rpc('reprendre', { c }))),
     groupe: puis((titre) => rpc('creer_groupe_app', { titre })),
     quitter: puis((e) => rpc('quitter', { e })),
+    // Un moment ouvert à quelques-uns
+    ou: (k) => base.get(k)?.e,
+    ouvrirA: puis((k, idees) => rpc('ouvrir_evenement', { k, idees: !!idees })),
+    ajouterG: puis((e, gens) => rpc('ajouter_gens', { e, gens })),
+    retirerG: puis((e, qui) => rpc('retirer_gens', { e, qui })),
+    repondre: puis((e, r) => rpc('repondre', { e, r })),
+    poser: puis((k, ajout, m) => rpc('poser_photos', { k, ajout, m })),
     renommer: puis((e, titre) => rpc('renommer_groupe', { e, titre })),
     profil: puis((nom, portrait) => rpc('profil', { nom, portrait: portrait || null })),
     inviter: (e) => rpc('inviter', { e }),

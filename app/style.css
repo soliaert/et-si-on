@@ -4315,7 +4315,34 @@ body[data-qui='tout'] .deux .txt span.past.past {
 .tete2 h2 {
   margin-top: 10px;
 }
-
+.inv {
+  margin-top: 18px;
+  padding: 16px 16px 20px;
+  border-radius: 26px;
+  background: #fff;
+  text-align: center;
+}
+.inv .persos {
+  height: 170px;
+  margin-bottom: 14px;
+}
+.inv {
+  box-shadow: var(--fil);
+}
+.inv strong {
+  display: block;
+  font: 700 21px/1.15 var(--ti);
+  letter-spacing: -0.02em;
+}
+.inv p {
+  color: var(--doux);
+  margin: 6px 0 14px;
+}
+.inv button {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 26px;
+}
 .lg {
   display: flex;
   align-items: center;
@@ -5832,4 +5859,203 @@ button.rouge span {
 }
 #cN .acts button {
   align-self: center;
+}
+.gensZ {
+  margin: 16px 0 4px;
+  display: grid;
+  gap: 10px;
+}
+.gensZ .gensL {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0;
+  padding: 10px 12px 10px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  font-weight: 400;
+}
+.gensL:active {
+  background: #f8ece6;
+}
+.gensL .rds {
+  flex: none;
+}
+.gensL .rds .rd {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.rd.plusR {
+  background: #efe0d8;
+  color: #3a1230;
+  font-size: 12px;
+  font-style: normal;
+}
+.gensT {
+  flex: 1;
+  min-width: 0;
+}
+.gensT strong,
+.gensT .doux {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gensT strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.gensT .doux {
+  font-size: 14px;
+}
+.gensP {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--jaune);
+  color: #3a1230;
+}
+.gensP svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.repC {
+  padding: 16px;
+  border-radius: 22px;
+  background: #ffeab0;
+  color: #3a1230;
+}
+.repC strong {
+  font-size: 18px;
+}
+.repB {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.repB button {
+  margin: 0;
+  min-height: 46px;
+  border: 0;
+  border-radius: 23px;
+  background: #fff;
+  color: #3a1230;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 8px 10px;
+  text-align: center;
+  justify-content: center;
+}
+.repB .fort {
+  grid-column: 1/-1;
+  background: #3a1230;
+  color: #fff;
+}
+#gensC h3 {
+  font-size: 18px;
+  margin: 26px 4px 10px;
+}
+.segR {
+  margin-top: 16px;
+}
+.segR button {
+  flex: 1;
+  min-height: 42px;
+}
+.gensR {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin: 0 -20px;
+  padding: 2px 16px 8px;
+  scrollbar-width: none;
+}
+.gensR::-webkit-scrollbar {
+  display: none;
+}
+.gensR button {
+  flex: none;
+  width: 76px;
+  margin: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.gensR button:active,
+.gensR .va {
+  background: #ffeab0;
+}
+.gensR span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gensR .rd {
+  width: 52px;
+  height: 52px;
+  font-size: 21px;
+}
+#gensC .mini {
+  flex: none;
+  min-height: 36px;
+  margin: 0 0 0 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: #f8ece6;
+  color: #b3122f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.petitG {
+  font-size: 14px;
+  margin: 12px 4px 0;
+  text-align: center;
+}
+#gensC .acts {
+  margin-top: 14px;
+}
+.txt .etq:has(+ .etq),
+.txt .etq + .etq,
+.vc .etq:has(+ .etq),
+.vc .etq + .etq,
+.souv .etq:has(+ .etq),
+.souv .etq + .etq,
+#suite .etq:has(+ .etq),
+#suite .etq + .etq {
+  display: inline-block;
+  margin-right: 6px;
+}
+.vc .etq + strong,
+.souv .etq + strong,
+.txt .etq + strong {
+  display: block;
+}
+#gensC .acts > * {
+  justify-content: center;
+  text-align: center;
 }
