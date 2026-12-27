@@ -2321,7 +2321,7 @@
         'div',
         { className: 'grille' },
         ...p.map((f, k) => vignette(mini(x, f), `${x.titre}, photo ${k + 1}`, () => voir(p, k, x.id))),
-        ...(assets
+        ...(assets && p.length < MAXPH
           ? [el('button', { className: 'plus', id: 'aPlus', textContent: 'Ajouter des photos', onclick: () => $('aPhotos').click() })]
           : []),
       ),
@@ -2354,7 +2354,12 @@
     );
   }
   // Depuis un souvenir, les photos y vont tout de suite. Depuis la galerie, on demande lequel après les avoir choisies.
+  const MAXPH = 30;
   async function deposer(id, f) {
+    const place = Math.max(0, MAXPH - photos(D.souvenirs.find((q) => q.id === id) || {}).length),
+      trop = f.length > place;
+    f = f.slice(0, place);
+    if (!f.length) return toast('Ce souvenir est plein : 30 photos au maximum.');
     const ids = [],
       minis = {},
       btn = () => $(album ? 'aPlus' : 'gPlus');
@@ -2387,9 +2392,11 @@
     }
     if (ok)
       toast(
-        rate
-          ? `${nb(ids.length, 'photo')} sur ${f.length}. Les autres ne sont pas passées, essaie en JPEG.`
-          : nb(ids.length, 'photo') + (ids.length > 1 ? ' ajoutées' : ' ajoutée') + (album ? '.' : ` à « ${x?.titre} ».`),
+        trop && !rate
+          ? "30 photos au maximum : les dernières n'ont pas été ajoutées."
+          : rate
+            ? `${nb(ids.length, 'photo')} sur ${f.length}. Les autres ne sont pas passées, essaie en JPEG.`
+            : nb(ids.length, 'photo') + (ids.length > 1 ? ' ajoutées' : ' ajoutée') + (album ? '.' : ` à « ${x?.titre} ».`),
       );
   }
   function versQuel(f) {
@@ -2780,6 +2787,10 @@
       }
       n.humeur = n.humeur || 'sortie';
       if (!n.date) n.reserve = '';
+    }
+    if (photos(d).length + fichiers.length > MAXPH) {
+      $('fErr').textContent = '30 photos au maximum. Choisis-en un peu moins.';
+      return;
     }
     if (c === 'voyages' && n.depart && n.retour && n.retour < n.depart) {
       $('fErr').textContent = 'Le retour est avant le départ.';
