@@ -84,9 +84,9 @@ addEventListener('push', (e) =>
       try {
         d = e.data.json();
       } catch {}
-      // L'app est sous les yeux : elle se met à jour, sans notification. Un iPhone, lui, veut toujours en montrer une.
+      // L'app est sous les yeux : elle se met à jour, sans notification. Apple, lui, veut toujours en montrer une, sinon il coupe les notifications. L'app installée sur iPhone ne dit pas « Safari » : on reconnaît son moteur.
       const la = (await fenetres()).find((f) => f.focused),
-        apple = /Safari/.test(navigator.userAgent) && !/Chrom/.test(navigator.userAgent);
+        apple = /AppleWebKit/.test(navigator.userAgent) && !/Chrom/.test(navigator.userAgent);
       if (la) la.postMessage({ neuf: true });
       if (la && !apple && !/-essai$/.test(d.tag || '')) return;
       await registration.showNotification(d.titre || 'Et si on…', { body: d.texte || '', tag: d.tag, renotify: !!d.tag && !d.nuit, silent: !!d.nuit, icon: '../icone-192.png', badge: 'badge.png', data: { vers: d.vers || '', page: d.page || '' } });
