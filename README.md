@@ -2,7 +2,7 @@
 
 Une petite app pour choisir quoi faire à deux ou à plusieurs : des envies, des sorties, des voyages, puis des souvenirs.
 
-**L'app : https://seewen.app** (en test, sur invitation)
+**L'app : https://seewen.app**
 
 **La démo : https://seewen.app/demo/**
 
@@ -10,7 +10,7 @@ La démo, c'est la même app, avec un faux serveur et des gens inventés. Les am
 
 ## Les dossiers
 
-- `app/` : l'app, en test, sur invitation
+- `app/` : l'app
 - `demo/` : la démo
 - `img/` : les dessins, communs aux deux
 - `index.html`, `en.html` : ouvrent l'app
