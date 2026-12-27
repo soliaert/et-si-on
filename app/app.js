@@ -3054,6 +3054,8 @@
     hD = (s) => (/^\d\d:\d\d$/.test(s || '') ? heureV(s) : '');
   // Ce que l'aide a trouvé, rangé sous le nom des cases de l'app
   const casesD = (c, r) => {
+    r.prix = String(r.prix || '').replace(/ ?[(,;].*$/, '');
+    if (r.adresse && /, ?Paris$/i.test(r.lieu || '') && /Paris/i.test(r.adresse)) r.lieu = r.lieu.replace(/, ?Paris$/i, '');
     const ou = [r.lieu, r.adresse].filter(Boolean).join(', ').slice(0, 200),
       l = https(r.lien);
     return c === 'sorties' || c === 'envies'
@@ -4765,6 +4767,7 @@
       deja_deux: "Vous êtes déjà deux ici. Il faut d'abord quitter cet espace.",
       complet: "Il n'y a plus de place ici.",
       code_inconnu: 'Ce code ne marche pas. Vérifie-le, ou prends-en un neuf.',
+      notifs_bloquees: "Ton téléphone bloque les notifications de l'app. Autorise-les dans ses réglages, puis réessaie.",
       trop_de_groupes: "Tu as déjà beaucoup de groupes. Quittes-en un d'abord.",
     },
     direE = (e) => DIRE[e.message] || "Ça n'a pas marché. Réessaie.";
@@ -5117,6 +5120,7 @@
     // quelqu'un est parti, mais ses dépenses comptent encore
     for (const d of TOUS.depenses || []) for (const k of [d.par, ...d.pour]) BANDE[k] ??= 'Ancien membre';
     // On rouvre là où on était : le dernier groupe choisi sur ce téléphone
+    carteN();
     if (!quiLu && S.moi) {
       quiLu = true;
       const q = compte.qui;
@@ -5304,6 +5308,11 @@
           allerC(() => [h2G('Mes idées'), ...reglagesG().slice(1)]),
         ),
         ligneC('Un autre téléphone', A.S.moi.secours ? 'Et ta clé de secours' : 'Pense à prendre une clé de secours', allerC(pageTel)),
+        ligneC(
+          'Notifications',
+          A.notifs.possible && A.notifs.ici() ? 'Allumées sur ce téléphone' : 'Pour ne rien rater',
+          allerC(pageNotifs),
+        ),
         ligneC('Confidentialité', 'Tes données, et comment partir', allerC(pageConf)),
       ),
       Object.assign(el('p', { className: 'doux', style: 'margin-top:22px;text-align:center' }), {
@@ -5422,6 +5431,157 @@
       el('div', { style: 'margin-top:26px' }, part),
     ];
   }
+  // ---- Les notifications : peu, et chacun choisit ses groupes
+  const inter = (t, s, on, f) => {
+    const b = el(
+      'button',
+      {
+        type: 'button',
+        className: 'lg lg3 inter',
+        onclick: async () => {
+          b.disabled = true;
+          const v = b.getAttribute('aria-checked') !== 'true';
+          b.setAttribute('aria-checked', v);
+          try {
+            await f(v);
+          } catch (e) {
+            b.setAttribute('aria-checked', !v);
+            toast(direE(e));
+          }
+          b.disabled = false;
+        },
+      },
+      el('span', {}, el('strong', { textContent: t }), ...(s ? [el('span', { className: 'doux', textContent: s })] : [])),
+      el('i', { ariaHidden: 'true' }),
+    );
+    b.setAttribute('role', 'switch');
+    b.setAttribute('aria-checked', !!on);
+    return b;
+  };
+  const iosC = () =>
+    /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function pageNotifs() {
+    const N = A.notifs,
+      z = el('div'),
+      dit = el('p', {
+        className: 'doux',
+        style: 'margin-top:8px',
+        textContent: "Un ajout, une envie partagée, une arrivée dans un groupe, et la veille d'une sortie. Rien d'autre.",
+      });
+    if (!N.possible)
+      return [
+        h2G('Notifications'),
+        dit,
+        ...(iosC() && !installeeC()
+          ? [
+              el('p', {
+                style: 'margin-top:14px',
+                textContent: "Sur iPhone, il faut d'abord installer l'app sur ton écran d'accueil, puis l'ouvrir depuis son icône.",
+              }),
+              el('div', { className: 'acts' }, bouton("Installer l'app", allerC(pageInst), 'fort')),
+            ]
+          : [
+              el('p', {
+                style: 'margin-top:14px',
+                textContent: 'Ce navigateur ne sait pas les recevoir. Essaie avec Chrome, Firefox ou Safari.',
+              }),
+            ]),
+      ];
+    const suite = async () => {
+      if (!N.ici()) return z.replaceChildren();
+      let m = [];
+      try {
+        m = (await N.etat()).muets;
+      } catch {}
+      const G = A.S.espaces.filter((e) => e.genre !== 'solo' && (e.genre === 'groupe' || e.membres.length > 1));
+      z.replaceChildren(
+        ...(G.length
+          ? [
+              el('h3', { textContent: 'Pour quels groupes ?' }),
+              el('div', { className: 'grp' }, ...G.map((e) => inter(e.nom, '', !m.includes(e.id), (v) => N.sourdine(e.id, !v)))),
+            ]
+          : []),
+        el(
+          'div',
+          { className: 'acts' },
+          bouton("M'envoyer un essai", async function () {
+            this.disabled = true;
+            try {
+              await N.essai();
+              toast("C'est parti. Elle arrive dans quelques secondes.");
+            } catch (e) {
+              toast(direE(e));
+            }
+            this.disabled = false;
+          }),
+        ),
+      );
+    };
+    suite();
+    return [
+      h2G('Notifications'),
+      dit,
+      el(
+        'div',
+        { className: 'grp', style: 'margin-top:16px' },
+        inter('Sur ce téléphone', '', N.ici(), async (v) => {
+          await (v ? N.allumer() : N.eteindre());
+          carteN();
+          await suite();
+        }),
+      ),
+      z,
+    ];
+  }
+  // Une seule proposition, dans « À venir », dès qu'on est au moins deux quelque part
+  const cN = el(
+    'div',
+    { id: 'cN', hidden: true },
+    el('strong', { textContent: 'Être prévenu ?' }),
+    el('p', { className: 'doux', textContent: "Quand quelqu'un ajoute une sortie, et la veille du jour J." }),
+    el(
+      'div',
+      { className: 'acts' },
+      bouton(
+        'Oui',
+        async function () {
+          this.disabled = true;
+          try {
+            await A.notifs.allumer();
+            toast("C'est noté. Tu choisis tes groupes dans Mon compte.");
+          } catch (e) {
+            toast(direE(e));
+          }
+          this.disabled = false;
+          compte.notifV = 1;
+          garderC();
+          carteN();
+        },
+        'fort',
+      ),
+      bouton('Non merci', () => {
+        compte.notifV = 1;
+        garderC();
+        carteN();
+      }),
+    ),
+  );
+  $('aPrevu').before(cN);
+  function carteN() {
+    cN.hidden =
+      !!compte.notifV ||
+      !A.notifs.possible ||
+      A.notifs.ici() ||
+      Notification.permission === 'denied' ||
+      !A.S.espaces.some((e) => e.membres.length > 1);
+  }
+  // Une notification touchée ouvre le bon groupe, au bon endroit
+  A.vers = (v) => {
+    const [q, p] = String(v || '').split(',');
+    for (const d of document.querySelectorAll('dialog[open]')) if (d !== bv) d.close();
+    if (q === 'tout' || GR[q]) changerQui(q);
+    if (p) aller(p);
+  };
   function pageInfos() {
     const rang = (t, i) => el('label', { className: 'lg' }, el('span', { textContent: t }), i),
       pre = el('input', {
@@ -5766,6 +5926,11 @@
       if (recu.i) invite();
       else if (r === 'reseau') toast('Pas de connexion. Tu vois ce que tu avais la dernière fois.');
       else rappel();
+      const v = /^#v=([\w,-]{0,60})$/.exec(location.hash);
+      if (v) {
+        history.replaceState(null, '', location.pathname + location.search);
+        A.vers(v[1]);
+      }
     }
   });
   // Un iPhone oublie un site qu'on n'ouvre pas pendant sept jours : dès le lendemain, on propose la clé, au plus tous les trois jours

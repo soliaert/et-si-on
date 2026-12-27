@@ -278,7 +278,7 @@
 
   function oublier() {
     session = null;
-    for (const k of ['-session', '-copie', '-photos', '-compte', '-livre']) noter(k, null);
+    for (const k of ['-session', '-copie', '-photos', '-compte', '-livre', '-notifs']) noter(k, null);
   }
   // Au départ : ce qu'on avait la dernière fois, puis les nouvelles
   const copie = session && lire('-copie');
@@ -335,7 +335,35 @@
     secours: puis(() => rpc('cle_secours')),
     // L'aide en ligne : comprendre une phrase, ou chercher une sortie sur le web. Seulement ce qu'on vient de taper.
     aide: async (mode, texte = '', genre) => reseau('/functions/v1/aide', { method: 'POST', headers: await entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify({ mode, texte, genre, langue: document.documentElement.lang }), long: true }),
+    // Les notifications : un abonnement par téléphone. Le téléphone le demande, la base le garde.
+    notifs: {
+      possible: 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+      ici: () => !!lire('-notifs') && Notification.permission === 'granted',
+      etat: () => rpc('notifs_etat'),
+      async allumer(doucement) {
+        if ((doucement ? Notification.permission : await Notification.requestPermission()) !== 'granted') throw new Error('notifs_bloquees');
+        await navigator.serviceWorker.register('sw.js');
+        const r = await navigator.serviceWorker.ready,
+          { pub } = await rpc('notifs_etat');
+        if (!pub) throw new Error('reseau');
+        const cle = Uint8Array.from(atob(pub.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)),
+          a = (await r.pushManager.getSubscription()) || (await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cle })),
+          { endpoint, keys } = a.toJSON();
+        await rpc('abonner', { point: endpoint, p256dh: keys.p256dh, auth: keys.auth, langue: document.documentElement.lang });
+        noter('-notifs', Date.now());
+      },
+      async eteindre() {
+        noter('-notifs', null);
+        const a = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+        if (!a) return;
+        await rpc('desabonner', { adresse: a.endpoint }).catch(() => {});
+        await a.unsubscribe();
+      },
+      sourdine: (e, oui) => rpc('sourdine', { e, oui }),
+      essai: () => rpc('essai_notif'),
+    },
     async partir() {
+      await window.APP.notifs.eteindre().catch(() => {});
       await rpc('deconnecter').catch(() => {});
       oublier();
     },
@@ -351,6 +379,14 @@
       oublier();
     },
   });
+  // L'abonnement d'un téléphone peut changer tout seul : on le redonne une fois par jour
+  if (window.APP.notifs.possible) {
+    pret.then((r) => r === 'ok' && window.APP.notifs.ici() && Date.now() - lire('-notifs') > 864e5 && window.APP.notifs.allumer(true).catch(() => {}));
+    navigator.serviceWorker.addEventListener('message', (e) => {
+      if (e.data?.neuf) doucement();
+      if (e.data && 'vers' in e.data) (doucement(), window.APP.vers?.(e.data.vers));
+    });
+  }
   // Android propose d'installer l'app : on garde sa proposition pour le bouton de Mon compte
   addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();

@@ -5700,3 +5700,66 @@ button.rouge span {
   min-width: 0;
   font-weight: 600;
 }
+.inter i {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: #e3d3ca;
+  position: relative;
+  transition: background 0.2s;
+}
+.inter i:after {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform 0.2s;
+}
+.inter[aria-checked='true'] i {
+  background: #1f767b;
+}
+.inter[aria-checked='true'] i:after {
+  transform: translateX(20px);
+}
+.inter:after {
+  display: none !important;
+}
+#cN {
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: #fff;
+}
+#cN[hidden] {
+  display: none;
+}
+#cN strong {
+  font-size: 18px;
+}
+#cN p {
+  margin-top: 4px;
+}
+#cN .acts {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  background: none;
+  padding: 0;
+}
+#cN .acts button {
+  flex: 1;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  border-radius: 24px;
+  text-align: center;
+  justify-content: center;
+}
+#cN .acts button:not(.fort) {
+  background: #fcf2ec;
+}
