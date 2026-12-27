@@ -641,17 +641,29 @@
   // ---- Miniatures : les listes chargent une petite image, la visionneuse la grande
   const mini = (x, p) => {
     const m = x.minis?.[p];
-    return typeof m === 'string' && /^[\w/-]+$/.test(m) ? m : p;
+    return typeof m === 'string' && /^[\w/-]+$/.test(m) ? (GRANDES.set(IMG(m), p), m) : p;
   };
   async function envoyer(f) {
-    const g = await reduire(f),
+    const g = await reduire(f, 2560, 0.88),
       id = (await assets.upload(g)).id;
     let m = null;
     try {
-      m = (await assets.upload(await reduire(g, 320))).id;
+      m = (await assets.upload(await reduire(g, 800, 0.82))).id;
     } catch {}
     return [id, m];
   }
+  // Une miniature trop petite pour sa place laisse la sienne à la grande photo
+  const GRANDES = new Map();
+  addEventListener(
+    'load',
+    (e) => {
+      const i = e.target;
+      if (i.tagName !== 'IMG' || i.closest('#vis')) return;
+      const g = GRANDES.get(i.src);
+      if (g && i.naturalWidth < i.clientWidth * Math.min(3, devicePixelRatio) * 0.5) i.src = IMG(g);
+    },
+    true,
+  );
 
   // ---- Trouver du neuf
 
@@ -1346,8 +1358,9 @@
     vPh = [];
   const vPos = () => Math.max(0, Math.min(vPh.length - 1, Math.round(bande().scrollLeft / (bande().clientWidth || 1))));
   function vEtat() {
-    const k = vPos(),
-      x = D.souvenirs.find((q) => q.id === vSouv);
+    const k = vPos();
+    netteV(k);
+    const x = D.souvenirs.find((q) => q.id === vSouv);
     $('vCompte').textContent = `${k + 1} sur ${vPh.length}`;
     const c = !!x && couv(x) === vPh[k];
     $('vCouv').textContent = c ? 'Photo de couverture' : 'Mettre en couverture';
@@ -1361,10 +1374,35 @@
     const x = D.souvenirs.find((q) => q.id === vSouv);
     if (x && (await sauver('souvenirs', x.id, { ...sans(x), couv: vPh[vPos()] }))) $('vCouv').textContent = 'Photo de couverture';
   };
+  function netteV(k) {
+    const x = D.souvenirs.find((q) => q.id === vSouv) || {};
+    [...bande().children].forEach((i, n) => {
+      const p = vPh[n],
+        m = mini(x, p);
+      if (m === p) return;
+      if (Math.abs(n - k) < 2) {
+        if (i.hd) return;
+        i.hd = true;
+        const h = new Image();
+        h.src = IMG(p);
+        h.decode()
+          .then(() => {
+            if (i.hd) i.src = h.src;
+          })
+          .catch(() => {
+            i.hd = false;
+          });
+      } else if (i.hd && Math.abs(n - k) > 3) {
+        i.hd = false;
+        i.src = IMG(m);
+      }
+    });
+  }
   function voir(ph, k, id) {
     vSouv = id;
     vPh = ph;
-    bande().replaceChildren(...ph.map((p, i) => el('img', { src: IMG(p), alt: `Photo ${i + 1} sur ${ph.length}` })));
+    const xV = D.souvenirs.find((q) => q.id === id) || {};
+    bande().replaceChildren(...ph.map((p, i) => el('img', { src: IMG(mini(xV, p)), alt: `Photo ${i + 1} sur ${ph.length}` })));
     $('vPrec').hidden = $('vSuiv').hidden = ph.length < 2;
     $('vis').showModal();
     bande().scrollLeft = k * bande().clientWidth;
@@ -3579,12 +3617,21 @@
     if (k && (await sauver(c, x.id, n))) toast(`« ${q} » est complété.`);
   }
   // ---- fin de Dis-le
-  async function reduire(f, max = 1600) {
+  async function reduire(f, max = 1600, qualite = 0.86) {
     const b = await createImageBitmap(f),
       k = Math.min(1, max / Math.max(b.width, b.height)),
       c = el('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) });
-    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
-    return new Promise((ok, non) => c.toBlob((x) => (x ? ok(x) : non()), 'image/jpeg', 0.86));
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(b, 0, 0, c.width, c.height);
+    b.close();
+    let r = null;
+    for (const q of [qualite, 0.76, 0.62]) {
+      r = await new Promise((ok, non) => c.toBlob((x) => (x ? ok(x) : non()), 'image/jpeg', q));
+      if (r.size < 29e5) break;
+    }
+    c.width = c.height = 0;
+    return r;
   }
   $('form').onsubmit = async (ev) => {
     ev.preventDefault();
