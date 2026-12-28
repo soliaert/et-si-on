@@ -1,1 +1,0 @@
-import{$r as e,Tr as t,kt as n}from"./demarrage-C2ISxPmD.js";async function r(r,{nom:i,infos:a}){try{return await e.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await n(r),``}catch(e){return t(e)}}export{r as t};
