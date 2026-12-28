@@ -1,0 +1,1 @@
+import{Ar as e,Ft as t,ii as n}from"./demarrage-CvuBgRZA.js";async function r(r,{nom:i,infos:a}){try{return await n.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await t(r),``}catch(t){return e(t)}}export{r as t};

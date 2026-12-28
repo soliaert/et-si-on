@@ -1,0 +1,1 @@
+import{m as e,p as t}from"./demarrage-CvuBgRZA.js";function n(){let n=[];return{faits:n,async ecrire(t,r,i){if(!await e(t,r,i))throw Error(`reseau`);n.push([t,r])},async annuler(){for(let[e,r]of n.toReversed())await t(e,r)}}}export{n as t};
