@@ -190,7 +190,249 @@
 		"À deux": "À deux",
 		"Au printemps, pour les cerisiers.": "In spring, for the cherry blossom.",
 		"Vingt kilomètres à pied par jour. Et des bagels.": "Twenty kilometres on foot a day. And bagels.",
-		"Japon": "Japan"
+		"Japon": "Japan",
+		"Bistrot": "Bistro",
+		"Dix tables, pas de musique, et un gâteau si on prévient la veille.": "Ten tables, no music, and a cake if you warn them the day before.",
+		"Cuisine orientale": "Middle Eastern food",
+		"De grands plats au milieu de la table. Facile à six.": "Big dishes in the middle of the table. Easy for six.",
+		"Un bol qui réchauffe, servi jusqu'à minuit.": "A warming bowl, served until midnight.",
+		"Soupes et tartines": "Soups and open sandwiches",
+		"Une petite salle, des bougies, et une soupe qui change chaque jour.": "A small room, candles, and a soup that changes every day.",
+		"Des box en bois où l'on s'entend parler, même le samedi.": "Wooden booths where you can hear each other, even on Saturdays.",
+		"Huit places au comptoir, face au chef.": "Eight seats at the counter, facing the chef.",
+		"Grandes tables, pizzas à partager, addition légère.": "Big tables, pizzas to share, a light bill.",
+		"Italien": "Italian",
+		"Des pâtes faites le matin même, dans une salle en briques.": "Pasta made that very morning, in a brick-walled room.",
+		"Végétarien": "Vegetarian",
+		"Tout vient du jardin sur le toit. La carte change chaque semaine.": "Everything comes from the rooftop garden. New menu every week.",
+		"Gastronomique": "Fine dining",
+		"Pour une vraie fête : un menu surprise et une vue sur les toits.": "For a real celebration: a surprise menu and a view over the rooftops.",
+		"Brunch jusqu'à 16 h, sans réserver.": "Brunch until 4 pm, no booking needed.",
+		"Thé et gâteaux": "Tea and cakes",
+		"Des fauteuils profonds et personne ne presse personne.": "Deep armchairs, and nobody rushes anybody.",
+		"On entre par la bibliothèque. Lumière basse, on s'entend parler.": "You enter through the bookcase. Low light, and you can hear each other.",
+		"Bar à vin": "Wine bar",
+		"Verres à partir de 5 € et planches à partager dans une cour.": "Glasses from €5 and boards to share in a courtyard.",
+		"Bar dansant": "Dance bar",
+		"On commence assis, on finit debout. Entrée libre.": "You start sitting down and end up dancing. Free entry.",
+		"House et disco": "House and disco",
+		"Un vieux bateau, deux pistes, ouvert jusqu'à 6 h.": "An old boat, two dance floors, open until 6 am.",
+		"Un bon son, peu de lumière, et pas de téléphone sur la piste.": "Good sound, little light, and no phones on the dance floor.",
+		"Concert de jazz": "Jazz concert",
+		"Un trio chaque soir à 21 h, à deux mètres de ta table.": "A trio every night at 9 pm, two metres from your table.",
+		"De nouveaux groupes chaque jeudi, dans une salle de 150 places.": "New bands every Thursday, in a 150-seat venue.",
+		"Exposition": "Exhibition",
+		"Gratuit, au chaud, et on fait le tour en une heure.": "Free, warm, and you can see it all in an hour.",
+		"Musée": "Museum",
+		"Des objets impossibles et une salle qu'on visite dans le noir.": "Impossible objects, and one room you visit in the dark.",
+		"Théâtre": "Theatre",
+		"Une comédie d'une heure et quart. On sort avant 21 h pour dîner.": "A 75-minute comedy. Out before 9 pm, in time for dinner.",
+		"Six humoristes, dix minutes chacun. Aucun temps mort.": "Six comedians, ten minutes each. Never a dull moment.",
+		"Céramique": "Pottery",
+		"Deux heures pour faire un bol. On le récupère cuit après.": "Two hours to make a bowl. Pick it up fired later.",
+		"Cours de cuisine": "Cooking class",
+		"On apprend les gyozas, puis on mange tout.": "You learn to make gyoza, then eat them all.",
+		"Jeux de société": "Board games",
+		"400 jeux, et quelqu'un pour expliquer les règles.": "400 games, and someone to explain the rules.",
+		"Jeux d'arcade": "Arcade games",
+		"Bornes à volonté après 18 h. Les perdants paient le verre.": "Unlimited play after 6 pm. Losers buy the drinks.",
+		"Escape game": "Escape room",
+		"Une heure pour sortir, de trois à six joueurs.": "One hour to get out, three to six players.",
+		"Un salon privé : seuls les amis entendent.": "A private room: only your friends will hear.",
+		"Halle à manger": "Food hall",
+		"Six cuisines, de grandes tables, des baby-foots, et un DJ à partir de 22 h.": "Six kitchens, big tables, table football, and a DJ from 10 pm.",
+		"Bar dans une école": "Bar in an old school",
+		"Planches à partager, jeux dans les classes, et on danse dans le gymnase.": "Sharing boards, games in the classrooms, and dancing in the gym.",
+		"Dîner et jeux": "Dinner and games",
+		"On dîne, puis la table se transforme en plateau de jeu. On s'entend parler.": "You have dinner, then the table turns into a board game. You can hear each other.",
+		"Deux parties et des frites. Les scores restent affichés.": "Two games and chips. Scores stay on display.",
+		"Une heure de marche, un étang, et un kiosque à crêpes au bout.": "An hour's walk, a pond, and a crêpe stand at the end.",
+		"Barque": "Rowing boats",
+		"On rame à deux, une île à faire tranquillement le tour.": "Row for two, with an island to circle at your own pace.",
+		"Pique-nique": "Picnic",
+		"La plus belle vue pour le prix d'une baguette.": "The best view, for the price of a baguette.",
+		"Deux heures au chaud, thé à la menthe compris.": "Two hours in the warmth, mint tea included.",
+		"Un bassin rien que pour vous, réservé à l'heure.": "A pool all to yourselves, booked by the hour.",
+		"Du soleil, la mer à trente minutes en train, et on mange bien pour pas cher.": "Sun, the sea thirty minutes away by train, and good cheap food.",
+		"Les meilleures pizzas, Pompéi, et des îles à une heure de bateau.": "The best pizza, Pompeii, and islands an hour away by boat.",
+		"Séville": "Seville",
+		"Espagne": "Spain",
+		"Des tapas, des orangers, et des soirées qui commencent tard.": "Tapas, orange trees, and evenings that start late.",
+		"Athènes": "Athens",
+		"Grèce": "Greece",
+		"L'Acropole le matin, la plage en tram l'après-midi.": "The Acropolis in the morning, the beach by tram in the afternoon.",
+		"Les calanques à pied, un bain, et trois heures de train depuis Paris.": "Hiking the Calanques, a swim, and three hours by train from Paris.",
+		"Un lac où l'on nage, des montagnes autour, et tout se fait à vélo.": "A lake to swim in, mountains all around, and everything by bike.",
+		"Un sentier fait tout le tour de l'île. Très peu de voitures.": "A path runs all the way round the island. Very few cars.",
+		"Allemagne": "Germany",
+		"On danse tard, on brunche tard, et les musées sont immenses.": "Late nights, late brunches, and huge museums.",
+		"Hongrie": "Hungary",
+		"Des bains chauds le jour, des bars en ruine le soir.": "Hot baths by day, ruin bars by night.",
+		"Crète": "Crete",
+		"Des plages, des gorges à descendre à pied, et des tavernes sur l'eau.": "Beaches, gorges to hike down, and tavernas by the water.",
+		"Le Colisée et le Forum": "The Colosseum and the Forum",
+		"Arriver à l'ouverture, il fait plus frais.": "Get there at opening time, it's cooler.",
+		"Le Trastevere au coucher du soleil": "Trastevere at sunset",
+		"Ruelles, places, et un verre dehors.": "Lanes, squares, and a drink outside.",
+		"La chapelle Sixtine": "The Sistine Chapel",
+		"Dans les musées du Vatican.": "In the Vatican Museums.",
+		"La villa Borghèse à vélo": "Villa Borghese by bike",
+		"Un grand parc, et la vue depuis le Pincio.": "A big park, and the view from the Pincio.",
+		"Le Panthéon, puis la fontaine de Trevi": "The Pantheon, then the Trevi Fountain",
+		"Tout se fait à pied.": "All within walking distance.",
+		"Un marché du matin à Testaccio": "A morning market in Testaccio",
+		"Pour goûter de tout, debout.": "To taste a bit of everything, standing up.",
+		"Monter au Janicule": "Climb the Janiculum",
+		"Toute la ville d'un coup.": "The whole city at a glance.",
+		"La voie Appienne": "The Appian Way",
+		"Des pavés de deux mille ans, presque sans voitures.": "Two-thousand-year-old paving, almost no cars.",
+		"Boire un verre à Monti": "A drink in Monti",
+		"Le quartier où l'on traîne sur les marches.": "The neighbourhood where people linger on the steps.",
+		"Les billets du Colisée": "Colosseum tickets",
+		"Les billets du Vatican": "Vatican tickets",
+		"Nyhavn, tôt le matin": "Nyhavn, early morning",
+		"Les maisons colorées avant la foule.": "The coloured houses before the crowds.",
+		"Les canaux en bateau": "The canals by boat",
+		"Une heure pour comprendre la ville.": "One hour to get to know the city.",
+		"Les jardins de Tivoli": "Tivoli Gardens",
+		"Encore plus jolis quand les lampions s'allument.": "Even prettier when the lanterns light up.",
+		"Le musée Louisiana": "The Louisiana Museum",
+		"De l'art et la mer, à 40 minutes de train.": "Art and the sea, 40 minutes by train.",
+		"Goûter les smørrebrød à Torvehallerne": "Try smørrebrød at Torvehallerne",
+		"Un marché couvert, on choisit au comptoir.": "A covered market, you choose at the counter.",
+		"Une ancienne île de chantiers, avec des stands à manger.": "A former shipyard island, with food stalls.",
+		"Nørrebro à vélo": "Nørrebro by bike",
+		"Cafés, friperies et parc Superkilen.": "Cafés, vintage shops and Superkilen park.",
+		"Les vélos": "The bikes",
+		"Fushimi Inari à l'aube": "Fushimi Inari at dawn",
+		"Des milliers de portiques rouges, presque seuls.": "Thousands of red gates, almost to yourselves.",
+		"La bambouseraie d'Arashiyama": "The Arashiyama bamboo grove",
+		"Puis le pont et la rivière.": "Then the bridge and the river.",
+		"Le Pavillon d'or": "The Golden Pavilion",
+		"Il se reflète dans l'étang.": "It is reflected in the pond.",
+		"Le marché Nishiki": "Nishiki Market",
+		"Une longue rue couverte où tout se goûte.": "A long covered street where everything can be tasted.",
+		"Gion au crépuscule": "Gion at dusk",
+		"Les lanternes et les maisons de bois.": "Lanterns and wooden houses.",
+		"Un bain chaud, un sento": "A hot bath, a sento",
+		"Le bain de quartier, après une longue marche.": "The local bathhouse, after a long walk.",
+		"Dîner le long de Pontochō": "Dinner along Pontochō",
+		"Une ruelle étroite, des dizaines de petites tables.": "A narrow lane, dozens of small places.",
+		"Le chemin de la Philosophie": "The Philosopher's Path",
+		"Un canal bordé de cerisiers.": "A canal lined with cherry trees.",
+		"Une nuit en ryokan": "A night in a ryokan",
+		"Se perdre dans Cannaregio": "Get lost in Cannaregio",
+		"Le quartier calme, loin de Saint-Marc.": "The quiet neighbourhood, away from St Mark's.",
+		"La basilique Saint-Marc": "St Mark's Basilica",
+		"Tôt, avant les groupes.": "Early, before the groups.",
+		"Burano en vaporetto": "Burano by vaporetto",
+		"Les maisons de toutes les couleurs.": "Houses in every colour.",
+		"Manger des cicchetti debout": "Eat cicchetti standing up",
+		"De petites bouchées, d'un bar à l'autre.": "Little bites, from bar to bar.",
+		"La collection Peggy Guggenheim": "The Peggy Guggenheim Collection",
+		"Un palais sur le Grand Canal.": "A palace on the Grand Canal.",
+		"Le Lido à vélo": "The Lido by bike",
+		"La plage, à dix minutes de bateau.": "The beach, ten minutes away by boat.",
+		"Le pass de vaporetto": "The vaporetto pass",
+		"Le Teide en téléphérique": "Mount Teide by cable car",
+		"Au-dessus des nuages. Prendre une veste.": "Above the clouds. Bring a jacket.",
+		"Les piscines naturelles de Garachico": "The natural pools of Garachico",
+		"De la lave et de l'eau de mer.": "Lava and seawater.",
+		"La forêt d'Anaga": "The Anaga forest",
+		"Des sentiers dans la brume.": "Trails in the mist.",
+		"Dîner dans un guachinche": "Dinner in a guachinche",
+		"La table d'un vigneron, simple et bonne.": "A winemaker's table, simple and good.",
+		"La plage de Las Teresitas": "Las Teresitas beach",
+		"Sable clair et palmiers.": "Pale sand and palm trees.",
+		"Regarder les étoiles au Teide": "Stargazing on Teide",
+		"L'un des ciels les plus purs d'Europe.": "One of the clearest skies in Europe.",
+		"La Laguna à pied": "La Laguna on foot",
+		"Vieilles maisons, patios et cafés.": "Old houses, patios and cafés.",
+		"Le téléphérique du Teide": "The Teide cable car",
+		"La voiture": "The car",
+		"Le Cercle d'or": "The Golden Circle",
+		"Geysers, cascade et faille, en une journée.": "Geysers, a waterfall and a rift, in one day.",
+		"Un bain chaud en plein air": "An outdoor hot bath",
+		"Chaque village a sa piscine chauffée.": "Every village has its heated pool.",
+		"Chasser les aurores": "Chase the northern lights",
+		"Loin des lumières, ciel dégagé, patience.": "Away from lights, clear sky, patience.",
+		"La plage noire de Reynisfjara": "Reynisfjara black beach",
+		"Rester loin des vagues, elles surprennent.": "Stay well back from the waves, they surprise people.",
+		"La cascade de Seljalandsfoss": "Seljalandsfoss waterfall",
+		"On passe derrière l'eau.": "You can walk behind the water.",
+		"Reykjavik et son église": "Reykjavik and its church",
+		"Monter au clocher pour la vue.": "Go up the tower for the view.",
+		"Une soupe de poisson sur le port": "Fish soup by the harbour",
+		"Pour se réchauffer.": "To warm up.",
+		"La voiture, avec pneus d'hiver": "The car, with winter tyres",
+		"L'Alfama à pied": "Alfama on foot",
+		"Monter jusqu'au château par les ruelles.": "Climb to the castle through the lanes.",
+		"Les pastéis à Belém": "Pastéis in Belém",
+		"Encore tièdes, puis la tour au bord du fleuve.": "Still warm, then the tower by the river.",
+		"Le coucher de soleil à Graça": "Sunset in Graça",
+		"Le plus haut point de vue de la ville.": "The highest viewpoint in the city.",
+		"La plage à Cascais": "The beach at Cascais",
+		"Trente minutes de train le long de l'eau.": "Thirty minutes by train along the water.",
+		"Sintra et ses palais": "Sintra and its palaces",
+		"Une journée dans la forêt.": "A day in the forest.",
+		"Un soir de fado": "A fado night",
+		"On se tait quand ça chante.": "Everyone goes quiet when the singing starts.",
+		"Le Bairro Alto": "Bairro Alto",
+		"On boit son verre dans la rue.": "Drinks are had out in the street.",
+		"Le musée de l'Azulejo": "The Azulejo museum",
+		"Des carreaux bleus dans un couvent.": "Blue tiles in a convent.",
+		"Les billets pour Sintra": "Sintra tickets",
+		"Une balade en raquettes": "A snowshoe walk",
+		"Au calme, loin des pistes.": "Quiet, away from the slopes.",
+		"Une fondue au refuge": "Fondue in a mountain hut",
+		"On y monte à pied, on redescend en luge.": "Walk up, sledge back down.",
+		"Le sauna, puis la neige": "Sauna, then snow",
+		"Courage pour la deuxième partie.": "Good luck with the second part.",
+		"Le premier télésiège du matin": "The first chairlift of the day",
+		"La neige est à vous.": "The snow is all yours.",
+		"Une après-midi jeux au coin du feu": "An afternoon of games by the fire",
+		"Pour les jours de tempête.": "For stormy days.",
+		"Un point de vue au coucher du soleil": "A viewpoint at sunset",
+		"Prendre un thermos.": "Bring a flask.",
+		"Le matériel": "The equipment",
+		"Le vieux centre à pied": "The old town on foot",
+		"Sans plan, le premier matin.": "No map, on the first morning.",
+		"Le marché du matin": "The morning market",
+		"Pour goûter ce qui se mange ici.": "To taste what people eat here.",
+		"Le plus beau point de vue": "The best viewpoint",
+		"Au coucher du soleil.": "At sunset.",
+		"Un musée, un seul": "One museum, just one",
+		"Celui dont tout le monde parle.": "The one everybody talks about.",
+		"Une sortie hors de la ville": "A trip out of town",
+		"Une demi-journée au vert ou à l'eau.": "Half a day in the countryside or by the water.",
+		"Dîner là où mangent les habitants": "Dinner where the locals eat",
+		"Demander à la personne qui vous loge.": "Ask your host.",
+		"Une après-midi sans rien prévoir": "An afternoon with no plans",
+		"Un café, un banc, un livre.": "A coffee, a bench, a book.",
+		"Un verre dans le quartier qui bouge": "A drink in the lively part of town",
+		"Suivre le bruit.": "Follow the noise.",
+		"Un parc tôt le matin": "A park early in the morning",
+		"La ville se réveille.": "The city wakes up.",
+		"Le logement": "The accommodation",
+		"pas trop cher, et où on peut parler fort": "not too expensive, and somewhere we can be loud",
+		"manger quelque chose à partager": "eat something we can share",
+		"un truc original, pas encore un bar": "something different, not another bar",
+		"jouer à quelque chose tous ensemble": "play something all together",
+		"danser un peu après": "dance a bit afterwards",
+		"bien manger": "good food",
+		"pas cher du tout": "really cheap",
+		"un endroit calme": "somewhere quiet",
+		"dehors s'il fait beau": "outside if the weather is nice",
+		"de la musique": "some music",
+		"du soleil et pas trop cher": "sun and not too expensive",
+		"la mer, si possible": "the sea, if possible",
+		"marcher et voir de belles choses": "walk and see beautiful things",
+		"sortir le soir": "go out at night",
+		"pas cher": "cheap",
+		"du soleil": "sun",
+		"du calme": "peace and quiet",
+		"de la nature": "nature",
+		"une grande ville": "a big city"
 	};
 	(() => {
 		// Le monde de la démo : des gens, des groupes et des souvenirs inventés. Aucune donnée réelle.
@@ -1325,7 +1567,7 @@
 				}
 			]
 		};
-		// ---- Les adresses que Zoé montre à ses amis
+		// ---- Les adresses que Zoé et Inès montrent à leurs amis
 		const CARTES = [{
 			de: "f",
 			ville: "Rome",
@@ -1361,6 +1603,31 @@
 					type: "club",
 					cuisine: "Disco",
 					lieu: "Rome"
+				}
+			]
+		}, {
+			de: "d",
+			ville: "Copenhague",
+			lieux: [
+				{
+					nom: "Kaffe Havfrue",
+					type: "cafe",
+					cuisine: "Café et brioches",
+					lieu: "Copenhague",
+					fav: true
+				},
+				{
+					nom: "Spisehus Nord",
+					type: "resto",
+					cuisine: "Poisson",
+					lieu: "Copenhague"
+				},
+				{
+					nom: "Bar Lanterne",
+					type: "bar",
+					cuisine: "Cocktails",
+					lieu: "Copenhague",
+					fav: true
 				}
 			]
 		}];
@@ -1542,6 +1809,8 @@
 					v: ""
 				}
 			],
+			// Ceux qui ont déjà dit leur envie (voir SOUHAITS, dans idees.js)
+			souhaits: "cd",
 			textes: [[
 				"d",
 				"On sort samedi ? J'ai envie d'un endroit bruyant.",
@@ -1562,6 +1831,1056 @@
 			"Je préviens les autres",
 			"Trop hâte"
 		];
+		// Les réponses de l'aide dans la démo. Rien n'est cherché en ligne : les adresses de Paris sont inventées, comme les gens.
+		// Dans la vraie app, c'est la fonction « aide » qui répondra, avec des lieux qui existent.
+		// ---- Ce qu'une phrase demande : [mot, comment on le dit, est-ce une chose à faire ?]
+		const DEMANDES = [
+			[
+				"jap",
+				/japon|sushi|ramen|japanese/,
+				1
+			],
+			[
+				"ital",
+				/ital|pizz|p[aâ]tes|pasta/,
+				1
+			],
+			[
+				"oriental",
+				/orient|libanais|couscous|tajine|leban|middle east/,
+				1
+			],
+			[
+				"karaoke",
+				/karaok|chanter|sing/,
+				1
+			],
+			[
+				"techno",
+				/techno/,
+				1
+			],
+			[
+				"brunch",
+				/brunch|petit.?d[eé]j|breakfast/,
+				1
+			],
+			[
+				"manger",
+				/mang|resto|d[iî]n|d[eé]jeun|cuisine|\beat|dinner|lunch|food|restaurant|bouffe|partager|share/,
+				1
+			],
+			[
+				"verre",
+				/verre|\bbar|cocktail|\bvin|ap[eé]ro|boire|drink|wine|\bpub/,
+				1
+			],
+			[
+				"cafe",
+				/caf[eé]|coffee|\bth[eé]\b|\btea\b|go[uû]ter/,
+				1
+			],
+			[
+				"danser",
+				/dans[eo]|danc|club|bo[iî]te|techno|\bdj/,
+				1
+			],
+			[
+				"musique",
+				/musique|music|concert|jazz|live/,
+				1
+			],
+			[
+				"expo",
+				/expo|mus[eé]e|museum|exhibition|\bart\b|galerie/,
+				1
+			],
+			[
+				"spectacle",
+				/th[eé][aâ]tre|theater|spectacle|show|stand.?up|humour|com[eé]d/,
+				1
+			],
+			[
+				"dehors",
+				/dehors|balade|marche|parc|jardin|outside|outdoor|walk|park|nature|pique|picnic/,
+				1
+			],
+			[
+				"jeu",
+				/\bjeu|jou[eo]|game|\bplay|bowling|escape|arcade/,
+				1
+			],
+			[
+				"atelier",
+				/atelier|cr[eé]er|c[eé]ramique|poterie|cours|workshop|class|pottery|apprendre|learn|mains/,
+				1
+			],
+			[
+				"detente",
+				/d[eé]ten|spa|hammam|massage|relax|bain/,
+				1
+			],
+			["calme", /calme|tranquille|parler(?! fort)|quiet|calm|cosy|cozy|talk/],
+			["festif", /festif|bruyant|f[eê]te|parler fort|loud|party|ambiance|lively/],
+			["date", /amoureux|romanti|\bdate\b|en t[eê]te|jade|(?:à|a) deux|for two/],
+			["anniv", /anniv|birthday|f[eê]ter|celebrat/],
+			["bande", /bande|amis|potes|copains|friends|ensemble|together|groupe|group/],
+			["enfants", /enfant|famille|kid|child|family/],
+			["pluie", /pluie|pleut|rain|au chaud|int[eé]rieur|indoor|froid|cold/],
+			["original", /original|insolite|diff[eé]rent|chang|unusual|surpr|jamais fait/],
+			["terrasse", /terrasse|terrace|soleil|sunny/],
+			["vege", /v[eé]g[eé]|vegan|vegetar/],
+			["chic", /chic|gastro|fancy|classe/],
+			["tard", /tard|minuit|\bnuit|late|midnight/],
+			["pascher", /pas (?:trop |tr[eè]s )?cher|gratuit|petit budget|cheap|free|not (?:too )?expensive|inexpensive/]
+		];
+		// [mot, comment on le dit] pour une destination ou un voyage
+		const DEMANDES_VOYAGE = [
+			["soleil", /soleil|chaud|sun|warm|hot/],
+			["mer", /\bmer\b|plage|\bsea\b|beach|baign|swim/],
+			["plage", /plage|beach|baign|swim|\bmer\b|\bsea\b/],
+			["manger", /mang|cuisine|resto|bouffe|food|eat/],
+			["sortir", /sortir|f[eê]te|dans|\bbar|nuit|soir[eé]e|night|party|go out/],
+			["marcher", /march|balade|rando|walk|hik|v[eé]lo|bike/],
+			["culture", /mus[eé]e|culture|histoire|monument|expo|museum|history|belles choses|beautiful|\bart\b/],
+			["nature", /nature|vert|for[eê]t|montagne|mountain|forest|rando/],
+			["montagne", /montagne|mountain|ski/],
+			["calme", /calme|repos|tranquille|quiet|rest|peace|calm/],
+			["detente", /d[eé]ten|repos|calme|spa|relax|bain|rest\b|quiet/],
+			["ville", /ville|city/],
+			["train", /train|sans avion|pas loin|no fl|close by/],
+			["pascher", /pas (?:trop |tr[eè]s )?cher|petit budget|cheap|not (?:too )?expensive/]
+		];
+		// ---- Des adresses inventées : [nom, type, genre, où, prix par personne, ce qu'on y trouve, dessin, pourquoi]
+		const ADRESSES = [
+			[
+				"Le Petit Murmure",
+				"resto",
+				"Bistrot",
+				"Paris 11e",
+				32,
+				"manger bistrot calme date anniv",
+				"bistrot",
+				"Dix tables, pas de musique, et un gâteau si on prévient la veille."
+			],
+			[
+				"Table Safran",
+				"resto",
+				"Cuisine orientale",
+				"Paris 10e",
+				24,
+				"manger oriental partager bande vege",
+				"tajine",
+				"De grands plats au milieu de la table. Facile à six."
+			],
+			[
+				"Nouilles Minuit",
+				"resto",
+				"Ramen",
+				"Paris 2e",
+				14,
+				"manger jap pascher tard",
+				"ramen",
+				"Un bol qui réchauffe, servi jusqu'à minuit."
+			],
+			[
+				"Le Bol Tranquille",
+				"resto",
+				"Soupes et tartines",
+				"Paris 3e",
+				17,
+				"manger calme pascher date vege pluie",
+				"cuisiner",
+				"Une petite salle, des bougies, et une soupe qui change chaque jour."
+			],
+			[
+				"Crêperie du Phare",
+				"resto",
+				"Crêpes",
+				"Paris 14e",
+				18,
+				"manger calme pascher enfants date bande",
+				"bistrot",
+				"Des box en bois où l'on s'entend parler, même le samedi."
+			],
+			[
+				"Sushi Tsubame",
+				"resto",
+				"Japonais",
+				"Paris 9e",
+				38,
+				"manger jap calme date",
+				"sushi",
+				"Huit places au comptoir, face au chef."
+			],
+			[
+				"Pizzeria Mezzaluna",
+				"resto",
+				"Pizza au feu de bois",
+				"Paris 18e",
+				16,
+				"manger ital pascher bande enfants terrasse",
+				"pizza",
+				"Grandes tables, pizzas à partager, addition légère."
+			],
+			[
+				"Trattoria Pomodoro",
+				"resto",
+				"Italien",
+				"Paris 5e",
+				27,
+				"manger ital date bande",
+				"table",
+				"Des pâtes faites le matin même, dans une salle en briques."
+			],
+			[
+				"Le Potager d'en Haut",
+				"resto",
+				"Végétarien",
+				"Paris 20e",
+				22,
+				"manger vege calme terrasse",
+				"table",
+				"Tout vient du jardin sur le toit. La carte change chaque semaine."
+			],
+			[
+				"La Grande Occasion",
+				"resto",
+				"Gastronomique",
+				"Paris 8e",
+				85,
+				"manger date anniv chic calme",
+				"gourmet",
+				"Pour une vraie fête : un menu surprise et une vue sur les toits."
+			],
+			[
+				"Café des Lève-tard",
+				"cafe",
+				"Brunch",
+				"Paris 11e",
+				19,
+				"cafe manger brunch jour bande enfants",
+				"brunch",
+				"Brunch jusqu'à 16 h, sans réserver."
+			],
+			[
+				"Salon Bergamote",
+				"cafe",
+				"Thé et gâteaux",
+				"Paris 6e",
+				12,
+				"cafe calme jour pluie pascher date",
+				"cafe",
+				"Des fauteuils profonds et personne ne presse personne."
+			],
+			[
+				"Bar Pénombre",
+				"bar",
+				"Cocktails",
+				"Paris 3e",
+				13,
+				"verre date calme soir original",
+				"bar",
+				"On entre par la bibliothèque. Lumière basse, on s'entend parler."
+			],
+			[
+				"La Cave à Ciel Ouvert",
+				"bar",
+				"Bar à vin",
+				"Paris 19e",
+				9,
+				"verre terrasse calme pascher bande",
+				"vin",
+				"Verres à partir de 5 € et planches à partager dans une cour."
+			],
+			[
+				"Le Comptoir Disco",
+				"bar",
+				"Bar dansant",
+				"Paris 11e",
+				10,
+				"verre danser festif bande soir pascher",
+				"danse",
+				"On commence assis, on finit debout. Entrée libre."
+			],
+			[
+				"Club Horizon",
+				"club",
+				"House et disco",
+				"Paris 13e",
+				18,
+				"danser festif tard bande",
+				"club",
+				"Un vieux bateau, deux pistes, ouvert jusqu'à 6 h."
+			],
+			[
+				"Entrepôt 23",
+				"club",
+				"Techno",
+				"Paris 18e",
+				15,
+				"danser festif tard techno",
+				"platine",
+				"Un bon son, peu de lumière, et pas de téléphone sur la piste."
+			],
+			[
+				"Cave du Contretemps",
+				"culture",
+				"Concert de jazz",
+				"Paris 5e",
+				20,
+				"musique date calme soir pluie",
+				"jazz",
+				"Un trio chaque soir à 21 h, à deux mètres de ta table."
+			],
+			[
+				"La Petite Scène",
+				"culture",
+				"Concerts",
+				"Paris 20e",
+				12,
+				"musique bande festif pascher soir pluie",
+				"concert",
+				"De nouveaux groupes chaque jeudi, dans une salle de 150 places."
+			],
+			[
+				"Halle aux Couleurs",
+				"culture",
+				"Exposition",
+				"Paris 12e",
+				0,
+				"expo pluie jour pascher calme enfants",
+				"expo",
+				"Gratuit, au chaud, et on fait le tour en une heure."
+			],
+			[
+				"Musée des Curiosités",
+				"culture",
+				"Musée",
+				"Paris 4e",
+				11,
+				"expo pluie jour original date",
+				"expo",
+				"Des objets impossibles et une salle qu'on visite dans le noir."
+			],
+			[
+				"Théâtre du Rideau Bleu",
+				"culture",
+				"Théâtre",
+				"Paris 14e",
+				26,
+				"spectacle pluie soir date rire",
+				"scene",
+				"Une comédie d'une heure et quart. On sort avant 21 h pour dîner."
+			],
+			[
+				"Le Rire Jaune",
+				"culture",
+				"Stand-up",
+				"Paris 10e",
+				15,
+				"spectacle rire bande soir pascher pluie",
+				"scene",
+				"Six humoristes, dix minutes chacun. Aucun temps mort."
+			],
+			[
+				"Atelier Terre Douce",
+				"autre",
+				"Céramique",
+				"Paris 11e",
+				45,
+				"atelier calme date pluie jour original",
+				"atelier",
+				"Deux heures pour faire un bol. On le récupère cuit après."
+			],
+			[
+				"La Cuisine d'Aïko",
+				"autre",
+				"Cours de cuisine",
+				"Paris 15e",
+				55,
+				"atelier manger jap date bande original",
+				"cuisiner",
+				"On apprend les gyozas, puis on mange tout."
+			],
+			[
+				"Le Dé Pipé",
+				"autre",
+				"Jeux de société",
+				"Paris 5e",
+				8,
+				"jeu pascher bande pluie verre enfants",
+				"plateau",
+				"400 jeux, et quelqu'un pour expliquer les règles."
+			],
+			[
+				"Arcade Pixel",
+				"autre",
+				"Jeux d'arcade",
+				"Paris 10e",
+				12,
+				"jeu bande festif pascher pluie enfants",
+				"arcade",
+				"Bornes à volonté après 18 h. Les perdants paient le verre."
+			],
+			[
+				"Le Manoir sans Clé",
+				"autre",
+				"Escape game",
+				"Paris 9e",
+				29,
+				"jeu bande original pluie",
+				"enigme",
+				"Une heure pour sortir, de trois à six joueurs."
+			],
+			[
+				"Karaoké Velours",
+				"autre",
+				"Karaoké",
+				"Paris 2e",
+				14,
+				"jeu karaoke musique bande festif anniv soir",
+				"karaoke",
+				"Un salon privé : seuls les amis entendent."
+			],
+			[
+				"La Halle du Quai",
+				"resto",
+				"Halle à manger",
+				"Paris 13e",
+				15,
+				"manger partager jeu danser festif bande pascher original pluie soir",
+				"table",
+				"Six cuisines, de grandes tables, des baby-foots, et un DJ à partir de 22 h."
+			],
+			[
+				"Le Préau",
+				"bar",
+				"Bar dans une école",
+				"Paris 19e",
+				12,
+				"verre manger partager jeu danser bande festif pascher original soir",
+				"jeu",
+				"Planches à partager, jeux dans les classes, et on danse dans le gymnase."
+			],
+			[
+				"La Cantine des Joueurs",
+				"autre",
+				"Dîner et jeux",
+				"Paris 10e",
+				18,
+				"manger partager jeu calme bande pascher original pluie enfants",
+				"plateau",
+				"On dîne, puis la table se transforme en plateau de jeu. On s'entend parler."
+			],
+			[
+				"Bowling des Étoiles",
+				"autre",
+				"Bowling",
+				"Paris 17e",
+				13,
+				"jeu bande enfants pascher pluie",
+				"pingpong",
+				"Deux parties et des frites. Les scores restent affichés."
+			],
+			[
+				"Jardin des Trois Ponts",
+				"nature",
+				"Balade",
+				"Paris 19e",
+				0,
+				"dehors calme pascher jour date enfants",
+				"balade",
+				"Une heure de marche, un étang, et un kiosque à crêpes au bout."
+			],
+			[
+				"Les Barques du Lac",
+				"nature",
+				"Barque",
+				"Paris 12e",
+				9,
+				"dehors date pascher jour original",
+				"bateau",
+				"On rame à deux, une île à faire tranquillement le tour."
+			],
+			[
+				"Pique-nique au Belvédère",
+				"nature",
+				"Pique-nique",
+				"Paris 20e",
+				0,
+				"dehors manger bande pascher jour terrasse",
+				"nature",
+				"La plus belle vue pour le prix d'une baguette."
+			],
+			[
+				"Hammam des Brumes",
+				"detente",
+				"Hammam",
+				"Paris 18e",
+				35,
+				"detente calme pluie date",
+				"hammam",
+				"Deux heures au chaud, thé à la menthe compris."
+			],
+			[
+				"Bains Coquillage",
+				"detente",
+				"Spa",
+				"Paris 4e",
+				60,
+				"detente calme date chic anniv",
+				"detente",
+				"Un bassin rien que pour vous, réservé à l'heure."
+			]
+		];
+		// ---- Des destinations : [nom, pays, ce qu'on y trouve, pourquoi]
+		const DESTINATIONS = [
+			[
+				"Lisbonne",
+				"Portugal",
+				"ville soleil manger sortir marcher pascher mer",
+				"Du soleil, la mer à trente minutes en train, et on mange bien pour pas cher."
+			],
+			[
+				"Naples",
+				"Italie",
+				"ville soleil manger pascher culture mer",
+				"Les meilleures pizzas, Pompéi, et des îles à une heure de bateau."
+			],
+			[
+				"Séville",
+				"Espagne",
+				"ville soleil manger sortir pascher culture calme",
+				"Des tapas, des orangers, et des soirées qui commencent tard."
+			],
+			[
+				"Athènes",
+				"Grèce",
+				"ville soleil culture sortir mer pascher manger",
+				"L'Acropole le matin, la plage en tram l'après-midi."
+			],
+			[
+				"Marseille",
+				"France",
+				"mer soleil nature marcher train manger sortir",
+				"Les calanques à pied, un bain, et trois heures de train depuis Paris."
+			],
+			[
+				"Annecy",
+				"France",
+				"nature calme marcher train montagne lac",
+				"Un lac où l'on nage, des montagnes autour, et tout se fait à vélo."
+			],
+			[
+				"Belle-Île",
+				"Bretagne",
+				"mer nature calme marcher train plage",
+				"Un sentier fait tout le tour de l'île. Très peu de voitures."
+			],
+			[
+				"Berlin",
+				"Allemagne",
+				"ville sortir culture pascher",
+				"On danse tard, on brunche tard, et les musées sont immenses."
+			],
+			[
+				"Budapest",
+				"Hongrie",
+				"ville pascher detente sortir culture calme",
+				"Des bains chauds le jour, des bars en ruine le soir."
+			],
+			[
+				"Crète",
+				"Grèce",
+				"mer plage soleil calme nature manger marcher",
+				"Des plages, des gorges à descendre à pied, et des tavernes sur l'eau."
+			]
+		];
+		// ---- Des idées par ville : [comment on la reconnaît, [quoi, détail, moment, ce que c'est], à réserver]. La dernière va partout.
+		const SUR_PLACE = [
+			[
+				/rome/,
+				[
+					[
+						"Le Colisée et le Forum",
+						"Arriver à l'ouverture, il fait plus frais.",
+						"matin",
+						"culture marcher"
+					],
+					[
+						"Le Trastevere au coucher du soleil",
+						"Ruelles, places, et un verre dehors.",
+						"soir",
+						"marcher sortir manger"
+					],
+					[
+						"La chapelle Sixtine",
+						"Dans les musées du Vatican.",
+						"matin",
+						"culture"
+					],
+					[
+						"La villa Borghèse à vélo",
+						"Un grand parc, et la vue depuis le Pincio.",
+						"aprem",
+						"nature marcher detente"
+					],
+					[
+						"Le Panthéon, puis la fontaine de Trevi",
+						"Tout se fait à pied.",
+						"aprem",
+						"culture marcher"
+					],
+					[
+						"Un marché du matin à Testaccio",
+						"Pour goûter de tout, debout.",
+						"matin",
+						"manger"
+					],
+					[
+						"Monter au Janicule",
+						"Toute la ville d'un coup.",
+						"soir",
+						"marcher nature"
+					],
+					[
+						"La voie Appienne",
+						"Des pavés de deux mille ans, presque sans voitures.",
+						"aprem",
+						"marcher nature culture"
+					],
+					[
+						"Boire un verre à Monti",
+						"Le quartier où l'on traîne sur les marches.",
+						"soir",
+						"sortir"
+					]
+				],
+				["Les billets du Colisée", "Les billets du Vatican"]
+			],
+			[
+				/copenhag/,
+				[
+					[
+						"Nyhavn, tôt le matin",
+						"Les maisons colorées avant la foule.",
+						"matin",
+						"marcher culture"
+					],
+					[
+						"Les canaux en bateau",
+						"Une heure pour comprendre la ville.",
+						"aprem",
+						"culture detente"
+					],
+					[
+						"Les jardins de Tivoli",
+						"Encore plus jolis quand les lampions s'allument.",
+						"soir",
+						"sortir detente"
+					],
+					[
+						"Le musée Louisiana",
+						"De l'art et la mer, à 40 minutes de train.",
+						"aprem",
+						"culture nature"
+					],
+					[
+						"Goûter les smørrebrød à Torvehallerne",
+						"Un marché couvert, on choisit au comptoir.",
+						"matin",
+						"manger"
+					],
+					[
+						"Refshaleøen",
+						"Une ancienne île de chantiers, avec des stands à manger.",
+						"soir",
+						"manger sortir"
+					],
+					[
+						"Nørrebro à vélo",
+						"Cafés, friperies et parc Superkilen.",
+						"aprem",
+						"marcher"
+					]
+				],
+				["Les vélos"]
+			],
+			[
+				/kyoto/,
+				[
+					[
+						"Fushimi Inari à l'aube",
+						"Des milliers de portiques rouges, presque seuls.",
+						"matin",
+						"marcher culture nature"
+					],
+					[
+						"La bambouseraie d'Arashiyama",
+						"Puis le pont et la rivière.",
+						"matin",
+						"nature marcher"
+					],
+					[
+						"Le Pavillon d'or",
+						"Il se reflète dans l'étang.",
+						"aprem",
+						"culture"
+					],
+					[
+						"Le marché Nishiki",
+						"Une longue rue couverte où tout se goûte.",
+						"aprem",
+						"manger"
+					],
+					[
+						"Gion au crépuscule",
+						"Les lanternes et les maisons de bois.",
+						"soir",
+						"marcher culture"
+					],
+					[
+						"Un bain chaud, un sento",
+						"Le bain de quartier, après une longue marche.",
+						"soir",
+						"detente"
+					],
+					[
+						"Dîner le long de Pontochō",
+						"Une ruelle étroite, des dizaines de petites tables.",
+						"soir",
+						"manger sortir"
+					],
+					[
+						"Le chemin de la Philosophie",
+						"Un canal bordé de cerisiers.",
+						"aprem",
+						"marcher nature detente"
+					]
+				],
+				["Une nuit en ryokan"]
+			],
+			[
+				/venise|venice/,
+				[
+					[
+						"Se perdre dans Cannaregio",
+						"Le quartier calme, loin de Saint-Marc.",
+						"matin",
+						"marcher"
+					],
+					[
+						"La basilique Saint-Marc",
+						"Tôt, avant les groupes.",
+						"matin",
+						"culture"
+					],
+					[
+						"Burano en vaporetto",
+						"Les maisons de toutes les couleurs.",
+						"aprem",
+						"marcher culture"
+					],
+					[
+						"Manger des cicchetti debout",
+						"De petites bouchées, d'un bar à l'autre.",
+						"soir",
+						"manger sortir"
+					],
+					[
+						"La collection Peggy Guggenheim",
+						"Un palais sur le Grand Canal.",
+						"aprem",
+						"culture"
+					],
+					[
+						"Le Lido à vélo",
+						"La plage, à dix minutes de bateau.",
+						"aprem",
+						"nature plage detente"
+					]
+				],
+				["Le pass de vaporetto"]
+			],
+			[
+				/tenerife|canar/,
+				[
+					[
+						"Le Teide en téléphérique",
+						"Au-dessus des nuages. Prendre une veste.",
+						"matin",
+						"nature marcher"
+					],
+					[
+						"Les piscines naturelles de Garachico",
+						"De la lave et de l'eau de mer.",
+						"aprem",
+						"plage nature detente"
+					],
+					[
+						"La forêt d'Anaga",
+						"Des sentiers dans la brume.",
+						"matin",
+						"marcher nature"
+					],
+					[
+						"Dîner dans un guachinche",
+						"La table d'un vigneron, simple et bonne.",
+						"soir",
+						"manger"
+					],
+					[
+						"La plage de Las Teresitas",
+						"Sable clair et palmiers.",
+						"aprem",
+						"plage detente"
+					],
+					[
+						"Regarder les étoiles au Teide",
+						"L'un des ciels les plus purs d'Europe.",
+						"soir",
+						"nature"
+					],
+					[
+						"La Laguna à pied",
+						"Vieilles maisons, patios et cafés.",
+						"aprem",
+						"culture marcher"
+					]
+				],
+				["Le téléphérique du Teide", "La voiture"]
+			],
+			[
+				/islande|iceland/,
+				[
+					[
+						"Le Cercle d'or",
+						"Geysers, cascade et faille, en une journée.",
+						"matin",
+						"nature"
+					],
+					[
+						"Un bain chaud en plein air",
+						"Chaque village a sa piscine chauffée.",
+						"aprem",
+						"detente"
+					],
+					[
+						"Chasser les aurores",
+						"Loin des lumières, ciel dégagé, patience.",
+						"soir",
+						"nature"
+					],
+					[
+						"La plage noire de Reynisfjara",
+						"Rester loin des vagues, elles surprennent.",
+						"matin",
+						"nature marcher"
+					],
+					[
+						"La cascade de Seljalandsfoss",
+						"On passe derrière l'eau.",
+						"aprem",
+						"nature marcher"
+					],
+					[
+						"Reykjavik et son église",
+						"Monter au clocher pour la vue.",
+						"aprem",
+						"culture marcher"
+					],
+					[
+						"Une soupe de poisson sur le port",
+						"Pour se réchauffer.",
+						"soir",
+						"manger"
+					]
+				],
+				["La voiture, avec pneus d'hiver"]
+			],
+			[
+				/lisbon/,
+				[
+					[
+						"L'Alfama à pied",
+						"Monter jusqu'au château par les ruelles.",
+						"matin",
+						"marcher culture"
+					],
+					[
+						"Les pastéis à Belém",
+						"Encore tièdes, puis la tour au bord du fleuve.",
+						"matin",
+						"manger culture"
+					],
+					[
+						"Le coucher de soleil à Graça",
+						"Le plus haut point de vue de la ville.",
+						"soir",
+						"marcher"
+					],
+					[
+						"La plage à Cascais",
+						"Trente minutes de train le long de l'eau.",
+						"aprem",
+						"plage detente nature"
+					],
+					[
+						"Sintra et ses palais",
+						"Une journée dans la forêt.",
+						"aprem",
+						"culture nature marcher"
+					],
+					[
+						"Un soir de fado",
+						"On se tait quand ça chante.",
+						"soir",
+						"culture sortir"
+					],
+					[
+						"Le Bairro Alto",
+						"On boit son verre dans la rue.",
+						"soir",
+						"sortir"
+					],
+					[
+						"Le musée de l'Azulejo",
+						"Des carreaux bleus dans un couvent.",
+						"aprem",
+						"culture"
+					]
+				],
+				["Les billets pour Sintra"]
+			],
+			[
+				/ski|norv|norway|alpes|alps|montagne|chamonix|cabane/,
+				[
+					[
+						"Une balade en raquettes",
+						"Au calme, loin des pistes.",
+						"matin",
+						"nature marcher"
+					],
+					[
+						"Une fondue au refuge",
+						"On y monte à pied, on redescend en luge.",
+						"soir",
+						"manger"
+					],
+					[
+						"Le sauna, puis la neige",
+						"Courage pour la deuxième partie.",
+						"soir",
+						"detente"
+					],
+					[
+						"Le premier télésiège du matin",
+						"La neige est à vous.",
+						"matin",
+						"nature"
+					],
+					[
+						"Une après-midi jeux au coin du feu",
+						"Pour les jours de tempête.",
+						"aprem",
+						"detente"
+					],
+					[
+						"Un point de vue au coucher du soleil",
+						"Prendre un thermos.",
+						"aprem",
+						"nature marcher"
+					]
+				],
+				["Le matériel"]
+			],
+			[
+			//,
+			[
+				[
+					"Le vieux centre à pied",
+					"Sans plan, le premier matin.",
+					"matin",
+					"marcher culture"
+				],
+				[
+					"Le marché du matin",
+					"Pour goûter ce qui se mange ici.",
+					"matin",
+					"manger"
+				],
+				[
+					"Le plus beau point de vue",
+					"Au coucher du soleil.",
+					"soir",
+					"marcher nature"
+				],
+				[
+					"Un musée, un seul",
+					"Celui dont tout le monde parle.",
+					"aprem",
+					"culture"
+				],
+				[
+					"Une sortie hors de la ville",
+					"Une demi-journée au vert ou à l'eau.",
+					"aprem",
+					"nature plage"
+				],
+				[
+					"Dîner là où mangent les habitants",
+					"Demander à la personne qui vous loge.",
+					"soir",
+					"manger"
+				],
+				[
+					"Une après-midi sans rien prévoir",
+					"Un café, un banc, un livre.",
+					"aprem",
+					"detente"
+				],
+				[
+					"Un verre dans le quartier qui bouge",
+					"Suivre le bruit.",
+					"soir",
+					"sortir"
+				],
+				[
+					"Un parc tôt le matin",
+					"La ville se réveille.",
+					"matin",
+					"nature detente"
+				]
+			], ["Le logement"]]
+		];
+		// ---- Ce que chaque ami a envie de faire, dans un salon
+		const SOUHAITS = {
+			sortie: {
+				c: "pas trop cher, et où on peut parler fort",
+				d: "manger quelque chose à partager",
+				b: "un truc original, pas encore un bar",
+				f: "jouer à quelque chose tous ensemble",
+				e: "danser un peu après",
+				k: "bien manger",
+				t: "pas cher du tout",
+				g: "un endroit calme",
+				h: "dehors s'il fait beau",
+				n: "de la musique"
+			},
+			voyage: {
+				c: "du soleil et pas trop cher",
+				d: "bien manger",
+				b: "la mer, si possible",
+				f: "marcher et voir de belles choses",
+				e: "sortir le soir",
+				k: "pas cher",
+				t: "du soleil",
+				g: "du calme",
+				h: "de la nature",
+				n: "une grande ville"
+			}
+		};
 		// Le faux serveur de la démo. L'app croit parler à la vraie base : on attrape ses demandes ici, et on répond avec le monde de monde.js.
 		// Rien ne sort du téléphone, et tout repart à zéro quand on recharge la page.
 		// Les amis répondent tout seuls, après quelques secondes : c'est la partie « La vie », en bas.
@@ -1789,7 +3108,8 @@
 				premier: dater(120),
 				cree: dater(140),
 				invites: [],
-				lieux: []
+				lieux: [],
+				souhaits: new Map([...SALON.souhaits].map((q) => [idDe(q), dire(SOUHAITS.sortie[q])]))
 			} });
 			const [un, deux] = SALON.textes;
 			ecrireMsg(c, idDe(un[0]), "texte", dire(un[1]), {}, dater(un[2]));
@@ -1931,6 +3251,11 @@
 					fin: finSalon(s),
 					efface: s.cree + 7 * 864e5,
 					invites: s.invites.map((p) => P[p].prenom),
+					souhaits: [...s.souhaits].map(([p, x]) => ({
+						p,
+						x
+					})),
+					accord: !!s.accord,
 					lieux: s.lieux.map((l) => ({
 						...l.infos,
 						id: l.id,
@@ -2184,7 +3509,8 @@
 					tour: 1,
 					cree: Date.now(),
 					invites: [...gens],
-					lieux: []
+					lieux: [],
+					souhaits: new Map()
 				} });
 				c.maj = Date.now();
 				animerSalon(c, gens);
@@ -2205,6 +3531,13 @@
 				const v = conv(c);
 				v.salon.lieux = v.salon.lieux.filter((l) => l.id !== lieu);
 				v.messages = v.messages.filter((m) => m.d.l !== lieu);
+			},
+			souhait_dire: ({ c, texte }) => {
+				const v = conv(c);
+				if (!v.salon) throw "salon_fini";
+				if (texte) v.salon.souhaits.set(MOI, texte);
+				else v.salon.souhaits.delete(MOI);
+				if (texte) souhaiterApresMoi(v);
 			},
 			voter: ({ c, lieu }) => {
 				const v = conv(c);
@@ -2440,9 +3773,147 @@
 		}
 		// Une fois que j'ai voté, ceux qui n'ont rien dit votent à leur tour, plutôt comme moi
 		function voterApresMoi(c, lieu) {
-			const reste = [...E.get(c.e).m.keys()].filter((p) => p !== MOI && !c.salon.lieux.some((l) => l.v.has(p)));
-			reste.forEach((p, n) => plusTard(3e3 + n * 1700, () => c.salon && !c.salon.lieux.some((l) => l.v.has(p)) && voter(c, p, lieu)));
+			// Un lieu trouvé d'après leurs envies : ceux à qui il va changent d'avis.
+			const pour = c.salon.lieux.find((l) => l.id === lieu)?.infos.pour ?? [];
+			const change = (p) => pour.includes(p) && !c.salon.lieux.some((l) => l.id === lieu && l.v.has(p));
+			const reste = [...E.get(c.e).m.keys()].filter((p) => p !== MOI && (change(p) || !c.salon.lieux.some((l) => l.v.has(p))));
+			reste.forEach((p, n) => plusTard(3e3 + n * 1700, () => c.salon && (change(p) || !c.salon.lieux.some((l) => l.v.has(p))) && voter(c, p, lieu)));
 		}
+		// J'ai dit mon envie : ceux qui n'avaient rien dit disent la leur
+		function souhaiterApresMoi(c) {
+			const lettre = (p) => String.fromCharCode(Number.parseInt(p.slice(-2), 16));
+			[...E.get(c.e).m.keys()].filter((p) => !c.salon.souhaits.has(p)).forEach((p, n) => plusTard(1800 + n * 1500, () => {
+				const texte = SOUHAITS[c.salon?.genre]?.[lettre(p)];
+				if (texte && !c.salon.souhaits.has(p)) c.salon.souhaits.set(p, dire(texte));
+			}));
+		}
+		// ---- L'aide : elle lit la phrase, et choisit dans idees.js
+		const SANS = /(?:pas encore|pas (?:un|une|de)|surtout pas|sans|not (?:a|an|another)|no|without) (?:une? )?[\p{L}-]+/giu;
+		/** Ce que demande une phrase : ce qu'on veut faire (fort), et comment (moins fort). */
+		const comprendre = (texte, voyage) => {
+			const dit = voyage ? texte.toLowerCase() : texte.toLowerCase().replace(SANS, "");
+			const mots = (voyage ? DEMANDES_VOYAGE : DEMANDES).filter(([, motif]) => motif.test(dit));
+			const euros = Number(/(\d+)\s*(?:€|euros?)/i.exec(dit)?.[1] ?? 0);
+			return {
+				choses: mots.filter((m) => m[2]).map(([mot]) => mot),
+				envies: mots.map(([mot]) => mot),
+				budget: euros && (/\b(?:deux|two)\b/.test(dit) ? euros / 2 : euros),
+				quartier: /\b(\d{1,2})(?:e|er|ème|th)\b/.exec(dit)?.[1]
+			};
+		};
+		const HIVER = [
+			10,
+			11,
+			0,
+			1,
+			2
+		].includes(new Date().getMonth());
+		const noter = (tags, { choses, envies }) => {
+			const la = tags.split(" "), dehorsEnHiver = HIVER && la.includes("dehors") && !envies.includes("dehors");
+			return (dehorsEnHiver ? -15 : 0) + envies.filter((m) => la.includes(m)).length + 3 * choses.filter((m) => la.includes(m)).length;
+		};
+		/** Un lieu va à quelqu'un s'il a la chose demandée, et au moins la moitié du reste. */
+		const vaA = (tags, { choses, envies }) => {
+			const la = tags.split(" "), dedans = envies.filter((m) => la.includes(m)).length;
+			return dedans > 0 && dedans * 2 >= envies.length && (!choses.length || choses.some((m) => la.includes(m)));
+		};
+		/** Les mieux notées d'abord, sans deux fois le même genre. */
+		const lesTrois = (liste, genreDe) => {
+			const triee = liste.toSorted((a, b) => b.note - a.note), pris = [];
+			for (const x of triee) if (pris.length < 3 && !pris.some((y) => genreDe(y.x) === genreDe(x.x))) pris.push(x);
+			return pris;
+		};
+		const enLieu = ([nom, type, cuisine, ou, prix, , d, pourquoi]) => ({
+			nom,
+			type,
+			cuisine: dire(cuisine),
+			ou,
+			prix,
+			d,
+			pourquoi: dire(pourquoi)
+		});
+		const AIDE = {
+			idees: ({ texte, sauf = [], plus }) => {
+				const voulu = comprendre(texte), compris = voulu.envies.length > 0 || voulu.budget > 0;
+				if (plus === "original") voulu.envies.push("original");
+				const vues = ADRESSES.filter(([nom]) => sauf.includes(nom)).slice(-3), plafond = plus === "moins-cher" && vues.length ? Math.max(...vues.map((x) => x[4])) : Number.POSITIVE_INFINITY;
+				const notees = ADRESSES.filter(([nom]) => !sauf.includes(nom)).map((x) => ({
+					x,
+					note: noter(x[5], voulu) + (voulu.budget && x[4] > voulu.budget ? -20 : 0) + (x[4] >= plafond ? -20 : 0) + (voulu.quartier && x[3] === `Paris ${voulu.quartier}e` ? 3 : 0)
+				}));
+				return {
+					compris,
+					idees: lesTrois(notees, (x) => x[2]).map(({ x }) => enLieu(x))
+				};
+			},
+			accord: ({ c }) => {
+				const v = conv(c), s = v.salon;
+				if (!s) throw "salon_fini";
+				const voyage = s.genre === "voyage", souhaits = [...s.souhaits].map(([p, texte]) => [p, comprendre(texte, voyage)]), place = voyage ? 2 : 5;
+				const notees = (voyage ? DESTINATIONS : ADRESSES).filter(([nom]) => !s.lieux.some((l) => l.nom === dire(nom))).map((x) => {
+					const pour = souhaits.filter(([, w]) => vaA(x[place], w)).map(([p]) => p);
+					return {
+						x,
+						pour,
+						note: pour.length * 10 + souhaits.reduce((n, [, w]) => n + noter(x[place], w), 0)
+					};
+				});
+				ecrireMsg(v, null, "auto", null, { q: "accord" });
+				for (const { x, pour } of lesTrois(notees, (y) => voyage ? y[0] : y[2])) {
+					const { nom, type, cuisine, ou, pourquoi, d } = voyage ? {
+						nom: dire(x[0]),
+						type: "voyage",
+						cuisine: "",
+						ou: dire(x[1]),
+						pourquoi: dire(x[3]),
+						d: ""
+					} : enLieu(x);
+					const id = neuf();
+					s.lieux.push({
+						id,
+						nom,
+						par: "",
+						infos: {
+							ou,
+							adresse: "",
+							sorte: type,
+							cuisine,
+							lien: "",
+							mot: pourquoi,
+							d,
+							pour
+						},
+						final: true,
+						v: new Set()
+					});
+					ecrireMsg(v, null, "lieu", null, { l: id });
+				}
+				s.accord = true;
+				s.premier ??= Date.now();
+				return null;
+			},
+			voyage: ({ ou, jours, texte }) => {
+				const voulu = comprendre(texte, true), partout = SUR_PLACE.at(-1), [, idees, reserver] = SUR_PLACE.find(([motif]) => motif.test(ou.toLowerCase())), sur = idees !== partout[1];
+				const pour = (moment) => {
+					const classer = (liste) => liste.filter((x) => x[2] === moment).toSorted((a, b) => noter(b[3], voulu) - noter(a[3], voulu));
+					return classer(idees).map((x) => [x, sur]).concat(sur ? classer(partout[1]).map((x) => [x, false]) : []);
+				};
+				const listes = [
+					"matin",
+					"aprem",
+					"soir"
+				].map(pour);
+				return {
+					jours: Array.from({ length: jours }, (_, n) => listes.flatMap((l) => l[n] ? [{
+						texte: dire(l[n][0][0]),
+						detail: dire(l[n][0][1]),
+						moment: l[n][0][2],
+						precis: l[n][1]
+					}] : [])),
+					reserver: reserver.map(dire)
+				};
+			}
+		};
 		// ---- Attraper les demandes de l'app
 		const vraiFetch = window.fetch.bind(window);
 		const reponse = (d, code = 200) => new Response(d === undefined || d === null ? "null" : JSON.stringify(d), {
@@ -2474,7 +3945,18 @@
 					email: "leo@exemple.fr"
 				}
 			});
-			if (chemin.includes("/functions/")) return reponse({ actif: false });
+			if (chemin.includes("/functions/")) {
+				const demande = JSON.parse(o.body || "{}"), repondre = AIDE[demande.mode];
+				if (!repondre) return reponse({ actif: false });
+				// le temps que la vraie aide mettrait, à peu près
+				await new Promise((r) => setTimeout(r, 1200));
+				try {
+					return reponse(repondre(demande));
+				} catch (e) {
+					if (typeof e !== "string") console.error(demande.mode, e);
+					return reponse({ message: typeof e === "string" ? e : "introuvable" }, 400);
+				}
+			}
 			return reponse([]);
 		};
 		// ---- La mémoire du téléphone : elle repart à zéro à chaque ouverture, sauf la langue. « ?accueil » montre l'arrivée d'une nouvelle personne.

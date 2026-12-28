@@ -1,0 +1,1 @@
+import{Pr as e}from"./demarrage-bnmO_oRi.js";import{o}from"./mes-gouts-CRHVYcxy.js";function n({nom:n,type:r=``,cuisine:i=``,lieu:a=``,lien:t=``},s={}){let c=e(),{avec:l=``}=o(c);return{nom:n,type:r,cuisine:i,lieu:a,lien:t,infos:``,etat:`envie`,date:``,mot:``,avec:l,tente:!0,cree:Date.now(),par:c.moi?.prenom??``,...s}}export{n as t};
