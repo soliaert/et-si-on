@@ -1,1 +1,0 @@
-import{Ft as e,ai as t,jr as n}from"./demarrage-BZ-EbYHk.js";async function r(r,{nom:i,infos:a}){try{return await t.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await e(r),``}catch(e){return n(e)}}export{r as t};
