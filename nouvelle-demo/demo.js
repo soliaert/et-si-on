@@ -513,6 +513,39 @@
 			}
 		};
 		const AMIS = "cdefk";
+		// ---- De vraies photos des lieux qu'on propose en voyage : [Unsplash, auteur] ou [Wikimedia, auteur, licence, sa page]
+		const PHOTOS_SUR_PLACE = {
+			"Le Colisée et le Forum": [
+				"https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/500px-Colosseo_2020.jpg",
+				"FeaturedPics",
+				"CC BY-SA 4.0",
+				"https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+			],
+			"Le Panthéon, puis la fontaine de Trevi": [
+				"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Trevi_Fountain%2C_Rome%2C_Italy_2_-_May_2007.jpg/500px-Trevi_Fountain%2C_Rome%2C_Italy_2_-_May_2007.jpg",
+				"Diliff",
+				"CC BY 3.0",
+				"https://commons.wikimedia.org/wiki/File:Trevi_Fountain,_Rome,_Italy_2_-_May_2007.jpg"
+			],
+			"La villa Borghèse à vélo": [
+				"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Galleria_borghese_facade.jpg/500px-Galleria_borghese_facade.jpg",
+				"Alessio Damato",
+				"CC BY-SA 3.0",
+				"https://commons.wikimedia.org/wiki/File:Galleria_borghese_facade.jpg"
+			],
+			"La voie Appienne": ["1788805298945-21e397d54a6a", "Mitch Botsford"],
+			"La basilique Saint-Marc": ["1670280221103-a9c23826ff68", "Nick Agee"],
+			"Le Trastevere au coucher du soleil": ["1569230516306-5a8cb5586399", "Fineas Anton"],
+			"La chapelle Sixtine": ["1531572753322-ad063cecc140", "Caleb Miller"],
+			"Fushimi Inari à l'aube": ["1558862107-d49ef2a04d72", "David Emrich"],
+			"La bambouseraie d'Arashiyama": ["1632923754832-60642c12a7ed", "Thuy Duong Nguyen"],
+			"Le Pavillon d'or": ["1610265082060-7234c9de51ab", "Aibolat Askhar"],
+			"Gion au crépuscule": ["1624253346805-df69ad2b3d7f", "Roméo A."],
+			"Burano en vaporetto": ["1596654907159-de3d9c049af2", "Tjaard Krusch"],
+			"Les jardins de Tivoli": ["1659628990613-0b704674dd44", "Rocío Perera"],
+			"La plage de Las Teresitas": ["1605182054023-17d71f44aa11", "Maxim Berg"],
+			"Le Teide en téléphérique": ["1602521715918-e50cc83f7326", "Hert Niks"]
+		};
 		// ---- Les photos : Unsplash, libres d'utilisation
 		const PHOTOS = {
 			breizh0: "1648027698518-c3437259a0af",
@@ -3832,6 +3865,16 @@
 			d,
 			pourquoi: dire(pourquoi)
 		});
+		const photoSurPlace = (quoi) => {
+			if (!PHOTOS_SUR_PLACE[quoi]) return null;
+			const [photo, auteur, licence = "Unsplash", page = "https://unsplash.com/license"] = PHOTOS_SUR_PLACE[quoi];
+			return {
+				url: photo.startsWith("http") ? photo : `https://images.unsplash.com/photo-${photo}?auto=format&q=70&w=500`,
+				auteur,
+				licence,
+				page
+			};
+		};
 		const AIDE = {
 			idees: ({ texte, sauf = [], plus }) => {
 				const voulu = comprendre(texte), compris = voulu.envies.length > 0 || voulu.budget > 0;
@@ -3904,12 +3947,18 @@
 					"soir"
 				].map(pour);
 				return {
-					jours: Array.from({ length: jours }, (_, n) => listes.flatMap((l) => l[n] ? [{
-						texte: dire(l[n][0][0]),
-						detail: dire(l[n][0][1]),
-						moment: l[n][0][2],
-						precis: l[n][1]
-					}] : [])),
+					jours: Array.from({ length: jours }, (_, n) => listes.flatMap((l) => {
+						if (!l[n]) return [];
+						const [[quoi, detail, moment], precis] = l[n], photo = photoSurPlace(quoi);
+						return [{
+							texte: dire(quoi),
+							detail: dire(detail),
+							moment,
+							lieu: precis ? ou : "",
+							lien: "",
+							...photo && { photo }
+						}];
+					})),
 					reserver: reserver.map(dire)
 				};
 			}

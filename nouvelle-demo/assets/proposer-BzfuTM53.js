@@ -1,1 +1,0 @@
-import{Kr as e,St as t,vr as n}from"./demarrage-bnmO_oRi.js";async function r(r,{nom:i,infos:a}){try{return await e.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await t(r),``}catch(e){return n(e)}}export{r as t};
