@@ -1,0 +1,1 @@
+import{Yr as e,wr as t}from"./demarrage-B3JSjlK_.js";function n(e,t,n=[]){let r=new Set([e.moi?.id,...n,...(t?.bloques??[]).map(e=>e.id)]),i=new Map;for(let n of[...t?.amis??[],...e.espaces.flatMap(e=>e.membres)])!r.has(n.id)&&!i.has(n.id)&&i.set(n.id,n);return[...i.values()]}var r=r=>n(e(),t(),r);export{r as t};

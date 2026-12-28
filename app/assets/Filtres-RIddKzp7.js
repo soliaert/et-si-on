@@ -1,1 +1,0 @@
-import{ai as e}from"./demarrage-D0oaJid_.js";var t=e();function n({options:e,valeur:n,choisir:r,nom:i,id:a,className:o=``}){return t.jsx(`div`,{id:a,className:`rang filtres ${o}`,role:`group`,"aria-label":i,hidden:e.length<3,children:e.map(([e,i])=>t.jsx(`button`,{type:`button`,"aria-pressed":e===n,onClick:()=>r(e),children:i},e))})}export{n as t};
