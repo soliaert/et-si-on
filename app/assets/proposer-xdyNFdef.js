@@ -1,1 +1,0 @@
-import{Lt as e,Pr as t,ci as n}from"./demarrage-ByK-rcFt.js";async function r(r,{nom:i,infos:a}){try{return await n.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await e(r),``}catch(e){return t(e)}}export{r as t};

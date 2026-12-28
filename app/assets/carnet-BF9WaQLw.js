@@ -1,0 +1,1 @@
+import{c as e,l as t}from"./main-BK2NnGuu.js";import{Si as n}from"./demarrage-DFgf2Ar4.js";var r=n=>e(n)&&t(n.nom)&&Array.isArray(n.seances);async function i(e,t){let i=await n.base.appeler(`carnet_chercher`,{q:e,quoi:t}).catch(()=>[]);return Array.isArray(i)?i.filter(r):[]}export{i as t};

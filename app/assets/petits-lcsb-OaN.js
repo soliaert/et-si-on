@@ -1,0 +1,1 @@
+import{Di as e,ht as t}from"./demarrage-DFgf2Ar4.js";var n=e(),r=({nom:e,className:r})=>n.jsx(`img`,{decoding:`async`,src:t(e),alt:``,className:r}),i=({actif:e,faire:t,children:r})=>n.jsx(`button`,{type:`button`,"aria-pressed":e,onClick:t,children:r});export{r as n,i as t};
