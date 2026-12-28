@@ -1,1 +1,0 @@
-import{ii as e}from"./demarrage-CzYaGe1p.js";var t=e();function n({options:e,valeur:n,choisir:r,className:i=`segS`,nom:a}){return t.jsx(`div`,{className:`lang ${i}`,role:`group`,"aria-label":a,children:e.map(([e,i])=>t.jsx(`button`,{type:`button`,"aria-pressed":e===n,onClick:()=>r(e),children:i},e))})}export{n as t};
