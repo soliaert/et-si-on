@@ -1,0 +1,1 @@
+var e={nuit:[`#271020`,`#fdeae5`],mer:[`#1f767b`,`#ffffff`],rose:[`#fde6e1`,`#3a1230`],prune:[`#6a2350`,`#fdeae5`],jaune:[`#ffdc85`,`#3a1230`]},t=t=>({"--f":e[t][0],"--e":e[t][1]});export{t};
