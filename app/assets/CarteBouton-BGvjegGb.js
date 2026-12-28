@@ -1,0 +1,1 @@
+import{Ir as e,ai as t}from"./demarrage-D0oaJid_.js";var n=t();function r({icone:t,titre:r,children:i,className:a=``,onClick:o}){return n.jsxs(`button`,{type:`button`,className:`capB ${a}`,onClick:o,children:[n.jsx(e,{nom:t}),n.jsxs(`span`,{children:[n.jsx(`strong`,{children:r}),n.jsx(`span`,{children:i})]})]})}export{r as t};

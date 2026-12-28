@@ -1,0 +1,1 @@
+import{At as e,Er as t,ei as n}from"./demarrage-D0oaJid_.js";async function r(r,{nom:i,infos:a}){try{return await n.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await e(r),``}catch(e){return t(e)}}export{r as t};
