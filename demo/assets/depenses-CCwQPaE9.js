@@ -1,0 +1,1 @@
+var e=e=>e.sur||e.id,t=(t,n)=>t.toutes(`depenses`).filter(t=>t.sur===e(n)).sort((e,t)=>(t.cree??0)-(e.cree??0));export{t as n,e as t};
