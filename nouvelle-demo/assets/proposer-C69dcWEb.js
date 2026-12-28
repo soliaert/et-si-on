@@ -1,1 +1,0 @@
-import{Cr as e,Dt as t,Zr as n}from"./demarrage-DW80HYtX.js";async function r(r,{nom:i,infos:a}){try{return await n.base.appeler(`lieu_proposer`,{c:r,nom:i,infos:a}),await t(r),``}catch(t){return e(t)}}export{r as t};

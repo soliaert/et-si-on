@@ -1,1 +1,0 @@
-import{ct as e,ni as t}from"./demarrage-DW80HYtX.js";var n=t(),r=({nom:t,className:r})=>n.jsx(`img`,{decoding:`async`,src:e(t),alt:``,className:r}),i=({actif:e,faire:t,children:r})=>n.jsx(`button`,{type:`button`,"aria-pressed":e,onClick:t,children:r});export{r as n,i as t};
