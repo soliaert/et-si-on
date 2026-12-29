@@ -1,1 +1,0 @@
-import{n}from"./main-Ch8D-lM4.js";import{ii as t,ji as e}from"./demarrage-L8FamqmQ.js";var r=e(),i=({retour:e,nomRetour:i,children:a})=>r.jsxs(`div`,{className:`plT`,children:[r.jsx(`button`,{type:`button`,className:`retC`,"aria-label":i??n.commun.retour,onClick:e,children:r.jsx(t,{nom:`retour`})}),a]});export{i as t};

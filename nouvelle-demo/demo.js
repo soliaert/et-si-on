@@ -1802,6 +1802,14 @@
 				}
 			]
 		};
+		// « ?sans-amis » : personne ne m'a encore rien montré
+		const SANS_AMIS = /[?&]sans-amis/.test(location.search);
+		if (SANS_AMIS) {
+			for (const [k, { droit }] of Object.entries(ESPACES)) if (droit?.a === "voir") {
+				delete ESPACES[k];
+				for (let i = EXEMPLES.length; i--;) if (EXEMPLES[i][0] === k) EXEMPLES.splice(i, 1);
+			}
+		}
 		// ---- Les adresses que Zoé et Inès montrent à leurs amis
 		const CARTES = [{
 			de: "f",
@@ -3301,7 +3309,7 @@
 		});
 		for (const bout of COEURS.split(",")) {
 			const [cible, qui] = bout.split(":"), id = cible.replace(/^idee-/, "").replace(/-retour$/, ""), l = [...D.values()].find((x) => x.k.split("/")[1] === id && !x.k.startsWith("coeurs/"));
-			for (const c of qui) poser(l.e, `coeurs/${cible}--${idDe(c)}`, {
+			if (l) for (const c of qui) poser(l.e, `coeurs/${cible}--${idDe(c)}`, {
 				envie: cible,
 				qui: idDe(c),
 				quand: MAINTENANT - 864e5
@@ -3571,7 +3579,7 @@
 					};
 				}).sort((a, b) => b.o - a.o),
 				avis: [],
-				partages: recu && !E.get(recu.e).m.has(MOI) ? [{
+				partages: recu && !SANS_AMIS && !E.get(recu.e).m.has(MOI) ? [{
 					id: recu.id,
 					de: P[idDe(RECU.de)].prenom,
 					droit: RECU.droit,
