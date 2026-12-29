@@ -1,0 +1,1 @@
+import{Pt as e,Zr as t}from"./demarrage-DjEKT50q.js";async function n(n,{nom:r,infos:i}){try{return await e(n,`lieu_proposer`,{c:n,nom:r,infos:i}),``}catch(e){return t(e)}}export{n as t};
