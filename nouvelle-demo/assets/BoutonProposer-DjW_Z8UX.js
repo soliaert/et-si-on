@@ -1,0 +1,1 @@
+import{ji as e,ni as r}from"./demarrage-L8FamqmQ.js";import{n}from"./main-Ch8D-lM4.js";import{t}from"./ProposerAuGroupe-CrXbMzVr.js";var i=e(),a=({lieu:e,fort:a})=>i.jsx(`button`,{type:`button`,className:a?`fort`:``,onClick:()=>r(i.jsx(t,{lieu:e})),children:n.salon.proposerAuxAutres});export{a as t};
