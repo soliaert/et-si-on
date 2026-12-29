@@ -1,0 +1,1 @@
+var e=e=>t=>{(t.key===`ArrowLeft`||t.key===`ArrowRight`)&&(t.preventDefault(),e(t.key===`ArrowLeft`?-1:1))};export{e as t};

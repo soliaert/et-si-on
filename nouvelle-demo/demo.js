@@ -2,7 +2,8 @@
 	const NOM = "et-si-on-demo-app";
 	window.APP = {
 		url: "demo:",
-		nom: NOM
+		nom: NOM,
+		signe: true
 	};
 	document.documentElement.lang = localStorage.getItem(NOM + "-langue") || document.documentElement.lang;
 	const ANGLAIS = {
@@ -280,6 +281,12 @@
 		"Un grand parc, et la vue depuis le Pincio.": "A big park, and the view from the Pincio.",
 		"Le Panthéon, puis la fontaine de Trevi": "The Pantheon, then the Trevi Fountain",
 		"Tout se fait à pied.": "All within walking distance.",
+		"Un café debout, piazza Farnese": "A standing coffee, Piazza Farnese",
+		"Au comptoir, comme les Romains.": "At the counter, like the Romans.",
+		"Les thermes de Caracalla": "The Baths of Caracalla",
+		"Immenses, et bien plus calmes que le Forum.": "Huge, and far quieter than the Forum.",
+		"Dîner dans le Ghetto": "Dinner in the Ghetto",
+		"Pour les artichauts à la juive.": "For the Jewish-style artichokes.",
 		"Un marché du matin à Testaccio": "A morning market in Testaccio",
 		"Pour goûter de tout, debout.": "To taste a bit of everything, standing up.",
 		"Monter au Janicule": "Climb the Janiculum",
@@ -432,7 +439,24 @@
 		"du soleil": "sun",
 		"du calme": "peace and quiet",
 		"de la nature": "nature",
-		"une grande ville": "a big city"
+		"une grande ville": "a big city",
+		"Amsterdam à vélo": "Amsterdam by bike",
+		"Amsterdam": "Amsterdam",
+		"Tom a loué un vélo sans freins. On l'a appris au premier pont.": "Tom rented a bike with no brakes. We found out at the first bridge.",
+		"Le train des Highlands": "The Highlands train",
+		"Écosse": "Scotland",
+		"Quatre saisons par jour, et du thé entre chaque.": "Four seasons a day, with tea in between.",
+		"Trois jours à Londres": "Three days in London",
+		"Londres": "London",
+		"On a tout fait à pied.": "We walked everywhere.",
+		"Grenade, l'Alhambra": "Granada, the Alhambra",
+		"Grenade": "Granada",
+		"Levée à six heures pour avoir le palais à moi toute seule. Ça valait le réveil.": "Up at six to have the palace all to myself. Worth the alarm.",
+		"Un dimanche à Marseille": "A Sunday in Marseille",
+		"Marseille": "Marseille",
+		"Le tour de la Corse": "Around Corsica",
+		"Corse": "Corsica",
+		"Dix jours, une voiture sans clim, et la plus belle eau du monde.": "Ten days, a car with no AC, and the most beautiful water in the world."
 	};
 	(() => {
 		// Le monde de la démo : des gens, des groupes et des souvenirs inventés. Aucune donnée réelle.
@@ -510,6 +534,84 @@
 					f: "oui"
 				},
 				droit: { f: "photos" }
+			},
+			// un souvenir à moi, montré à deux amis qui n'y étaient pas
+			etangs: {
+				genre: "evenement",
+				m: "adk",
+				rep: {
+					a: "oui",
+					d: "oui",
+					k: "oui"
+				},
+				droit: {
+					d: "voir",
+					k: "voir"
+				}
+			},
+			// les souvenirs que des amis me montrent : je n'y étais pas, je les regarde
+			amsterdam: {
+				genre: "evenement",
+				m: "kta",
+				par: "k",
+				rep: {
+					k: "oui",
+					t: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
+			},
+			ecosse: {
+				genre: "evenement",
+				m: "ka",
+				par: "k",
+				rep: {
+					k: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
+			},
+			londres: {
+				genre: "evenement",
+				m: "ka",
+				par: "k",
+				rep: {
+					k: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
+			},
+			grenade: {
+				genre: "evenement",
+				m: "da",
+				par: "d",
+				rep: {
+					d: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
+			},
+			marseille: {
+				genre: "evenement",
+				m: "dfa",
+				par: "d",
+				rep: {
+					d: "oui",
+					f: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
+			},
+			corse: {
+				genre: "evenement",
+				m: "fea",
+				par: "f",
+				rep: {
+					f: "oui",
+					e: "oui",
+					a: "oui"
+				},
+				droit: { a: "voir" }
 			}
 		};
 		const AMIS = "cdefk";
@@ -605,7 +707,30 @@
 			annecy8: "1758121337866-77aa5f410732",
 			annecy9: "1682172059133-742182886521",
 			annecy10: "1564680219020-5bfe5ebc3807",
-			annecy11: "1610907083431-d36d8947c8e2"
+			annecy11: "1610907083431-d36d8947c8e2",
+			amsterdam0: "1534351590666-13e3e96b5017",
+			amsterdam1: "1584003564911-a7a321c84e1c",
+			amsterdam2: "1468436385273-8abca6dfd8d3",
+			amsterdam3: "1512470876302-972faa2aa9a4",
+			corse0: "1534796211361-b8f9db468e8e",
+			corse1: "1545129228-7a804588bf8e",
+			corse2: "1551866265-f7ded2277666",
+			corse3: "1545129228-886291dac46f",
+			corse4: "1764451273247-d52370e54367",
+			ecosse0: "1505832018823-50331d70d237",
+			ecosse1: "1470071459604-3b5ec3a7fe05",
+			ecosse2: "1472214103451-9374bd1c798e",
+			londres0: "1533929736458-ca588d08c8be",
+			londres1: "1505761671935-60b3a7427bad",
+			londres2: "1526129318478-62ed807ebdf9",
+			londres3: "1513635269975-59663e0ac1ad",
+			grenade0: "1564740603199-5f56138c6679",
+			grenade1: "1564697546537-e71eb2aaad1b",
+			grenade2: "1788453854230-3e4c9bb0478b",
+			grenade3: "1743244410814-f4cea79f6238",
+			grenade4: "1758581785562-01d34df09807",
+			grenade5: "1538374213234-9bff0f021f94",
+			marseille0: "1566838217578-1903568a76d9"
 		};
 		// ---- Ce qui est rangé : [espace, clé, contenu]
 		const EXEMPLES = [
@@ -750,7 +875,7 @@
 				}
 			],
 			[
-				"solo",
+				"etangs",
 				"souvenirs/rando",
 				{
 					titre: "Rando des trois étangs",
@@ -1546,13 +1671,90 @@
 					ph: ["bal", 3],
 					infos: "Une nuit de techno dans un ancien entrepôt."
 				}
+			],
+			// Ce que des amis me montrent
+			[
+				"amsterdam",
+				"souvenirs/amsterdam",
+				{
+					titre: "Amsterdam à vélo",
+					lieu: "Amsterdam",
+					date: "@-19",
+					fin: "@-17",
+					mot: "Tom a loué un vélo sans freins. On l'a appris au premier pont.",
+					ph: ["amsterdam", 4]
+				}
+			],
+			[
+				"ecosse",
+				"souvenirs/ecosse",
+				{
+					titre: "Le train des Highlands",
+					lieu: "Écosse",
+					date: "@-103",
+					fin: "@-98",
+					mot: "Quatre saisons par jour, et du thé entre chaque.",
+					ph: ["ecosse", 3]
+				}
+			],
+			[
+				"londres",
+				"souvenirs/londres",
+				{
+					titre: "Trois jours à Londres",
+					lieu: "Londres",
+					date: "@-420",
+					fin: "@-418",
+					mot: "On a tout fait à pied.",
+					ph: ["londres", 4]
+				}
+			],
+			[
+				"grenade",
+				"souvenirs/grenade",
+				{
+					titre: "Grenade, l'Alhambra",
+					lieu: "Grenade",
+					date: "@-37",
+					fin: "@-34",
+					mot: "Levée à six heures pour avoir le palais à moi toute seule. Ça valait le réveil.",
+					ph: [
+						"grenade",
+						6,
+						1
+					]
+				}
+			],
+			[
+				"marseille",
+				"souvenirs/marseille",
+				{
+					titre: "Un dimanche à Marseille",
+					lieu: "Marseille",
+					date: "@-91",
+					ph: ["marseille", 1]
+				}
+			],
+			[
+				"corse",
+				"souvenirs/corse",
+				{
+					titre: "Le tour de la Corse",
+					lieu: "Corse",
+					date: "@-128",
+					fin: "@-119",
+					mot: "Dix jours, une voiture sans clim, et la plus belle eau du monde.",
+					ph: ["corse", 5]
+				}
 			]
 		];
 		// Qui a mis un cœur sur quoi
-		const COEURS = "e0:b,e1:ab,e5:ab,e7:b,safran:ab,comete:b,grimpe:b,g0:acdef,g1:bcd,g2:ce,volcan:cdf,flipper:abcef,manoir:bcde,f0:abh,moulin:bgh,stade:kt,nori-retour:ab,tablee-retour:abcd,b1-retour:ab,b4-retour:b,l1-retour:abcf,idee-s0:ab,idee-s2:b,idee-g0:bcd,idee-g1:acdef,idee-r0:c";
+		const COEURS = "e0:b,e1:ab,e5:ab,e7:b,safran:ab,comete:b,grimpe:b,g0:acdef,g1:bcd,g2:ce,volcan:cdf,flipper:abcef,manoir:bcde,f0:abh,moulin:bgh,stade:kt,nori-retour:ab,tablee-retour:abcd,b1-retour:ab,b4-retour:b,l1-retour:abcf,idee-s0:ab,idee-s2:b,idee-g0:bcd,idee-g1:acdef,idee-r0:c,rando:d,amsterdam:a";
 		// ---- Un souvenir qu'Inès vient de partager avec moi
 		const RECU = {
 			de: "d",
+			// Je n'y étais pas : je pourrai le voir et l'aimer, rien d'autre
+			droit: "voir",
 			contenu: {
 				titre: "Week-end en Bretagne",
 				lieu: "Bretagne",
@@ -2488,6 +2690,24 @@
 						"Le quartier où l'on traîne sur les marches.",
 						"soir",
 						"sortir"
+					],
+					[
+						"Un café debout, piazza Farnese",
+						"Au comptoir, comme les Romains.",
+						"matin",
+						"manger detente"
+					],
+					[
+						"Les thermes de Caracalla",
+						"Immenses, et bien plus calmes que le Forum.",
+						"aprem",
+						"culture"
+					],
+					[
+						"Dîner dans le Ghetto",
+						"Pour les artichauts à la juive.",
+						"soir",
+						"manger"
 					]
 				],
 				["Les billets du Colisée", "Les billets du Vatican"]
@@ -2829,63 +3049,65 @@
 				["Le matériel"]
 			],
 			[
-			//,
-			[
+				/(?:)/,
 				[
-					"Le vieux centre à pied",
-					"Sans plan, le premier matin.",
-					"matin",
-					"marcher culture"
+					[
+						"Le vieux centre à pied",
+						"Sans plan, le premier matin.",
+						"matin",
+						"marcher culture"
+					],
+					[
+						"Le marché du matin",
+						"Pour goûter ce qui se mange ici.",
+						"matin",
+						"manger"
+					],
+					[
+						"Le plus beau point de vue",
+						"Au coucher du soleil.",
+						"soir",
+						"marcher nature"
+					],
+					[
+						"Un musée, un seul",
+						"Celui dont tout le monde parle.",
+						"aprem",
+						"culture"
+					],
+					[
+						"Une sortie hors de la ville",
+						"Une demi-journée au vert ou à l'eau.",
+						"aprem",
+						"nature plage"
+					],
+					[
+						"Dîner là où mangent les habitants",
+						"Demander à la personne qui vous loge.",
+						"soir",
+						"manger"
+					],
+					[
+						"Une après-midi sans rien prévoir",
+						"Un café, un banc, un livre.",
+						"aprem",
+						"detente"
+					],
+					[
+						"Un verre dans le quartier qui bouge",
+						"Suivre le bruit.",
+						"soir",
+						"sortir"
+					],
+					[
+						"Un parc tôt le matin",
+						"La ville se réveille.",
+						"matin",
+						"nature detente"
+					]
 				],
-				[
-					"Le marché du matin",
-					"Pour goûter ce qui se mange ici.",
-					"matin",
-					"manger"
-				],
-				[
-					"Le plus beau point de vue",
-					"Au coucher du soleil.",
-					"soir",
-					"marcher nature"
-				],
-				[
-					"Un musée, un seul",
-					"Celui dont tout le monde parle.",
-					"aprem",
-					"culture"
-				],
-				[
-					"Une sortie hors de la ville",
-					"Une demi-journée au vert ou à l'eau.",
-					"aprem",
-					"nature plage"
-				],
-				[
-					"Dîner là où mangent les habitants",
-					"Demander à la personne qui vous loge.",
-					"soir",
-					"manger"
-				],
-				[
-					"Une après-midi sans rien prévoir",
-					"Un café, un banc, un livre.",
-					"aprem",
-					"detente"
-				],
-				[
-					"Un verre dans le quartier qui bouge",
-					"Suivre le bruit.",
-					"soir",
-					"sortir"
-				],
-				[
-					"Un parc tôt le matin",
-					"La ville se réveille.",
-					"matin",
-					"nature detente"
-				]
-			], ["Le logement"]]
+				["Le logement"]
+			]
 		];
 		// ---- Ce que chaque ami a envie de faire, dans un salon
 		const SOUHAITS = {
@@ -3062,7 +3284,7 @@
 			const c = k.split("/")[0];
 			let x = {
 				...MODELES[c],
-				...c === "souvenirs" ? avecPhotos(d, MOI) : d
+				...c === "souvenirs" ? avecPhotos(d, E.get(CLE[e]).genre === "evenement" ? E.get(CLE[e]).par : MOI) : d
 			};
 			x = {
 				...traduire(x),
@@ -3352,7 +3574,7 @@
 				partages: recu && !E.get(recu.e).m.has(MOI) ? [{
 					id: recu.id,
 					de: P[idDe(RECU.de)].prenom,
-					droit: "photos",
+					droit: RECU.droit,
 					lots: lots()
 				}] : []
 			};
@@ -3534,6 +3756,7 @@
 				if (x) r ? x.r.set(MOI, r) : x.r.delete(MOI);
 			}),
 			message_signaler: () => null,
+			photos_des_messages: ({ photos }) => photos.filter((p) => [...CONVS.values()].some((c) => c.messages.some((x) => x.d?.p === p || x.d?.m === p))),
 			message_album: ({ m, oui }) => CONVS.forEach((c) => c.messages.forEach((x) => x.i === m && (oui ? x.d.album = 1 : delete x.d.album))),
 			salon_ouvrir: ({ titre, genre, gens }) => {
 				const e = espace("salon", titre, MOI, [MOI]), c = ouvrirConv(e, "", { salon: {
@@ -3628,6 +3851,15 @@
 			partager: ({ cles, gens, droit }) => {
 				const L = cles.map(ouvrirMoment);
 				gens.forEach((p, n) => plusTard(4e3 + n * 1500, () => L.forEach((e) => E.get(e).m.has(p) || ajouter(e, p, droit))));
+				// Un peu plus tard, la première personne aime ce qu'on lui montre.
+				if (droit === "voir") plusTard(9e3, () => cles.forEach((k, n) => {
+					const id = k.split("/")[1];
+					if (E.get(L[n]).m.has(gens[0])) poser(L[n], `coeurs/${id}--${gens[0]}`, {
+						envie: id,
+						qui: gens[0],
+						quand: Date.now()
+					});
+				}));
 				return gens.length;
 			},
 			partage_lien: ({ cles }) => (cles.map(ouvrirMoment), "demo" + neuf().slice(0, 8)),
@@ -3636,7 +3868,7 @@
 				if (!recu) throw "invitation_perimee";
 				if (choix?.length) E.get(recu.e).m.set(MOI, {
 					reponse: "oui",
-					droit: "photos"
+					droit: RECU.droit
 				});
 				if (choix?.length) {
 					for (const x of D.values()) if (x.e === recu.e) x.maj = ++compteur;
@@ -3994,6 +4226,11 @@
 					email: "leo@exemple.fr"
 				}
 			});
+			// l'ancienne app garde ses adresses toute seule ; la nouvelle les redemande
+			if (window.APP.signe && chemin.includes("/object/sign/")) return reponse(JSON.parse(o.body).paths.map((path) => ({
+				path,
+				signedURL: IMAGES[path]
+			})));
 			if (chemin.includes("/functions/")) {
 				const demande = JSON.parse(o.body || "{}"), repondre = AIDE[demande.mode];
 				if (!repondre) return reponse({ actif: false });
