@@ -1,1 +1,0 @@
-import{t}from"./choisir-HkeogpXB.js";import{Ni as e,s as n}from"./demarrage-C0dowZxV.js";var r=e(),i=({gens:e,choisis:i,choisir:a})=>r.jsx(`div`,{className:`amG`,children:e.map(e=>r.jsxs(`button`,{type:`button`,"aria-pressed":i.has(e.id),onClick:()=>a(t(i,e.id)),children:[r.jsx(n,{personne:e}),r.jsx(`span`,{children:e.prenom})]},e.id))});export{i as t};
