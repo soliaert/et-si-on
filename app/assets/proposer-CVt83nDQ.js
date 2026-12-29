@@ -1,1 +1,0 @@
-import{Mt as e,qr as t}from"./demarrage-CCdQkHP_.js";async function n(n,{nom:r,infos:i}){try{return await e(n,`lieu_proposer`,{c:n,nom:r,infos:i}),``}catch(e){return t(e)}}export{n as t};
