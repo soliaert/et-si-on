@@ -1,0 +1,1 @@
+import{n}from"./main-BbOMyuJR.js";var t={style:`currency`,currency:`EUR`},e=e=>e.toLocaleString(n.outils.code,{...t,maximumFractionDigits:0}),r=e=>(e/100).toLocaleString(n.outils.code,{...t,minimumFractionDigits:e%100?2:0});export{e as n,r as t};

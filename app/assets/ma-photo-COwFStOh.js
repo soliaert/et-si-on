@@ -1,0 +1,1 @@
+import{i,r}from"./photos-BDs34zQp.js";import{Ei as a,Wr as t,di as e}from"./demarrage-HxYIh6j6.js";import{n}from"./main-BbOMyuJR.js";async function o(o){let{moi:s}=e();if(o&&s)try{await a.appelerPuisRelire(`profil`,{nom:s.prenom,portrait:await r(await i(o))})}catch{t(n.compte.photoIllisibleEssaieEnJpeg)}}export{o as t};
