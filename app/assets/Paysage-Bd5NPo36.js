@@ -1,0 +1,1 @@
+import{Lt as e,P as t,Wt as n,ct as r,ii as i,m as a,ot as o,xi as s,z as c}from"./demarrage-CoxJjt5A.js";var l=s();function u({nom:s,chose:u,className:d}){let f=i();return l.jsx(c,{nom:n(e(s),u?o(f,u):r(f)),photo:u?a(f,u):t(s),className:d})}export{u as t};

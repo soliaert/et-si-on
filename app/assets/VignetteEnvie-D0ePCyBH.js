@@ -1,1 +1,0 @@
-import{Kt as e,Ot as s,R as n,Ut as r,bi as i,qr as a,zt as o}from"./demarrage-DGfxCb3J.js";import{t}from"./apercus-CXfcPSrQ.js";var c=i();function l({envie:i}){let l=s(i),u=t(l,i.detail??``)?.image,d=u?void 0:r(i,l);return d?c.jsx(`i`,{className:`vigI vue`,"aria-hidden":`true`,children:c.jsx(a,{nom:d})}):c.jsx(n,{nom:e(o(i,l),i.id),photo:u,className:`vue`})}export{l as t};

@@ -1,0 +1,1 @@
+import{r}from"./Fiche-g7ypjJp2.js";import{xi as t}from"./demarrage-CoxJjt5A.js";var n=t(),e=({question:t,choix:e})=>n.jsx(r,{nom:t,actions:e.map(({nom:r,sous:t,faire:e})=>n.jsx(`button`,{type:`button`,className:`choixP`,onClick:e,children:n.jsxs(`span`,{children:[n.jsx(`strong`,{children:r}),n.jsx(`span`,{className:`doux`,children:t})]})},r))});export{e as t};
