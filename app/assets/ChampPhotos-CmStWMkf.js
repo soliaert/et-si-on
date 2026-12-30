@@ -1,1 +1,0 @@
-import{t}from"./photos-BSItxJ6L.js";import{Di as e}from"./demarrage-C_OEmTXM.js";var n=e(),r=({choisir:e,...r})=>n.jsx(`input`,{type:`file`,accept:t,multiple:!0,hidden:!0,...r,onChange:t=>{let n=[...t.target.files??[]];t.target.value=``,e(n)}});export{r as t};

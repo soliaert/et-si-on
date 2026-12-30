@@ -1,1 +1,0 @@
-import{Di as e}from"./demarrage-C_OEmTXM.js";var t=e(),n=({children:e,action:n})=>t.jsxs(`div`,{className:`rienE`,children:[t.jsx(`p`,{className:`doux`,children:e}),n&&t.jsx(`button`,{type:`button`,className:`fort large`,onClick:n.faire,children:n.nom})]});export{n as t};

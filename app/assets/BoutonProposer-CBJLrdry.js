@@ -1,1 +1,0 @@
-import{Di as e,Qr as r}from"./demarrage-C_OEmTXM.js";import{n}from"./main-Bs03no8d.js";import{t}from"./ProposerAuGroupe-BDDBqcco.js";var i=e(),a=({lieu:e,fort:a})=>i.jsx(`button`,{type:`button`,className:a?`fort`:``,onClick:()=>r(i.jsx(t,{lieu:e})),children:n.salon.proposerAuxAutres});export{a as t};

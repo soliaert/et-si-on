@@ -1,0 +1,1 @@
+import{P as e,Rt as t,Wt as n,lt as r,m as i,ni as a,st as o,yi as s,z as c}from"./demarrage-EJKCoAha.js";var l=s();function u({nom:s,chose:u,className:d}){let f=a();return l.jsx(c,{nom:n(t(s),u?o(f,u):r(f)),photo:u?i(f,u):e(s),className:d})}export{u as t};
