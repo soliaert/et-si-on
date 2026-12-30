@@ -1,0 +1,1 @@
+import{Fi as e,Ni as t,ji as r}from"./demarrage-BXf1AgBZ.js";import{n}from"./main-D2Mc1b6-.js";var i=e(t(),1),a=r();function o({texte:e,children:t,className:r,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:r,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?n.commun.copie:t})}export{o as t};
