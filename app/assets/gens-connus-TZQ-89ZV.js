@@ -1,1 +1,0 @@
-import{Nr as e,hi as t}from"./demarrage-D-U7DT9_.js";function n(e,t,n=[]){let r=new Set([e.moi?.id,...n,...(t?.bloques??[]).map(e=>e.id)]),i=new Map;for(let n of[...t?.amis??[],...e.espaces.flatMap(e=>e.hote?e.membres:e.membres.filter(e=>e.droit!==`voir`))])!r.has(n.id)&&!i.has(n.id)&&i.set(n.id,n);return[...i.values()]}var r=r=>n(t(),e(),r);export{r as t};

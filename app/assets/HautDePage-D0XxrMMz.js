@@ -1,1 +1,0 @@
-import{n}from"./main-CIWpeFA5.js";import{Mi as t,ai as e}from"./demarrage-D-U7DT9_.js";var r=t(),i=({retour:t,nomRetour:i,children:a})=>r.jsxs(`div`,{className:`plT`,children:[r.jsx(`button`,{type:`button`,className:`retC`,"aria-label":i??n.commun.retour,onClick:t,children:r.jsx(e,{nom:`retour`})}),a]});export{i as t};
