@@ -1,0 +1,1 @@
+function e(e,t){let[n,r]=t.split(`/`);if(n===`voyages`){let t=e.toutes(`voyages`).find(e=>e.id===r);return t?{voyage:t}:null}let i=n===`envies`&&e.toutes(`envies`).find(e=>e.id===r);return i?{envie:i}:null}export{e as t};
