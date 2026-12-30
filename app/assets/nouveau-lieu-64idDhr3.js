@@ -1,0 +1,1 @@
+import{di as e}from"./demarrage-Bi24p1CZ.js";import{s}from"./mes-gouts-Y_VKLfNO.js";function n({nom:n,type:r=``,cuisine:i=``,lieu:a=``,lien:o=``},t={}){let c=e(),{avec:l=``}=s(c);return{nom:n,type:r,cuisine:i,lieu:a,lien:o,infos:``,etat:`envie`,date:``,mot:``,avec:l,cree:Date.now(),par:c.moi?.prenom??``,...t}}export{n as t};
