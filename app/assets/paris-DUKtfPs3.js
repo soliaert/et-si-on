@@ -1,0 +1,1 @@
+var e=/\bparis\b|\b750\d\d\b/;function t(e){let[,t,n,r]=/\b750(\d\d)\b|\bparis (\d{1,2})\b|\b(\d{1,2})(?:e|eme|er|th|st|nd|rd)\b/.exec(e)??[];return Number(t??n??r??0)}export{t as n,e as t};
