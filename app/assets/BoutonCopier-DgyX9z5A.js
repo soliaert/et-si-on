@@ -1,1 +1,0 @@
-import{Di as e,ji as t,ki as r}from"./demarrage-BUnV_h0t.js";import{n}from"./main-Cl8jxeav.js";var i=t(r(),1),a=e();function o({texte:e,children:t,className:r,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:r,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?n.commun.copie:t})}export{o as t};
