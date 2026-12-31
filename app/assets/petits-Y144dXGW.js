@@ -1,1 +1,0 @@
-import{Di as e,L as t}from"./demarrage-DVw_nG9W.js";var n=e(),r=({nom:e,className:r})=>n.jsx(`img`,{decoding:`async`,src:t(e),alt:``,className:r}),i=({actif:e,faire:t,children:r})=>n.jsx(`button`,{type:`button`,"aria-pressed":e,onClick:t,children:r});export{r as n,i as t};
