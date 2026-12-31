@@ -1,0 +1,1 @@
+import{Ui as e,V as r}from"./demarrage-DeBkja-t.js";import{t}from"./apercus-C9LpeoSI.js";import{n}from"./image-gardee-BucXx8JK.js";var i=e();function a({entree:e,nom:a}){let{dessin:o,photo:s}=e.genre===`lieu`?n(e.chose):e.chose.vue??{};return i.jsx(r,{nom:o??a,photo:(s??t(e.nom,e.detail))?.image})}export{a as default};

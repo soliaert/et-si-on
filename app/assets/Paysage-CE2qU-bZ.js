@@ -1,1 +1,0 @@
-import{H as e,Jt as t,L as n,Ui as r,Vt as i,_i as a,ft as o,m as s,ut as c}from"./demarrage-CLjC4nlc.js";var l=r();function u({nom:r,chose:u,className:d}){let f=a();return l.jsx(e,{nom:t(i(r),u?c(f,u):o(f)),photo:u?s(f,u):n(r),className:d})}export{u as t};
