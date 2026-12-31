@@ -1,0 +1,1 @@
+import{B as e,F as t,Fi as n,Kt as r,ct as i,li as a,m as o,ut as s,zt as c}from"./demarrage-BFBzfReq.js";var l=n();function u({nom:n,chose:u,className:d}){let f=a();return l.jsx(e,{nom:r(c(n),u?i(f,u):s(f)),photo:u?o(f,u):t(n),className:d})}export{u as t};

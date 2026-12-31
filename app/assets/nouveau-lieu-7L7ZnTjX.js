@@ -1,1 +1,0 @@
-import{oi as e}from"./demarrage-CJRk15XC.js";import{s}from"./mes-gouts-p8YSRA6B.js";function n({nom:n,type:r=``,cuisine:i=``,lieu:a=``,lien:o=``},t={}){let c=e(),{avec:l=``}=s(c);return{nom:n,type:r,cuisine:i,lieu:a,lien:o,infos:``,etat:`envie`,date:``,mot:``,avec:l,cree:Date.now(),par:c.moi?.prenom??``,...t}}export{n as t};
