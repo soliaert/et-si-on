@@ -1,1 +1,0 @@
-import{R as e,xi as r}from"./demarrage-CoxJjt5A.js";import{n,t}from"./apercus-RgHvRLJ9.js";var i=r();function a({entree:r,nom:a}){let o=r.genre===`lieu`?n(r.chose):t(r.nom,r.detail);return i.jsx(e,{nom:a,photo:o?.image})}export{a as default};

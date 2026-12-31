@@ -1,1 +1,0 @@
-import{xi as e}from"./demarrage-CoxJjt5A.js";var t=e(),n=({children:e,className:n})=>t.jsx(`h2`,{tabIndex:-1,className:n,children:e}),r=({children:e})=>t.jsx(`p`,{className:`doux pt`,children:e});export{n,r as t};

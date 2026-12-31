@@ -1,0 +1,1 @@
+import{Hr as e,Ti as r}from"./demarrage-DW2rchhF.js";import{n}from"./main-DCO9XugF.js";import{t}from"./ProposerAuGroupe-x1IdvlDw.js";var i=r(),a=({lieu:r,fort:a})=>i.jsx(`button`,{type:`button`,className:a?`fort`:``,onClick:()=>e(i.jsx(t,{lieu:r})),children:n.salon.proposerAuxAutres});export{a as t};
