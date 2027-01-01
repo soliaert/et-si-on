@@ -1,1 +1,0 @@
-import{H as e,L as t,Wt as n,Zi as r,Zt as i,dt as a,lt as o,m as s,wi as c}from"./demarrage-lkFjsjJS.js";var l=r();function u({nom:r,chose:u,className:d}){let f=c();return l.jsx(e,{nom:i(n(r),u?o(f,u):a(f)),photo:u?s(f,u):t(r),className:d})}export{u as t};

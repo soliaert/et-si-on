@@ -1,0 +1,1 @@
+import{i,r}from"./photos-4TCP-TDW.js";import{$r as a,Hi as t,xi as e}from"./demarrage-d_gRiSAR.js";import{n}from"./main-Bi6sdAgS.js";async function o(o){let{moi:s}=e();if(o&&s)try{await t.appelerPuisRelire(`profil`,{nom:s.prenom,portrait:await r(await i(o))})}catch{a(n.compte.photoIllisibleEssaieEnJpeg)}}export{o as t};
