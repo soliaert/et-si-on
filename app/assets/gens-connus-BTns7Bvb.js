@@ -1,0 +1,1 @@
+import{Rr as e,Si as t}from"./demarrage-CMfCPbRy.js";function n(e,t,n=[]){let r=new Set([e.moi?.id,...n,...(t?.bloques??[]).map(e=>e.id)]),i=new Map;for(let n of[...t?.amis??[],...e.espaces.flatMap(e=>e.membres.filter(t=>!t.invite&&(e.hote||t.droit!==`voir`)))])!r.has(n.id)&&!i.has(n.id)&&i.set(n.id,n);return[...i.values()]}var r=r=>n(t(),e(),r);export{r as t};

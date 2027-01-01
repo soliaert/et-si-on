@@ -1,0 +1,1 @@
+import{Gt as e,H as t,Ji as n,L as r,Qt as i,Si as a,ft as o,m as s,ut as c}from"./demarrage-CMfCPbRy.js";var l=n();function u({nom:n,chose:u,className:d}){let f=a();return l.jsx(t,{nom:i(e(n),u?c(f,u):o(f)),photo:u?s(f,u):r(n),className:d})}export{u as t};
