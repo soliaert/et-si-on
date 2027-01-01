@@ -1,0 +1,1 @@
+import{ei as e}from"./demarrage-DcdQz6ZK.js";import{t}from"./conversation-ZP_Lj2fL.js";async function n(n,{nom:r,infos:i}){try{return await t(n,`lieu_proposer`,{c:n,nom:r,infos:i}),``}catch(t){return e(t)}}export{n as t};
