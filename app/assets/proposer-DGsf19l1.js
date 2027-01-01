@@ -1,1 +1,0 @@
-import{Xr as e}from"./demarrage-weiq6Nag.js";import{t}from"./conversation-C19HNrBD.js";async function n(n,{nom:r,infos:i}){try{return await t(n,`lieu_proposer`,{c:n,nom:r,infos:i}),``}catch(t){return e(t)}}export{n as t};
