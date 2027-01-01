@@ -1,83 +1,5 @@
 [
  {
-  "club": "Gibus",
-  "page": "https://gibusclub.fr/purple-311226",
-  "nom": "PURPLE – NEW YEAR’S EVE",
-  "jour": "2026-12-31",
-  "heure": "",
-  "style": "",
-  "prix": null,
-  "nuit": true,
-  "lien": "https://shotgun.live/events/lapurple-nye",
-  "image": "https://gibusclub.fr/wp-content/uploads/2024/09/NYE-INSTA-900x604.jpg",
-  "vignette": "https://gibusclub.fr/wp-content/uploads/2024/09/NYE-INSTA-400x269.jpg"
- },
- {
-  "club": "Badaboum",
-  "page": "https://badaboum.paris/evenement/la-chck-nye-bonnes-annees-2000s/",
-  "nom": "LA CH!CK NYE: BONNES ANNÉES 2000’S",
-  "jour": "2026-12-31",
-  "heure": "22:00",
-  "style": "",
-  "prix": null,
-  "nuit": true,
-  "lien": "https://shotgun.live/events/la-chick-nye-bonnes-annees-2000-s-badaboum-paris",
-  "image": "",
-  "vignette": ""
- },
- {
-  "club": "La Bellevilloise",
-  "page": "https://www.labellevilloise.com/evenement/nouvel-an-la-bledvilloise-31-12-2026/",
-  "nom": "NOUVEL AN | LA BLËDVILLOISE",
-  "jour": "2026-12-31",
-  "heure": "22:00",
-  "style": "",
-  "prix": null,
-  "nuit": true,
-  "lien": "https://shotgun.live/events/nouvel-an-la-bledvilloise-31-12-2026",
-  "image": "",
-  "vignette": ""
- },
- {
-  "club": "Les Étoiles",
-  "page": "https://www.etoiles.paris/evenement/reveillon2027/",
-  "nom": "Reveillon Cabaret « La Dancing »",
-  "jour": "2026-12-31",
-  "heure": "22:00",
-  "style": "",
-  "prix": null,
-  "nuit": true,
-  "lien": "https://www.etoiles.paris/evenement/reveillon2027/",
-  "image": "",
-  "vignette": ""
- },
- {
-  "club": "Mia Mao",
-  "page": "https://www.miamao.fr/show/fluid-nye-majes-andata-adb-betises-kuki-b2b-amrk/",
-  "nom": "Fluid Nye : Majes, Andata, Adb, Betïses, Kuki B2b Amrk",
-  "jour": "2026-12-31",
-  "heure": "23:00",
-  "style": "",
-  "prix": 20,
-  "nuit": true,
-  "lien": "https://shotgun.live/fr/events/fluid-nye-majes-adb-andata-betises-mia-mao",
-  "image": "https://www.miamao.fr/uploads/2026/10/post-450x600.jpg",
-  "vignette": "https://www.miamao.fr/uploads/2026/10/post-450x600.jpg"
- },
- {
-  "club": "La Machine du Moulin Rouge",
-  "page": "https://www.lamachinedumoulinrouge.com/evenement/viens-la-fete-reveillon-du-31-decembre-2/",
-  "nom": "Viens La Fête – réveillon du 31 décembre",
-  "jour": "2026-12-31",
-  "heure": "23:00",
-  "style": "",
-  "prix": null,
-  "nuit": true,
-  "lien": "https://www.lamachinedumoulinrouge.com/evenement/viens-la-fete-reveillon-du-31-decembre-2/",
-  "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/11/rest-e78162ffbc69dad7dcdca18fcfc92835-t0jikyba-1000x523.jpg",
-  "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/11/rest-e78162ffbc69dad7dcdca18fcfc92835-t0jikyba-400x209.jpg"
- },
- {
   "club": "Glazart",
   "page": "https://www.glazart.com/01-01-27-after-oclock-new-year-2027/",
   "nom": "AFTER O’CLOCK : NEW YEAR 2027",
@@ -1558,6 +1480,19 @@
   "lien": "https://www.lamachinedumoulinrouge.com/evenement/seafret/",
   "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/landscape-1-1000x523.png",
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/landscape-1-1000x523.png"
+ },
+ {
+  "club": "Les Étoiles",
+  "page": "https://www.etoiles.paris/evenement/mollie-elizabeth/",
+  "nom": "MOLLIE ELIZABETH",
+  "jour": "2027-02-19",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.etoiles.paris/evenement/mollie-elizabeth/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Trabendo",
