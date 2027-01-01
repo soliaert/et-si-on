@@ -4,6 +4,7 @@
  * `affiches` : leurs mentions légales n'interdisent pas de montrer leurs images. Sinon, l'app met un dessin à elle.
  */
 
+import { SITES_DES_VILLES } from './clubs-des-villes.ts';
 import { blocs, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
 
 /** Ce que dit l'agenda d'un club. Le reste se lit sur la page de la soirée. */
@@ -36,7 +37,7 @@ const deLargeur = (html: string, largeur: number): string => lu(new RegExp(`(htt
 /** Beaucoup de sites décrivent la soirée pour les moteurs de recherche. */
 const heureDecrite = (page: string): string => lu(/"startDate":\s*"\d{4}-\d\d-\d\dT(\d\d:\d\d)/, page);
 
-export const SITES: readonly SiteDeClub[] = [
+const SITES_DE_PARIS: readonly SiteDeClub[] = [
   {
     nom: 'Mia Mao',
     agendas: ['https://www.miamao.fr/agenda/'],
@@ -205,3 +206,4 @@ export const SITES: readonly SiteDeClub[] = [
     completer: (page) => ({ heure: lireHeure(lu(/(\d{1,2}h\d{0,2}) à \d{1,2}h/, enTexte(page))) }),
   },
 ];
+export const SITES: readonly SiteDeClub[] = [...SITES_DE_PARIS, ...SITES_DES_VILLES];
