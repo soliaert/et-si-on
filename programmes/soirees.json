@@ -13,6 +13,123 @@
   "vignette": "https://www.glazart.com/wp-content/uploads/2026/12/Square-1-1-300x300.png"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/z-uncut-dj-ez",
+  "nom": "Z Uncut: DJ EZ",
+  "jour": "2027-01-01",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/z-uncut-dj-ez",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/xoyo-presents-new-years-day",
+  "nom": "New Years Day",
+  "jour": "2027-01-01",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/xoyo-presents-new-years-day",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/fish56octagon-adele-adeyer/",
+  "nom": "Fish56Octagon, Edele Andaya",
+  "jour": "2027-01-01",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/fish56octagon-adele-adeyer/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/earworm-new-years-noise-2027/",
+  "nom": "NEW YEAR'S NOISE – w/ Feghoots + Lucia H. Chung / James Shearman (duo) + Amberant",
+  "jour": "2027-01-01",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/earworm-new-years-noise-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-nyd-call-super-paramida-quest-d-tiffany-hamish-toby-mariiin",
+  "nom": "fabric NYD: Call Super, PARAMIDA, Quest, D. Tiffany, Hamish & Toby, Anna Wall B2B Mariiin",
+  "jour": "2027-01-01",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-nyd-call-super-paramida-quest-d-tiffany-hamish-toby-mariiin",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/london-rocks-new-years-day-party/",
+  "nom": "London Rocks – New Years Day Party",
+  "jour": "2027-01-01",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/london-rocks-new-years-day-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-east-end-dubs",
+  "nom": "AW26: East End Dubs",
+  "jour": "2027-01-01",
+  "heure": "22:30",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-east-end-dubs",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/insomnia-2027/",
+  "nom": "INSOMNIA 2027",
+  "jour": "2027-01-01",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/insomnia-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/phonox-angel-dlite-special-guest-2-2/",
+  "nom": "Phonox NYD: [GOO] Daniel Avery B2B Richard Fearless",
+  "jour": "2027-01-01",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/phonox-angel-dlite-special-guest-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/macadam-univr-s-katze-b2b-doe-grise-vaalha",
   "nom": "SHADOWS : UNIVR.S, Katze B2B Doe Grise, Vaälha",
@@ -24,6 +141,19 @@
   "lien": "https://www.macadam-nantes.fr/agenda/macadam-univr-s-katze-b2b-doe-grise-vaalha",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5decabcd0064395527781_RA%20SITE.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5decabcd0064395527781_RA%20SITE.jpg"
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/colin-webster-large-ensemble-2027/",
+  "nom": "Colin Webster Large Ensemble",
+  "jour": "2027-01-02",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/colin-webster-large-ensemble-2027/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Ferrailleur",
@@ -39,6 +169,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-antichrists-not-new-years-eve/",
+  "nom": "Club Antichrist's Not New Year's Eve",
+  "jour": "2027-01-02",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/club-antichrists-not-new-years-eve/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/macadam-deeplomatie-la-plaisir-dj-wagon-bar-b2b-leo-man",
   "nom": "GORGEOUS : Deeplomatie, La Plaisir, Dj Wagon Bar b2b Léo Man",
@@ -50,6 +193,71 @@
   "lien": "https://www.macadam-nantes.fr/agenda/macadam-deeplomatie-la-plaisir-dj-wagon-bar-b2b-leo-man",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5e60d1e8e1b5b0bfa8d9b_RA%20SITE.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5e60d1e8e1b5b0bfa8d9b_RA%20SITE.jpg"
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/kaytranada",
+  "nom": "Kaytranada",
+  "jour": "2027-01-02",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/kaytranada",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/toy-tonics-in-london-2/",
+  "nom": "Toy Tonics: Cody Currie, Special Guest, Kapote, Maria Hanlon",
+  "jour": "2027-01-02",
+  "heure": "22:30",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/toy-tonics-in-london-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-alignment-anxhela-cltx-marieeea",
+  "nom": "Alignment, ANXHELA, CLTX, MARIEEEA, Palacïal, Fikayo, Dyl Payne + more",
+  "jour": "2027-01-02",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-alignment-anxhela-cltx-marieeea",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/alive-new-chapter-2hot2play-and",
+  "nom": "ALIVE New Chapter: 2HOT2PLAY & AnD",
+  "jour": "2027-01-02",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/alive-new-chapter-2hot2play-and",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-egg-classics-funky-house-disco-house/",
+  "nom": "Egg Classics (Funky House, Disco & House)",
+  "jour": "2027-01-02",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-egg-classics-funky-house-disco-house/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Sucre",
@@ -143,6 +351,19 @@
   "vignette": ""
  },
  {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/present-tense-x-cafe-oto/",
+  "nom": "New Year Poetry & Performance Marathon",
+  "jour": "2027-01-03",
+  "heure": "15:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/present-tense-x-cafe-oto/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/s-society-171/",
   "nom": "S.society : DJ Caline, Pawlowski, Tess Kamu",
@@ -169,6 +390,32 @@
   "vignette": ""
  },
  {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/eddie-prevost-ray-russell-nathan-moore-trio/",
+  "nom": "Eddie Prévost / Ray Russell / Nathan Moore (trio)",
+  "jour": "2027-01-05",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/eddie-prevost-ray-russell-nathan-moore-trio/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/butcher-davies-edwards-gal/",
+  "nom": "John Butcher / Anghard Davies / John Edwards / Sharon Gal (quartet) + John Butcher / Anghard Davies (duo) + John Edwards / Sharon Gal (duo)",
+  "jour": "2027-01-06",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/butcher-davies-edwards-gal/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Les Étoiles",
   "page": "https://www.etoiles.paris/evenement/isepbands/",
   "nom": "ISEPBANDS",
@@ -178,6 +425,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.etoiles.paris/evenement/isepbands/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/the-new-cue-albums-of-the-year-awards/",
+  "nom": "The New Cue: Albums Of The Year Awards",
+  "jour": "2027-01-07",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/the-new-cue-albums-of-the-year-awards/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/phil-coy-sixty-beats-per-minute/",
+  "nom": "Phil Coy, sixty beats per minute, 60BPM 33RPM + Stereo Pair",
+  "jour": "2027-01-07",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/phil-coy-sixty-beats-per-minute/",
   "image": "",
   "vignette": ""
  },
@@ -247,6 +520,19 @@
   "vignette": ""
  },
  {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/lilah-esther-presents-worth-your-soul/",
+  "nom": "Lilah Esther Presents: Worth Your Soul",
+  "jour": "2027-01-08",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thejagodalston.com/event/lilah-esther-presents-worth-your-soul/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/vendredixxl-11/",
   "nom": "VENDREDIXXL",
@@ -269,6 +555,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://rockstore.fr/acid-arab-live-08-janvier-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/luisa-d-rozo-lulu-manning-willowswan-ellisberwick/",
+  "nom": "Alkanna Graeca + luisa d rozo + Lulu Manning + Willow Swan & Ellis Berwick",
+  "jour": "2027-01-08",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/luisa-d-rozo-lulu-manning-willowswan-ellisberwick/",
   "image": "",
   "vignette": ""
  },
@@ -338,6 +637,58 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/1985-music-residency-opening-party/",
+  "nom": "1985 Music: Visages, submarine, Monty, SP:MC",
+  "jour": "2027-01-08",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/1985-music-residency-opening-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/e1-london-x-modular",
+  "nom": "E1 London x Mødular",
+  "jour": "2027-01-08",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/e1-london-x-modular",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/face-down-nu-metal-special/",
+  "nom": "Face Down - NU Metal Special",
+  "jour": "2027-01-08",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/face-down-nu-metal-special/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-2027-launch-party-house-disco-all-night-part-1",
+  "nom": "Les Amis X KOKO",
+  "jour": "2027-01-08",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-2027-launch-party-house-disco-all-night-part-1",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/elysium-solaris-die-klar-dj-ratz-alligaly-more",
   "nom": "Elysium : Solaris : Die Klar, Dj Ratz, Alligaly & More",
@@ -375,6 +726,32 @@
   "lien": "https://www.macadam-nantes.fr/agenda/www-macadam-nantes-fr-agenda-esprits-sauvages-last-drift-rin-la-dalle-dr-elfa-linds-lowbass-b2b-azhar-sistorms",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b16dac18ea9bbf3f9ca9576_wallpaper.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b16dac18ea9bbf3f9ca9576_wallpaper.jpg"
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/moxy-muzik-8th-birthday---darius-syrossian-phil-weeks-george-smeddles-b2b-harry-collett",
+  "nom": "Moxy Muzik: 8th Birthday - Darius Syrossian, Phil Weeks, George Smeddles B2B Harry Collett",
+  "jour": "2027-01-08",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/moxy-muzik-8th-birthday---darius-syrossian-phil-weeks-george-smeddles-b2b-harry-collett",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-1/",
+  "nom": "Payback Weekender Pt 1",
+  "jour": "2027-01-08",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-1/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Virage",
@@ -507,6 +884,19 @@
   "vignette": "https://www.glazart.com/wp-content/uploads/2026/12/Square-300x300.jpg"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/dnb-brunch",
+  "nom": "DNB Brunch (Daytime)",
+  "jour": "2027-01-09",
+  "heure": "13:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/dnb-brunch",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/tosca-maia-bloom-moizo",
   "nom": "Tosca, Maïa Bloom & Moïzo",
@@ -529,6 +919,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/rounhaa-sublime-tour/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/someonecalledsage-headline-show-ft-rawda-savina/",
+  "nom": "SomeoneCalledSage – Headline Show ft Rawda + Savina",
+  "jour": "2027-01-09",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thejagodalston.com/event/someonecalledsage-headline-show-ft-rawda-savina/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/7038634357/",
+  "nom": "7038634357 + aircode",
+  "jour": "2027-01-09",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/7038634357/",
   "image": "",
   "vignette": ""
  },
@@ -598,6 +1014,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-2027-launch-party-house-disco-all-night-part-2",
+  "nom": "2027 Launch Party – House & Disco All Night",
+  "jour": "2027-01-09",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-2027-launch-party-house-disco-all-night-part-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/macadam-marie-poppers-math-valise",
   "nom": "GORGEOUS : Marie Poppers, MÅTH, Valise",
@@ -609,6 +1038,19 @@
   "lien": "https://www.macadam-nantes.fr/agenda/macadam-marie-poppers-math-valise",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5ed81c677397c9b5cb5a3_RA%20SITE.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad5ed81c677397c9b5cb5a3_RA%20SITE.jpg"
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/mungos-hi-fi-all-night-long-2/",
+  "nom": "Mungo’s Hi Fi (All Night Long)",
+  "jour": "2027-01-09",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/mungos-hi-fi-all-night-long-2/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "La Java",
@@ -624,6 +1066,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-bassface-2027-opening-party/",
+  "nom": "BassFace 2027 Opening Party",
+  "jour": "2027-01-09",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-bassface-2027-opening-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/club-73/",
   "nom": "Cinthie, Danny Parton, Mike Parton, Ariane",
@@ -633,6 +1088,32 @@
   "prix": 13,
   "nuit": true,
   "lien": "https://shotgun.live/events/club-9-janvier",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-demi-riquisimo-roi-perez-lulah-francs-ady-toledano-niks-holly-lester",
+  "nom": "Demi Riquísimo, Roi Perez, Lulah Francs, Ady Toledano, NIKS, Holly Lester",
+  "jour": "2027-01-09",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-demi-riquisimo-roi-perez-lulah-francs-ady-toledano-niks-holly-lester",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-2-2/",
+  "nom": "Payback Weekender Pt 2",
+  "jour": "2027-01-09",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-2-2/",
   "image": "",
   "vignette": ""
  },
@@ -832,6 +1313,19 @@
   "vignette": ""
  },
  {
+  "club": "Cafe OTO",
+  "page": "https://www.cafeoto.co.uk/events/xu-shaoyang-release-show/",
+  "nom": "Xu Shaoyang – 7\" Record Release show + O Yama O",
+  "jour": "2027-01-10",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.cafeoto.co.uk/events/xu-shaoyang-release-show/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Metronum",
   "page": "https://lemetronum.fr/evenement/sovajon-priliick-et-ask0/",
   "nom": "SOVAJON, PRIILICK ET ASK0",
@@ -845,6 +1339,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-opening-party/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop – Opening Party",
+  "jour": "2027-01-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-opening-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/lil-kvneki-live-paris-tropico-del-cancro-release-party",
   "nom": "Lil Kvneki - Live Paris - Tropico Del Cancro Release Party",
@@ -854,6 +1361,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/fr/events/lil-kvneki-live-paris-tropico-del-cancro-release-party",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/abrzy/",
+  "nom": "ABRZY",
+  "jour": "2027-01-14",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/abrzy/",
   "image": "",
   "vignette": ""
  },
@@ -949,6 +1469,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/dave-hause-the-mermaid/",
+  "nom": "Dave Hause & The Mermaid",
+  "jour": "2027-01-15",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/dave-hause-the-mermaid/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/unbox-10-bass-instinct",
   "nom": "Unbox Early Party#10 - Bass Instinct",
@@ -1014,6 +1547,32 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/1985-music-residency-second-party-2/",
+  "nom": "1985 Music: MOLECULAR, Cesco, Tasha, SL8R, SP:MC",
+  "jour": "2027-01-15",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/1985-music-residency-second-party-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-deborah-de-luca",
+  "nom": "Deborah De Luca",
+  "jour": "2027-01-15",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-deborah-de-luca",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/secret-guests-dj-swisherman-in-tan-b-2-b-cattoni-more",
   "nom": "Secret Guests : Dj Swisherman, In-Tan B2b Cattoni & More",
@@ -1023,6 +1582,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://shotgun.live/fr/events/secret-guests-dj-swisherman-in-tan-b-2-b-cattoni-more",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/bcco-chris-liebing-dj-hyperdrive-b2b-yasmin-regisford-fenim0re-harlow",
+  "nom": "BCCO: Chris Liebing, DJ Hyperdrive B2B Yasmin Regisford, FENIM0RE, HARLØW",
+  "jour": "2027-01-15",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/bcco-chris-liebing-dj-hyperdrive-b2b-yasmin-regisford-fenim0re-harlow",
   "image": "",
   "vignette": ""
  },
@@ -1051,6 +1623,32 @@
   "lien": "https://www.macadam-nantes.fr/agenda/macadam-faast-pa-ra-b2b-mariotte",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad6010f7c5ac8716a4eeb0f_RA%20SITE.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6ad6010f7c5ac8716a4eeb0f_RA%20SITE.jpg"
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/luv-rnb-the-2027-launch/",
+  "nom": "LUV RNB: THE 2027 LAUNCH",
+  "jour": "2027-01-15",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/luv-rnb-the-2027-launch/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-3/",
+  "nom": "Payback Weekender Pt 3",
+  "jour": "2027-01-15",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-payback-weekender-pt-3/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Petit Salon",
@@ -1157,6 +1755,32 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/aaa-presents-chasing-dreams-360-day-time-party/",
+  "nom": "AAA Presents: Chasing Dreams 360 – Day Time Party",
+  "jour": "2027-01-16",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/aaa-presents-chasing-dreams-360-day-time-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/sam-paganini/",
+  "nom": "Sam Paganini",
+  "jour": "2027-01-16",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/sam-paganini/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Interference",
   "page": "https://www.interference-toulouse.fr/event/oriental-express-by-ahla-leila",
   "nom": "Oriental Express by Ahla Leila",
@@ -1248,6 +1872,19 @@
   "vignette": ""
  },
  {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/online-forever/",
+  "nom": "ONLINE FOREVER",
+  "jour": "2027-01-16",
+  "heure": "20:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thejagodalston.com/event/online-forever/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "L'Aéronef",
   "page": "https://aeronef.fr/agenda/takfarinas",
   "nom": "TAKFARINAS",
@@ -1283,6 +1920,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/no-pain-no-pain-hanry/5364",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/eats-everything",
+  "nom": "Eats Everything",
+  "jour": "2027-01-16",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/eats-everything",
   "image": "",
   "vignette": ""
  },
@@ -1326,6 +1976,19 @@
   "vignette": ""
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/craig-richards-all-night-long",
+  "nom": "Craig Richards (All Night Long)",
+  "jour": "2027-01-16",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/craig-richards-all-night-long",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/free-your-funk-francois-k-dimitri-from-paris-all-night-long/",
   "nom": "Free Your Funk | François K & Dimitri from Paris all night long",
@@ -1335,6 +1998,32 @@
   "prix": null,
   "nuit": true,
   "lien": "https://shotgun.live/events/free-your-funk-francois-k-dimitri-from-paris-all-night",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/ldn-history-part-3-roll-deep-swindle-grandmixxer-just-jane-2/",
+  "nom": "LDN History Part 4: Coki & Joker, Loefah, Ila Brugal",
+  "jour": "2027-01-16",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/ldn-history-part-3-roll-deep-swindle-grandmixxer-just-jane-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-winter-sessions-house-tech-house-deep-house-2/",
+  "nom": "Winter Sessions – House, Tech House, Deep House",
+  "jour": "2027-01-16",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-winter-sessions-house-tech-house-deep-house-2/",
   "image": "",
   "vignette": ""
  },
@@ -1508,6 +2197,19 @@
   "vignette": ""
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/caya-by-fabric-unusual-traxx---young-adults-mark-shadow-jaes-maya",
+  "nom": "CAYA by fabric: Unusual Traxx - Young Adults, mark shadow, JaeS, Maya",
+  "jour": "2027-01-17",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/caya-by-fabric-unusual-traxx---young-adults-mark-shadow-jaes-maya",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/comeback-kid-chosen-hell-euro-tour-2027",
   "nom": "Noise & Fury présente Fuck Blue Monday avec Comeback Kid, Haywire, Arkangel & more",
@@ -1543,6 +2245,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.etoiles.paris/evenement/noah-gundersen/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/an-evening-in-support-of-ama-uk-ft-steve-earle-frazey-ford-more",
+  "nom": "AN EVENING IN SUPPORT OF AMA UK ft Steve Earle, Frazey Ford & more",
+  "jour": "2027-01-20",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/an-evening-in-support-of-ama-uk-ft-steve-earle-frazey-ford-more",
   "image": "",
   "vignette": ""
  },
@@ -1586,6 +2301,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-46/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-01-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-46/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Metronum",
   "page": "https://lemetronum.fr/evenement/tornade-spectrale-just-love/",
   "nom": "Tornade Spectrale + JUST LOVE",
@@ -1608,6 +2336,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/resolve-silent-planet-spleen/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/topsoil-nadia-kadek-clo-what-fie-busch/",
+  "nom": "Topsoil + Nadia Kadek + Clo What + Fie Busch",
+  "jour": "2027-01-21",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/topsoil-nadia-kadek-clo-what-fie-busch/",
   "image": "",
   "vignette": ""
  },
@@ -1846,6 +2587,32 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/1985-music-residency-four-fridays-in-january-closing-party/",
+  "nom": "1985 Music: Workforce, Napes, SP:MC DJ, HIJINX, GLM, LX one",
+  "jour": "2027-01-22",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/1985-music-residency-four-fridays-in-january-closing-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-oden-fatzo-live",
+  "nom": "ODEN & FATZO (LIVE)",
+  "jour": "2027-01-22",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-oden-fatzo-live",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/maree-haute-aina-amato-ferrand-simax-more",
   "nom": "Marée Haute : Aïna, Amato, Ferrand, Simax & More",
@@ -1883,6 +2650,32 @@
   "lien": "https://www.macadam-nantes.fr/agenda/macadam-no-hate-club-b2b-yomonara-l-i",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6af2e50c6698899bda807e06_RA%20SITE.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6af2e50c6698899bda807e06_RA%20SITE.jpg"
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-nic-fanciulli-scott-steer-malive-molly-d",
+  "nom": "Nic Fanciulli, Scott Steer, Malive, Molly D",
+  "jour": "2027-01-22",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-nic-fanciulli-scott-steer-malive-molly-d",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-hip-hop-rnb-grime-rap-3/",
+  "nom": "Refreshers Rave: HIP HOP, RNB, GRIME & RAP",
+  "jour": "2027-01-22",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-hip-hop-rnb-grime-rap-3/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Petit Salon",
@@ -2002,6 +2795,19 @@
   "vignette": "https://gibusclub.fr/wp-content/uploads/2025/06/M-Janv27-Shotgun-Horizontal_b8qzfv-400x269.webp"
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/billy-daniel-bunter-6-hour-open-to-close-set-a-journey-through-london-rave-culture/",
+  "nom": "Billy Daniel Bunter: 6 hour open to close set – A Journey Through London Rave Culture",
+  "jour": "2027-01-23",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/billy-daniel-bunter-6-hour-open-to-close-set-a-journey-through-london-rave-culture/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/abso-evva-ryos-lajava",
   "nom": "Abso, Evva, Ryos @Lajava",
@@ -2011,6 +2817,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/fr/events/abso-evva-ryos-lajava",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/huartan-2/",
+  "nom": "Huartan",
+  "jour": "2027-01-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/huartan-2/",
   "image": "",
   "vignette": ""
  },
@@ -2093,6 +2912,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/aw26-alex-wann",
+  "nom": "ALEX WANN",
+  "jour": "2027-01-23",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/aw26-alex-wann",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/candela-wax-w-paula-juana/",
+  "nom": "Candela Wax W/ Paula Juana",
+  "jour": "2027-01-23",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.thejagodalston.com/event/candela-wax-w-paula-juana/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/la-mona-horse-meat-disco-sofia-nick-v/",
   "nom": "La Mona | Horse Meat Disco, Sofia, Nick V",
@@ -2119,6 +2964,45 @@
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b3399e0e17757f7bfa6d59c_GISON_8_Site-Macadam_fond_1920x1005.jpg"
  },
  {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/dark-rhythms-theo-nasa-supa-d",
+  "nom": "Dark Rhythms: Theo Nasa & Supa D",
+  "jour": "2027-01-23",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/dark-rhythms-theo-nasa-supa-d",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/house-of-silk-14th-birthday-over-25s/",
+  "nom": "House Of Silk – 14th Birthday (Over 25s)",
+  "jour": "2027-01-23",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/house-of-silk-14th-birthday-over-25s/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-red-axes-paranoid-london-live-hipp-e-halo-ellie-stokes-rsquared",
+  "nom": "Red Axes, Paranoid London (Live), Hipp-e & HALO, Ellie Stokes, RSquared",
+  "jour": "2027-01-23",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-red-axes-paranoid-london-live-hipp-e-halo-ellie-stokes-rsquared",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/skream-opent-to-close/",
   "nom": "Skream - Open to close : Skream",
@@ -2128,6 +3012,19 @@
   "prix": 14,
   "nuit": true,
   "lien": "https://shotgun.live/events/club-23-janvier",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/the-north-quarter-fd-fox-redeyes-steo-styke-total-science/",
+  "nom": "The North Quarter: FD, Fox, Redeyes, Steo, Styke, Total Science",
+  "jour": "2027-01-23",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/the-north-quarter-fd-fox-redeyes-steo-styke-total-science/",
   "image": "",
   "vignette": ""
  },
@@ -2301,6 +3198,19 @@
   "vignette": "https://static.interference-toulouse.fr/event_covers/253_tile_450x450.jpg?v=2"
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/caya-by-fabric-unity-sound-5d83e",
+  "nom": "CAYA by fabric: Unity Sound",
+  "jour": "2027-01-24",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/caya-by-fabric-unity-sound-5d83e",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Machine du Moulin Rouge",
   "page": "https://www.lamachinedumoulinrouge.com/evenement/orden-ogan/",
   "nom": "ORDEN OGAN + ENSIFERUM + ANGUS McSIX",
@@ -2336,6 +3246,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/orden-ogan-special-guest-tour-of-the-grave/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/almost-monday/",
+  "nom": "Almost Monday",
+  "jour": "2027-01-27",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/almost-monday/",
   "image": "",
   "vignette": ""
  },
@@ -2431,6 +3354,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-41/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-01-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-41/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Java",
   "page": "https://shotgun.live/fr/events/andy-rect-a-la-java",
   "nom": "Andy Rect À La Java",
@@ -2466,6 +3402,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.warehouse-nantes.fr/event/resolve-silent-planet-spleen-en-concert-a-nantes",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/shing02",
+  "nom": "Shing02",
+  "jour": "2027-01-28",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/shing02",
   "image": "",
   "vignette": ""
  },
@@ -2587,6 +3536,32 @@
   "vignette": "https://www.miamao.fr/uploads/2026/12/1080x1350-animation-1-0-00-14-56-480x600.png"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/ashley-cooke",
+  "nom": "Ashley Cooke",
+  "jour": "2027-01-29",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/ashley-cooke",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/renditions-a-night-of-sale",
+  "nom": "RENDITIONS: A Night of Sade 2 [SOLD-OUT]",
+  "jour": "2027-01-29",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/renditions-a-night-of-sale",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Machine du Moulin Rouge",
   "page": "https://www.lamachinedumoulinrouge.com/evenement/the-ocean/",
   "nom": "THE OCEAN + A.A. WILLIAMS",
@@ -2598,6 +3573,19 @@
   "lien": "https://www.lamachinedumoulinrouge.com/evenement/the-ocean/",
   "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/10/theocean-paris-header2-1000x523.png",
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/10/theocean-paris-header2-400x210.png"
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/cherrie-b/",
+  "nom": "Cherrie B",
+  "jour": "2027-01-29",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/cherrie-b/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "La Laiterie",
@@ -2704,6 +3692,45 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/1985-music-residency-second-party/",
+  "nom": "1985 Music: Fabio, Mantra, Fracture, Quartz, SP:MC",
+  "jour": "2027-01-29",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/1985-music-residency-second-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/funktropicale/",
+  "nom": "FUNKTROPICALE",
+  "jour": "2027-01-29",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.thejagodalston.com/event/funktropicale/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/theo-parrish",
+  "nom": "Theo Parrish",
+  "jour": "2027-01-29",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/theo-parrish",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/club-x-tssrct/",
   "nom": "cub x TSSRCT : Line-up soon !",
@@ -2713,6 +3740,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://shotgun.live/events/club-29-janvier",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabriclive-breyth-the-asylum-mak-10-afrozone-oh-eight-djammin-s-fly-shenin-amara",
+  "nom": "FABRICLIVE: BREYTH, THE ASYLUM, MAK 10, AFROZONE, OH EIGHT, Djammin, S FLY, Shenin Amara",
+  "jour": "2027-01-29",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabriclive-breyth-the-asylum-mak-10-afrozone-oh-eight-djammin-s-fly-shenin-amara",
   "image": "",
   "vignette": ""
  },
@@ -2847,6 +3887,58 @@
   "vignette": "https://www.glazart.com/wp-content/uploads/2026/10/825329100_1554756906453382_695396297891253037_n-300x300.jpg"
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabriclive-x-shogun",
+  "nom": "FABRICLIVE x SHOGUN",
+  "jour": "2027-01-30",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabriclive-x-shogun",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-32/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-01-30",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-32/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party/",
+  "nom": "Old School Indie - Over 30s Daytime Party",
+  "jour": "2027-01-30",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/omar-s-london-2/",
+  "nom": "Omar-S – London",
+  "jour": "2027-01-30",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/omar-s-london-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/almost-monday/",
   "nom": "Almost Monday",
@@ -2912,6 +4004,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/back-to-the-90s-00s-londons-original-throwback-party-at-scala/",
+  "nom": "Back To The 90's & 00's - London's ORIGINAL Throwback Party at Scala",
+  "jour": "2027-01-30",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/back-to-the-90s-00s-londons-original-throwback-party-at-scala/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/macadam-melou-luz-telephone-kale",
   "nom": "GORGEOUS : Melou, Luz, Telephone Kale",
@@ -2938,6 +4043,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/todd-terje",
+  "nom": "Todd Terje",
+  "jour": "2027-01-30",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/todd-terje",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/club-74/",
   "nom": "Flo Massé, Marie Montexier, IMA:R",
@@ -2947,6 +4065,71 @@
   "prix": 10,
   "nuit": true,
   "lien": "https://shotgun.live/events/club-30-janvier",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-house-deep-house-deep-tech-2/",
+  "nom": "House, Deep House & Deep Tech",
+  "jour": "2027-01-30",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-house-deep-house-deep-tech-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/ruze-special-guests",
+  "nom": "RUZE + Special Guests",
+  "jour": "2027-01-30",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/ruze-special-guests",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/siesta-x-zinc-opening-party",
+  "nom": "Siesta x Zinc - Opening Party",
+  "jour": "2027-01-30",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/siesta-x-zinc-opening-party",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/signal-photek-special-request/",
+  "nom": "Signal: Photek & Special Request",
+  "jour": "2027-01-30",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/signal-photek-special-request/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/traumer-isabella-more-tba",
+  "nom": "Traumer, ISAbella, DJ Tennis (All Night Long), Cap, E.LINA, Larry Latenight",
+  "jour": "2027-01-30",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/traumer-isabella-more-tba",
   "image": "",
   "vignette": ""
  },
@@ -3042,6 +4225,19 @@
   "vignette": ""
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/caya-20-years-of-wetyourself",
+  "nom": "CAYA: 20 Years of WetYourself - Gaiser (Live), Marc Houle (Live), Jacob Husley B2B Peter Pixzel",
+  "jour": "2027-01-31",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/caya-20-years-of-wetyourself",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/radie-peat/",
   "nom": "Radie Peat",
@@ -3077,6 +4273,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/tricky-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/abbie-mccarthys-future-karma-club-salo-sade-olutola/",
+  "nom": "Abbie McCarthy’s Future Karma Club: Salo + Sade Olutola",
+  "jour": "2027-02-03",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/abbie-mccarthys-future-karma-club-salo-sade-olutola/",
   "image": "",
   "vignette": ""
  },
@@ -3159,6 +4368,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-42/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-02-03",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-42/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Metronum",
   "page": "https://lemetronum.fr/evenement/ruthee/",
   "nom": "RUTHEE",
@@ -3181,6 +4403,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.victoire2.com/saison_en_cours/en-partenariat-avec-garmonboziawtf-presente-le-shred-fest-2027-europe-uk/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/admt",
+  "nom": "ADMT",
+  "jour": "2027-02-04",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/admt",
   "image": "",
   "vignette": ""
  },
@@ -3263,6 +4498,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/los-bitchos-friends",
+  "nom": "LOS BITCHOS & FRIENDS",
+  "jour": "2027-02-05",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/los-bitchos-friends",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Machine du Moulin Rouge",
   "page": "https://www.lamachinedumoulinrouge.com/evenement/lewis-ofman/",
   "nom": "Lewis Ofman",
@@ -3311,6 +4559,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://espace-julien.com/agenda/flora-hibberd",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/pocket-jam/",
+  "nom": "Pocket Jam",
+  "jour": "2027-02-05",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/pocket-jam/",
   "image": "",
   "vignette": ""
  },
@@ -3380,6 +4641,45 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/chaos-in-the-cbd-2",
+  "nom": "Chaos In The CBD",
+  "jour": "2027-02-05",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/chaos-in-the-cbd-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/teletech-london-samuel-moriero-mr-polska",
+  "nom": "Teletech LONDON: SAMUEL MORIERO + MR POLSKA",
+  "jour": "2027-02-05",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/teletech-london-samuel-moriero-mr-polska",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/the-trip-cinthie/",
+  "nom": "The Trip & Cinthie",
+  "jour": "2027-02-05",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/the-trip-cinthie/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/free-your-funk-danilo-plessow-mcde-marcellus-pittman/",
   "nom": "Free Your Funk : Danilo Plessow (MCDE) & Marcellus Pittman",
@@ -3389,6 +4689,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://shotgun.live/events/free-your-funk-danilo-plessow-mcde-hugo-lx-05-02-27",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-gaskin-all-night-long-boss-priester-phone-traxxx-live-izzy",
+  "nom": "Gaskin (All Night Long), Boss Priester, Phone Traxxx (Live), izzy",
+  "jour": "2027-02-05",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-gaskin-all-night-long-boss-priester-phone-traxxx-live-izzy",
   "image": "",
   "vignette": ""
  },
@@ -3493,6 +4806,45 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.warehouse-nantes.fr/event/vivallure-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/timelines-x-loop-progression/",
+  "nom": "Timelines x Loop Progression",
+  "jour": "2027-02-06",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/timelines-x-loop-progression/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/for-all-of-us-technimatic-2",
+  "nom": "For All Of Us: Technimatic (Daytime)",
+  "jour": "2027-02-06",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/for-all-of-us-technimatic-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/aba-shanti-i-soundsystem/",
+  "nom": "Aba Shanti-I Soundsystem",
+  "jour": "2027-02-06",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/aba-shanti-i-soundsystem/",
   "image": "",
   "vignette": ""
  },
@@ -3640,6 +4992,58 @@
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b336c30091fa36fdfc70aee_image0.jpg"
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/continuum-alarico-live-freddy-k-dvs1-polygonia-efdemin-wata-igarashi",
+  "nom": "fabric Continuum: Alarico (Live), Planetary Assault Systems, Freddy K, DVS1, Polygonia, Efdemin",
+  "jour": "2027-02-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/continuum-alarico-live-freddy-k-dvs1-polygonia-efdemin-wata-igarashi",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2/",
+  "nom": "Jawani 4eva – London",
+  "jour": "2027-02-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/jungle-cakes-with-general-levy",
+  "nom": "Jungle Cakes with General Levy",
+  "jour": "2027-02-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/jungle-cakes-with-general-levy",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/space-92",
+  "nom": "Space 92",
+  "jour": "2027-02-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/space-92",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Petit Salon",
   "page": "https://www.lpslyon.fr/programmation/vendex-coil-kickheart-meya-r2-monochromi-take-over/",
   "nom": "23:59 : VENDEX, COIL, KICKHEART, MEYA & MORE",
@@ -3714,6 +5118,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://aeronef.fr/agenda/openbreaking",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/chat-pile",
+  "nom": "Chat Pile",
+  "jour": "2027-02-08",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/chat-pile",
   "image": "",
   "vignette": ""
  },
@@ -3835,6 +5252,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/remember-monday",
+  "nom": "Remember Monday",
+  "jour": "2027-02-10",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/remember-monday",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/the-last-internationale2027/",
   "nom": "THE LAST INTERNATIONALE",
@@ -3874,6 +5304,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-43/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-02-10",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-43/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/los-bitchos/",
   "nom": "Los Bitchos & Friends",
@@ -3887,6 +5330,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/tyler-braden",
+  "nom": "Tyler Braden",
+  "jour": "2027-02-11",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/tyler-braden",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/eva2027/",
   "nom": "EVA",
@@ -3896,6 +5352,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/eva2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/master-wen-live/",
+  "nom": "Master Wen [LIVE]",
+  "jour": "2027-02-11",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/master-wen-live/",
   "image": "",
   "vignette": ""
  },
@@ -3935,6 +5404,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/revnoir-ice-sealed-eyes/5234",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/giant-rooks",
+  "nom": "Giant Rooks",
+  "jour": "2027-02-12",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/giant-rooks",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Jago",
+  "page": "https://www.thejagodalston.com/event/loaded/",
+  "nom": "LOADED",
+  "jour": "2027-02-12",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thejagodalston.com/event/loaded/",
   "image": "",
   "vignette": ""
  },
@@ -3991,6 +5486,45 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/jayda-g",
+  "nom": "Jayda G",
+  "jour": "2027-02-12",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/jayda-g",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2-2/",
+  "nom": "SlapFunk x Phonox Double Header (12th)",
+  "jour": "2027-02-12",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/call-me-back-pres-a-y2k-party-2000s-throwback/",
+  "nom": "Call Me Back Pres: A Y2K Party – 2000s Throwback",
+  "jour": "2027-02-12",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/call-me-back-pres-a-y2k-party-2000s-throwback/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/www-macadam-nantes-fr-agenda-frenesie-azhar---acideale---saphyr---vespera---lowbass-b2b-dynamo",
   "nom": "Frénésie : AZHAR SISTORMS, ACIDÉALE, SAPHYR, VESPERA, LOWBASS B2B DYNAMØ",
@@ -4002,6 +5536,19 @@
   "lien": "https://www.macadam-nantes.fr/agenda/www-macadam-nantes-fr-agenda-frenesie-azhar---acideale---saphyr---vespera---lowbass-b2b-dynamo",
   "image": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b22647ca7f6cfa8a0ff851a_wallpaper.jpg",
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b22647ca7f6cfa8a0ff851a_wallpaper.jpg"
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/guy-j-roy-rosenfeld-carina-lawrence-ffs-residency",
+  "nom": "Guy J, Roy Rosenfeld, Carina Lawrence - FFS Residency",
+  "jour": "2027-02-12",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/guy-j-roy-rosenfeld-carina-lawrence-ffs-residency",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Les Étoiles",
@@ -4039,6 +5586,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.warehouse-nantes.fr/event/nantes-rave-techno-w-nikolina",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/the-trip-alex-kassian/",
+  "nom": "The Trip & Alex Kassian",
+  "jour": "2027-02-13",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/the-trip-alex-kassian/",
   "image": "",
   "vignette": ""
  },
@@ -4173,6 +5733,45 @@
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b2a3af918966db147ef59f5_IMG_4580.JPG"
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-dj-seinfeld-luke-alessi-gerd-janson",
+  "nom": "DJ Seinfeld, Luke Alessi, Gerd Janson, Ludmila Di Pasquale, LOVEFOXY",
+  "jour": "2027-02-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-dj-seinfeld-luke-alessi-gerd-janson",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/omar-s-london-2-3/",
+  "nom": "FJAAK (All Night Long)",
+  "jour": "2027-02-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/omar-s-london-2-3/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/low-steppa-13th-feb",
+  "nom": "LOW STEPPA",
+  "jour": "2027-02-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/low-steppa-13th-feb",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Petit Salon",
   "page": "https://www.lpslyon.fr/programmation/this-is-hit-machine-no2t-vyktor-nova-more-3/",
   "nom": "THIS IS HIT MACHINE : NO2T, VYKTOR NOVA & MORE",
@@ -4264,6 +5863,19 @@
   "vignette": ""
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/caya-by-fabric-central-records-sinead-duncan-thomas-checketts-chapman",
+  "nom": "CAYA by fabric: Central Records - Sinead, Duncan Thomas, Checketts & Chapman",
+  "jour": "2027-02-14",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/caya-by-fabric-central-records-sinead-duncan-thomas-checketts-chapman",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/neith-priere-cain/",
   "nom": "Neth Priere Cain",
@@ -4299,6 +5911,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/eihwar-hindarfjall/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/greg-freeman/",
+  "nom": "Greg Freeman",
+  "jour": "2027-02-16",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/greg-freeman/",
   "image": "",
   "vignette": ""
  },
@@ -4420,6 +6045,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-44/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-02-17",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-44/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/clap-your-hands-say-yeah/",
   "nom": "Clap Your Hands Say Yeah",
@@ -4520,6 +6158,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/nach-l-ame-electronique/5369",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/as-everything-unfolds/",
+  "nom": "As Everything Unfolds",
+  "jour": "2027-02-19",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/as-everything-unfolds/",
   "image": "",
   "vignette": ""
  },
@@ -4667,6 +6318,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/horse-meat-disco-3",
+  "nom": "Horse Meat Disco",
+  "jour": "2027-02-19",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/horse-meat-disco-3",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2/",
+  "nom": "SlapFunk x Phonox Double Header (19th)",
+  "jour": "2027-02-19",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/shadows",
   "nom": "SHADOWS : Konduku B2B livwutang - all night long",
@@ -4715,6 +6392,58 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.warehouse-nantes.fr/event/amor-piazza-sowa-by-solea",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/the-trip-sam-alfred/",
+  "nom": "The Trip & Sam Alfred",
+  "jour": "2027-02-20",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/the-trip-sam-alfred/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/renditions-the-amy-winehouse-experience",
+  "nom": "RENDITIONS: The Amy Winehouse Experience",
+  "jour": "2027-02-20",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/renditions-the-amy-winehouse-experience",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/holy-motors/",
+  "nom": "Holy Motors",
+  "jour": "2027-02-20",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/holy-motors/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-polish-hip-hop-party/",
+  "nom": "OLD SCHOOL POLISH HIP HOP PARTY",
+  "jour": "2027-02-20",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-polish-hip-hop-party/",
   "image": "",
   "vignette": ""
  },
@@ -4771,6 +6500,71 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/loco-dice-5",
+  "nom": "LOCO DICE",
+  "jour": "2027-02-20",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/loco-dice-5",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-astrix-pixel-will-lewis/",
+  "nom": "A City, A Culture, 24 Years W/ Astrix, Pixel & Will Lewis",
+  "jour": "2027-02-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-astrix-pixel-will-lewis/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2-2-2/",
+  "nom": "Captain Wallop & Special Guest",
+  "jour": "2027-02-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-francesco-del-garda-marco-shuttle-more-tba",
+  "nom": "Francesco Del Garda, Marco Shuttle, S.O.N.S, Benedikt Frey (Live) + more",
+  "jour": "2027-02-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-francesco-del-garda-marco-shuttle-more-tba",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/into-reality-dennis-quin-all-night-long",
+  "nom": "Into Reality: DENNIS QUIN [ALL NIGHT LONG]",
+  "jour": "2027-02-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/into-reality-dennis-quin-all-night-long",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/cocoloco-invite-fanny-j-en-showcase-exclusif-a-nantes",
   "nom": "COCOLOCO invite FANNY J en showcase exclusif à Nantes",
@@ -4823,6 +6617,32 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/night-lovell/",
+  "nom": "Night Lovell",
+  "jour": "2027-02-22",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/night-lovell/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/dirty-blond/",
+  "nom": "Dirty Blond",
+  "jour": "2027-02-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/dirty-blond/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Rockstore",
   "page": "https://rockstore.fr/henge-destijl-23-fevrier-2027/",
   "nom": "HENGE + DESTIJL",
@@ -4849,6 +6669,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/toomanystrikers-world-tour-london/",
+  "nom": "TOOMANYSTRIKERS WORLD TOUR : LONDON",
+  "jour": "2027-02-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/toomanystrikers-world-tour-london/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/cachemire-la-phaze-bobs-not-dead/",
   "nom": "CACHEMIRE + LA PHAZE + BOB'S NOT DEAD",
@@ -4858,6 +6691,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/cachemire-la-phaze-bobs-not-dead/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/piss",
+  "nom": "PISS",
+  "jour": "2027-02-24",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/piss",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/soho-calling/",
+  "nom": "Soho Calling",
+  "jour": "2027-02-24",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/soho-calling/",
   "image": "",
   "vignette": ""
  },
@@ -4884,6 +6743,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/paolo/5396",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-45/",
+  "nom": "Wednesday Club: House, Tech House, Electro & Hip Hop",
+  "jour": "2027-02-24",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/wednesday-club-house-tech-house-electro-hip-hop-45/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/oscar-jerome-2/",
+  "nom": "Oscar Jerome",
+  "jour": "2027-02-25",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/oscar-jerome-2/",
   "image": "",
   "vignette": ""
  },
@@ -4966,6 +6851,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/jigitz",
+  "nom": "jigitz",
+  "jour": "2027-02-26",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/jigitz",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/dynamite-shakers-johnny-mafia/",
   "nom": "DYNAMITE SHAKERS + JOHNNY MAFIA",
@@ -4988,6 +6886,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/cleopatrick/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/pict/",
+  "nom": "PICT",
+  "jour": "2027-02-26",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/pict/",
   "image": "",
   "vignette": ""
  },
@@ -5083,6 +6994,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/kolsch-2",
+  "nom": "Kölsch",
+  "jour": "2027-02-26",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/kolsch-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/the-trip-all-night-long/",
+  "nom": "The Trip (All Night Long)",
+  "jour": "2027-02-26",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/the-trip-all-night-long/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Metronum",
   "page": "https://lemetronum.fr/evenement/onda-mix-maraboutage/",
   "nom": "ONDA MIX : MARABOUTAGE",
@@ -5092,6 +7029,71 @@
   "prix": null,
   "nuit": false,
   "lien": "https://lemetronum.fr/evenement/onda-mix-maraboutage/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/take-no-cake-just-house-music",
+  "nom": "Take No Cake: Just House Music",
+  "jour": "2027-02-27",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.xoyo.co.uk/events/take-no-cake-just-house-music",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-33/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-02-27",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-33/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-22/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-02-27",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-22/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12/",
+  "nom": "A LOVE FROM OUTER SPACE",
+  "jour": "2027-02-27",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/joseph-capriati-4",
+  "nom": "Joseph Capriati",
+  "jour": "2027-02-27",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/joseph-capriati-4",
   "image": "",
   "vignette": ""
  },
@@ -5109,6 +7111,45 @@
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b228afda9d67d3982d1e80e_RA%20SITE.jpg"
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-gabrielle-kwarteng-daisy-moon-amaliah-more",
+  "nom": "Gabrielle Kwarteng, Daisy Moon, Amaliah + more",
+  "jour": "2027-02-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-gabrielle-kwarteng-daisy-moon-amaliah-more",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/layla-benitez",
+  "nom": "Layla Benitez",
+  "jour": "2027-02-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/layla-benitez",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2/",
+  "nom": "Lewis Carroll & Friends",
+  "jour": "2027-02-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/worakls-presente-overture-feat-ekaterina-shelehova-antonin-winter/",
   "nom": "WORAKLS présente OVERTURE feat. Ekaterina Shelehova & Antonin Winter",
@@ -5118,6 +7159,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.artefact.org/la-laiterie/evenements/worakls-presente-overture-feat-ekaterina-shelehova-antonin-winter/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/zero-bangers-only---south",
+  "nom": "Zero: BANGERS ONLY - South",
+  "jour": "2027-02-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/zero-bangers-only---south",
   "image": "",
   "vignette": ""
  },
@@ -5135,6 +7189,19 @@
   "vignette": "https://www.miamao.fr/uploads/2026/12/post-2-450x600.jpg"
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/justb/",
+  "nom": "JUSTB",
+  "jour": "2027-02-28",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/justb/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "L'Aéronef",
   "page": "https://aeronef.fr/agenda/losbitchos27",
   "nom": "LOS BITCHOS & Friends + SINKANE",
@@ -5144,6 +7211,45 @@
   "prix": null,
   "nuit": false,
   "lien": "https://aeronef.fr/agenda/losbitchos27",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/dirty-blond-2/",
+  "nom": "Dirty Blond",
+  "jour": "2027-03-02",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/dirty-blond-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/elle-limebear-the-chosen-tell-everyone/",
+  "nom": "ELLE LIMEBEAR - The Chosen Tell Everyone",
+  "jour": "2027-03-02",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/elle-limebear-the-chosen-tell-everyone/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/frankie-stew-harvey-gunn-2",
+  "nom": "Frankie Stew & Harvey Gunn",
+  "jour": "2027-03-02",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/frankie-stew-harvey-gunn-2",
   "image": "",
   "vignette": ""
  },
@@ -5174,6 +7280,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/frankie-stew-harvey-gunn",
+  "nom": "Frankie Stew & Harvey Gunn",
+  "jour": "2027-03-03",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/frankie-stew-harvey-gunn",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/haiden-henderson/",
   "nom": "Haiden Henderson",
@@ -5183,6 +7302,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/haiden-henderson/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/pretty-sick/",
+  "nom": "Pretty Sick",
+  "jour": "2027-03-03",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/pretty-sick/",
   "image": "",
   "vignette": ""
  },
@@ -5209,6 +7341,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/felhur-x-andro/5335",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/alex-amor/",
+  "nom": "Alex Amor",
+  "jour": "2027-03-04",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/alex-amor/",
   "image": "",
   "vignette": ""
  },
@@ -5291,6 +7436,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/nouvelle-vague-a-date-with-depeche-mode-tour",
+  "nom": "Nouvelle Vague ‘A Date with Depeche Mode’ Tour",
+  "jour": "2027-03-05",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/nouvelle-vague-a-date-with-depeche-mode-tour",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/high-fade/",
   "nom": "High Fade",
@@ -5369,6 +7527,19 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-5th/",
+  "nom": "Riria – Four Fridays in March (5th)",
+  "jour": "2027-03-05",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-5th/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Macadam",
   "page": "https://www.macadam-nantes.fr/agenda/lena-freddy-k-alhena-aza-seva",
   "nom": "LENA : FREDDY K, ALHENA, AZA ŞEVA",
@@ -5382,6 +7553,58 @@
   "vignette": "https://cdn.prod.website-files.com/67978c1e6bb6961df0a16758/6b337a3f49eb925a070f88ed_fond%20-%20LENA.jpg"
  },
  {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/natives-goldmax-uk-solo-debut-problem-child-extended-set",
+  "nom": "Natives: Goldmax (UK Solo Debut) & Problem Child (Extended Set)",
+  "jour": "2027-03-05",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/natives-goldmax-uk-solo-debut-problem-child-extended-set",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/cosmic-gate-extended-set-london",
+  "nom": "Cosmic Gate [Extended Set]: London",
+  "jour": "2027-03-06",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/cosmic-gate-extended-set-london",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2-2-2/",
+  "nom": "INNELLEA [Extended Set]",
+  "jour": "2027-03-06",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2-2-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/labyrinth-presents-nto-live",
+  "nom": "Labyrinth Presents: NTO Live",
+  "jour": "2027-03-06",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/labyrinth-presents-nto-live",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Machine du Moulin Rouge",
   "page": "https://www.lamachinedumoulinrouge.com/evenement/draconian/",
   "nom": "Draconian",
@@ -5393,6 +7616,19 @@
   "lien": "https://www.lamachinedumoulinrouge.com/evenement/draconian/",
   "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/03/draconian-paris-header-1000x523.png",
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/03/draconian-paris-header-400x210.png"
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/king-buffalo/",
+  "nom": "King Buffalo",
+  "jour": "2027-03-06",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/king-buffalo/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Sucre",
@@ -5456,6 +7692,45 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.rockschool-barbey.com/agenda/1236/jeanjass",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-donato-dozzy-batu-ogazon-more-tba",
+  "nom": "Donato Dozzy, Batu + more TBA",
+  "jour": "2027-03-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-donato-dozzy-batu-ogazon-more-tba",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/onlynumbers-malaas-alter-ego",
+  "nom": "Onlynumbers & Malaa's Alter EGO",
+  "jour": "2027-03-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/onlynumbers-malaas-alter-ego",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/until-the-music-stops-optimo-espacio-all-day-long-2/",
+  "nom": "Until The Music Stops >>> Optimo (Espacio) [All Night Long]",
+  "jour": "2027-03-06",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/until-the-music-stops-optimo-espacio-all-day-long-2/",
   "image": "",
   "vignette": ""
  },
@@ -5551,6 +7826,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/medium-build",
+  "nom": "Medium Build",
+  "jour": "2027-03-09",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/medium-build",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/jonah-kagen/",
   "nom": "Jonah Kagen",
@@ -5601,6 +7889,19 @@
   "lien": "https://www.lamachinedumoulinrouge.com/evenement/arkona-seth-the-great-old-ones-guest/",
   "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/09/arkona-paris-header-1-1000x523.png",
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/09/arkona-paris-header-1-400x210.png"
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/chico-qatoshi/",
+  "nom": "CHICO & QATOSHI",
+  "jour": "2027-03-10",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/chico-qatoshi/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Trabendo",
@@ -5655,6 +7956,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/jonah-kagen",
+  "nom": "Jonah Kagen",
+  "jour": "2027-03-11",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/jonah-kagen",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/ohlala-presents-hybrid-minds/",
   "nom": "Ohlala presents : HYBRID MINDS",
@@ -5664,6 +7978,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/events/hybrid-minds-trabendo",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/secret-chiefs-3/",
+  "nom": "SECRET CHIEFS 3",
+  "jour": "2027-03-11",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/secret-chiefs-3/",
   "image": "",
   "vignette": ""
  },
@@ -5716,6 +8043,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.rockschool-barbey.com/agenda/1270/teddybear",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/ciaran/",
+  "nom": "Ciarán",
+  "jour": "2027-03-12",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/ciaran/",
   "image": "",
   "vignette": ""
  },
@@ -5785,6 +8125,32 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/back-to-the-90s-00s-londons-original-throwback-party-at-scala-2/",
+  "nom": "Back To The 90's & 00's - London's ORIGINAL Throwback Party at Scala",
+  "jour": "2027-03-12",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/back-to-the-90s-00s-londons-original-throwback-party-at-scala-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th/",
+  "nom": "Riria – Four Fridays in March (12th)",
+  "jour": "2027-03-12",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Badaboum",
   "page": "https://badaboum.paris/evenement/jupiter/",
   "nom": "Jupiter",
@@ -5794,6 +8160,45 @@
   "prix": null,
   "nuit": false,
   "lien": "https://badaboum.paris/evenement/jupiter/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/the-london-ska-mod-extravaganza/",
+  "nom": "THE LONDON SKA & MOD EXTRAVAGANZA",
+  "jour": "2027-03-13",
+  "heure": "14:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/the-london-ska-mod-extravaganza/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2/",
+  "nom": "Acid Pauli (All Day Long)",
+  "jour": "2027-03-13",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/k-motionz-live",
+  "nom": "K Motionz Live",
+  "jour": "2027-03-13",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/k-motionz-live",
   "image": "",
   "vignette": ""
  },
@@ -5885,6 +8290,45 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.rockschool-barbey.com/agenda/1229/ayron-jones-1",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2-2/",
+  "nom": "Move D (All Night Long)",
+  "jour": "2027-03-13",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-continuum-ricardo-villalobos-craig-richards-o-bee-tomas-station",
+  "nom": "fabric Continuum: Ricardo Villalobos, Craig Richards, Tomas Station, Raresh + more TBA",
+  "jour": "2027-03-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-continuum-ricardo-villalobos-craig-richards-o-bee-tomas-station",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/into-reality-hidde-van-wee-4-hour-extended-set",
+  "nom": "Into Reality: HIDDE VAN WEE [4-HOUR EXTENDED SET]",
+  "jour": "2027-03-13",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/into-reality-hidde-van-wee-4-hour-extended-set",
   "image": "",
   "vignette": ""
  },
@@ -6006,6 +8450,32 @@
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/11/moonspell-paris-header-400x210.png"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/my-new-band-believe",
+  "nom": "My New Band Believe",
+  "jour": "2027-03-16",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/my-new-band-believe",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/sunnan/",
+  "nom": "Sunnan",
+  "jour": "2027-03-16",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/sunnan/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/exre/",
   "nom": "EX:RE",
@@ -6015,6 +8485,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/exre/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/kojaque",
+  "nom": "Kojaque",
+  "jour": "2027-03-17",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/kojaque",
   "image": "",
   "vignette": ""
  },
@@ -6162,6 +8645,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/elvana-elvis-fronted-nivarna",
+  "nom": "ELVANA: Elvis fronted Nivarna",
+  "jour": "2027-03-19",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/elvana-elvis-fronted-nivarna",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/renditions-a-night-of-lauryn-hill-the-fugees",
+  "nom": "RENDITIONS: A Night of Lauryn Hill & The Fugees",
+  "jour": "2027-03-19",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/renditions-a-night-of-lauryn-hill-the-fugees",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/gwendoline-foncedalle/",
   "nom": "GWENDOLINE",
@@ -6240,6 +8749,32 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2/",
+  "nom": "Riria – Four Fridays in March (19th)",
+  "jour": "2027-03-19",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabriclive-y-u-qt-faster-horses-ryota-sonia-sol-fold-b2b-cu-rve",
+  "nom": "FABRICLIVE: Y U QT, Faster Horses, ryota, Sonia Sol, Fold B2B cu.rve",
+  "jour": "2027-03-19",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabriclive-y-u-qt-faster-horses-ryota-sonia-sol-fold-b2b-cu-rve",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/perceval-friends-warehouse-nantes",
   "nom": "PERCEVAL & Friends @ Warehouse Nantes",
@@ -6262,6 +8797,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://lemetronum.fr/evenement/djuno/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-34/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-03-20",
+  "heure": "03:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-34/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-23/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-03-20",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-23/",
   "image": "",
   "vignette": ""
  },
@@ -6318,6 +8879,32 @@
   "vignette": ""
  },
  {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/fabric-rodhad-fadi-mohem-dj-plant-texture-nastia-reigel-more",
+  "nom": "Rødhåd, Fadi Mohem, DJ Plant Texture, Nastia Reigel + more",
+  "jour": "2027-03-20",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/fabric-rodhad-fadi-mohem-dj-plant-texture-nastia-reigel-more",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/drevo/",
+  "nom": "DREVO",
+  "jour": "2027-03-21",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/drevo/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Rock School Barbey",
   "page": "https://www.rockschool-barbey.com/agenda/1292/carbonne-1",
   "nom": "Carbonne",
@@ -6327,6 +8914,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/events/carbonne-rock-school-barbey",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/eve",
+  "nom": "Eve",
+  "jour": "2027-03-21",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/eve",
   "image": "",
   "vignette": ""
  },
@@ -6366,6 +8966,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/silica-gel/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/tif",
+  "nom": "TIF",
+  "jour": "2027-03-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/tif",
   "image": "",
   "vignette": ""
  },
@@ -6474,6 +9087,19 @@
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/dirtysoundmagnet-paris-header-400x210.png"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/emei",
+  "nom": "Emei",
+  "jour": "2027-03-25",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/emei",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/moses-boyd/",
   "nom": "Moses Boyd",
@@ -6509,6 +9135,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://rockstore.fr/pony-pony-run-run-25-mars-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/snayx/",
+  "nom": "Snayx",
+  "jour": "2027-03-25",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/snayx/",
   "image": "",
   "vignette": ""
  },
@@ -6578,6 +9217,32 @@
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/08/kalandra-paris-header-400x210.png"
  },
  {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/renditions-a-night-of-mac-miller-2",
+  "nom": "RENDITIONS: A Night of Mac Miller",
+  "jour": "2027-03-26",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/renditions-a-night-of-mac-miller-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/anna-tsuchiya/",
+  "nom": "Anna Tsuchiya",
+  "jour": "2027-03-26",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/anna-tsuchiya/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Rockstore",
   "page": "https://rockstore.fr/manu-lanvin-26-mars-2027/",
   "nom": "MANU LANVIN + FALLEN LILLIES",
@@ -6643,6 +9308,19 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2/",
+  "nom": "Riria – Four Fridays in March (26th)",
+  "jour": "2027-03-26",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/riria-four-fridays-in-march-12th-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Petit Salon",
   "page": "https://www.lpslyon.fr/programmation/vladimir-cauchemar-tess-kamu-shyko-more/",
   "nom": "ZOO CORP : VLADIMIR CAUCHEMAR, TESS KAMU, SHYKO & MORE",
@@ -6665,6 +9343,58 @@
   "prix": null,
   "nuit": false,
   "lien": "https://lemetronum.fr/evenement/uuhai-acyl/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2/",
+  "nom": "James Grant (All Day Long)",
+  "jour": "2027-03-27",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/a-love-from-outer-space-12-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/chamos",
+  "nom": "CHAMOS (Daytime)",
+  "jour": "2027-03-27",
+  "heure": "17:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/chamos",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "XOYO",
+  "page": "https://www.xoyo.co.uk/events/renditions-a-night-of-mac-miller-2-2",
+  "nom": "RENDITIONS: A Night of Mac Miller [2]",
+  "jour": "2027-03-27",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.xoyo.co.uk/events/renditions-a-night-of-mac-miller-2-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/anna-tsuchiya-2/",
+  "nom": "Anna Tsuchiya",
+  "jour": "2027-03-27",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/anna-tsuchiya-2/",
   "image": "",
   "vignette": ""
  },
@@ -6760,6 +9490,19 @@
   "vignette": ""
  },
  {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/25-years-of-genius-cru-mc-fizzy-zed-bias-mc-neat",
+  "nom": "25 Years of Genius CRU: MC Fizzy, Zed Bias Mc Neat",
+  "jour": "2027-03-27",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/25-years-of-genius-cru-mc-fizzy-zed-bias-mc-neat",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/nelick/5427",
   "nom": "Nelick",
@@ -6795,6 +9538,19 @@
   "prix": 12,
   "nuit": false,
   "lien": "https://lemolotov.com/events/mnnqns/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/absolutely-2",
+  "nom": "Absolutely",
+  "jour": "2027-03-30",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/absolutely-2",
   "image": "",
   "vignette": ""
  },
@@ -6864,6 +9620,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/absolutely",
+  "nom": "Absolutely",
+  "jour": "2027-03-31",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/absolutely",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/harvey-jay-dodgson/",
+  "nom": "Harvey Jay Dodgson",
+  "jour": "2027-03-31",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/harvey-jay-dodgson/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/unalone-asdek-x-avamind/",
   "nom": "UNALONE (Asdek x Avamind)",
@@ -6903,6 +9685,19 @@
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/06/iev-machine-ymnk-1440x1080-1-1000x523.jpg"
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/moses-boyd",
+  "nom": "Moses Boyd",
+  "jour": "2027-04-01",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/moses-boyd",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/jain-2027/",
   "nom": "JAIN",
@@ -6925,6 +9720,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/persephone-ange/5440",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/stop-making-sense-live",
+  "nom": "Stop Making Sense Live",
+  "jour": "2027-04-02",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/stop-making-sense-live",
   "image": "",
   "vignette": ""
  },
@@ -6994,6 +9802,19 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2-2/",
+  "nom": "Soul Mass Transit System – Four Fridays in April (2nd)",
+  "jour": "2027-04-02",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/dawn-to-dusk-acidpach-ind-six-ou-sept-loko-l-art-cene-le-bard-vivallure",
   "nom": "DAWN TO DUSK : Acidpach, Ind, Six ou Sept, Loko, L’Art Cène, Le Bard & Vivallure",
@@ -7003,6 +9824,32 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.warehouse-nantes.fr/event/dawn-to-dusk-acidpach-ind-six-ou-sept-loko-l-art-cene-le-bard-vivallure",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april/",
+  "nom": "Takuya Nakamura: Four Weeks in April",
+  "jour": "2027-04-03",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/afrodesi",
+  "nom": "AfroDesi",
+  "jour": "2027-04-03",
+  "heure": "17:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/afrodesi",
   "image": "",
   "vignette": ""
  },
@@ -7124,6 +9971,32 @@
   "vignette": ""
  },
  {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/acid-house-chancers-2/",
+  "nom": "Acid House Chancers",
+  "jour": "2027-04-03",
+  "heure": "21:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/acid-house-chancers-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-armand-van-helden-at-outernet/",
+  "nom": "A City, A Culture, 24 Years W/ Armand Van Helden at Outernet",
+  "jour": "2027-04-03",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-armand-van-helden-at-outernet/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Mia Mao",
   "page": "https://www.miamao.fr/show/get-in-step-kanine-koven-ivy-skepsis-anais/",
   "nom": "Get In Step : Kanine, Koven, [Ivy], Skepsis, Anais",
@@ -7202,6 +10075,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/dylan",
+  "nom": "Dylan",
+  "jour": "2027-04-07",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/dylan",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/kemmler/",
   "nom": "KEMMLER",
@@ -7215,6 +10101,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/tara-clerkin-trio/",
+  "nom": "Tara Clerkin Trio",
+  "jour": "2027-04-07",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/tara-clerkin-trio/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/lemofil/5428",
   "nom": "Lémofil",
@@ -7224,6 +10123,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/lemofil/5428",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/jack-kays/",
+  "nom": "Jack Kays and his band",
+  "jour": "2027-04-08",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/jack-kays/",
   "image": "",
   "vignette": ""
  },
@@ -7358,6 +10270,19 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2-2-2/",
+  "nom": "Soul Mass Transit System – Four Fridays in April (9th)",
+  "jour": "2027-04-09",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/jawani-4-eva-london-2-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/dub-order-6-pres-aba-shanti-ital-power-dub-livity",
   "nom": "DUB ORDER #6 prés. Aba Shanti-I, Ital Power, Dub Livity Sound System",
@@ -7367,6 +10292,19 @@
   "prix": null,
   "nuit": true,
   "lien": "https://www.warehouse-nantes.fr/event/dub-order-6-pres-aba-shanti-ital-power-dub-livity",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "E1",
+  "page": "https://www.e1ldn.co/events/ueberrest",
+  "nom": "Ueberrest",
+  "jour": "2027-04-09",
+  "heure": "23:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.e1ldn.co/events/ueberrest",
   "image": "",
   "vignette": ""
  },
@@ -7397,6 +10335,32 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/guilty-pleasures-daytime-disco-4",
+  "nom": "Guilty Pleasures Daytime Disco",
+  "jour": "2027-04-10",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.koko.co.uk/events/guilty-pleasures-daytime-disco-4",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2/",
+  "nom": "Takuya Nakamura: Four Weeks in April",
+  "jour": "2027-04-10",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/concert-22/",
   "nom": "Béesau, INDAWA",
@@ -7406,6 +10370,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://le-sucre.eu/events/concert-22/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/kosheen/",
+  "nom": "Kosheen",
+  "jour": "2027-04-10",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/kosheen/",
   "image": "",
   "vignette": ""
  },
@@ -7475,6 +10452,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/lila-ike",
+  "nom": "Lila Iké",
+  "jour": "2027-04-11",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/lila-ike",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/lowey/5416",
   "nom": "Lowey",
@@ -7514,6 +10504,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/joker-out/",
+  "nom": "Joker Out",
+  "jour": "2027-04-12",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/joker-out/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/show-dem-camp/",
   "nom": "Show Dem Camp",
@@ -7523,6 +10526,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.labellevilloise.com/evenement/show-dem-camp/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/yoke-lore-2/",
+  "nom": "Yoke Lore",
+  "jour": "2027-04-13",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/yoke-lore-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/francis-of-delirium/",
+  "nom": "Francis of Delirium",
+  "jour": "2027-04-14",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/francis-of-delirium/",
   "image": "",
   "vignette": ""
  },
@@ -7605,6 +10634,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/window-kid/",
+  "nom": "Window Kid",
+  "jour": "2027-04-15",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/window-kid/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Warehouse",
   "page": "https://www.warehouse-nantes.fr/event/bilal-hassani-en-concert-a-nantes",
   "nom": "BILAL HASSANI en concert à Nantes",
@@ -7644,6 +10686,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/cardinal-black-2",
+  "nom": "Cardinal Black",
+  "jour": "2027-04-16",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/cardinal-black-2",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Sucre",
   "page": "https://le-sucre.eu/events/nuits-sonores-concert-special/",
   "nom": "Nuits sonores - Concert special : NOISIA",
@@ -7653,6 +10708,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/fr/events/noisia",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/the-academic-2/",
+  "nom": "The Academic",
+  "jour": "2027-04-16",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/the-academic-2/",
   "image": "",
   "vignette": ""
  },
@@ -7722,6 +10790,45 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/soul-mass-transit-system-four-fridays-in-april-16th/",
+  "nom": "Soul Mass Transit System – Four Fridays in April (16th)",
+  "jour": "2027-04-16",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/soul-mass-transit-system-four-fridays-in-april-16th/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-35/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-04-17",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-35/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-24/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-04-17",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-24/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/johnny-montreuil-1/5422",
   "nom": "Johnny Montreuil",
@@ -7761,6 +10868,32 @@
   "vignette": ""
  },
  {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2-2/",
+  "nom": "Takuya Nakamura: Four Weeks in April",
+  "jour": "2027-04-18",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/breathe/",
+  "nom": "Breathe",
+  "jour": "2027-04-18",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/breathe/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/marc-broussard/",
   "nom": "Marc Broussard",
@@ -7770,6 +10903,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/marc-broussard/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/the-north/",
+  "nom": "The North",
+  "jour": "2027-04-20",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/the-north/",
   "image": "",
   "vignette": ""
  },
@@ -7852,6 +10998,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/the-coronas",
+  "nom": "The Coronas",
+  "jour": "2027-04-23",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/the-coronas",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/odetto/",
   "nom": "Odetto",
@@ -7861,6 +11020,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.letrabendo.net/programmation/odetto/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/the-style-councillors-cafe-bleu-tour/",
+  "nom": "The Style Councillors 'Café Bleu' Tour",
+  "jour": "2027-04-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/the-style-councillors-cafe-bleu-tour/",
   "image": "",
   "vignette": ""
  },
@@ -7887,6 +11059,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/patrice-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/soul-mass-transit-system-four-fridays-in-april-16th-2/",
+  "nom": "Soul Mass Transit System – Four Fridays in April (23rd)",
+  "jour": "2027-04-23",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/soul-mass-transit-system-four-fridays-in-april-16th-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Phonox",
+  "page": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2-2-2/",
+  "nom": "Takuya Nakamura: Four Weeks in April",
+  "jour": "2027-04-24",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://phonox.co.uk/whats-on/takuya-nakamura-four-weeks-in-april-2-2-2/",
   "image": "",
   "vignette": ""
  },
@@ -7969,6 +11167,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/tom-rasmussen/",
+  "nom": "Tom Rasmussen",
+  "jour": "2027-04-26",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/tom-rasmussen/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/witch-club-satan-otayonii-kroyer/",
   "nom": "WITCH CLUB SATAN",
@@ -8006,6 +11217,45 @@
   "lien": "https://www.glazart.com/28-04-27-concert-sadness-teardrinker-lorsque-les-volcans-dorment/",
   "image": "https://www.glazart.com/wp-content/uploads/2026/12/FLYER-A6-SADNESS-1-300x300.jpg",
   "vignette": "https://www.glazart.com/wp-content/uploads/2026/12/FLYER-A6-SADNESS-1-300x300.jpg"
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/cambridge-university-popular-music-showcase/",
+  "nom": "Cambridge University Popular Music Showcase",
+  "jour": "2027-04-28",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/cambridge-university-popular-music-showcase/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/saint-clair/",
+  "nom": "Saint Clair",
+  "jour": "2027-04-28",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/saint-clair/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/willie-j-healey",
+  "nom": "Willie J Healey",
+  "jour": "2027-04-28",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/willie-j-healey",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Trabendo",
@@ -8086,6 +11336,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/syd-matters",
+  "nom": "Syd Matters",
+  "jour": "2027-04-29",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/syd-matters",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/alphaville2027/",
   "nom": "ALPHAVILLE",
@@ -8112,6 +11375,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/the-cinematic-orchestra",
+  "nom": "The Cinematic Orchestra",
+  "jour": "2027-04-30",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/the-cinematic-orchestra",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/tiny-habits/",
   "nom": "Tiny Habits",
@@ -8134,6 +11410,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.labellevilloise.com/evenement/planet-funk-resist-tour/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/witch-club-satan/",
+  "nom": "Witch Club Satan",
+  "jour": "2027-05-05",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/witch-club-satan/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/joyce-wrice",
+  "nom": "Joyce Wrice",
+  "jour": "2027-05-05",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/joyce-wrice",
   "image": "",
   "vignette": ""
  },
@@ -8173,6 +11475,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://badaboum.paris/evenement/supersonic-block-party-festival-2/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/ultimate-power/",
+  "nom": "Ultimate Power",
+  "jour": "2027-05-08",
+  "heure": "16:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/ultimate-power/",
   "image": "",
   "vignette": ""
  },
@@ -8281,6 +11596,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/mc4d/",
+  "nom": "MC4D",
+  "jour": "2027-05-13",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/mc4d/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/roge/",
   "nom": "Rogê",
@@ -8290,6 +11618,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/events/roge",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "fabric",
+  "page": "https://www.fabriclondon.com/event/halina-rice",
+  "nom": "Halina Rice – Immersive Liveset & AV",
+  "jour": "2027-05-13",
+  "heure": "19:30",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://www.fabriclondon.com/event/halina-rice",
   "image": "",
   "vignette": ""
  },
@@ -8424,6 +11765,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/booshle-g/",
+  "nom": "Booshle G",
+  "jour": "2027-05-19",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/booshle-g/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/lisa-leblanc/",
   "nom": "Lisa Leblanc",
@@ -8459,6 +11813,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/events/mattiel-trabendo",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/split-the-dealer-deva-st-john/",
+  "nom": "SPLIT THE DEALER & DEVA ST.JOHN",
+  "jour": "2027-05-20",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/split-the-dealer-deva-st-john/",
   "image": "",
   "vignette": ""
  },
@@ -8502,6 +11869,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/calva-louise/",
+  "nom": "Calva Louise",
+  "jour": "2027-05-21",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/calva-louise/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/clara-yse-2027/",
   "nom": "CLARA YSÉ",
@@ -8524,6 +11904,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://rockstore.fr/vulves-assassines-21-mai-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-36/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-05-22",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-36/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-25/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-05-22",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-25/",
   "image": "",
   "vignette": ""
  },
@@ -8606,6 +12012,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/kovacs/",
+  "nom": "KOVACS",
+  "jour": "2027-05-23",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/kovacs/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/20-ans-du-ferrailleur-dopethrone-year-of-the-cobra/5435",
   "nom": "20 ans du Ferrailleur > Dopethrone / Year of the Cobra",
@@ -8628,6 +12047,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/syd-matters-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/arkayla/",
+  "nom": "Arkayla",
+  "jour": "2027-05-27",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/arkayla/",
   "image": "",
   "vignette": ""
  },
@@ -8697,6 +12129,19 @@
   "vignette": ""
  },
  {
+  "club": "Egg",
+  "page": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-levi-at-outernet-live/",
+  "nom": "A City, A Culture, 24 Years W/ Levi at Outernet Live",
+  "jour": "2027-05-29",
+  "heure": "22:00",
+  "style": "",
+  "prix": null,
+  "nuit": true,
+  "lien": "https://egglondon.co.uk/events/egg-ldn-pres-a-city-a-culture-24-years-w-levi-at-outernet-live/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Bellevilloise",
   "page": "https://www.labellevilloise.com/evenement/impro-en-seine-28-05-27-au-30-05-27/",
   "nom": "Impro en Seine | 28.05.27 au 30.05.27",
@@ -8719,6 +12164,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://shotgun.live/events/daine-trabendo",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/wolf-parade",
+  "nom": "Wolf Parade",
+  "jour": "2027-06-01",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/wolf-parade",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/the-black-seeds",
+  "nom": "The Black Seeds",
+  "jour": "2027-06-03",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/the-black-seeds",
   "image": "",
   "vignette": ""
  },
@@ -8775,6 +12246,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/racing-mount-pleasant",
+  "nom": "Racing Mount Pleasant",
+  "jour": "2027-06-09",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/racing-mount-pleasant",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/hugo-barriol/5377",
   "nom": "Hugo Barriol",
@@ -8784,6 +12268,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/hugo-barriol/5377",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/daine/",
+  "nom": "Daine",
+  "jour": "2027-06-11",
+  "heure": "18:30",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/daine/",
   "image": "",
   "vignette": ""
  },
@@ -8853,6 +12350,32 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-37/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-06-19",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-37/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-26/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-06-19",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-26/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Machine du Moulin Rouge",
   "page": "https://www.lamachinedumoulinrouge.com/evenement/static-x/",
   "nom": "Static-X",
@@ -8888,6 +12411,71 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/fat-freddys-drop/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-38/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-07-17",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-38/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-27/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-07-17",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-27/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "The Social",
+  "page": "https://www.thesocial.com/event/coley/",
+  "nom": "Coley",
+  "jour": "2027-07-30",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.thesocial.com/event/coley/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-39/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-08-21",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-39/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-28/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-08-21",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-28/",
   "image": "",
   "vignette": ""
  },
@@ -8940,6 +12528,45 @@
   "prix": 13,
   "nuit": false,
   "lien": "https://lemolotov.com/events/traitrs/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/blancmange-xpropaganda",
+  "nom": "Blancmange & xPropaganda",
+  "jour": "2027-09-24",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/blancmange-xpropaganda",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-40/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-09-25",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-40/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-29/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-09-25",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-29/",
   "image": "",
   "vignette": ""
  },
@@ -9035,6 +12662,19 @@
   "vignette": ""
  },
  {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/alex-ubago",
+  "nom": "Alex Ubago",
+  "jour": "2027-10-10",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/alex-ubago",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Trabendo",
   "page": "https://www.letrabendo.net/programmation/mass-of-the-fermenting-dregs/",
   "nom": "Mass Of The Fermenting Dregs",
@@ -9098,6 +12738,45 @@
   "lien": "https://www.lamachinedumoulinrouge.com/evenement/early-maggots/",
   "image": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/banniere-fb-1200x628-1-1000x523.jpg",
   "vignette": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/banniere-fb-1200x628-1-400x209.jpg"
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/andrew-strong",
+  "nom": "Andrew Strong",
+  "jour": "2027-10-22",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/andrew-strong",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-41/",
+  "nom": "Club de Fromage – Daytime Party",
+  "jour": "2027-10-23",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-41/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-30/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-10-23",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-30/",
+  "image": "",
+  "vignette": ""
  },
  {
   "club": "Le Trabendo",
@@ -9165,6 +12844,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/cat-clyde/",
+  "nom": "Cat Clyde",
+  "jour": "2027-11-10",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/cat-clyde/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "Le Ferrailleur",
   "page": "https://www.leferrailleur.fr/evenement/forever-nu-2027/5442",
   "nom": "Forever Nu! 2027",
@@ -9174,6 +12866,19 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.leferrailleur.fr/evenement/forever-nu-2027/5442",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "KOKO",
+  "page": "https://www.koko.co.uk/events/world-news",
+  "nom": "World News",
+  "jour": "2027-11-12",
+  "heure": "18:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://www.koko.co.uk/events/world-news",
   "image": "",
   "vignette": ""
  },
@@ -9243,6 +12948,32 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-party-club-de-fromages-21st-birthday/",
+  "nom": "Club de Fromage – Daytime Party (Club de Fromage's 21st Birthday)",
+  "jour": "2027-11-20",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-party-club-de-fromages-21st-birthday/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-club-de-fromages-21st-birthday/",
+  "nom": "Old School Indie - Over 30s Daytime Party (Club de Fromage's 21st Birthday)",
+  "jour": "2027-11-20",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-club-de-fromages-21st-birthday/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/linlin-2027/",
   "nom": "LINLIN",
@@ -9269,6 +13000,19 @@
   "vignette": ""
  },
  {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/the-rezillos/",
+  "nom": "THE REZILLOS",
+  "jour": "2027-11-26",
+  "heure": "19:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/the-rezillos/",
+  "image": "",
+  "vignette": ""
+ },
+ {
   "club": "La Laiterie",
   "page": "https://www.artefact.org/la-laiterie/evenements/bon-entendeur-2027/",
   "nom": "BON ENTENDEUR",
@@ -9278,6 +13022,32 @@
   "prix": null,
   "nuit": false,
   "lien": "https://www.artefact.org/la-laiterie/evenements/bon-entendeur-2027/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/club-de-fromage-daytime-christmas-party/",
+  "nom": "Club de Fromage – Daytime Christmas Party",
+  "jour": "2027-12-11",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/club-de-fromage-daytime-christmas-party/",
+  "image": "",
+  "vignette": ""
+ },
+ {
+  "club": "Scala",
+  "page": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-31/",
+  "nom": "Old School Indie - Over 30s Daytime Party (w/Club de Fromage)",
+  "jour": "2027-12-11",
+  "heure": "15:00",
+  "style": "",
+  "prix": null,
+  "nuit": false,
+  "lien": "https://scala.co.uk/events/old-school-indie-over-30s-daytime-party-w-club-de-fromage-31/",
   "image": "",
   "vignette": ""
  },

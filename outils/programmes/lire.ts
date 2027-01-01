@@ -10,7 +10,7 @@ export interface SoireeDeClub {
   nom: string;
   /** « 2027-01-23 » */
   jour: string;
-  /** « 23:59 », à l'heure de Paris. Vide si leur site ne la dit pas. */
+  /** « 23:59 », à l'heure de la ville. Vide si leur site ne la dit pas. */
   heure: string;
   /** Une nuit en club, sinon un concert. */
   nuit: boolean;
@@ -29,7 +29,7 @@ const FIN_DES_NUITS = '06:00';
 /** `pageDeLaSoiree` : vide si on ne l'a pas ouverte. `agenda` : les liens qu'il porte déjà ne sont pas ceux de cette soirée. */
 export function ecrireSoiree(site: SiteDeClub, annonce: Annonce, pageDeLaSoiree: string, agenda: string): SoireeDeClub | null {
   const lue = { ...annonce, ...(pageDeLaSoiree && sansVides(site.completer?.(pageDeLaSoiree) ?? {})) };
-  if (!lue.page || !lue.nom || !lue.jour || /\bannul[ée]/i.test(lue.nom)) return null;
+  if (!lue.page || !lue.nom || !lue.jour || /\bannul[ée]|\bcancell?ed\b|\bpostponed\b/i.test(lue.nom)) return null;
   const billets = blocs(/https:\/\/shotgun\.live\/(?:\w\w\/)?events\/[\w-]+/g, pageDeLaSoiree).find((lien) => !agenda.includes(lien));
   // « 00:19 » est une faute de frappe : une soirée commence à l'heure pile, au quart, ou à 23 h 59.
   const heure = /(?:[0-5][05]|59)$/.test(lue.heure ?? '') ? (lue.heure ?? '') : '';

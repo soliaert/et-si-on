@@ -4,6 +4,7 @@
  * `affiches` : leurs mentions légales n'interdisent pas de montrer leurs images. Sinon, l'app met un dessin à elle.
  */
 
+import { SITES_DE_LONDRES } from './clubs-de-londres.ts';
 import { SITES_DES_VILLES } from './clubs-des-villes.ts';
 import { blocs, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
 
@@ -206,4 +207,4 @@ const SITES_DE_PARIS: readonly SiteDeClub[] = [
     completer: (page) => ({ heure: lireHeure(lu(/(\d{1,2}h\d{0,2}) à \d{1,2}h/, enTexte(page))) }),
   },
 ];
-export const SITES: readonly SiteDeClub[] = [...SITES_DE_PARIS, ...SITES_DES_VILLES];
+export const SITES: readonly SiteDeClub[] = [...SITES_DE_PARIS, ...SITES_DES_VILLES, ...SITES_DE_LONDRES];
