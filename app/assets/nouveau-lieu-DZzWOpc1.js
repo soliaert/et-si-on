@@ -1,1 +1,0 @@
-import{yi as e}from"./demarrage-B5q_zx64.js";import{s}from"./mes-gouts-CW5VI2HS.js";function n({nom:n,type:r=``,cuisine:i=``,lieu:a=``,lien:o=``},t={}){let c=e(),{avec:l=``}=s(c);return{nom:n,type:r,cuisine:i,lieu:a,lien:o,infos:``,etat:`envie`,date:``,mot:``,avec:l,cree:Date.now(),par:c.moi?.prenom??``,...t}}export{n as t};
