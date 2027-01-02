@@ -1,0 +1,1 @@
+import{Ki as e,Wi as t}from"./demarrage-BMpkIXlu.js";import{c as n}from"./main-oXncJIAF.js";var r=e(t(),1),i=n().catch(()=>null),a=()=>r.use(i);export{a as t};
