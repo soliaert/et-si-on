@@ -1,0 +1,1 @@
+import{n}from"./Fiche-CwGdFa-u.js";import{i}from"./main-XNq6Npsw.js";import{Wi as e}from"./demarrage-Be6IRzw3.js";var r=e(),t=()=>r.jsxs(r.Fragment,{children:[i.voyages.soireesDeShotgunTrouveesDans,r.jsx(n,{href:`https://openagenda.com/shotgun`,children:`OpenAgenda`}),i.voyages.etSurLesSitesDeClubs]});export{t};

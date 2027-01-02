@@ -384,6 +384,12 @@
   ]
  },
  {
+  "copie": "brocantes-paris",
+  "adresses": [
+   "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?select=id%2Ctitle%2Clead_text%2Cqfap_tags%2Coccurrences%2Cdate_end%2Caddress_name%2Caddress_street%2Caddress_zipcode%2Caddress_city%2Cprice_type%2Cprice_detail%2Caudience%2Curl%2Ccover_url%2Ccover_credit&where=date_end%3E%3Dnow%28%29+and+date_start%3C%3Dnow%28days%3D45%29+and+not+qfap_tags+like+%22Enfants%22+and+%28qfap_tags+like+%22Brocante%22%29&order_by=date_end&limit=100"
+  ]
+ },
+ {
   "copie": "shotgun-paris",
   "adresses": [
    "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records?select=uid%2Ctitle_fr%2Cdescription_fr%2Ckeywords_fr%2Ctimings%2Clocation_name%2Clocation_address%2Clocation_postalcode%2Clocation_city%2Cage_min%2Cconditions_fr%2Ccanonicalurl%2Cimage%2Cimagecredits%2Coriginagenda_title&where=location_city+in+%28%22Paris%22%29+and+lastdate_end%3E%3Dnow%28%29+and+firstdate_begin%3C%3Dnow%28days%3D45%29+and+originagenda_title%3D%22Shotgun%22&order_by=lastdate_end&limit=100"
