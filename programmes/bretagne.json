@@ -1,0 +1,12 @@
+{"clubs":{"La Nouvelle Vague":{"lieu":"rue de la Fontaine aux Lièvres, 35400 Saint-Malo"}},
+"soirees":[
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/spidermab/","nom":"SPIDERMAB","jour":"2027-01-07"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/scene-ouverte-10-2/","nom":"SCÈNE OUVERTE","jour":"2027-01-20","heure":"19:00"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/concert-surprise/","nom":"POMME","jour":"2027-01-28","heure":"20:00"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/la-mission-de-dj-show-set/","nom":"LA MISSION de DJ SHOW SET","jour":"2027-03-03","heure":"17:00"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/la-route-du-rock-vendredi-girls-in-hawaii-jonathan-personne-makeshift-art-bar-wishy/","nom":"LA ROUTE DU ROCK","jour":"2027-03-12","heure":"20:00"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/la-route-du-rock-vendredi/","nom":"LA ROUTE DU ROCK","jour":"2027-03-13","heure":"20:00"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/camille/","nom":"CAMILLE","jour":"2027-03-18","heure":"20:30"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/dynamite-shakers/","nom":"DYNAMITE SHAKERS","jour":"2027-03-27","heure":"20:30"},
+{"club":"La Nouvelle Vague","page":"https://lanouvellevague.org/agenda/nana-benz-du-togo/","nom":"NANA BENZ DU TOGO","jour":"2027-03-31","heure":"20:00"}
+]}

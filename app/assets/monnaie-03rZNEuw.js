@@ -1,0 +1,1 @@
+import{r}from"./main-xOKT_i8V.js";var t={style:`currency`,currency:`EUR`},n=n=>n.toLocaleString(r.outils.code,{...t,maximumFractionDigits:0}),e=n=>(n/100).toLocaleString(r.outils.code,{...t,minimumFractionDigits:n%100?2:0});export{n,e as t};

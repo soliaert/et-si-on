@@ -1,1 +1,0 @@
-import{Ai as e,Gi as t,Ui as n,ji as r}from"./demarrage-C-x5JTG7.js";var i=t(n(),1),a=[`avis`,`ami`,`prevenir`,`groupe`],o=e({});function s(e,t){return i.useLayoutEffect(()=>(o.changer({[e]:t}),()=>o.changer({[e]:!1})),[e,t]),r(o,t=>a.find(e=>t[e])===e)&&t}export{s as t};

@@ -1146,4 +1146,18 @@ export const SITES_PARTOUT: readonly SitePartout[] = [
     pages: true,
     nuit: true,
   },
+  {
+    nom: 'Théâtre du Chêne Noir',
+    ville: 'Provence',
+    lieu: '8 bis rue Sainte-Catherine, 84000 Avignon',
+    agenda: 'https://www.chenenoir.fr/saison-article/saison-du-theatre-du-chene-noir-avignon',
+    pages: true,
+  },
+  {
+    nom: 'La Nouvelle Vague',
+    ville: 'Bretagne',
+    lieu: 'rue de la Fontaine aux Lièvres, 35400 Saint-Malo',
+    agenda: 'https://lanouvellevague.org/programme',
+    pages: true,
+  },
 ];
