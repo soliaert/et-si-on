@@ -1,1 +1,0 @@
-import{n}from"./Fiche-DWs7624q.js";import{r}from"./main-29rFvU7x.js";import{Hi as e}from"./demarrage-Ckb1go_d.js";var t=e(),i=()=>t.jsxs(t.Fragment,{children:[r.voyages.soireesDeShotgunTrouveesDans,t.jsx(n,{href:`https://openagenda.com/shotgun`,children:`OpenAgenda`}),r.voyages.etSurLesSitesDeClubs]});export{i as t};

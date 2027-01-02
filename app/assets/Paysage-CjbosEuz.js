@@ -1,1 +1,0 @@
-import{Gt as e,Hi as t,P as n,Rt as r,it as i,k as a,m as o,mi as s,nt as c}from"./demarrage-Ckb1go_d.js";var l=t();function u({nom:t,chose:u,className:d}){let f=s();return l.jsx(n,{nom:e(r(t),u?c(f,u):i(f)),photo:u?o(f,u):a(t),className:d})}export{u as t};

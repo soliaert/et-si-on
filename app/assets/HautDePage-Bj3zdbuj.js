@@ -1,1 +1,0 @@
-import{r}from"./main-29rFvU7x.js";import{Hi as t,ri as n}from"./demarrage-Ckb1go_d.js";var e=t(),i=({retour:t,nomRetour:i,children:a})=>e.jsxs(`div`,{className:`plT`,children:[e.jsx(`button`,{type:`button`,className:`retC`,"aria-label":i??r.commun.retour,onClick:t,children:e.jsx(n,{nom:`retour`})}),a]});export{i as t};

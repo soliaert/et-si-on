@@ -1,1 +1,0 @@
-import{Hi as e,mi as i,ti as n}from"./demarrage-Ckb1go_d.js";import{r}from"./main-29rFvU7x.js";import{t}from"./ProposerAuGroupe-Dz-nScHJ.js";var a=e();function o({lieu:e,fort:o}){return i().moi?.invite?null:a.jsx(`button`,{type:`button`,className:o?`fort`:``,onClick:()=>n(a.jsx(t,{lieu:e})),children:r.salon.proposerAuxAutres})}export{o as t};
