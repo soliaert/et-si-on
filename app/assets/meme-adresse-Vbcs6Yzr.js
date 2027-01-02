@@ -1,0 +1,1 @@
+import{t}from"./lieu-connu-CV2sIzLJ.js";import{f as e}from"./reserve-CztdWzIl.js";var n=/\b(?:\d{4,6}|[A-Z]{1,2}\d[A-Z\d]?)\b/g;function r(r,i){if(t(e(r.nom))!==t(e(i.nom)))return!1;let[a,o]=[r.lieu.match(n),i.lieu.match(n)];return!a||!o||a.some(t=>o.includes(t))}export{r as t};

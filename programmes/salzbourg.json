@@ -1,10 +1,10 @@
 {"clubs":{"Balboa":{"lieu":"Gstättengasse 7, 5020 Salzbourg"}},
 "soirees":[
-{"club":"Balboa","page":"https://www.club-balboa.at/events/house-rules-svmplace-2027-01-02/","nom":"House Rules – SVMPLACE","jour":"2027-01-02","heure":"22:00","nuit":true},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/thirsty-thursday-latino-mio-social-dance-2027-01-07/","nom":"Thirsty Thursday meets Latino Mio Social Dance","jour":"2027-01-07","heure":"18:00"},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/cocktailbar-vibes-nonik-2027-01-08/","nom":"Cocktailbar Vibes – NONIK","jour":"2027-01-08","heure":"18:00"},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/house-rules-aorii-2027-01-09/","nom":"House Rules – AORII","jour":"2027-01-09","heure":"22:00","nuit":true},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/disco-remixed-mit-hannes-bruniic/","nom":"Disco Re:Mixed mit Hannes Bruniic","jour":"2027-01-15","heure":"21:00"},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/nikolett-and-friends-2027-01-16/","nom":"Nikolett & friends","jour":"2027-01-16","heure":"18:00"},
-{"club":"Balboa","page":"https://www.club-balboa.at/events/libre-cuban-night/","nom":"LIBRE – Cuban Night","jour":"2027-01-22","heure":"20:00"}
+{"heure":"22:00","nuit":true,"club":"Balboa","page":"https://www.club-balboa.at/events/house-rules-svmplace-2027-01-02/","nom":"House Rules – SVMPLACE","jour":"2027-01-02"},
+{"heure":"18:00","club":"Balboa","page":"https://www.club-balboa.at/events/thirsty-thursday-latino-mio-social-dance-2027-01-07/","nom":"Thirsty Thursday meets Latino Mio Social Dance","jour":"2027-01-07"},
+{"heure":"18:00","club":"Balboa","page":"https://www.club-balboa.at/events/cocktailbar-vibes-nonik-2027-01-08/","nom":"Cocktailbar Vibes – NONIK","jour":"2027-01-08"},
+{"heure":"22:00","nuit":true,"club":"Balboa","page":"https://www.club-balboa.at/events/house-rules-aorii-2027-01-09/","nom":"House Rules – AORII","jour":"2027-01-09"},
+{"heure":"21:00","club":"Balboa","page":"https://www.club-balboa.at/events/disco-remixed-mit-hannes-bruniic/","nom":"Disco Re:Mixed mit Hannes Bruniic","jour":"2027-01-15"},
+{"heure":"18:00","club":"Balboa","page":"https://www.club-balboa.at/events/nikolett-and-friends-2027-01-16/","nom":"Nikolett & friends","jour":"2027-01-16"},
+{"heure":"20:00","club":"Balboa","page":"https://www.club-balboa.at/events/libre-cuban-night/","nom":"LIBRE – Cuban Night","jour":"2027-01-22"}
 ]}

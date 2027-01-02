@@ -3,7 +3,7 @@
 {"heure":"17:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/concerto-di-capodanno-2027/","nom":"Concerto di Capodanno 2027","jour":"2027-01-03"},
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/capolavori-dellottocento/","nom":"Capolavori dell'Ottocento","jour":"2027-01-08"},
 {"heure":"17:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/coroalmalibranpetitemessesolennelle/","nom":"Concerto del Coro diretto da Elena Pierini","jour":"2027-01-10"},
-{"club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/percorsi-della-danza-bejart/","nom":"Percorsi della danza","jour":"2027-01-13","heure":"19:00"},
+{"heure":"19:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/percorsi-della-danza-bejart/","nom":"Percorsi della danza","jour":"2027-01-13"},
 {"heure":"19:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/bejart-ballet-lausanne/","nom":"Béjart Ballet Lausanne","jour":"2027-01-14"},
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/quartetto-di-cremona/","nom":"Quartetto di Cremona","jour":"2027-01-22"},
 {"heure":"11:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/piccolo-orso-e-la-montagna-di-ghiaccio/","nom":"Piccolo Orso e la Montagna di ghiaccio","jour":"2027-01-23","vue":"2027-01-24"},
@@ -19,8 +19,8 @@
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/quartetto-werther/","nom":"Quartetto Werther","jour":"2027-03-25"},
 {"heure":"17:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/dennisrusselldaviesbeethoven/","nom":"Concerto diretto da Dennis Russell Davies","jour":"2027-03-27"},
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/jukkapekkasarastebrahms/","nom":"Concerto diretto da Jukka-Pekka Saraste","jour":"2027-04-02"},
-{"club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/sao-soulez-lariviere-e-julia-hamos/","nom":"Sào Soulez Lariviére e Julia Hamos","jour":"2027-04-08","heure":"20:00"},
+{"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/sao-soulez-lariviere-e-julia-hamos/","nom":"Sào Soulez Lariviére e Julia Hamos","jour":"2027-04-08"},
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/i-volosi/","nom":"i VOŁOSI","jour":"2027-04-16","vue":"2027-04-18"},
 {"heure":"20:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/arielle-beck/","nom":"Arielle Beck","jour":"2027-04-19"},
-{"club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/carmenaxelrod/","nom":"Carmen","jour":"2027-04-24","heure":"19:00"}
+{"heure":"19:00","club":"Teatro La Fenice","page":"https://www.teatrolafenice.it/event/carmenaxelrod/","nom":"Carmen","jour":"2027-04-24"}
 ]}

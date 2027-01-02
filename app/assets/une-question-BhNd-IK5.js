@@ -1,0 +1,1 @@
+import{Gi as e,Mi as t,Ni as n,qi as r}from"./demarrage-BdyYoUe4.js";var i=r(e(),1),a=[`avis`,`ami`,`prevenir`,`groupe`],o=t({});function s(e,t){return i.useLayoutEffect(()=>(o.changer({[e]:t}),()=>o.changer({[e]:!1})),[e,t]),n(o,t=>a.find(e=>t[e])===e)&&t}export{s as t};

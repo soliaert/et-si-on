@@ -2,9 +2,9 @@
 "soirees":[
 {"heure":"18:00","club":"Social Club","page":"https://socialclubmallorca.com/whats-on/social-tardeo-huasarao-deb907d9/","nom":"Social Tardeo - Huasarao","jour":"2027-01-02"},
 {"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/social-house-243e7409/","nom":"Social House","jour":"2027-01-02","vue":"2027-01-07"},
-{"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/anti-social-by-palma-events-4a012c47/","nom":"Anti Social by Palma Events","jour":"2027-01-07","heure":"23:30","nuit":true,"vue":"2027-01-08"},
+{"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/anti-social-by-palma-events-4a012c47/","nom":"Anti Social by Palma Events","jour":"2027-01-07","vue":"2027-01-08"},
 {"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/high-society-f5de978c/","nom":"High Society","jour":"2027-01-08","vue":"2027-01-09"},
-{"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/social-tardeo-44ad9e98/","nom":"Social Tardeo","jour":"2027-01-09","heure":"18:00"},
+{"heure":"18:00","club":"Social Club","page":"https://socialclubmallorca.com/whats-on/social-tardeo-44ad9e98/","nom":"Social Tardeo","jour":"2027-01-09"},
 {"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/intro-presents-bizza-f5eec101/","nom":"Intro presents Bizza","jour":"2027-01-09","vue":"2027-01-14"},
 {"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/anti-social-by-palma-events-e5706462/","nom":"Anti Social by Palma Events","jour":"2027-01-14","vue":"2027-01-15"},
 {"heure":"23:30","nuit":true,"club":"Social Club","page":"https://socialclubmallorca.com/whats-on/high-society-8d5ccc31/","nom":"High Society","jour":"2027-01-15","vue":"2027-01-16"},

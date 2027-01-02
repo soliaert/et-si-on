@@ -1,0 +1,1 @@
+import{Ft as e,K as t,L as n,S as r,St as i,Ui as a,W as o,kt as s,mi as c}from"./demarrage-BdyYoUe4.js";var l=a();function u({nom:a,chose:u,className:d}){let f=c();return l.jsx(i,{nom:e(s(a),u?o(f,u):t(f)),photo:u?r(f,u):n(a),className:d})}export{u as t};

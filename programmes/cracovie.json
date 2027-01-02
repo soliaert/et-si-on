@@ -1,8 +1,8 @@
 {"clubs":{"Jazz Club u Muniaka":{"lieu":"ulica Floriańska 3, 31-021 Cracovie"}},
 "soirees":[
-{"club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-02/","nom":"European Jazz Ensemble","jour":"2027-01-02","heure":"21:30"},
-{"club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-03/","nom":"European Jazz Ensemble","jour":"2027-01-03","heure":"21:30"},
-{"club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-04/","nom":"European Jazz Ensemble","jour":"2027-01-04","heure":"21:30"},
-{"club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-05/","nom":"European Jazz Ensemble","jour":"2027-01-05","heure":"21:30"},
-{"club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-06/","nom":"European Jazz Ensemble","jour":"2027-01-06","heure":"21:30"}
+{"heure":"21:30","club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-02/","nom":"European Jazz Ensemble","jour":"2027-01-02"},
+{"heure":"21:30","club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-03/","nom":"European Jazz Ensemble","jour":"2027-01-03"},
+{"heure":"21:30","club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-04/","nom":"European Jazz Ensemble","jour":"2027-01-04"},
+{"heure":"21:30","club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-05/","nom":"European Jazz Ensemble","jour":"2027-01-05"},
+{"heure":"21:30","club":"Jazz Club u Muniaka","page":"https://jazzumuniaka.club/event/european-jazz-ensemble-13/2027-01-06/","nom":"European Jazz Ensemble","jour":"2027-01-06"}
 ]}

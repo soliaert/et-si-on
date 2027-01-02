@@ -1,0 +1,1 @@
+import{Gi as e,qi as t}from"./demarrage-BdyYoUe4.js";import{c as n}from"./main-EYYbbhAQ.js";var r=t(e(),1),i=n().catch(()=>null),a=()=>r.use(i);export{a as t};
