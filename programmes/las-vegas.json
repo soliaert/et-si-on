@@ -1,7 +1,7 @@
 {"clubs":{"The Composers Room":{"lieu":"953 E Sahara Ave, 89104 Las Vegas","photos":[{"image":"https://thecomposersroom.com/wp-content/uploads/2025/07/composers_room_interiors_credit_chris_wessling_2025_06-7-1024x683.jpg","page":"https://thecomposersroom.com/"},{"image":"https://thecomposersroom.com/wp-content/uploads/2025/07/511324223_621795970939070_4024124475054439815_n.jpg","page":"https://thecomposersroom.com/"},{"image":"https://thecomposersroom.com/wp-content/uploads/2025/07/composers_room_interiors_credit_chris_wessling_2025_06-8-1024x683.jpg","page":"https://thecomposersroom.com/"}]},"Zouk Las Vegas":{"lieu":"3000 Las Vegas Blvd S, Las Vegas 89109"},"Sphere":{"lieu":"255 Sands Ave, 89169 Las Vegas","photos":[{"image":"https://us-east-1-msg.graphassets.com/ALB6wy2xYSoCFY4hrWCvsz/va1VYeTxRoyeB4tfLhlt","page":"https://www.thesphere.com/"}]}},
 "soirees":[
 {"heure":"18:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/satin-soul-a-night-of-nostalgia/","nom":"Satin & Soul: A Night of Nostalgia","jour":"2027-01-02"},
-{"heure":"19:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/trivia-lite-pub-quiz/","nom":"Trivia Lite – Pub Quiz","jour":"2027-01-03"},
+{"club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/trivia-lite-pub-quiz/","nom":"Trivia Lite – Pub Quiz","jour":"2027-01-03","heure":"19:00"},
 {"heure":"21:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/kill-bomb-comedy-show/","nom":"Kill Bomb Comedy Show","jour":"2027-01-03"},
 {"heure":"19:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/rubys-rehearsal-7/","nom":"Ruby’s Rehearsal","jour":"2027-01-04"},
 {"heure":"20:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/monday-funday-comedy-show/","nom":"Monday Funday Comedy Show","jour":"2027-01-04"},
@@ -10,7 +10,7 @@
 {"heure":"21:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/maurice-david-crutcher-2/","nom":"Maurice David Crutcher","jour":"2027-01-05"},
 {"heure":"23:59","nuit":true,"club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/the-midnight-mic-comedy-show/","nom":"The Midnight Mic Comedy Show","jour":"2027-01-05"},
 {"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270106/above-beyond","nom":"ABOVE & BEYOND","jour":"2027-01-06"},
-{"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270106/above-beyond/","nom":"ABOVE & BEYOND","jour":"2027-01-06"},
+{"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270106/above-beyond/","nom":"ABOVE & BEYOND","jour":"2027-01-06","heure":"22:30","nuit":true},
 {"heure":"15:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/wes-winters-the-lounge-show-8/","nom":"Wes Winters – The Lounge Show","jour":"2027-01-07"},
 {"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270107/rl-grime/","nom":"RL GRIME","jour":"2027-01-07"},
 {"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270108/ty-dolla-sign/","nom":"Ty Dolla $ign","jour":"2027-01-08"},
@@ -18,6 +18,8 @@
 {"heure":"20:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/the-elton-john-neil-diamond-tribute-two-legends-one-night/","nom":"The Elton John & Neil Diamond Tribute: Two Legends, One Night","jour":"2027-01-08"},
 {"heure":"20:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/tiger-taylor-the-story-of-neil-diamond-friends/","nom":"Tiger Taylor – The Story of Neil Diamond & Friends","jour":"2027-01-08"},
 {"heure":"21:00","club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/las-vegas-ragtime-orchestra-2/","nom":"Las Vegas Ragtime Orchestra","jour":"2027-01-08"},
+{"club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/trivia-lite-pub-quiz-2/","nom":"Trivia Lite – Pub Quiz","jour":"2027-01-10","heure":"19:00"},
+{"club":"The Composers Room","page":"https://thecomposersroom.com/tm-event/kill-bomb-comedy-show-2/","nom":"Kill Bomb Comedy Show","jour":"2027-01-10","heure":"21:00"},
 {"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270122/tape-b/","nom":"TAPE B","jour":"2027-01-22"},
 {"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270123/meek-mill/","nom":"MEEK MILL","jour":"2027-01-23"},
 {"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270130/austin-millz/","nom":"AUSTIN MILLZ","jour":"2027-01-30"},
@@ -26,7 +28,7 @@
 {"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270212/loe-shimmy/","nom":"LOE SHIMMY","jour":"2027-02-12"},
 {"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270226/will-sparks-stafford-brothers/","nom":"WILL SPARKS & STAFFORD BROTHERS","jour":"2027-02-26"},
 {"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270306/bolo/","nom":"BOLO","jour":"2027-03-06"},
-{"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270313/rl-grime/","nom":"RL GRIME","jour":"2027-03-13"},
+{"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270313/rl-grime/","nom":"RL GRIME","jour":"2027-03-13","heure":"22:30","nuit":true},
 {"club":"Sphere","page":"https://www.thesphere.com/shows/oprah-winfrey","nom":"Oprah Winfrey’s AHA","jour":"2027-04-02","vue":"2027-04-08"},
-{"heure":"22:30","nuit":true,"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270430/bolo/","nom":"BOLO","jour":"2027-04-30"}
+{"club":"Zouk Las Vegas","page":"https://zoukgrouplv.com/event/EVE50511500020270430/bolo/","nom":"BOLO","jour":"2027-04-30","heure":"22:30","nuit":true}
 ]}

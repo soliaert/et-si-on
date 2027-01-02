@@ -2,8 +2,8 @@
 "soirees":[
 {"heure":"21:30","style":"Reggae / Dub","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1289/wandem-sound-system-and-the-hornsmen-section-1","nom":"Wandem Sound System and The Hornsmen Section + West High Dub","jour":"2027-01-09"},
 {"heure":"20:30","style":"Pop / Chanson","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1267/aloise-sauvage-1","nom":"Aloïse Sauvage","jour":"2027-01-22"},
-{"heure":"20:30","style":"Electro / Pop","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1215/lewis-ofman","nom":"LEWIS OFMAN","jour":"2027-02-04"},
-{"heure":"20:30","style":"Rock / Pop","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1275/nava","nom":"Nava","jour":"2027-02-05","lien":"https://shotgun.live/events/nava-bordeaux"},
+{"club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1215/lewis-ofman","nom":"LEWIS OFMAN","jour":"2027-02-04","heure":"20:30","style":"Electro / Pop"},
+{"club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1275/nava","nom":"Nava","jour":"2027-02-05","heure":"20:30","style":"Rock / Pop","lien":"https://shotgun.live/events/nava-bordeaux"},
 {"heure":"20:30","style":"Rock / Pop / Chanson","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1244/johnny-jane","nom":"Johnny Jane - \"Hardcore\"","jour":"2027-02-06"},
 {"heure":"20:30","style":"Rock","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1253/the-last-internationale","nom":"THE LAST INTERNATIONALE","jour":"2027-02-08"},
 {"heure":"20:30","style":"Rock / Métal","club":"Rock School Barbey","page":"https://www.rockschool-barbey.com/agenda/1233/revnoir","nom":"REVNOIR + ICE SEALED EYES + FHORCE","jour":"2027-02-12"},
