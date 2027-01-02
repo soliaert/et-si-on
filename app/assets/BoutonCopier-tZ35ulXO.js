@@ -1,0 +1,1 @@
+import{$i as e,Zi as t,ta as r}from"./demarrage-CxRIdAkz.js";import{n}from"./main-Cir7Vd_v.js";var i=r(e(),1),a=t();function o({texte:e,children:t,className:r,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:r,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?n.commun.copie:t})}export{o as t};
