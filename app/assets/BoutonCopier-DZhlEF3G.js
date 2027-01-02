@@ -1,1 +1,0 @@
-import{Qi as e,ea as t,na as n}from"./demarrage-D5-Lp3-7.js";import{r}from"./main-CPc2jHqn.js";var i=n(t(),1),a=e();function o({texte:e,children:t,className:n,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:n,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?r.commun.copie:t})}export{o as t};

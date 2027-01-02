@@ -1,1 +1,0 @@
-import{n}from"./Fiche-BeICS5p6.js";import{r}from"./main-CPc2jHqn.js";import{Qi as e}from"./demarrage-D5-Lp3-7.js";var t=e(),i=()=>t.jsxs(t.Fragment,{children:[r.voyages.soireesDeShotgunTrouveesDans,t.jsx(n,{href:`https://openagenda.com/shotgun`,children:`OpenAgenda`}),r.voyages.etSurLesSitesDeClubs]});export{i as t};

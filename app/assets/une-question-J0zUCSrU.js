@@ -1,0 +1,1 @@
+import{Ji as e,Ki as t,Ni as n,Pi as r}from"./demarrage-BWRRPrJJ.js";var i=e(t(),1),a=[`avis`,`ami`,`prevenir`,`groupe`],o=n({});function s(e,t){return i.useLayoutEffect(()=>(o.changer({[e]:t}),()=>o.changer({[e]:!1})),[e,t]),r(o,t=>a.find(e=>t[e])===e)&&t}export{s as t};

@@ -1,1 +1,0 @@
-import{Qi as e,Ui as t}from"./demarrage-D5-Lp3-7.js";var n=e(),r=({id:e,alt:r=``})=>n.jsx(`img`,{src:t.photosDesLieux.adresse(e),alt:r,loading:`lazy`,decoding:`async`,draggable:!1});export{r as t};

@@ -1,1 +1,0 @@
-import{Ui as e,Xi as i,Zi as n,gi as r}from"./demarrage-D5-Lp3-7.js";import{t}from"./cle-DIWey-EL.js";var a=i({queryKey:[`photos-des-lieux`],async queryFn(){let i=await e.base.appeler(`lieux_photos`);return e.telephone.noter(`-lieux`,i),i},...r(`-lieux`),staleTime:6e5});function o(e,i=``){let{data:r,isPending:o}=n(a);return o?void 0:r?.[t(e,i)]??[]}export{o as n,a as t};
