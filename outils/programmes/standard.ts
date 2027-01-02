@@ -6,7 +6,7 @@
 import { lireCartes } from './cartes.ts';
 import type { Annonce } from './clubs.ts';
 import { aSonHeure, type Endroit, vraiJour } from './dates-partout.ts';
-import { estUnNom } from './noms.ts';
+import { estUnNom, sansDate } from './noms.ts';
 import { absolue, enTexte } from './page.ts';
 
 type Objet = Record<string, unknown>;
@@ -28,6 +28,13 @@ function lireJson(texte: string): unknown {
     return null;
   }
 }
+/** De minuit à minuit, ou de minuit à un soir : personne n'a écrit l'heure, l'outil a rempli la case. De minuit à six heures, c'est une nuit. */
+const heureOubliee = (debut: string, fin: string): boolean =>
+  debut.slice(11, 16) === '00:00' && (fin.slice(11, 16) === '00:00' || Number(fin.slice(11, 13)) >= 12);
+const aLHeureDite = (debut: string, fin: string, fuseau: string): { jour: string; heure: string } => ({
+  ...aSonHeure(debut, fuseau),
+  ...(heureOubliee(debut, fin) && { heure: '' }),
+});
 /** Les soirées décrites en JSON-LD (schema.org). */
 export const lireDescription = (page: string, base: string, fuseau: string): Annonce[] =>
   [...page.matchAll(/<script[^>]*application\/ld\+json[^>]*>(.*?)<\/script>/gis)].flatMap(([, json = '']) =>
@@ -38,7 +45,7 @@ export const lireDescription = (page: string, base: string, fuseau: string): Ann
       .map((o) => ({
         page: absolue(ecrit(o.url), base),
         nom: enTexte(ecrit(o.name)),
-        ...aSonHeure(ecrit(o.startDate), fuseau),
+        ...aLHeureDite(ecrit(o.startDate), ecrit(o.endDate), fuseau),
       })),
   );
 /** L'outil de beaucoup de sites WordPress. */
@@ -46,7 +53,7 @@ const lireCalendrier = (json: Objet, fuseau: string): Annonce[] =>
   (Array.isArray(json.events) ? json.events : []).filter(estObjet).map((e) => ({
     page: ecrit(e.url),
     nom: enTexte(ecrit(e.title)),
-    ...aSonHeure(ecrit(e.start_date), fuseau),
+    ...aLHeureDite(ecrit(e.start_date), ecrit(e.end_date), fuseau),
   }));
 const lireSquarespace = (json: Objet, base: string, fuseau: string): Annonce[] =>
   [json.upcoming, json.items]
@@ -71,7 +78,10 @@ export function lireAgenda(page: string, base: string, aujourdhui: string, endro
         ['description', lireDescription(page, base, endroit.fuseau)],
         ['cartes', lireCartes(page, base, aujourdhui, endroit)],
       ];
-  const lus = essais.map(([par, annonces]) => ({ par, annonces: annonces.filter((a) => bonne(a) && a.jour >= aujourdhui) }));
+  const lus = essais.map(([par, annonces]) => ({
+    par,
+    annonces: annonces.filter((a) => bonne(a) && a.jour >= aujourdhui).map((a) => ({ ...a, nom: sansDate(a.nom) || a.nom })),
+  }));
   return (
     lus.find(({ annonces }) => annonces.length > 2) ??
     lus.sort((a, b) => b.annonces.length - a.annonces.length)[0] ?? { par: '', annonces: [] }

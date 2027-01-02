@@ -9,7 +9,7 @@ import { endroitDe } from './villes.ts';
 const JOURS = 120;
 const SOIREES = 60;
 
-export function siteCommun({ nom, ville, agenda, pages, nuit }: SitePartout): SiteDeClub {
+export function siteCommun({ nom, ville, agenda, pages, nuit, sauf }: SitePartout): SiteDeClub {
   const endroit = endroitDe(ville);
   return {
     nom,
@@ -18,7 +18,7 @@ export function siteCommun({ nom, ville, agenda, pages, nuit }: SitePartout): Si
     lire: (page, aujourdhui) => {
       const fin = new Date(Date.parse(aujourdhui) + JOURS * 86_400_000).toISOString().slice(0, 10);
       return lireAgenda(page, agenda, aujourdhui, endroit)
-        .annonces.filter(({ jour }) => jour <= fin)
+        .annonces.filter(({ jour, page }) => jour <= fin && !(sauf && page.includes(sauf)))
         .sort((a, b) => a.jour.localeCompare(b.jour))
         .slice(0, SOIREES)
         .map((annonce) => ({ ...annonce, ...(nuit && !annonce.heure && { nuit }) }));

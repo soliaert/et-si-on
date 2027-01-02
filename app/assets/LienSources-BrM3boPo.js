@@ -1,1 +1,0 @@
-import{Cr as e,Ui as t}from"./demarrage-O4eW5yh_.js";import{r}from"./main-CHtOEM04.js";var n=t(),i=()=>n.jsx(`button`,{type:`button`,className:`mx-auto mt-2 block min-h-11 bg-transparent px-4 py-0 text-[12px] font-normal text-doux`,onClick:e,children:r.idees.sources});export{i as t};

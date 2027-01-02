@@ -49,6 +49,38 @@
       "page": "https://www.afaslive.nl/"
     }
   ],
+  "Alcatraz": [
+    {
+      "image": "https://alcatrazmilano.it/wp-content/uploads/2024/08/HP_Hero_Desk_1-1.jpg",
+      "page": "https://alcatrazmilano.it/"
+    },
+    {
+      "image": "https://alcatrazmilano.it/wp-content/uploads/2024/08/HP_Hero_Desk_1-2.jpg",
+      "page": "https://alcatrazmilano.it/"
+    },
+    {
+      "image": "https://alcatrazmilano.it/wp-content/uploads/2026/10/1N1A8611-768x512.jpg",
+      "page": "https://alcatrazmilano.it/"
+    },
+    {
+      "image": "https://alcatrazmilano.it/wp-content/uploads/2024/08/HP_Hero_Desk_1-3.jpg",
+      "page": "https://alcatrazmilano.it/"
+    }
+  ],
+  "Almo2bar": [
+    {
+      "image": "https://grupalmodobar.com/wp-content/uploads/2016/01/almo2bar_gente.jpg",
+      "page": "https://grupalmodobar.com/"
+    },
+    {
+      "image": "https://grupalmodobar.com/wp-content/uploads/2019/11/cropped-Destacada-Grup-Almodobar-Barcelona.jpg",
+      "page": "https://grupalmodobar.com/"
+    },
+    {
+      "image": "https://grupalmodobar.com/wp-content/uploads/2016/01/almodobar_laser.jpg",
+      "page": "https://grupalmodobar.com/"
+    }
+  ],
   "Amager Bio": [
     {
       "image": "https://ab-b.dk/wp-content/uploads/2016/09/MG_2353-1350x900.jpg",
@@ -109,6 +141,12 @@
     {
       "image": "https://binuu.de/_app/immutable/assets/DSC09919.CIpvQVvV.avif",
       "page": "https://binuu.de/de"
+    }
+  ],
+  "Big Bang Bar": [
+    {
+      "image": "https://bigbangbar.es/__l5e/assets-v1/9c925679-1efe-411f-a905-b4370ad81e78/singer-band.webp",
+      "page": "https://bigbangbar.es/"
     }
   ],
   "Big Night Live": [
@@ -177,6 +215,16 @@
     {
       "image": "https://buddyguy.com/wp-content/uploads/2021/08/Downstairs_Cropped.jpg",
       "page": "https://buddyguy.com/"
+    }
+  ],
+  "Casa da Música": [
+    {
+      "image": "https://casadamusica.com/wp-content/uploads/2023/09/Contactos_585px.png",
+      "page": "https://casadamusica.com/"
+    },
+    {
+      "image": "https://casadamusica.com/wp-content/uploads/2026/11/20270102-concerto-ano-novo-cartao-1.jpg",
+      "page": "https://casadamusica.com/"
     }
   ],
   "Casa del Jazz": [
@@ -381,6 +429,16 @@
       "page": "https://exchangela.com/"
     }
   ],
+  "Fabrique": [
+    {
+      "image": "https://res.cloudinary.com/dmli3qdxi/image/upload/v1796041721/medium_RAFF_9704_c69d362b10.jpg",
+      "page": "https://fabriquemilano.it/it/"
+    },
+    {
+      "image": "https://fabriquemilano.it/default-image.jpg",
+      "page": "https://fabriquemilano.it/it/"
+    }
+  ],
   "Fitzgerald's": [
     {
       "image": "https://www.fitzgeraldsnightclub.com/wp-content/uploads/2022/02/Untitled-design-9-768x317.png",
@@ -447,6 +505,12 @@
       "page": "https://garciaschicago.live/"
     }
   ],
+  "Germi": [
+    {
+      "image": "https://www.germildc.it/wp-content/uploads/2026/12/GERMI-CHIUSURE-DICEMBRE-POST.jpg",
+      "page": "https://www.germildc.it/"
+    }
+  ],
   "Greek Theatre": [
     {
       "image": "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_auto,h_360,q_65,w_640/v1/clients/asm-losangeles/RachaelBPhotographygr9a0542_954332e8-86df-407a-b24d-5a238acfba18.jpg",
@@ -475,6 +539,16 @@
     {
       "image": "https://images.baskercdn.com/hollywoodbowl/media/v/1789583138444/Tchaikovsky-Spectacular-fireworks-over-bowl.jpg?w=1200&h=630&fit=cover&fx=50&fy=50",
       "page": "https://www.hollywoodbowl.com/"
+    }
+  ],
+  "INPUT": [
+    {
+      "image": "https://inputbcn.com/wp-content/uploads/2026/11/input-barcelona-techno-club.jpg",
+      "page": "https://inputbcn.com/"
+    },
+    {
+      "image": "https://inputbcn.com/wp-content/uploads/2024/09/615A2605.jpg",
+      "page": "https://inputbcn.com/"
     }
   ],
   "ISC Club": [
@@ -859,6 +933,12 @@
       "page": "https://rust.dk/"
     }
   ],
+  "Sala Vol": [
+    {
+      "image": "https://salavol.com/wp-content/uploads/2019/02/VOL_Clase_web-retoc.jpg",
+      "page": "https://salavol.com/"
+    }
+  ],
   "Santos Bar": [
     {
       "image": "https://www.santosbar.com/wp-content/uploads/2023/08/6mls-1024x683.jpg",
@@ -959,6 +1039,12 @@
       "page": "https://www.thesphere.com/"
     }
   ],
+  "Super Bock Arena": [
+    {
+      "image": "https://www.superbockarena.pt/wp-content/uploads/2020/03/home-topo-opcao2_web.jpg",
+      "page": "https://www.superbockarena.pt/"
+    }
+  ],
   "Tavastia Klubi": [
     {
       "image": "https://tavastiaklubi.fi/wp-content/uploads/2025/12/20181020-MMSP_Tavastia_20-10-2018CAhtI_Brummer2018-87-vaaka-1600x785.jpg",
@@ -967,6 +1053,22 @@
     {
       "image": "https://tavastiaklubi.fi/wp-content/uploads/2025/12/Pietari_Purovaara_Keksi_Tavastia_Younghearted_29.12.2018_-148-vaaka-02-1600x786.jpg",
       "page": "https://tavastiaklubi.fi/"
+    }
+  ],
+  "Teatro Sá da Bandeira": [
+    {
+      "image": "https://teatrosadabandeira.pt/wp-content/uploads/2026/01/Foto-Sala-Principal-1024x683.jpg",
+      "page": "https://teatrosadabandeira.pt/"
+    }
+  ],
+  "Teatro de la Maestranza": [
+    {
+      "image": "https://thumbor.teatrodelamaestranza.es/lYO7mHdxphQ9deJM6GMwvqDrTxg=/840x560/smart/filters:quality(80):image-format(webp)/teatro-maestranza/music_hall/4108-031.jpg",
+      "page": "https://www.teatrodelamaestranza.es/es/"
+    },
+    {
+      "image": "https://thumbor.teatrodelamaestranza.es/nGmDK2_QJ5s_AlGEKgQFvryaV34=/840x560/smart/filters:quality(80):image-format(webp)/teatro-maestranza/music_hall/4108-027.jpg",
+      "page": "https://www.teatrodelamaestranza.es/es/"
     }
   ],
   "Tempodrom": [
@@ -987,6 +1089,16 @@
     {
       "image": "https://theanthemdc.com/wp-content/uploads/sites/2/2019/09/gallery-1-large.jpg",
       "page": "https://theanthemdc.com/"
+    }
+  ],
+  "The Beach Club": [
+    {
+      "image": "https://www.thebeachmilano.it/sites/default/files/styles/item_small/public/2025-06/37.png.jpg?itok=llg-8pyZ",
+      "page": "https://www.thebeachmilano.it/"
+    },
+    {
+      "image": "https://www.thebeachmilano.it/sites/default/files/styles/item_small/public/2025-06/18.png.jpg?itok=dG79Bvcf",
+      "page": "https://www.thebeachmilano.it/"
     }
   ],
   "The Cause": [

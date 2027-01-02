@@ -1,0 +1,11 @@
+{"clubs":{"Maggio Musicale":{"lieu":"Piazza Vittorio Gui 1, 50144 Florence"}},
+"soirees":[
+{"heure":"17:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/les-contes-dhoffmann","nom":"Les contes d'Hoffmann","jour":"2027-01-02"},
+{"heure":"17:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/disney-fantasia-live-in-concert-2027","nom":"Disney Fantasia – Live in concert","jour":"2027-01-03"},
+{"heure":"16:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/beatrice-rana","nom":"Beatrice Rana","jour":"2027-01-09"},
+{"heure":"17:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/pretty-yende-ludovic-tezier","nom":"Pretty Yende - Ludovic Tézier","jour":"2027-01-10"},
+{"heure":"10:30","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/il-carnevale-degli-animali-2027","nom":"Il carnevale degli animali","jour":"2027-01-15"},
+{"heure":"20:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/la-traviata-2027","nom":"La traviata","jour":"2027-01-15"},
+{"heure":"20:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/zubin-mehta-haydn-schubert-2027","nom":"Zubin Mehta","jour":"2027-01-23"},
+{"heure":"17:00","club":"Maggio Musicale","page":"https://www.maggiofiorentino.com/events/il-mondo-alla-roversa-o-sia-le-donne-che-comandano","nom":"Il mondo alla roversa o sia le donne che comandano","jour":"2027-01-30"}
+]}

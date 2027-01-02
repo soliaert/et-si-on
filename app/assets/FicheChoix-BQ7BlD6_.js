@@ -1,1 +1,0 @@
-import{r}from"./Fiche-UT27JWzR.js";import{Ui as t}from"./demarrage-O4eW5yh_.js";var n=t(),e=({question:t,choix:e})=>n.jsx(r,{nom:t,actions:e.map(({nom:r,sous:t,faire:e})=>n.jsx(`button`,{type:`button`,className:`choixP`,onClick:e,children:n.jsxs(`span`,{children:[n.jsx(`strong`,{children:r}),n.jsx(`span`,{className:`doux`,children:t})]})},r))});export{e as t};

@@ -1,0 +1,1 @@
+import{Ir as e,Lr as t}from"./demarrage-R8r2j-3i.js";function n(){let n=[];return{faits:n,async ecrire(e,r,i){if(!await t(e,r,i))throw Error(`reseau`);n.push([e,r])},async annuler(){for(let[t,r]of n.toReversed())await e(t,r)}}}export{n as t};

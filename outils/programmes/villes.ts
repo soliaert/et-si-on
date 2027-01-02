@@ -14,6 +14,7 @@ const EUROPE: Readonly<Record<string, string>> = {
   londres: 'London',
   dublin: 'Dublin',
   lisbonne: 'Lisbon',
+  porto: 'Lisbon',
   athenes: 'Athens',
   bucarest: 'Bucharest',
   helsinki: 'Helsinki',

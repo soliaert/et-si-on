@@ -1,7 +1,7 @@
 /** La page d'une soirée dit mieux que l'agenda son nom, son jour et son heure. Quand les deux ne s'accordent pas, on se tait. */
 import type { Annonce } from './clubs.ts';
 import { type Endroit, jourDeLAdresse, lireHeureLocale, lireJourPartout, vraiJour } from './dates-partout.ts';
-import { estUnNom, nomDeLaPage } from './noms.ts';
+import { estUnNom, nomDeLaPage, sansDate } from './noms.ts';
 import { enTexte, lu } from './page.ts';
 import { lireDescription } from './standard.ts';
 
@@ -35,7 +35,13 @@ export function lireLaPage(page: string, annonce: Annonce, salle: string, aujour
   const debut = /[:.]|m\.?$|h$|uhr$/i.test(dit) ? lireHeureLocale(dit.replace(/\s?uhr$/i, 'h')) : '';
   const decrites = lireDescription(page, annonce.page, endroit.fuseau).filter((d) => vraiJour(d.jour) && estUnNom(d.nom));
   const decrite = decrites.find((d) => d.jour === annonce.jour) ?? (decrites.length === 1 ? decrites[0] : undefined);
-  if (decrite) return { ...decrite, page: annonce.page, heure: decrite.heure && montre(texte, decrite.heure) ? decrite.heure : debut };
+  if (decrite)
+    return {
+      ...decrite,
+      nom: sansDate(decrite.nom) || decrite.nom,
+      page: annonce.page,
+      heure: decrite.heure && montre(texte, decrite.heure) ? decrite.heure : debut,
+    };
   const nom = nomDeLaPage(page, salle) || annonce.nom;
   const jours = joursDeLaPage(texte, nom, aujourdhui, endroit.americain);
   const jour =

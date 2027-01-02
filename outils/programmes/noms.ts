@@ -14,17 +14,22 @@ const MOTS_DE_DATE = new Set(
   jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october november december
   januar februar märz mai juni juli oktober dezember januari februari maart mei augustus enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre
   gennaio febbraio aprile maggio giugno luglio settembre ottobre novembre dicembre leden únor březen duben květen červen červenec srpen září říjen listopad prosinec
+  dilluns dimarts dimecres dijous divendres dissabte diumenge gener febrer març abril maig juny juliol agost setembre novembre desembre
+  segunda terça quarta quinta sexta janeiro fevereiro março maio junho julho setembro outubro novembro dezembro
   pm am uhr kl doors the th st nd rd de of h`.split(/\s+/),
 );
 const estUneDate = (texte: string): boolean => (texte.toLowerCase().match(/\p{L}+/gu) ?? []).every((mot) => MOTS_DE_DATE.has(mot));
 export const estUnNom = (texte: string): boolean =>
   texte.length > 2 && texte.length < 160 && /\p{L}{2}/u.test(texte) && !PAS_UN_NOM.test(texte) && !estUneDate(texte);
-/** « 22/01 Fri - Khanh », « Babalon | 2027-01-07 » : la date est déjà écrite à côté. */
+/** « 22/01 Fri - Khanh », « Babalon | 2027-01-07 », « 8 gennaio: Khanh », « Atlanta - Thursday 25 March » : la date est déjà écrite à côté. */
 export const sansDate = (nom: string): string =>
   nom
     .replace(/^(?:\p{L}{2,9}\.?,?\s+)?\d{1,2}[./]\d{1,2}\.?(?:\d{2,4})?\s*(?:\p{L}{2,3}\b)?\s*[-–:|]?\s*/u, '')
     .replace(/\s+Tickets(?:,.*)?$/, '')
+    .replace(/^Concierto de (.+) en (?:la|sala) .+$/i, '$1')
     .replace(/\s*[|–-]\s*(?:\d{4}-\d\d-\d\d|\d{1,2}[./]\d{1,2}[./]\d{2,4}).*$/, '')
+    .replace(/^([^:]{5,24}): (?=\S)/, (tout, avant: string) => (/\d/.test(avant) && estUneDate(avant) ? '' : tout))
+    .replace(/\s+[-–|] ([^-–|]{5,32})$/, (tout, apres: string) => (/\d/.test(apres) && estUneDate(apres) ? '' : tout))
     .trim();
 /** Le titre de la page d'une soirée, sans le nom de la salle ni la date : « The Velveteers - Loppen - 26.02.2027 ». */
 export function nomDeLaPage(page: string, salle: string): string {

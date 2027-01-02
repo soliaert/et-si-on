@@ -1,0 +1,1 @@
+import{Gt as e,P as t,Rt as n,Ui as r,hi as i,it as a,k as o,m as s,nt as c}from"./demarrage-R8r2j-3i.js";var l=r();function u({nom:r,chose:u,className:d}){let f=i();return l.jsx(t,{nom:e(n(r),u?c(f,u):a(f)),photo:u?s(f,u):o(r),className:d})}export{u as t};
