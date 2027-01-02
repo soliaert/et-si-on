@@ -1,1 +1,0 @@
-import{Ji as e,ui as t}from"./demarrage-CpkINAiq.js";var n=e();function r({icone:e,titre:r,children:i,className:a=``,onClick:o}){return n.jsxs(`button`,{type:`button`,className:`capB ${a}`,onClick:o,children:[n.jsx(t,{nom:e}),n.jsxs(`span`,{children:[n.jsx(`strong`,{children:r}),n.jsx(`span`,{children:i})]})]})}export{r as t};

@@ -1,0 +1,1 @@
+import{Ki as e,Mi as o,Wi as n}from"./demarrage-Ckb1go_d.js";import{d as r,f as i}from"./ville-lplCZli2.js";import{c,t}from"./ouvrir-Buc-b_YT.js";var s=e(n(),1);function a(e=``){let n=i(e)??r();o(c,({villes:e})=>n&&e.get(n)),s.useEffect(()=>{n&&t(n).catch(()=>void 0)},[n])}export{a as t};
