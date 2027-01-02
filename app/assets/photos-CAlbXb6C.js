@@ -1,1 +1,0 @@
-import{Gi as e,Ki as i,Ri as n,di as r}from"./demarrage-fElldnLz.js";import{t}from"./cle-aN7YUT78.js";var a=e({queryKey:[`photos-des-lieux`],async queryFn(){let e=await n.base.appeler(`lieux_photos`);return n.telephone.noter(`-lieux`,e),e},...r(`-lieux`),staleTime:6e5});function o(e,n=``){let{data:r,isPending:o}=i(a);return o?void 0:r?.[t(e,n)]??[]}export{o as n,a as t};
