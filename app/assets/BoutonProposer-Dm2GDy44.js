@@ -1,0 +1,1 @@
+import{Ui as e,hi as i,ni as n}from"./demarrage-O4eW5yh_.js";import{r}from"./main-CHtOEM04.js";import{t}from"./ProposerAuGroupe-B6vEt-k9.js";var a=e();function o({lieu:e,fort:o}){return i().moi?.invite?null:a.jsx(`button`,{type:`button`,className:o?`fort`:``,onClick:()=>n(a.jsx(t,{lieu:e})),children:r.salon.proposerAuxAutres})}export{o as t};
