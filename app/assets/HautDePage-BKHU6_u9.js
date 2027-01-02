@@ -1,0 +1,1 @@
+import{r}from"./main-2I5296hV.js";import{Vi as t,ti as n}from"./demarrage-BFB7aLkQ.js";var e=t(),i=({retour:t,nomRetour:i,children:a})=>e.jsxs(`div`,{className:`plT`,children:[e.jsx(`button`,{type:`button`,className:`retC`,"aria-label":i??r.commun.retour,onClick:t,children:e.jsx(n,{nom:`retour`})}),a]});export{i as t};

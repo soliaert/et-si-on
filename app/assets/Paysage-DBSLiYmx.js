@@ -1,0 +1,1 @@
+import{Ft as e,K as t,L as n,Ot as r,S as i,Vi as a,W as o,fi as s,xt as c}from"./demarrage-BT2_hW4O.js";var l=a();function u({nom:a,chose:u,className:d}){let f=s();return l.jsx(c,{nom:e(r(a),u?o(f,u):t(f)),photo:u?i(f,u):n(a),className:d})}export{u as t};

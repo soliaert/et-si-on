@@ -1,0 +1,1 @@
+import{Hi as e,Xi as t,Yi as n,hi as r}from"./demarrage-d_gRiSAR.js";import{u as i}from"./avis-Bq2AVuCS.js";var a=n({queryKey:[`photos-des-lieux`],async queryFn(){let t=await e.base.appeler(`lieux_photos`);return e.telephone.noter(`-lieux`,t),t},...r(`-lieux`),staleTime:6e5});function o(e,n=``){let{data:r,isPending:o}=t(a);return o?void 0:r?.[i(e,n)]??[]}export{o as n,a as t};

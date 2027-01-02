@@ -1,0 +1,1 @@
+import{Vi as e}from"./demarrage-BT2_hW4O.js";var t=e(),n=({id:e,titre:n,phrase:r,children:i,className:a})=>t.jsxs(`div`,{id:e,className:a,children:[t.jsx(`strong`,{children:n}),t.jsx(`p`,{className:`doux`,children:r}),i]});export{n as t};

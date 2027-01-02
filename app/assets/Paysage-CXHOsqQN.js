@@ -1,0 +1,1 @@
+import{Gt as e,H as t,L as n,Qi as r,Qt as i,Ti as a,dt as o,lt as s,m as c}from"./demarrage-D5-Lp3-7.js";var l=r();function u({nom:r,chose:u,className:d}){let f=a();return l.jsx(t,{nom:i(e(r),u?s(f,u):o(f)),photo:u?c(f,u):n(r),className:d})}export{u as t};

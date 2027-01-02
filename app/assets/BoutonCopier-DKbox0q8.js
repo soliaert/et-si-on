@@ -1,0 +1,1 @@
+import{Gi as e,Ui as t,qi as n}from"./demarrage-R8r2j-3i.js";import{r}from"./main-Nchb7yN3.js";var i=n(e(),1),a=t();function o({texte:e,children:t,className:n,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:n,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?r.commun.copie:t})}export{o as t};

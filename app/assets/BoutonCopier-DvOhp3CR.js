@@ -1,0 +1,1 @@
+import{Gi as e,Ui as t,Vi as n}from"./demarrage-C-x5JTG7.js";import{r}from"./main-CiSOESDi.js";var i=e(t(),1),a=n();function o({texte:e,children:t,className:n,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:n,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?r.commun.copie:t})}export{o as t};

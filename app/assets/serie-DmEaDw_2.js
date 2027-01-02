@@ -1,0 +1,1 @@
+import{Fr as e,Pr as t}from"./demarrage-CZY3nvLO.js";function n(){let n=[];return{faits:n,async ecrire(t,r,i){if(!await e(t,r,i))throw Error(`reseau`);n.push([t,r])},async annuler(){for(let[e,r]of n.toReversed())await t(e,r)}}}export{n as t};

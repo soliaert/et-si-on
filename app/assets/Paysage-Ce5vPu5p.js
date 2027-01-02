@@ -1,0 +1,1 @@
+import{$t as e,H as t,Ji as n,Kt as r,L as i,ft as a,m as o,ut as s,xi as c}from"./demarrage-CpkINAiq.js";var l=n();function u({nom:n,chose:u,className:d}){let f=c();return l.jsx(t,{nom:e(r(n),u?s(f,u):a(f)),photo:u?o(f,u):i(n),className:d})}export{u as t};

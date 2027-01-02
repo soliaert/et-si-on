@@ -1,0 +1,1 @@
+import{Gr as e}from"./demarrage-CZY3nvLO.js";import{t}from"./conversation-BEIh2-ZN.js";async function n(n,{nom:r,infos:i}){try{return await t(n,`lieu_proposer`,{c:n,nom:r,infos:i}),``}catch(t){return e(t)}}export{n as t};

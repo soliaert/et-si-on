@@ -1,0 +1,1 @@
+import{Hi as e,Ni as t}from"./demarrage-CZY3nvLO.js";var n=e(),r=({id:e,alt:r=``})=>n.jsx(`img`,{src:t.photosDesLieux.adresse(e),alt:r,loading:`lazy`,decoding:`async`,draggable:!1});export{r as t};

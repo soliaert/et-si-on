@@ -1,0 +1,1 @@
+import{r}from"./dire-AzthwVRv.js";import{Gi as t}from"./demarrage-B6IAIDLe.js";var n=t(),e=({choisie:t,occupe:e,repondre:i})=>n.jsx(`div`,{className:`troisB`,children:r().map(([r,a])=>n.jsx(`button`,{type:`button`,className:r===t?`la`:``,"aria-pressed":t&&r===t,disabled:e,onClick:()=>i(r),children:a},r))});export{e as t};

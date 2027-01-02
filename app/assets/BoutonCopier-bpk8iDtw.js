@@ -1,0 +1,1 @@
+import{Ji as e,Qi as t,Xi as n}from"./demarrage-CpkINAiq.js";import{r}from"./main-D5e0fpa_.js";var i=t(n(),1),a=e();function o({texte:e,children:t,className:n,refus:o=()=>{}}){let[s,c]=i.useState(!1);return a.jsx(`button`,{type:`button`,className:n,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?r.commun.copie:t})}export{o as t};
