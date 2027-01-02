@@ -25,6 +25,15 @@ export const lu = (motif: RegExp, texte: string): string => motif.exec(texte)?.[
 /** Chaque bloc de la page qui répond au motif. */
 export const blocs = (motif: RegExp, page: string): string[] => page.match(motif) ?? [];
 
+/** Une adresse entière, même quand la page ne donne que la fin. */
+export const absolue = (adresse: string, base: string): string => {
+  try {
+    return adresse ? new URL(adresse, base).href.replace(/^http:/, 'https:') : '';
+  } catch {
+    return '';
+  }
+};
+
 /** Les sites mélangent le français et l'anglais. */
 const MOIS = [/^jan/, /^fev|^feb/, /^mar/, /^a[vp]r/, /^ma[iy]/, /^jui?n/, /^jui?l/, /^aou|^aug/, /^sep/, /^oct/, /^nov/, /^dec/];
 const jourEcrit = (annee: string | number, mois: string | number, jour: string): string =>

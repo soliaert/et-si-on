@@ -1,0 +1,8 @@
+{"clubs":{"D3":{"lieu":"Telliskivi 62/2, 10412 Tallinn"}},
+"soirees":[
+{"club":"D3","page":"https://www.d-3.ee/events/pulse/","nom":"PULSE","jour":"2027-01-08","nuit":true},
+{"club":"D3","page":"https://www.d-3.ee/events/35maffia-albumi-esikas/","nom":"35maffia albumi esikas","jour":"2027-01-08","heure":"17:00"},
+{"club":"D3","page":"https://www.d-3.ee/events/lexsoul-dancemachine-live/","nom":"Lexsoul Dancemachine Live!","jour":"2027-01-09","nuit":true},
+{"club":"D3","page":"https://www.d-3.ee/events/d3nce/","nom":"Piletid","jour":"2027-01-09","nuit":true},
+{"club":"D3","page":"https://www.d-3.ee/events/hybrid-minds-eu-tour-uk/","nom":"Hybrid Minds EU Tour (UK)","jour":"2027-03-12","nuit":true}
+]}

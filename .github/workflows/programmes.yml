@@ -1,4 +1,4 @@
-# Une fois par jour : relit le programme que des clubs publient sur leur site, pour l'app (`programmes/soirees.json`).
+# Une fois par jour : relit le programme que des clubs publient sur leur site, pour l'app : un fichier par ville dans `programmes/`.
 # Copié ici par `web/outils/bascule.mjs`, dans soliaert/seewen : à modifier là-bas.
 name: Programmes des clubs
 on:
@@ -12,18 +12,18 @@ concurrency: programmes
 jobs:
   relire:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node outils/programmes/collecter.ts programmes/soirees.json
+      - run: node outils/programmes/collecter.ts programmes
       - name: Enregistrer s'il y a du nouveau
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add programmes/soirees.json
+          git add programmes
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

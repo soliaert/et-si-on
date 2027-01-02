@@ -26,8 +26,8 @@ export interface SiteDeClub {
   nom: string;
   agendas: readonly string[];
   lire: (agenda: string, aujourdhui: string) => Annonce[];
-  /** Ce que la page d'une soirée ajoute. Absent : l'agenda dit déjà tout. */
-  completer?: (page: string) => Partial<Annonce>;
+  /** Ce que la page d'une soirée ajoute, ou rien si elle contredit l'agenda. Absent : l'agenda dit déjà tout. */
+  completer?: (page: string, annonce: Annonce, aujourdhui: string) => Partial<Annonce> | null;
   affiches: boolean;
   /** Le temps que leur site demande entre deux pages, en secondes. */
   pause?: number;
