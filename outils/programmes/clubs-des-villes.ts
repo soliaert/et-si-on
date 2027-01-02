@@ -4,7 +4,7 @@
  */
 
 import type { Annonce, SiteDeClub } from './clubs.ts';
-import { blocs, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
+import { blocs, deLargeur, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
 
 /** « club » tout seul n'est pas un nom : ce sont les artistes qui le disent. */
 const avecArtistes = (nom: string, artistes: string): string => (/^(?:club|concert|)$/i.test(nom) ? artistes : `${nom} : ${artistes}`);
@@ -274,8 +274,7 @@ export const SITES_DES_VILLES: readonly SiteDeClub[] = [
   {
     nom: 'Rockstore',
     agendas: ['https://rockstore.fr/concerts/'],
-    // Un demi-mégaoctet chacune : trop pour un téléphone.
-    affiches: false,
+    affiches: true,
     // L'agenda n'est fait que d'affiches : le jour est dans l'adresse de la page, le nom sur la page.
     lire: (agenda, aujourdhui) =>
       blocs(/href="https:\/\/rockstore\.fr\/[\w-]+-\d{1,2}-[a-z]+-\d{4}\/"/g, agenda).map((lien) => {
@@ -286,6 +285,8 @@ export const SITES_DES_VILLES: readonly SiteDeClub[] = [
     completer: (page) => ({
       nom: enTexte(lu(/<h1[^>]*>(.*?)<\/h1>/s, page)),
       heure: lireHeure(lu(/og:description" content="[^"]* à ([^"]*)"/, page)),
+      // L'affiche entière pèse un demi-mégaoctet. Le bandeau du site, lui, n'existe pas dans ces largeurs.
+      image: deLargeur(page, 682),
     }),
   },
   {

@@ -1,12 +1,13 @@
 /**
  * Les clubs qui écrivent leur programme sur leur propre site, et comment le lire.
  * Vérifiés le 31 décembre 2026 : leur robots.txt l'accepte. On ne garde que des faits (nom, jour, heure, prix) et des liens.
- * `affiches` : leurs mentions légales n'interdisent pas de montrer leurs images. Sinon, l'app met un dessin à elle.
+ * `affiches` : leurs mentions légales n'interdisent pas de montrer leurs images. Sinon, et sans affiche, l'app montre
+ * la salle (`photos.json`), ou une photo d'ambiance.
  */
 
 import { SITES_DE_LONDRES } from './clubs-de-londres.ts';
 import { SITES_DES_VILLES } from './clubs-des-villes.ts';
-import { blocs, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
+import { blocs, deLargeur, enTexte, lireHeure, lireJour, lirePrix, lu } from './page.ts';
 
 /** Ce que dit l'agenda d'un club. Le reste se lit sur la page de la soirée. */
 export interface Annonce {
@@ -33,8 +34,6 @@ export interface SiteDeClub {
   pause?: number;
 }
 
-/** « https://… 300w, https://… 1024w » : celle de cette largeur. */
-const deLargeur = (html: string, largeur: number): string => lu(new RegExp(`(https://[^\\s"']+) ${largeur}w`), html);
 /** Beaucoup de sites décrivent la soirée pour les moteurs de recherche. */
 const heureDecrite = (page: string): string => lu(/"startDate":\s*"\d{4}-\d\d-\d\dT(\d\d:\d\d)/, page);
 

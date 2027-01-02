@@ -1,0 +1,1 @@
+import{Li as e,Yi as o,Zi as n}from"./demarrage-fElldnLz.js";import{d as r,f as i}from"./ville-BlwypsYS.js";import{c,t}from"./ouvrir-ku7wGjTq.js";var s=n(o(),1);function a(o=``){let n=i(o)??r();e(c,({villes:e})=>n&&e.get(n)),s.useEffect(()=>{n&&t(n).catch(()=>void 0)},[n])}export{a as t};

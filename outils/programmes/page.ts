@@ -24,6 +24,8 @@ export const enTexte = (html: string): string =>
 export const lu = (motif: RegExp, texte: string): string => motif.exec(texte)?.[1] ?? '';
 /** Chaque bloc de la page qui répond au motif. */
 export const blocs = (motif: RegExp, page: string): string[] => page.match(motif) ?? [];
+/** « https://… 300w, https://… 1024w » : celle de cette largeur. */
+export const deLargeur = (html: string, largeur: number): string => lu(new RegExp(`(https://[^\\s"']+) ${largeur}w`), html);
 
 /** Une adresse entière, même quand la page ne donne que la fin. */
 export const absolue = (adresse: string, base: string): string => {

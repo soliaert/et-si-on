@@ -3,13 +3,12 @@
  *
  *     node outils/programmes/collecter.ts <dossier> [ville]
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ADRESSES, type Lieu } from './adresses.ts';
 import { type Annonce, SITES, type SiteDeClub } from './clubs.ts';
-import { abreger, deplier, ecrireSoiree, mettreAJour, type SoireeDeClub } from './lire.ts';
-import { siteCommun } from './site-partout.ts';
-import { SITES_PARTOUT } from './sites-partout.ts';
+import { dejaEcrites, ecrireLaVille } from './fichier.ts';
+import { ecrireSoiree, mettreAJour, type SoireeDeClub } from './lire.ts';
+import { CLUBS } from './tous.ts';
 import { fichierDeLaVille, SANS_PROGRAMME } from './villes.ts';
 
 const [dossier = '', seule] = process.argv.slice(2);
@@ -61,17 +60,10 @@ const sansRedite = (soirees: readonly SoireeDeClub[]): SoireeDeClub[] =>
 const mots = (nom: string): string[] => nom.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [];
 const memesMots = (a: string, b: string): boolean => mots(a).some((mot) => mots(b).includes(mot));
 
-const clubs: readonly { site: SiteDeClub; lieu: Lieu }[] = [
-  ...SITES.flatMap((site) => {
-    const lieu = ADRESSES[site.nom];
-    return lieu ? [{ site, lieu }] : [];
-  }),
-  ...SITES_PARTOUT.map((club) => ({ site: siteCommun(club), lieu: club })),
-].filter(({ lieu }) => !seule || lieu.ville === seule);
+const clubs = CLUBS.filter(({ lieu }) => !seule || lieu.ville === seule);
 
 async function lireLaVille(ville: string, lesSiens: typeof clubs): Promise<void> {
-  const fichier = join(dossier, fichierDeLaVille(ville));
-  const avant = existsSync(fichier) ? deplier(JSON.parse(readFileSync(fichier, 'utf8'))) : [];
+  const avant = dejaEcrites(dossier, ville);
   const lues = await Promise.all(
     lesSiens.map(async ({ site }) => {
       const soirees = await lireLeSite(site, avant).catch((erreur: unknown) => {
@@ -82,14 +74,7 @@ async function lireLaVille(ville: string, lesSiens: typeof clubs): Promise<void>
       return [site.nom, soirees] as const;
     }),
   );
-  const soirees = mettreAJour(avant, Object.fromEntries(lues), aujourdhui);
-  const adresses = Object.fromEntries(
-    lesSiens.map(({ site, lieu }) => [site.nom, { lieu: lieu.lieu, ...(lieu.styles && { styles: lieu.styles }) }]),
-  );
-  writeFileSync(
-    fichier,
-    `{"clubs":${JSON.stringify(adresses)},\n"soirees":[\n${soirees.map((s) => JSON.stringify(abreger(s))).join(',\n')}\n]}\n`,
-  );
+  ecrireLaVille(dossier, ville, lesSiens, mettreAJour(avant, Object.fromEntries(lues), aujourdhui));
 }
 await Promise.all([...Map.groupBy(clubs, ({ lieu }) => lieu.ville)].map(([ville, lesSiens]) => lireLaVille(ville, lesSiens)));
 
@@ -99,7 +84,7 @@ for (const ville of SANS_PROGRAMME) writeFileSync(join(dossier, fichierDeLaVille
 if (!seule) {
   const connus = new Set(SITES.map(({ nom }) => nom));
   const villes = new Set(clubs.filter(({ site }) => connus.has(site.nom)).map(({ lieu }) => lieu.ville));
-  const toutes = [...villes].flatMap((v) => deplier(JSON.parse(readFileSync(join(dossier, fichierDeLaVille(v)), 'utf8'))));
+  const toutes = [...villes].flatMap((ville) => dejaEcrites(dossier, ville));
   const soirees = toutes.filter(({ club }) => connus.has(club)).map(({ vue: _, ...s }) => s);
   writeFileSync(join(dossier, 'soirees.json'), `${JSON.stringify(soirees, null, 1)}\n`);
 }
