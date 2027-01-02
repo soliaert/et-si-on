@@ -1,0 +1,1 @@
+import{i as e}from"./main-LP3A_Yo0.js";var t={style:`currency`,currency:`EUR`},n=n=>n.toLocaleString(e.outils.code,{...t,maximumFractionDigits:0}),r=n=>(n/100).toLocaleString(e.outils.code,{...t,minimumFractionDigits:n%100?2:0});export{n,r as t};

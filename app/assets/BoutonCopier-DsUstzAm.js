@@ -1,0 +1,1 @@
+import{Ji as e,Ki as t,Wi as n}from"./demarrage-C0slyL4u.js";import{i}from"./main-LP3A_Yo0.js";var r=e(t(),1),a=n();function o({texte:e,children:t,className:n,refus:o=()=>{}}){let[s,c]=r.useState(!1);return a.jsx(`button`,{type:`button`,className:n,onClick:()=>void navigator.clipboard.writeText(e).then(()=>c(!0),o),children:s?i.commun.copie:t})}export{o as t};
