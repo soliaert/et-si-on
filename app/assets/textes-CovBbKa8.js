@@ -1,0 +1,1 @@
+import{Gi as e,qi as t}from"./demarrage-DsTsH-O9.js";import{c as n}from"./main-BcsTVcMN.js";var r=t(e(),1),i=n().catch(()=>null),a=()=>r.use(i);export{a as t};

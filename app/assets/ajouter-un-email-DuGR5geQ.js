@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./email-Bj8KlyB6.js","./demarrage-DsTsH-O9.js","./main-BcsTVcMN.js","./main-TfjnYFQv.css","./useEnvoi-D2QNwCzj.js"])))=>i.map(i=>d[i]);
+import{Ur as e,qr as t}from"./demarrage-DsTsH-O9.js";import{i,l as r}from"./main-BcsTVcMN.js";var n=async()=>(await r(async()=>{let{allerCreer:e}=await import(`./email-Bj8KlyB6.js`).then(e=>e.i);return{allerCreer:e}},__vite__mapDeps([0,1,2,3,4]),import.meta.url)).allerCreer({retour:t,suite:()=>{t(),e(i.arrivee.cEstFaitTonCompteTe)}});export{n as t};

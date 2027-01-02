@@ -1,0 +1,1 @@
+import{Gi as e,Ni as o,qi as n}from"./demarrage-DsTsH-O9.js";import{d as r,f as i}from"./ville-CZDPo_p7.js";import{c,t}from"./ouvrir-BOoHiME6.js";var s=n(e(),1);function a(e=``){let n=i(e)??r();o(c,({villes:e})=>n&&e.get(n)),s.useEffect(()=>{n&&t(n).catch(()=>void 0)},[n])}export{a as t};
