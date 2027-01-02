@@ -1,0 +1,1 @@
+import{Gi as e,Gt as t,H as n,L as r,Qt as i,dt as a,lt as o,m as s,vi as c}from"./demarrage-CfPMTBNd.js";var l=e();function u({nom:e,chose:u,className:d}){let f=c();return l.jsx(n,{nom:i(t(e),u?o(f,u):a(f)),photo:u?s(f,u):r(e),className:d})}export{u as t};
