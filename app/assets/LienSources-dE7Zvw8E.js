@@ -1,1 +1,0 @@
-import{Vi as e,br as t}from"./demarrage-BFB7aLkQ.js";import{r}from"./main-2I5296hV.js";var n=e(),i=()=>n.jsx(`button`,{type:`button`,className:`mx-auto mt-2 block min-h-11 bg-transparent px-4 py-0 text-[12px] font-normal text-doux`,onClick:t,children:r.idees.sources});export{i as t};

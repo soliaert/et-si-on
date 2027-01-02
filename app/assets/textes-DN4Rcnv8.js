@@ -1,0 +1,1 @@
+import{Gi as e,Ui as t}from"./demarrage-BT2_hW4O.js";import{o as n}from"./main-lL0MdbW8.js";var r=e(t(),1),i=n().catch(()=>null),a=()=>r.use(i);export{a as t};

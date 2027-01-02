@@ -1,0 +1,1 @@
+import{$r as e,Vi as t,mn as n}from"./demarrage-BT2_hW4O.js";import{o}from"./main-lL0MdbW8.js";import{i,r}from"./notification-BIpVgJg_.js";import a from"./PageFete-BQ_gf38h.js";var s=t();async function c(t){let c=r.find(e=>i(e)===t&&n(e.voyage[0])),l=c&&await o().catch(()=>null);c&&l&&e(s.jsx(a,{fete:c,textes:l,notifiee:!0}))}export{c as ouvrirLaFete};
