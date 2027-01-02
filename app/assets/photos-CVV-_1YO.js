@@ -1,0 +1,1 @@
+import{Ii as e,Ui as i,Wi as n,li as r}from"./demarrage-CuLBagNO.js";import{t}from"./cle-CSlcrPMW.js";var a=i({queryKey:[`photos-des-lieux`],async queryFn(){let i=await e.base.appeler(`lieux_photos`);return e.telephone.noter(`-lieux`,i),i},...r(`-lieux`),staleTime:6e5});function o(e,i=``){let{data:r,isPending:o}=n(a);return o?void 0:r?.[t(e,i)]??[]}export{o as n,a as t};
