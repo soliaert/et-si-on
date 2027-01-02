@@ -1,0 +1,1 @@
+import{r}from"./dire-e70GPKql.js";import{Qi as t}from"./demarrage-D5-Lp3-7.js";var n=t(),e=({choisie:t,occupe:e,repondre:i})=>n.jsx(`div`,{className:`troisB`,children:r().map(([r,a])=>n.jsx(`button`,{type:`button`,className:r===t?`la`:``,"aria-pressed":t&&r===t,disabled:e,onClick:()=>i(r),children:a},r))});export{e as t};
