@@ -5,7 +5,7 @@ import { estUnNom, sansDate } from './noms.ts';
 import { absolue, enTexte, lu } from './page.ts';
 
 const UNE_SOIREE =
-  /\/(?:events?|shows?|calendar|program(?:me?|a)?|agenda|concerts?|konzerte?|veranstaltung(?:en)?|whats-on|tm-event|gigs?|eventi|evento?s?|koncert[sy]?|keikat?|tapahtumat?|musik|music|parties|party|e|ohjelma|kalender|event-details|activit[a-z]+)\/[^"#?]{3,}/i;
+  /\/(?:events?|shows?|calendar|program(?:me?|a)?|agenda|concerts?|konzerte?|veranstaltung(?:en)?|whats-on|tm-event|gigs?|eventi|evento?s?|koncert[siy]?|keikat?|tapahtumat?|musik|music|parties|party|e|ohjelma|kalender|event-details|activit[a-z]+)\/[^"#?]{3,}/i;
 const PAS_UNE_SOIREE = /\/(?:category|tag|page|feed|list|past|archive|month|venue)\/|calendar\.google|\.(?:ics|jpe?g|png|webp|pdf)$/i;
 /** Le premier texte qui peut être un nom : un titre, puis ce qui est rangé comme un titre, puis le reste. */
 function nomDeLaCarte(carte: string): string {

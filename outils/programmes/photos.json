@@ -797,6 +797,16 @@
       "page": "https://occii.org/"
     }
   ],
+  "Ocean Club": [
+    {
+      "image": "https://oceanclub.es/app/uploads/2025/06/home-3.png",
+      "page": "https://oceanclub.es/"
+    },
+    {
+      "image": "https://oceanclub.es/app/uploads/2025/06/home-2-1.png",
+      "page": "https://oceanclub.es/"
+    }
+  ],
   "Olympia Theatre": [
     {
       "image": "https://www.3olympia.ie/images/uploads/banners/_webp/0004_-_Olympia_.jpg_webp_df4686b8af009021b4dd6d41a69d8fbe.webp",
@@ -835,6 +845,16 @@
     {
       "image": "https://phonox.co.uk/wp-content/uploads/2020/03/200207_PHONOX_ShantiCeleste_JakeDavis_@hungryvisuals-1598.jpg",
       "page": "https://phonox.co.uk/"
+    }
+  ],
+  "Pikes": [
+    {
+      "image": "https://www.pikesibiza.com/wp-content/uploads/2025/11/Captura-de-pantalla-2025-11-14-a-les-12.25.29-1024x575.png",
+      "page": "https://www.pikesibiza.com/"
+    },
+    {
+      "image": "https://www.pikesibiza.com/wp-content/uploads/2025/12/250731_@DAISYDENHAM_PIKES_PETETONG-6928.jpg",
+      "page": "https://www.pikesibiza.com/"
     }
   ],
   "Porgy & Bess": [
@@ -1053,6 +1073,16 @@
     {
       "image": "https://tavastiaklubi.fi/wp-content/uploads/2025/12/Pietari_Purovaara_Keksi_Tavastia_Younghearted_29.12.2018_-148-vaaka-02-1600x786.jpg",
       "page": "https://tavastiaklubi.fi/"
+    }
+  ],
+  "Teatro La Fenice": [
+    {
+      "image": "https://www.teatrolafenice.it/wp-content/uploads/2024/01/Capodanno-2024_Ufficio-Stampa-Teatro-La-Fenice-e1788957850850.png",
+      "page": "https://www.teatrolafenice.it/"
+    },
+    {
+      "image": "https://www.teatrolafenice.it/wp-content/uploads/2019/04/IMG_3977-2.jpg",
+      "page": "https://www.teatrolafenice.it/"
     }
   ],
   "Teatro Sá da Bandeira": [

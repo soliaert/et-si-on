@@ -27,10 +27,12 @@ export const sansDate = (nom: string): string =>
     .replace(/^(?:\p{L}{2,9}\.?,?\s+)?\d{1,2}[./]\d{1,2}\.?(?:\d{2,4})?\s*(?:\p{L}{2,3}\b)?\s*[-–:|]?\s*/u, '')
     .replace(/\s+Tickets(?:,.*)?$/, '')
     .replace(/^Concierto de (.+) en (?:la|sala) .+$/i, '$1')
-    .replace(/\s*[|–-]\s*(?:\d{4}-\d\d-\d\d|\d{1,2}[./]\d{1,2}[./]\d{2,4}).*$/, '')
+    .replace(/(?:\s*[|–-]\s*|\s+)(?:\d{4}-\d\d-\d\d|\d{1,2}[./]\d{1,2}[./]\d{2,4}).*$/, '')
     .replace(/^([^:]{5,24}): (?=\S)/, (tout, avant: string) => (/\d/.test(avant) && estUneDate(avant) ? '' : tout))
     .replace(/\s+[-–|] ([^-–|]{5,32})$/, (tout, apres: string) => (/\d/.test(apres) && estUneDate(apres) ? '' : tout))
     .trim();
+/** « Opera - Carmen - Teatro La Fenice » : la sorte de spectacle, pas son nom. */
+const UNE_SORTE = /^(?:opera|concert[oi]?|concierto|balletto|danza|teatro|jazz)$/i;
 /** Le titre de la page d'une soirée, sans le nom de la salle ni la date : « The Velveteers - Loppen - 26.02.2027 ». */
 export function nomDeLaPage(page: string, salle: string): string {
   const nu = (texte: string): string => texte.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
@@ -42,7 +44,7 @@ export function nomDeLaPage(page: string, salle: string): string {
   for (const titre of titres) {
     const bouts = enTexte(titre)
       .split(/\s+[|–—·•-]\s+|\s*\|\s*/)
-      .filter((bout) => estUnNom(bout) && !(nu(bout).includes(nu(salle)) || nu(salle).includes(nu(bout))));
+      .filter((bout) => estUnNom(bout) && !UNE_SORTE.test(bout) && !(nu(bout).includes(nu(salle)) || nu(salle).includes(nu(bout))));
     if (bouts[0]) return sansDate(bouts[0]);
   }
   return '';

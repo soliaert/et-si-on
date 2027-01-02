@@ -1,0 +1,1 @@
+import{Gi as e,Ui as t}from"./demarrage-C-x5JTG7.js";import{o as n}from"./main-CiSOESDi.js";var r=e(t(),1),i=n().catch(()=>null),a=()=>r.use(i);export{a as t};

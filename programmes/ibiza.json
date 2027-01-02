@@ -1,0 +1,12 @@
+{"clubs":{"Ushuaïa":{"lieu":"Carretera Platja d'en Bossa, 07817 Sant Josep de sa Talaia"},"Pikes":{"lieu":"Camí de sa Vorera, 07820 Sant Antoni de Portmany","photos":[{"image":"https://www.pikesibiza.com/wp-content/uploads/2025/11/Captura-de-pantalla-2025-11-14-a-les-12.25.29-1024x575.png","page":"https://www.pikesibiza.com/"},{"image":"https://www.pikesibiza.com/wp-content/uploads/2025/12/250731_@DAISYDENHAM_PIKES_PETETONG-6928.jpg","page":"https://www.pikesibiza.com/"}]},"Teatro Pereyra":{"lieu":"Carrer Comte Rosselló 3, 07800 Ibiza"}},
+"soirees":[
+{"heure":"20:30","club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/identidad-by-ida-company/","nom":"IDENTIDAD BY IDA COMPANY","jour":"2027-01-22"},
+{"heure":"18:30","club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/andreu-casanova-tinder-sorpresa-2/","nom":"Andreu Casanova – TINDER SORPRESA","jour":"2027-01-31"},
+{"club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/hoy-tengo-algo-que-hacer/","nom":"Hoy tengo algo que hacer","jour":"2027-02-07","heure":"18:00"},
+{"heure":"19:00","club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/candelight-especial-san-valentin/","nom":"CANDELIGHT: ESPECIAL SAN VALENTIN","jour":"2027-02-14"},
+{"heure":"21:00","club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/candlelight-queen-vs-abba-5/","nom":"CANDLELIGHT: QUEEN VS ABBA","jour":"2027-02-14"},
+{"heure":"18:00","club":"Teatro Pereyra","page":"https://www.teatropereyraibiza.com/eventos/karim-todo-va-a-ir-bien-o-no/","nom":"Karim: «TODO VA A IR BIEN… O NO»","jour":"2027-02-21"},
+{"heure":"21:00","club":"Pikes","page":"https://www.pikesibiza.com/event/pikes-opening-weekend-09-04-2027/","nom":"Pikes Opening Weekend","jour":"2027-04-09"},
+{"heure":"21:00","club":"Pikes","page":"https://www.pikesibiza.com/event/pikes-opening-weekend-10-04-2027/","nom":"Pikes Opening Weekend","jour":"2027-04-10"},
+{"heure":"21:00","club":"Pikes","page":"https://www.pikesibiza.com/event/pikes-opening-weekend-11-04-2027/","nom":"Pikes Opening Weekend","jour":"2027-04-11"}
+]}
