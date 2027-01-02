@@ -1,1 +1,0 @@
-import{Pi as e,Ui as t}from"./demarrage-R8r2j-3i.js";var n=t(),r=({id:t,alt:r=``})=>n.jsx(`img`,{src:e.photosDesLieux.adresse(t),alt:r,loading:`lazy`,decoding:`async`,draggable:!1});export{r as t};

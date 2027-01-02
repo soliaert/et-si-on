@@ -1,1 +1,0 @@
-import{r}from"./dire-B_5zlN8h.js";import{Ui as t}from"./demarrage-R8r2j-3i.js";var n=t(),e=({choisie:t,occupe:e,repondre:i})=>n.jsx(`div`,{className:`troisB`,children:r().map(([r,a])=>n.jsx(`button`,{type:`button`,className:r===t?`la`:``,"aria-pressed":t&&r===t,disabled:e,onClick:()=>i(r),children:a},r))});export{e as t};
